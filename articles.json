@@ -1,6 +1,27 @@
 {
  "articles": [
   {
+   "id": "809b4f1e7f8e",
+   "section": "tv",
+   "title": "Le migliori nuove serie del 2026: East of Eden, VisionQuest, Off Campus, Lanterns e Bait",
+   "summary": "Quattro piattaforme, dal romanzo di Steinbeck su Netflix al thriller su Green Lantern di HBO, passando per Marvel su Disney+ e per Riz Ahmed candidato a James Bond su Prime Video.",
+   "body": "Adattamenti letterari, universi supereroistici e romance tratti da libri: le nuove serie del 2026 selezionate da Collider per la sua classifica di fine anno coprono generi molto diversi e quattro piattaforme, cioè Netflix, Disney+, Prime Video e HBO.\n\nSu Netflix c'è East of Eden, tratta dal romanzo di John Steinbeck. Florence Pugh interpreta Cathy Ames, accanto a Christopher Abbott (Adam Trask) e Mike Faist (Charles Trask). Il punto di forza è la rilettura moderna del parallelo con Caino e Abele, legata a dinamiche familiari disfunzionali e al trauma generazionale. Secondo la testata, Adam avrebbe meritato un personaggio più sfaccettato.\n\nDal mondo Marvel arrivano due titoli Disney+. VisionQuest chiude la trilogia iniziata con WandaVision e segue Vision (Paul Bettany) nel tentativo di capire l'umanità e le memorie che ha ereditato. Il finale introduce \"UltraVision\", omaggio alla sitcom, mentre i legami con Agatha All Along restano meno sviluppati, nonostante la presenza di Tommy (Ruaridh Mollica). In Wonder Man, Yahya Abdul-Mateen II è Simon Williams, un uomo che vuole fare l'attore e non dà peso ai propri poteri. La sua amicizia con Trevor Slattery (Ben Kingsley) è il cuore della serie.\n\nSu Prime Video, Off Campus è un romance universitario ambientato nel mondo dell'hockey, tratto da una serie di libri e arrivato pochi mesi dopo Heated Rivalry. Usa lo schema da frenemies to lovers, ma tratta senza sensazionalismo temi come violenza sessuale e violenza domestica. Sempre su Prime Video, Bait vede Riz Ahmed nei panni di Shah Latif, attore in difficoltà che ottiene un provino per diventare il prossimo James Bond, con un riferimento alle speculazioni reali sul futuro di Ahmed nel ruolo.\n\nSu HBO, Lanterns porta Green Lantern su un terreno più vicino a True Detective. Hal Jordan (Kyle Chandler) e la recluta John Stewart (Aaron Pierre) indagano su un caso nella cittadina di Rushville. Il tono è cupo e la struttura autoconclusiva, con pochi collegamenti al resto del DCU.",
+   "slug": "le-migliori-nuove-serie-del-2026-da-east-of-eden-a-lanterns-809b4f",
+   "tags": [
+    "East of Eden",
+    "VisionQuest",
+    "Lanterns"
+   ],
+   "scene": "streaming",
+   "work": "",
+   "source": "Collider",
+   "url": "https://collider.com/best-new-shows-2026-ranked/",
+   "published": "2026-12-24T16:36:13+00:00",
+   "deep": true,
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "f8b1de125848",
    "section": "gossip",
    "title": "Pamela Anderson su Liam Neeson: \"Non era una trovata pubblicitaria\"",
@@ -419,7 +440,8 @@
    "scene": "tv",
    "source": "superguidatv.it",
    "url": "https://www.superguidatv.it/far-away-mediaset-anticipa-la-data-di-messa-in-onda-della-seconda-stagione/",
-   "published": "2026-12-24T09:35:14+00:00"
+   "published": "2026-12-24T09:35:14+00:00",
+   "photo_tried": true
   },
   {
    "id": "1f6e67feb7b9",
@@ -436,7 +458,8 @@
    "scene": "streaming",
    "source": "deadline.com",
    "url": "https://deadline.com/2026/12/hbo-max-david-gleeson-once-upon-a-time-in-a-cinema-uk-ire-1237258060/",
-   "published": "2026-12-24T09:32:42+00:00"
+   "published": "2026-12-24T09:32:42+00:00",
+   "photo_tried": true
   },
   {
    "id": "8514478ecf91",
@@ -454,7 +477,8 @@
    "source": "theblast.com",
    "url": "https://theblast.com/905253/prince-harry-unusual-detail-princess-lilibet-birth-certificate/",
    "published": "2026-12-24T08:45:00+00:00",
-   "deep": true
+   "deep": true,
+   "photo_tried": true
   },
   {
    "id": "c9bb328e68cf",
@@ -471,7 +495,8 @@
    "scene": "ciak",
    "source": "Cinefilos",
    "url": "https://cinefilos.it/cinema-news/2026/heated-rivalry-a-kingfisher-christmas-ha-terminato-le-riprese-scott-e-kip-tornano-nel-film-natalizio-del-2027-736217",
-   "published": "2026-12-24T08:37:04+00:00"
+   "published": "2026-12-24T08:37:04+00:00",
+   "photo_tried": true
   },
   {
    "id": "aff0fb185ed0",
@@ -488,7 +513,8 @@
    "scene": "streaming",
    "source": "Cinefilos",
    "url": "https://cinefilos.it/serie-tv/news/pluribus-2-apple-tv-pubblica-un-primo-sguardo-alla-nuova-stagione-736208",
-   "published": "2026-12-24T08:24:33+00:00"
+   "published": "2026-12-24T08:24:33+00:00",
+   "photo_tried": true
   },
   {
    "id": "4d2574ca3fa9",
@@ -505,7 +531,11 @@
    "scene": "ciak",
    "source": "ComingSoon",
    "url": "https://www.comingsoon.it/cinema/news/il-molise-esiste-eccome-antonio-albanese-e-virginia-raffaele-ci-raccontano/n238604/",
-   "published": "2026-12-24T08:06:00+00:00"
+   "published": "2026-12-24T08:06:00+00:00",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Virginia_Raffaele_Funweek.it_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Funweek.it / <a href=\"https://commons.wikimedia.org/wiki/File:Virginia_Raffaele_Funweek.it_2024.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
+   "img_alt": "Virginia Raffaele",
+   "photo_tried": true
   },
   {
    "id": "4c832ded73ee",
@@ -522,7 +552,8 @@
    "scene": "streaming",
    "source": "Movieplayer",
    "url": "https://movieplayer.it/articoli/emily-in-paris-6-recensione-stagione-finale_38369/",
-   "published": "2026-12-24T08:01:00+00:00"
+   "published": "2026-12-24T08:01:00+00:00",
+   "photo_tried": true
   },
   {
    "id": "4b3be7196540",
@@ -551,7 +582,8 @@
    "scene": "tv",
    "source": "superguidatv.it",
    "url": "https://www.superguidatv.it/tutto-per-la-mia-famiglia-non-in-onda-oggi-dicembre/",
-   "published": "2026-12-24T07:35:55+00:00"
+   "published": "2026-12-24T07:35:55+00:00",
+   "photo_tried": true
   },
   {
    "id": "0119328cbe26",
@@ -568,7 +600,8 @@
    "scene": "tv",
    "source": "dituttounpop.it",
    "url": "https://www.dituttounpop.it/una-poltrona-per-due-trama-completa-trailer-ita-cast-dove-guardare-in-streaming-in-onda-stasera/",
-   "published": "2026-12-24T07:22:18+00:00"
+   "published": "2026-12-24T07:22:18+00:00",
+   "photo_tried": true
   },
   {
    "id": "ecee8ecf00f0",
@@ -8338,32 +8371,9 @@
    "source": "Cinefilos",
    "url": "https://cinefilos.it/serie-tv/approfondimento/mobland-3-uscita-cast-trama-copia-731842",
    "published": "2026-11-20T16:00:51+00:00"
-  },
-  {
-   "id": "5ff4db8cadb5",
-   "section": "cinema",
-   "title": "Cliff Booth, il nuovo film con Brad Pitt riprende la storia otto anni dopo",
-   "summary": "Il sequel dedicato a Cliff Booth, interpretato da Brad Pitt, si svolge otto anni dopo gli eventi di C'era una volta a... Hollywood. Nel nuovo film non compare Leonardo DiCaprio, che nel primo capitolo prestava il volto a Rick Dalton.",
-   "body": "Il nuovo film dedicato a Cliff Booth riprende la vicenda otto anni dopo gli eventi di C'era una volta a... Hollywood. Nel primo capitolo Brad Pitt interpretava la controfigura di Rick Dalton, attore western in declino a cui dava il volto Leonardo DiCaprio, e il rapporto tra i due personaggi era uno dei cardini della storia.\n\nSecondo Cinefilos, l'assenza di DiCaprio nel sequel viene letta come un elemento positivo. Il racconto si concentra quindi sul percorso del personaggio di Pitt, lasciando da parte la figura dell'attore in declino. Il materiale disponibile non riporta ulteriori dettagli sul cast o sulla trama.",
-   "slug": "cliff-booth-il-nuovo-film-con-brad-pitt-riprende-la-storia-o-5ff4db",
-   "tags": [
-    "Cliff Booth",
-    "Brad Pitt",
-    "C'era una volta a... Hollywood"
-   ],
-   "scene": "ciak",
-   "source": "Cinefilos",
-   "url": "https://cinefilos.it/tutto-film/approfondimenti/lassenza-leonardo-dicaprio-film-cliff-booth-cosa-positiva-731835",
-   "published": "2026-11-20T15:47:26+00:00"
   }
  ],
  "seen": [
-  "7b585ef8193a",
-  "7d44c8aa52b6",
-  "68816399284e",
-  "b3fd56601d5a",
-  "ab4320595f9e",
-  "83baa947796f",
   "261b6f368d80",
   "8bf89be5de25",
   "9e4c55787192",
@@ -12357,7 +12367,13 @@
   "9d04d010891c",
   "f8b1de125848",
   "b1f58614985a",
-  "0f1348fd3a26"
+  "0f1348fd3a26",
+  "328c6c494595",
+  "809b4f1e7f8e",
+  "5f362eec849f",
+  "117eb1dd091c",
+  "cc91b08f2196",
+  "aabe89e8fcf5"
  ],
  "version": 4,
  "digests": [
@@ -12550,6 +12566,34 @@
   "yellowstone": null,
   "una-poltrona-per-due": null,
   "il-grinch": null,
-  "oceania": null
+  "oceania": null,
+  "east-of-eden": null,
+  "visionquest": null,
+  "lanterns": null,
+  "far-away": null,
+  "canale-5": null,
+  "mediaset": null,
+  "once-upon-a-time-in-a-cinema": null,
+  "colin-morgan": null,
+  "hbo-max": null,
+  "prince-harry": null,
+  "meghan-markle": null,
+  "lilibet": null,
+  "heated-rivalry": null,
+  "francois-arnaud": null,
+  "robbie-g-k": null,
+  "pluribus": null,
+  "vince-gilligan": null,
+  "apple-tv": null,
+  "salute": null,
+  "antonio-albanese": null,
+  "virginia-raffaele": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Virginia_Raffaele_Funweek.it_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Funweek.it / <a href=\"https://commons.wikimedia.org/wiki/File:Virginia_Raffaele_Funweek.it_2024.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
+   "img_alt": "Virginia Raffaele"
+  },
+  "tutto-per-la-mia-famiglia": null,
+  "john-landis": null,
+  "italia-1": null
  }
 }
