@@ -231,6 +231,7 @@ Regole generali:
 - Scrivi con parole tue: un titolo nuovo (massimo 100 caratteri), una sintesi di due frasi (massimo 280 caratteri) e un articolo ("body") di circa 150-180 parole, in tre paragrafi separati da una riga vuota (nei testi di approfondimento vedi sotto). Non copiare frasi dalla fonte e non seguirne la struttura: riordina le informazioni a modo tuo.
 - L'articolo deve contenere solo i fatti presenti nel materiale ricevuto. Se il materiale e' scarso, scrivi un testo piu' corto (minimo 60 parole) invece di riempirlo con frasi generiche o ipotesi. Non ripetere la sintesi parola per parola. Cita la fonte una volta nel testo, in modo naturale (per esempio "secondo ANSA", "come riporta Deadline"). Se la notizia riguarda un film, una serie o un programma e il materiale lo dice, indica quando esce o va in onda e, se specificato, la data per l'Italia; se la data italiana non e' indicata, non inventarla.
 - Scrivi come un giornalista di una testata di spettacolo: apri con il fatto principale, poi contesto (cast, produzione, precedenti), poi cosa succede ora. Niente frasi fatte, niente formule da comunicato, niente conclusioni moralistiche o generiche.
+- In "work" indica il titolo originale del film, della serie o del programma di cui parla principalmente la notizia (vuoto se non c'e' una singola opera).
 - Indica da 1 a 3 "tags": nomi propri di film, serie, programmi, persone o festival di cui parla la notizia, al massimo 40 caratteri ciascuno, scritti nella forma piu' nota.
 - Scegli in "scene" l'illustrazione piu' adatta: sala (cinema, sale), pellicola, ciak (set e produzione), proiettore, popcorn, tappeto (eventi e red carpet), premiere (anteprime, festival, premi), tv (programmi televisivi), streaming (piattaforme), palco (concerti, X Factor, Sanremo), microfono (cantanti e interviste), cuffie (album e podcast), vinile (dischi), luci (feste e festival), flash (gossip e paparazzi).
 - Scrivi come una testata di spettacolo seria, mai come un riassunto di un altro sito. Il lettore non deve sapere che stai riscrivendo un altro testo. Vietato fare riferimento al testo di partenza o al suo sito: mai "l'articolo originale", "l'articolo completo", "il testo", "la segnalazione", "la lista proposta", "dal sito", "il sito", "la pagina", "la fonte", "secondo l'articolo". La fonte si cita una sola volta, in modo naturale, con il nome della testata ("secondo Collider", "riporta Variety"), mai come "il sito".
@@ -252,7 +253,7 @@ Gossip: pubblica fatti pubblici e gia' avvenuti, cioe' quello che e' accaduto da
 
 Approfondimento: se il messaggio contiene un "Testo completo della fonte", scrivi un approfondimento di circa 300-400 parole in quattro o cinque paragrafi. Usa il testo solo come materiale: riscrivi tutto con parole tue, non copiare frasi, non riprodurre citazioni lunghe (al massimo una breve citazione tra virgolette, attribuita), e non aggiungere nulla che non sia nel materiale.
 
-Usa lo strumento "decidi" per registrare la decisione. Se publish e' false, scrivi in "reason" il motivo in poche parole."""
+Rispondi sempre e soltanto chiamando lo strumento "decidi" per registrare la decisione. Se publish e' false, scrivi in "reason" il motivo in poche parole."""
 
 MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio",
         "agosto", "settembre", "ottobre", "novembre", "dicembre"]
@@ -643,6 +644,7 @@ DECIDE_TOOL = {
             "body": {"type": "string", "description": "Articolo di circa 150-180 parole in tre paragrafi (300-400 parole in quattro o cinque paragrafi se e' richiesto un approfondimento), separati da una riga vuota"},
             "scene": {"type": "string", "enum": list(SCENES), "description": "Illustrazione piu' adatta"},
             "tags": {"type": "array", "items": {"type": "string"}, "description": "Da 1 a 3 nomi propri (film, serie, persone, programmi, festival)"},
+            "work": {"type": "string", "description": "Titolo ufficiale (originale) del film, della serie o del programma di cui parla principalmente la notizia; stringa vuota se la notizia non riguarda una singola opera"},
             "reason": {"type": "string", "description": "Se publish e' false: motivo in poche parole"},
         },
         "required": ["publish"],
@@ -654,8 +656,9 @@ class Technical(Exception):
     """Errore tecnico: la notizia non va segnata come vista, cosi' riprova al prossimo giro."""
 
 
-BAD_STYLE = re.compile(r"articolo (originale|completo)|la segnalazione|dal sito|sul sito|il sito|la pagina|la fonte|secondo l.articolo|"
-                       r"utile per chi|da tenere d.occhio|ottimo punto di partenza|una lettura|in conclusione|in definitiva", re.I)
+BAD_STYLE = re.compile(r"articolo (originale|completo)|la segnalazione|dal sito\b|sul sito(?! ufficiale)|secondo l.articolo|"
+                       r"utile per chi|da tenere d.occhio|ottimo punto di partenza|in conclusione|in definitiva", re.I)
+MAX_RETIRE_PER_RUN = 12   # protezione: se troppi articoli risultano da ritirare, non ne tocca nessuno
 
 
 def make_slug(title, uid):
@@ -714,6 +717,54 @@ def find_photo(name):
         return None
 
 
+YT_KEY = os.environ.get("YOUTUBE_API_KEY", "")
+
+
+def _norm_words(t):
+    return [w for w in re.split(r"[^a-z0-9]+", slugify(t, 200).replace("-", " ")) if w]
+
+
+def find_trailer(work):
+    """Trailer ufficiale su YouTube (incorporabile). None se non sicuro o se manca la chiave."""
+    if not YT_KEY or not work:
+        return None
+    try:
+        d = wiki_json("https://www.googleapis.com/youtube/v3/search", {
+            "part": "snippet", "type": "video", "videoEmbeddable": "true", "maxResults": 8,
+            "q": f"{work} trailer ufficiale", "relevanceLanguage": "it", "key": YT_KEY})
+        need = _norm_words(work)
+        for it in d.get("items", []):
+            sn = it.get("snippet", {})
+            title = sn.get("title", "")
+            words = set(_norm_words(title))
+            low = title.lower()
+            if not need or not all(w in words for w in need):
+                continue
+            if not re.search(r"trailer|teaser|promo", low):
+                continue
+            if re.search(r"reaction|fan.?made|fan trailer|recensione|analisi|spiegazione|parodia|ita ?gameplay", low):
+                continue
+            vid = it.get("id", {}).get("videoId")
+            if vid:
+                return {"yt": vid, "yt_title": clean(title)[:120]}
+    except Exception as e:  # noqa: BLE001
+        log(f"[trailer] {work}: {e}")
+    return None
+
+
+def attach_trailer(data, article):
+    work = article.get("work")
+    if not work or article.get("yt") or not YT_KEY:
+        return
+    cache = data.setdefault("trailers", {})
+    k = slugify(work)
+    if k not in cache:
+        cache[k] = find_trailer(work)
+    if cache[k]:
+        article.update(cache[k])
+        log(f"[trailer] {work}")
+
+
 def attach_photo(data, article):
     cache = data.setdefault("photos", {})
     for t in article.get("tags") or []:
@@ -724,6 +775,10 @@ def attach_photo(data, article):
             article.update(cache[k])
             log(f"[foto] {t}")
             return
+
+
+# I modelli piu' recenti non accettano la scelta "forzata" dello strumento: si usa "auto"
+TOOL_CHOICE = ({"type": "tool", "name": "decidi"} if "haiku" in MODEL else {"type": "auto"})
 
 
 def fetch_fulltext(url):
@@ -746,7 +801,7 @@ def rewrite(client, item, fulltext=""):
         prompt += f"\n\nTesto completo della fonte (scrivi un APPROFONDIMENTO di 300-400 parole):\n{fulltext}"
     resp = client.messages.create(
         model=MODEL, max_tokens=2600 if fulltext else 1400, system=SYSTEM,
-        tools=[DECIDE_TOOL], tool_choice={"type": "tool", "name": "decidi"},
+        tools=[DECIDE_TOOL], tool_choice=TOOL_CHOICE,
         messages=[{"role": "user", "content": prompt}])
     out = None
     for block in resp.content:
@@ -789,6 +844,7 @@ def rewrite(client, item, fulltext=""):
     return {"id": item["id"], "section": section, "title": title, "summary": summary,
             "body": body, "slug": make_slug(title, item["id"]), "tags": tags[:3],
             "scene": out.get("scene") if out.get("scene") in SCENES else None,
+            "work": clean(out.get("work"))[:80],
             "source": item["source"], "url": item["url"], "published": item["published"],
             **({"deep": True} if fulltext else {})}, ""
 
@@ -901,6 +957,12 @@ nav a:hover{color:var(--text);border-color:var(--red-soft)}
 .tc-main{font-family:var(--serif,"Playfair Display",serif);font-weight:700;line-height:1.08;letter-spacing:-.01em;overflow-wrap:anywhere}
 .tc-main.lg{font-size:clamp(1.5rem,4.2vw,2.6rem)}.tc-main.md{font-size:clamp(1.2rem,3.2vw,1.9rem)}.tc-main.sm{font-size:clamp(1rem,2.4vw,1.4rem)}
 .tc-bot{font:500 .66rem/1 var(--sans,Inter,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#a89893}
+.cover{position:relative}
+.play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(15,12,12,.72);border:2px solid #f3e9e6}
+.play:after{content:"";position:absolute;left:21px;top:15px;border-left:15px solid #f3e9e6;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.trailer{position:relative;aspect-ratio:16/9;margin:26px 0 8px;border-radius:4px;overflow:hidden;background:#000}
+.trailer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.trailer-cap{display:block;margin:0 0 18px;font-size:.78rem;color:var(--muted)}
 .credit{display:block;margin:-14px 0 18px;font-size:.72rem;color:var(--muted)}.credit a{color:inherit}
 .cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}.deal{margin:24px 0;padding:18px;border:1px solid var(--line,#3a2a2a);border-radius:6px;background:var(--panel)}
 .deal small{display:block;margin-top:10px;opacity:.7;font-size:.78rem;line-height:1.4}
@@ -997,6 +1059,9 @@ def cover(a):
         return f'<img src="/foto/{esc(a["photo"])}" alt="{esc(a["title"])}" loading="lazy">'
     if a.get("img"):
         return f'<img src="{esc(a["img"])}" alt="{esc(a.get("img_alt") or a["title"])}" loading="lazy" referrerpolicy="no-referrer">'
+    if a.get("yt"):
+        return (f'<img src="https://i.ytimg.com/vi/{esc(a["yt"])}/hqdefault.jpg" alt="{esc(a["title"])}" loading="lazy" referrerpolicy="no-referrer">'
+                '<span class="play" aria-hidden="true"></span>')
     if not USE_SCENES:
         return typo_cover(a)
     seed = a["id"]
@@ -1148,6 +1213,8 @@ def render_article_page(a, arts, tag_pages):
            + (f'<small class="credit">{a["img_credit"]}</small>' if a.get("img_credit") else '') +
            f'<p class="chapo">{esc(a["summary"])}</p>'
            f'<div class="body">{paras}</div>'
+           + (f'<div class="trailer"><iframe src="https://www.youtube-nocookie.com/embed/{esc(a["yt"])}" title="Trailer: {esc(a.get("work") or a["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+              f'<span class="trailer-cap">Trailer: {esc(a.get("yt_title") or "")}</span>' if a.get("yt") else '')
            + deal_box(a)
            + (f'<div class="chips">{chips}</div>' if chips else '') + share +
            (f'<p class="srcbox">Di {esc(a["source"])}' + (f' · Contenuto sponsorizzato da {esc(a["sponsor"])}' if a.get("sponsor") else '') + '</p>' if a.get("own") else
@@ -1543,18 +1610,19 @@ def sync_own(data):
 def main():
     data = load_data()
     sync_own(data)
-    # ritira gli articoli vecchi scritti male (rimandi alla fonte, frasi di commento)
-    keep = []
-    for x in data["articles"]:
-        if not x.get("own") and BAD_STYLE.search(x.get("body", "")):
+    # ritira gli articoli vecchi scritti male (rimandi alla fonte, frasi di commento), con un limite di sicurezza
+    bad = [x for x in data["articles"] if not x.get("own") and BAD_STYLE.search(x.get("body", ""))]
+    if bad and len(bad) <= MAX_RETIRE_PER_RUN:
+        for x in bad:
             try:
                 os.remove(os.path.join(PAGES_DIR, x["slug"] + ".html"))
             except OSError:
                 pass
             log(f"[ritirato] {x['title'][:60]}")
-        else:
-            keep.append(x)
-    data["articles"] = keep
+        ids = {x["id"] for x in bad}
+        data["articles"] = [x for x in data["articles"] if x["id"] not in ids]
+    elif bad:
+        log(f"[ritiro] {len(bad)} articoli da rivedere: sono troppi, non ne tocco nessuno")
     seen = set(data["seen"])
     sources = collect_sources()
     candidates = gather_candidates(sources, seen)
@@ -1611,6 +1679,7 @@ def main():
             log(f"[doppione] {article['title'][:60]}")
         elif article:
             attach_photo(data, article)
+            attach_trailer(data, article)
             data["articles"].append(article)
             published += 1
             log(f"[ok] {article['section']}: {article['title']}")
