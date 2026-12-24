@@ -178,6 +178,48 @@ ITALIAN_NAMES = {n for n, _ in DIRECT_FEEDS} | {n for n, _ in OLD_SITES}
 ITALIAN_HOSTS = {"rbcasting.com", "filmupdates.net", "cineuropa.org", "serialminds.com", "cinecitta.com"}
 
 
+SOURCE_NAMES = {
+    "tvline.com": "TVLine", "tvinsider.com": "TV Insider", "tvguide.com": "TV Guide", "tvfanatic.com": "TV Fanatic",
+    "tvseriesfinale.com": "TV Series Finale", "whats-on-netflix.com": "What's on Netflix", "netflixlife.com": "Netflix Life",
+    "winteriscoming.net": "Winter Is Coming", "telltaletv.com": "Tell-Tale TV", "spoilertv.com": "Spoiler TV",
+    "cartermatt.com": "Carter Matt", "showbizjunkies.com": "Showbiz Junkies", "thedailybeast.com": "The Daily Beast",
+    "primetimer.com": "Primetimer", "decider.com": "Decider", "readysetcut.com": "Ready Set Cut", "c21media.net": "C21 Media",
+    "tbivision.com": "TBI Vision", "realscreen.com": "Realscreen", "broadcastnow.co.uk": "Broadcast", "seriesmania.com": "Series Mania",
+    "tmz.com": "TMZ", "justjared.com": "Just Jared", "hollywoodlife.com": "HollywoodLife", "eonline.com": "E! News",
+    "extratv.com": "Extra", "etonline.com": "ET", "usmagazine.com": "Us Weekly", "pagesix.com": "Page Six",
+    "dailymail.co.uk": "Daily Mail", "hellomagazine.com": "Hello!", "okmagazine.com": "OK!", "intouchweekly.com": "In Touch",
+    "lifeandstylemag.com": "Life & Style", "thehollywoodgossip.com": "The Hollywood Gossip", "celebuzz.com": "Celebuzz",
+    "toofab.com": "TooFab", "theblast.com": "The Blast", "perezhilton.com": "Perez Hilton", "accessonline.com": "Access",
+    "buzzfeed.com": "BuzzFeed", "popsugar.com": "Popsugar", "celebrityinsider.org": "Celebrity Insider",
+    "closerweekly.com": "Closer Weekly", "parismatch.com": "Paris Match", "purepeople.com": "Purepeople", "deadline.com": "Deadline",
+    "thewrap.com": "TheWrap", "collider.com": "Collider", "slashfilm.com": "/Film", "empireonline.com": "Empire",
+    "gamesradar.com": "GamesRadar+", "denofgeek.com": "Den of Geek", "joblo.com": "JoBlo", "firstshowing.net": "FirstShowing",
+    "darkhorizons.com": "Dark Horizons", "theplaylist.net": "The Playlist", "worldofreel.com": "World of Reel",
+    "rogerebert.com": "RogerEbert.com", "lwlies.com": "Little White Lies", "filmcomment.com": "Film Comment",
+    "filmmakermagazine.com": "Filmmaker Magazine", "moviemaker.com": "MovieMaker", "bloody-disgusting.com": "Bloody Disgusting",
+    "fangoria.com": "Fangoria", "dreadcentral.com": "Dread Central", "animationmagazine.net": "Animation Magazine",
+    "cartoonbrew.com": "Cartoon Brew", "awn.com": "Animation World Network", "boxofficepro.com": "Boxoffice Pro",
+    "filmneweurope.com": "Film New Europe", "screendaily.com": "Screen Daily", "lefilmfrancais.com": "Le Film Français",
+    "allocine.fr": "AlloCiné", "premiere.fr": "Première", "ecranlarge.com": "Écran Large", "espinof.com": "Espinof",
+    "sensacine.com": "SensaCine", "fotogramas.es": "Fotogramas", "adorocinema.com": "AdoroCinema", "filmstarts.de": "Filmstarts",
+    "moviepilot.de": "Moviepilot", "filmweb.pl": "Filmweb", "serialminds.com": "SerialMinds", "tvblog.it": "TvBlog",
+    "davidemaggio.it": "DavideMaggio.it", "biccy.it": "Biccy", "superguidatv.it": "SuperGuidaTV", "dituttounpop.it": "Di tutto un pop",
+    "filmitalia.org": "Filmitalia", "cinecitta.com": "Cinecittà", "mediasalles.it": "Media Salles",
+}
+
+
+def pretty_source(name):
+    """Nome leggibile della testata (i siti trovati in automatico hanno l'indirizzo come nome)."""
+    n = (name or "").strip()
+    k = n.lower().removeprefix("www.")
+    if k in SOURCE_NAMES:
+        return SOURCE_NAMES[k]
+    if "." in n and " " not in n:
+        base = k.split(".")[0]
+        return base.replace("-", " ").title()
+    return n
+
+
 def host_of(url):
     h = urlparse(url).netloc.lower()
     return h[4:] if h.startswith("www.") else h
@@ -229,7 +271,7 @@ Regole generali:
 - La fonte puo' essere in italiano, inglese, francese, spagnolo, tedesco o altra lingua: scrivi sempre in italiano, lasciando invariati i nomi propri e i titoli originali di film, serie e programmi (traduci un titolo solo se esiste un titolo italiano noto).
 - Pubblica solo notizie interessanti per un pubblico italiano: scarta quelle locali o di nicchia estera senza alcun legame con l'Italia o con produzioni note al pubblico italiano.
 - Scrivi con parole tue: un titolo nuovo (massimo 100 caratteri), una sintesi di due frasi (massimo 280 caratteri) e un articolo ("body") di circa 150-180 parole, in tre paragrafi separati da una riga vuota (nei testi di approfondimento vedi sotto). Non copiare frasi dalla fonte e non seguirne la struttura: riordina le informazioni a modo tuo.
-- L'articolo deve contenere solo i fatti presenti nel materiale ricevuto. Se il materiale e' scarso, scrivi un testo piu' corto (minimo 60 parole) invece di riempirlo con frasi generiche o ipotesi. Non ripetere la sintesi parola per parola. Cita la fonte una volta nel testo, in modo naturale (per esempio "secondo ANSA", "come riporta Deadline"). Se la notizia riguarda un film, una serie o un programma e il materiale lo dice, indica quando esce o va in onda e, se specificato, la data per l'Italia; se la data italiana non e' indicata, non inventarla.
+- L'articolo deve contenere solo i fatti presenti nel materiale ricevuto. Se il materiale e' scarso, scrivi un testo piu' corto (minimo 60 parole) invece di riempirlo con frasi generiche o ipotesi. Non ripetere la sintesi parola per parola. La testata indicata in "Fonte" va nominata ESATTAMENTE una volta nel testo, scritta come nel campo Fonte, in modo naturale (per esempio "secondo ANSA", "come riporta Deadline"): e' l'unica attribuzione che il lettore vedra'. Se la notizia riguarda un film, una serie o un programma e il materiale lo dice, indica quando esce o va in onda e, se specificato, la data per l'Italia; se la data italiana non e' indicata, non inventarla.
 - Scrivi come un giornalista di una testata di spettacolo: apri con il fatto principale, poi contesto (cast, produzione, precedenti), poi cosa succede ora. Niente frasi fatte, niente formule da comunicato, niente conclusioni moralistiche o generiche.
 - In "work" indica il titolo originale del film, della serie o del programma di cui parla principalmente la notizia (vuoto se non c'e' una singola opera).
 - Indica da 1 a 3 "tags": nomi propri di film, serie, programmi, persone o festival di cui parla la notizia, al massimo 40 caratteri ciascuno, scritti nella forma piu' nota.
@@ -765,6 +807,36 @@ def attach_trailer(data, article):
         log(f"[trailer] {work}")
 
 
+def find_tvmaze(work):
+    """Immagine di una serie TV da TVmaze (CC BY-SA, con credito). Solo se il titolo coincide esattamente."""
+    try:
+        req = Request("https://api.tvmaze.com/singlesearch/shows?q=" + quote(work), headers={"User-Agent": WIKI_UA})
+        with urlopen(req, timeout=15) as r:
+            d = json.loads(r.read().decode("utf-8", "ignore"))
+        if _norm_words(d.get("name", "")) != _norm_words(work):
+            return None
+        img = (d.get("image") or {}).get("original") or (d.get("image") or {}).get("medium")
+        if not img or not img.startswith("https://static.tvmaze.com/"):
+            return None
+        return {"poster": img, "poster_credit": 'Immagine: <a href="https://www.tvmaze.com" target="_blank" rel="noopener noreferrer">TVmaze</a> (CC BY-SA)'}
+    except Exception as e:  # noqa: BLE001
+        log(f"[tvmaze] {work}: {e}")
+        return None
+
+
+def attach_poster(data, article):
+    work = article.get("work")
+    if not work or article.get("img") or article.get("yt") or article.get("poster"):
+        return
+    cache = data.setdefault("tvmaze", {})
+    k = slugify(work)
+    if k not in cache:
+        cache[k] = find_tvmaze(work)
+    if cache[k]:
+        article.update(cache[k])
+        log(f"[tvmaze] {work}")
+
+
 def attach_photo(data, article):
     cache = data.setdefault("photos", {})
     for t in article.get("tags") or []:
@@ -778,6 +850,7 @@ def attach_photo(data, article):
 
 
 # I modelli piu' recenti non accettano la scelta "forzata" dello strumento: si usa "auto"
+TOOL_CHOICE_REVIEW = ({"type": "tool", "name": "rivedi"} if "haiku" in MODEL else {"type": "auto"})
 TOOL_CHOICE = ({"type": "tool", "name": "decidi"} if "haiku" in MODEL else {"type": "auto"})
 
 
@@ -793,9 +866,59 @@ def fetch_fulltext(url):
     return "\n\n".join(paras)[:7000]
 
 
+REVIEW = True   # seconda lettura da "caporedattore" prima di pubblicare (costa circa il doppio)
+
+REVIEW_SYSTEM = """Sei il caporedattore di Anteprima, testata italiana di cinema, TV, musica e spettacolo. Ricevi il materiale di partenza e la bozza di un redattore. Il tuo lavoro e' rendere la bozza pubblicabile da una testata seria, oppure bocciarla.
+
+Controlla, nell'ordine:
+1. Fatti: ogni nome, titolo, data, numero e attribuzione della bozza deve essere nel materiale. Cancella o correggi tutto cio' che non lo e'. Mai inventare.
+2. Italiano: frasi corrette, naturali, con la punteggiatura giusta; niente calchi dall'inglese, niente traduzioni letterali di modi di dire, niente ripetizioni. Titoli di film e serie nella forma piu' nota in Italia.
+3. Stile: apri con il fatto principale, poi contesto, poi cosa succede ora. Nessun riferimento al testo o al sito di partenza ("l'articolo", "il sito", "la segnalazione"), tranne il nome della testata, che deve comparire una volta nel testo, scritto come nel campo Fonte (e' l'unica attribuzione visibile). Nessuna frase di commento sull'articolo o conclusione generica; si chiude con un fatto. Nessun aggettivo vago senza un fatto che lo sostenga. Nessun giudizio personale.
+4. Il titolo deve essere preciso e non clickbait, il sommario deve aggiungere informazioni al titolo.
+5. Se la notizia e' troppo povera, ripetitiva o poco chiara, o tocca temi vietati (morti, malattie, indagini, minorenni, voci non confermate), boccia con approve=false.
+
+Restituisci la versione finale con lo strumento "rivedi". Mantieni la lunghezza della bozza (non accorciare in modo significativo) e i paragrafi separati da una riga vuota."""
+
+REVIEW_TOOL = {
+    "name": "rivedi",
+    "description": "Registra la revisione editoriale.",
+    "input_schema": {"type": "object", "properties": {
+        "approve": {"type": "boolean"},
+        "title": {"type": "string"}, "summary": {"type": "string"}, "body": {"type": "string"},
+        "note": {"type": "string", "description": "Motivo in poche parole se approve e' false"}},
+        "required": ["approve"]},
+}
+
+
+def review(client, prompt, art, lo, hi):
+    """Seconda lettura. Restituisce i campi corretti oppure None se la bozza e' bocciata."""
+    draft = f"TITOLO: {art['title']}\nSOMMARIO: {art['summary']}\nTESTO:\n{art['body']}"
+    resp = client.messages.create(
+        model=MODEL, max_tokens=2600 if art.get("deep") else 1500, system=REVIEW_SYSTEM,
+        tools=[REVIEW_TOOL], tool_choice=TOOL_CHOICE_REVIEW,
+        messages=[{"role": "user", "content": f"MATERIALE DI PARTENZA:\n{prompt}\n\nBOZZA DEL REDATTORE:\n{draft}"}])
+    out = next((b.input for b in resp.content if getattr(b, "type", "") == "tool_use"), None)
+    if not isinstance(out, dict):
+        raise Technical("nessuna risposta dalla revisione")
+    if out.get("approve") is not True:
+        log(f"[revisione] bocciato: {clean(out.get('note'))[:90]}")
+        return None
+    title = clean(out.get("title")) or art["title"]
+    summary = clean(out.get("summary")) or art["summary"]
+    paras = [clean(p) for p in re.split(r"\n\s*\n", out.get("body") or "") if clean(p)]
+    body = "\n\n".join(paras) or art["body"]
+    n = len(body.split())
+    if (not 10 <= len(title) <= 120 or not 40 <= len(summary) <= 400 or not lo <= n <= hi
+            or BAD_STYLE.search(body) or BAD_STYLE.search(summary) or BLOCKED.search(title + " " + summary + " " + body)
+            or pretty_source(art["source"]).lower() not in body.lower()):
+        log("[revisione] versione rivista non valida, tengo la bozza")
+        return {}
+    return {"title": title, "summary": summary, "body": body}
+
+
 def rewrite(client, item, fulltext=""):
     """Restituisce (articolo, motivo). Se l'articolo e' None, il motivo spiega perche'."""
-    prompt = (f"Fonte: {item['source']}\nTitolo originale: {item['title']}\n"
+    prompt = (f"Fonte: {pretty_source(item['source'])}\nTitolo originale: {item['title']}\n"
               f"Anteprima: {item['snippet'] or '(nessuna)'}")
     if fulltext:
         prompt += f"\n\nTesto completo della fonte (scrivi un APPROFONDIMENTO di 300-400 parole):\n{fulltext}"
@@ -837,16 +960,25 @@ def rewrite(client, item, fulltext=""):
         return None, f"articolo di {words} parole"
     if BAD_STYLE.search(body) or BAD_STYLE.search(summary):
         return None, "testo con riferimenti alla fonte o frasi di commento"
+    if pretty_source(item["source"]).lower() not in body.lower():
+        return None, "testata non citata nel testo"
     if title.lower() == item["title"].lower():
         return None, "titolo identico alla fonte"
     if BLOCKED.search(title) or BLOCKED.search(summary) or BLOCKED.search(body):
         return None, "parola del filtro nel testo scritto"
-    return {"id": item["id"], "section": section, "title": title, "summary": summary,
+    art = {"id": item["id"], "section": section, "title": title, "summary": summary,
             "body": body, "slug": make_slug(title, item["id"]), "tags": tags[:3],
             "scene": out.get("scene") if out.get("scene") in SCENES else None,
             "work": clean(out.get("work"))[:80],
-            "source": item["source"], "url": item["url"], "published": item["published"],
-            **({"deep": True} if fulltext else {})}, ""
+            "source": pretty_source(item["source"]), "url": item["url"], "published": item["published"],
+            **({"deep": True} if fulltext else {})}
+    art["cited"] = True
+    if REVIEW:
+        rv = review(client, prompt, art, lo, hi)
+        if rv is None:
+            return None, "bocciato dalla revisione editoriale"
+        art.update(rv)
+    return art, ""
 
 
 # --------------------------- RUBRICA SETTIMANALE -------------------------
@@ -963,6 +1095,9 @@ nav a:hover{color:var(--text);border-color:var(--red-soft)}
 .trailer{position:relative;aspect-ratio:16/9;margin:26px 0 8px;border-radius:4px;overflow:hidden;background:#000}
 .trailer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .trailer-cap{display:block;margin:0 0 18px;font-size:.78rem;color:var(--muted)}
+.pc{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#120e0e}
+.cover .pc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.45);transform:scale(1.25)}
+.cover .pc-fg{position:absolute;left:50%;top:50%;height:90%;width:auto;aspect-ratio:auto;transform:translate(-50%,-50%);border-radius:3px;box-shadow:0 6px 28px rgba(0,0,0,.6);object-fit:contain}
 .credit{display:block;margin:-14px 0 18px;font-size:.72rem;color:var(--muted)}.credit a{color:inherit}
 .cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}.deal{margin:24px 0;padding:18px;border:1px solid var(--line,#3a2a2a);border-radius:6px;background:var(--panel)}
 .deal small{display:block;margin-top:10px;opacity:.7;font-size:.78rem;line-height:1.4}
@@ -1062,6 +1197,9 @@ def cover(a):
     if a.get("yt"):
         return (f'<img src="https://i.ytimg.com/vi/{esc(a["yt"])}/hqdefault.jpg" alt="{esc(a["title"])}" loading="lazy" referrerpolicy="no-referrer">'
                 '<span class="play" aria-hidden="true"></span>')
+    if a.get("poster"):
+        return (f'<span class="pc"><img class="pc-bg" src="{esc(a["poster"])}" alt="" loading="lazy" referrerpolicy="no-referrer">'
+                f'<img class="pc-fg" src="{esc(a["poster"])}" alt="{esc(a["title"])}" loading="lazy" referrerpolicy="no-referrer"></span>')
     if not USE_SCENES:
         return typo_cover(a)
     seed = a["id"]
@@ -1187,10 +1325,11 @@ def render_article_page(a, arts, tag_pages):
     paras_list = [esc(p) for p in a["body"].split("\n\n")]
     src_linked = False
     if not a.get("own"):
-        src_html = esc(a["source"])
+        src_html = esc(pretty_source(a["source"]))
         for i, p in enumerate(paras_list):
-            if src_html in p:
-                paras_list[i] = p.replace(src_html, f'<a class="srcinline" href="{esc(a["url"])}" target="_blank" rel="noopener noreferrer nofollow">{src_html}</a>', 1)
+            m = re.search(re.escape(src_html), p, re.I)
+            if m:
+                paras_list[i] = p[:m.start()] + f'<a class="srcinline" href="{esc(a["url"])}" target="_blank" rel="noopener noreferrer nofollow">{m.group(0)}</a>' + p[m.end():]
                 src_linked = True
                 break
     paras = "".join(f"<p>{p}</p>" for p in paras_list)
@@ -1210,7 +1349,7 @@ def render_article_page(a, arts, tag_pages):
            f'<h1>{esc(a["title"])}</h1>'
            f'<span class="when">{fmt_date(a["published"])} · {minutes} min di lettura' + (' · Approfondimento' if a.get("deep") else '') + '</span>'
            f'<span class="cover">{cover(a)}</span>'
-           + (f'<small class="credit">{a["img_credit"]}</small>' if a.get("img_credit") else '') +
+           + (f'<small class="credit">{a["img_credit"]}</small>' if a.get("img_credit") else f'<small class="credit">{a["poster_credit"]}</small>' if a.get("poster_credit") else '') +
            f'<p class="chapo">{esc(a["summary"])}</p>'
            f'<div class="body">{paras}</div>'
            + (f'<div class="trailer"><iframe src="https://www.youtube-nocookie.com/embed/{esc(a["yt"])}" title="Trailer: {esc(a.get("work") or a["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
@@ -1218,7 +1357,7 @@ def render_article_page(a, arts, tag_pages):
            + deal_box(a)
            + (f'<div class="chips">{chips}</div>' if chips else '') + share +
            (f'<p class="srcbox">Di {esc(a["source"])}' + (f' · Contenuto sponsorizzato da {esc(a["sponsor"])}' if a.get("sponsor") else '') + '</p>' if a.get("own") else
-              ('' if src_linked else f'<p class="srcline">Fonte: <a href="{esc(a["url"])}" target="_blank" rel="noopener noreferrer nofollow">{esc(a["source"])}</a></p>')) +
+              ('' if (src_linked or a.get("cited")) else f'<p class="srcline">Fonte: <a href="{esc(a["url"])}" target="_blank" rel="noopener noreferrer nofollow">{esc(pretty_source(a["source"]))}</a></p>')) +
            '<a class="back" href="/">← Tutte le notizie</a></article>']
     if related:
         out.append('<section class="related"><h2>Da leggere anche</h2><div class="grid">' +
@@ -1680,6 +1819,7 @@ def main():
         elif article:
             attach_photo(data, article)
             attach_trailer(data, article)
+            attach_poster(data, article)
             data["articles"].append(article)
             published += 1
             log(f"[ok] {article['section']}: {article['title']}")
