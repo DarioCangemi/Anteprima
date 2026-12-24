@@ -1,0 +1,65 @@
+name: Verifica Instagram
+"on":
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verifica:
+    name: Controllo profilo
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Controlla il profilo senza pubblicare
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import json, os, re, urllib.request, urllib.error
+
+          def stop(message):
+              print("::error::" + message)
+              raise SystemExit(1)
+
+          token = os.environ.get("TOKEN", "").strip()
+          account = os.environ.get("ACCOUNT", "").strip()
+          if not re.fullmatch(r"[0-9]{10,25}", account):
+              stop("Controlla IG_USER_ID. Inserisci solo le cifre indicate da Meta.")
+          if not token or token.isdecimal() or not token.isascii() or any(c.isspace() for c in token):
+              stop("Controlla IG_ACCESS_TOKEN. Inserisci solo il token generato da Meta.")
+
+          # Nessun reindirizzamento. Il token resta negli header delle richieste a Meta.
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          client = urllib.request.build_opener(Direct)
+          def check(url, label):
+              req = urllib.request.Request(url, headers={"Authorization": "Bearer " + token}, method="GET")
+              try:
+                  with client.open(req, timeout=15) as result:
+                      row = json.load(result)
+              except urllib.error.HTTPError as err:
+                  try:
+                      code = json.load(err)["error"]["code"]
+                  except Exception:
+                      code = None
+                  detail = " / codice Meta " + str(code) if type(code) is int else ""
+                  print(label + " / HTTP " + str(err.code) + detail)
+                  return False
+              except Exception:
+                  print(label + " / Connessione fallita o risposta non leggibile.")
+                  return False
+              if not isinstance(row, dict) or not row.get("username"):
+                  print(label + " / Nome utente non disponibile.")
+                  return False
+              if str(row["username"]).lower() != "anteprimanews":
+                  stop("Profilo diverso da @anteprimanews. Controlla l'account scelto in Meta.")
+              if account not in [str(row.get(k, "")) for k in ("user_id", "id")]:
+                  stop("Profilo corretto, ma IG_USER_ID non coincide con gli ID restituiti da Meta.")
+              print("OK / @anteprimanews / ID confermato / " + label)
+              print("Verificato solo l'accesso in lettura. Nessuna pubblicazione.")
+              return True
+
+          if not check("https://graph.instagram.com/v25.0/me?fields=id,user_id,username", "Instagram Graph"):
+              if not check("https://graph.facebook.com/v25.0/" + account + "?fields=id,username", "Facebook Graph"):
+                  stop("Accesso non confermato. Controlla i codici di risposta nel passaggio di verifica.")
