@@ -1,6 +1,67 @@
 {
  "articles": [
   {
+   "id": "f8b1de125848",
+   "section": "gossip",
+   "title": "Pamela Anderson su Liam Neeson: \"Non era una trovata pubblicitaria\"",
+   "summary": "Pamela Anderson torna sulla breve storia con Liam Neeson e respinge l'idea che facesse parte della promozione di The Naked Gun. Dice che tra i due c'è stata una connessione speciale e che sono ancora in contatto.",
+   "body": "Pamela Anderson ha parlato della breve relazione con Liam Neeson e ha respinto le voci secondo cui si sarebbe trattato di una mossa promozionale per The Naked Gun, il film che li ha visti protagonisti insieme.\n\nIn una recente intervista, ripresa da OK Magazine, l'attrice ha dichiarato: \"La gente dice che era una trovata pubblicitaria. Sarebbe troppo complicato farlo, e non credo che l'abbiamo fatto\". Anderson ha aggiunto che tra lei e Neeson c'era una connessione incredibile e che i due sono ancora in contatto.\n\nNella nuova versione di The Naked Gun, Neeson ha il ruolo principale, mentre Anderson interpreta la co-protagonista. L'intervista non indica una data di uscita italiana del film.",
+   "slug": "pamela-anderson-su-liam-neeson-non-era-una-trovata-pubblicit-f8b1de",
+   "tags": [
+    "Pamela Anderson",
+    "Liam Neeson",
+    "The Naked Gun"
+   ],
+   "scene": "flash",
+   "work": "The Naked Gun",
+   "source": "okmagazine.com",
+   "url": "https://okmagazine.com/p/pamela-anderson-romance-ex-liam-neeson-not-press-stunt/",
+   "published": "2026-12-24T16:11:42+00:00",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Liam_Neeson_Deauville_2012_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Georges Biard / <a href=\"https://commons.wikimedia.org/wiki/File:Liam_Neeson_Deauville_2012_2.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY-SA 3.0)",
+   "img_alt": "Liam Neeson"
+  },
+  {
+   "id": "b1f58614985a",
+   "section": "cinema",
+   "title": "Brad Pitt torna a essere Cliff Booth in The Further Mis-Adventures of Cliff Booth",
+   "summary": "Brad Pitt riprenderà il ruolo dello stuntman hollywoodiano Cliff Booth nel seguito di C'era una volta a... Hollywood. Il nuovo film si intitola The Further Mis-Adventures of Cliff Booth.",
+   "body": "Brad Pitt tornerà a interpretare Cliff Booth, lo stuntman di Hollywood che aveva dato vita nel film di Quentin Tarantino del 2019, C'era una volta a... Hollywood. Lo riporta HollywoodLife, che indica il titolo del seguito: The Further Mis-Adventures of Cliff Booth.\n\nIl nuovo progetto riprende quindi il personaggio di Pitt da dove l'aveva lasciato il film di Tarantino, con un titolo che richiama le sue disavventure.\n\nNel materiale a disposizione non sono indicate una data di uscita né, per ora, una distribuzione per l'Italia.",
+   "slug": "brad-pitt-torna-a-essere-cliff-booth-in-the-further-mis-adve-b1f586",
+   "tags": [
+    "Brad Pitt",
+    "Quentin Tarantino",
+    "Cliff Booth"
+   ],
+   "scene": "ciak",
+   "work": "The Further Mis-Adventures of Cliff Booth",
+   "source": "hollywoodlife.com",
+   "url": "https://hollywoodlife.com/feature/once-upon-a-time-in-hollywood-sequel-5432089/",
+   "published": "2026-12-24T16:10:02+00:00",
+   "photo_tried": true
+  },
+  {
+   "id": "0f1348fd3a26",
+   "section": "cinema",
+   "title": "Ray Gunn, il production designer racconta Metropia, la città noir di Brad Bird",
+   "summary": "Paul Felix, production designer di Ray Gunn, spiega come ha costruito il mondo del film di Brad Bird, un noir retrofuturista. Tra i riferimenti ci sono la Los Angeles Art Déco e gli edifici dei Disney Studios di Burbank.",
+   "body": "Paul Felix, production designer di Ray Gunn, ha raccontato in un'intervista a What's on Netflix come ha costruito l'universo visivo del film diretto da Brad Bird, un noir retrofuturista ambientato in una città chiamata Metropia.\n\nFelix descrive un'estetica che parte dalla Los Angeles Art Déco e arriva a una metropoli alta un miglio, che a suo dire \"non funziona\" sul piano pratico. Nell'intervista parla anche dei nomi nascosti nei dettagli delle scenografie e di alcuni biglietti di compleanno trasformati in manifesti cinematografici all'interno del film.\n\nTra le fonti d'ispirazione cita infine la sede dei Disney Studios a Burbank, da cui ha preso spunti per il progetto. Il materiale diffuso non indica una data di uscita del film.",
+   "slug": "ray-gunn-il-production-designer-racconta-metropia-la-citta-n-0f1348",
+   "tags": [
+    "Ray Gunn",
+    "Brad Bird",
+    "Paul Felix"
+   ],
+   "scene": "ciak",
+   "work": "Ray Gunn",
+   "source": "whats-on-netflix.com",
+   "url": "https://www.whats-on-netflix.com/interviews/ray-gunn-production-designer-paul-felix-on-building-metropia-hidden-names-and-brad-birds-noir-utopia/",
+   "published": "2026-12-24T16:08:51+00:00",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Brad_bird_cropped_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: nicolas genin from Paris, France / <a href=\"https://commons.wikimedia.org/wiki/File:Brad_bird_cropped_2009.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY-SA 2.0)",
+   "img_alt": "Brad Bird"
+  },
+  {
    "id": "fdc012976756",
    "section": "tv",
    "title": "Animal Control 5, episodio 12: anteprima di \"Coyotes and Chicken Bones\"",
@@ -202,7 +263,8 @@
    "scene": "tv",
    "source": "ANSA Cultura e Spettacoli",
    "url": "https://www.ansa.it/sito/notizie/cultura/tv/2026/12/24/io-gomitolo-tu-filo-di-pellai-da-albo-illustrato-a-canzone-dello-zecchino-doro_3298fc69-5848-4a84-b4b6-cd5b9ac4bc77.html",
-   "published": "2026-12-24T10:28:35+00:00"
+   "published": "2026-12-24T10:28:35+00:00",
+   "photo_tried": true
   },
   {
    "id": "6b3ea1a5c6da",
@@ -219,7 +281,8 @@
    "scene": "premiere",
    "source": "ANSA Cultura e Spettacoli",
    "url": "https://www.ansa.it/sito/notizie/cultura/tv/2026/12/24/il-capolavoro-danimazione-flow-con-il-suo-gatto-da-oscar-arriva-a-natale-su-rai_bf47f6dd-9227-482b-98a4-efed2b97056c.html",
-   "published": "2026-12-24T10:21:52+00:00"
+   "published": "2026-12-24T10:21:52+00:00",
+   "photo_tried": true
   },
   {
    "id": "1a1fffb0353e",
@@ -236,7 +299,8 @@
    "scene": "tv",
    "source": "dailymail.co.uk",
    "url": "https://www.dailymail.com/tvshowbiz/article-16391635/Josie-Gibson-baby-Morning-Ben-Shephard-Cat-Deeley.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-   "published": "2026-12-24T10:20:54+00:00"
+   "published": "2026-12-24T10:20:54+00:00",
+   "photo_tried": true
   },
   {
    "id": "c67a27d6e80e",
@@ -251,7 +315,8 @@
    "scene": "microfono",
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/12/24/celebrity-news/lizzo-undergoes-hair-transplant-after-blaming-irresponsible-stylist-for-giving-her-traction-alopecia/",
-   "published": "2026-12-24T10:20:21+00:00"
+   "published": "2026-12-24T10:20:21+00:00",
+   "photo_tried": true
   },
   {
    "id": "1d0b77ec465d",
@@ -267,7 +332,8 @@
    "scene": "ciak",
    "source": "ComingSoon",
    "url": "https://www.comingsoon.it/cinema/news/follemente-capitolo-ii-le-primissime-immagini-dal-set-e-la-data-di-uscita/n238643/",
-   "published": "2026-12-24T10:19:00+00:00"
+   "published": "2026-12-24T10:19:00+00:00",
+   "photo_tried": true
   },
   {
    "id": "ef198344b70e",
@@ -283,7 +349,8 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/taylor-sheridan-marshals-2026-most-watched-series-18-million-viewers/",
-   "published": "2026-12-24T10:15:12+00:00"
+   "published": "2026-12-24T10:15:12+00:00",
+   "photo_tried": true
   },
   {
    "id": "e4eb01026d6a",
@@ -299,7 +366,8 @@
    "scene": "ciak",
    "source": "Movieplayer",
    "url": "https://movieplayer.it/news/avengers-doomsday-joe-russo-replica-recensioni-negative-film-bambini_172619/",
-   "published": "2026-12-24T10:00:17+00:00"
+   "published": "2026-12-24T10:00:17+00:00",
+   "photo_tried": true
   },
   {
    "id": "bffc5d0e8d84",
@@ -316,7 +384,8 @@
    "scene": "tv",
    "source": "superguidatv.it",
    "url": "https://www.superguidatv.it/cosa-vedere-in-tv-la-vigilia-di-natale-2026-film-rai-e-mediaset/",
-   "published": "2026-12-24T10:00:01+00:00"
+   "published": "2026-12-24T10:00:01+00:00",
+   "photo_tried": true
   },
   {
    "id": "5602f6b58256",
@@ -332,7 +401,8 @@
    "scene": "streaming",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/recensioni/emily-in-paris-6-recensione-stagione-finale-serie-netflix",
-   "published": "2026-12-24T09:55:29+00:00"
+   "published": "2026-12-24T09:55:29+00:00",
+   "photo_tried": true
   },
   {
    "id": "5df1902a536e",
@@ -8285,64 +8355,9 @@
    "source": "Cinefilos",
    "url": "https://cinefilos.it/tutto-film/approfondimenti/lassenza-leonardo-dicaprio-film-cliff-booth-cosa-positiva-731835",
    "published": "2026-11-20T15:47:26+00:00"
-  },
-  {
-   "id": "30e7c119642c",
-   "section": "tv",
-   "title": "MobLand 3, iniziate le riprese della nuova stagione",
-   "summary": "Sono iniziate le riprese della terza stagione di MobLand, la serie crime originale di Paramount+ con Tom Hardy, Helen Mirren e Pierce Brosnan. La produzione parte mentre la seconda stagione è ancora in fase di conclusione.",
-   "body": "Sono iniziate questa settimana le riprese della terza stagione di MobLand, la serie crime originale di Paramount+ che ha raccolto consenso intorno alle vicende di potere della famiglia Harrigan. Secondo quanto riportato da Cinefilos, il set è partito mentre la seconda stagione si avvicina alla conclusione, segno che la piattaforma intende proseguire la storia senza lunghe pause.\n\nNel cast tornano Tom Hardy, Helen Mirren e Pierce Brosnan, protagonisti di una serie che unisce il genere criminale a una forte componente familiare. La scelta di avviare subito la produzione dei nuovi episodi conferma la fiducia di Paramount+ nel titolo. Al momento non sono stati comunicati dettagli su trama, date di uscita o nuovi nomi del cast.",
-   "slug": "mobland-3-iniziate-le-riprese-della-nuova-stagione-30e7c1",
-   "tags": [
-    "MobLand",
-    "Tom Hardy",
-    "Paramount+"
-   ],
-   "scene": "ciak",
-   "source": "Cinefilos",
-   "url": "https://cinefilos.it/serie-tv/news/mobland-3-iniziate-riprese-tom-hardy-731833",
-   "published": "2026-11-20T15:39:26+00:00"
-  },
-  {
-   "id": "007c0beeebee",
-   "section": "cinema",
-   "title": "Su Netflix il film brasiliano di Gabriel Martins sul senso di colpa materno",
-   "summary": "Netflix propone il nuovo film del regista brasiliano Gabriel Martins, storia di una madre che chiede perdono alle vittime di una strage causata dal figlio. La pellicola affronta il tema del senso di colpa materno.",
-   "body": "Arriva su Netflix il nuovo film del regista brasiliano Gabriel Martins, un dramma che ruota attorno a una madre alle prese con le conseguenze di una strage compiuta dal figlio. La protagonista si mette alla ricerca di una risposta sull'accaduto e decide di chiedere perdono alle vittime, in un percorso che porta lo spettatore a interrogarsi su che cosa significhi essere responsabili di un gesto che non si è commesso in prima persona.\n\nSecondo BadTaste, la pellicola costruisce il racconto attorno al senso di colpa materno, lasciando volutamente in ombra alcuni dettagli del misterioso incidente. Il film si inserisce in un filone del cinema sudamericano che indaga le ferite lasciate da episodi di violenza sulle famiglie coinvolte, e rappresenta un nuovo titolo da segnalare per il catalogo della piattaforma.",
-   "slug": "su-netflix-il-film-brasiliano-di-gabriel-martins-sul-senso-d-007c0b",
-   "tags": [
-    "Gabriel Martins",
-    "Netflix"
-   ],
-   "scene": "streaming",
-   "source": "BadTaste",
-   "url": "https://www.badtaste.it/articoli/nel-misterioso-incidente-cosha-fatto-suo-figlio-su-netflix-il-nuovo-film-sul-senso-di-colpa-materno",
-   "published": "2026-11-20T15:30:40+00:00"
-  },
-  {
-   "id": "d6297da4ecbd",
-   "section": "cinema",
-   "title": "Andrea Scrosati lascia Fremantle, resterà fino a gennaio 2027",
-   "summary": "Andrea Scrosati lascia il ruolo di Group COO e CEO dell'Europa continentale di Fremantle. Resterà in carica fino a gennaio 2027 per garantire la transizione.",
-   "body": "Andrea Scrosati lascia Fremantle, la società di produzione televisiva e cinematografica. Secondo Box Office Biz, il manager ricopre il ruolo di Group COO e CEO dell'Europa continentale e resterà in carica fino a gennaio 2027, così da seguire il passaggio di consegne.\n\nDurante il suo mandato il gruppo ha portato avanti acquisizioni strategiche e ha ampliato l'attività di produzione cinematografica. Il materiale disponibile non indica il nome del successore né le ragioni della decisione.",
-   "slug": "andrea-scrosati-lascia-fremantle-restera-fino-a-gennaio-2027-d6297d",
-   "tags": [
-    "Andrea Scrosati",
-    "Fremantle"
-   ],
-   "scene": "ciak",
-   "source": "Box Office Biz",
-   "url": "https://boxofficebiz.it/news/andrea-scrosati-lascia-fremantle/",
-   "published": "2026-11-20T15:26:57+00:00"
   }
  ],
  "seen": [
-  "2d94e03065b8",
-  "2f141f10ae1c",
-  "ca08efe926e8",
-  "c2f1cd3cec98",
-  "938c435211b7",
-  "b2e7c494f688",
   "7b585ef8193a",
   "7d44c8aa52b6",
   "68816399284e",
@@ -12336,7 +12351,13 @@
   "a337a3481808",
   "4de54efc7851",
   "e94daa50b91c",
-  "87284ed9774c"
+  "87284ed9774c",
+  "a1c04225c710",
+  "e52113666800",
+  "9d04d010891c",
+  "f8b1de125848",
+  "b1f58614985a",
+  "0f1348fd3a26"
  ],
  "version": 4,
  "digests": [
@@ -12497,6 +12518,38 @@
   "anthony-russo": null,
   "joe-russo": null,
   "doctor-foster": null,
-  "bbc": null
+  "bbc": null,
+  "pamela-anderson": null,
+  "liam-neeson": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Liam_Neeson_Deauville_2012_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Georges Biard / <a href=\"https://commons.wikimedia.org/wiki/File:Liam_Neeson_Deauville_2012_2.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY-SA 3.0)",
+   "img_alt": "Liam Neeson"
+  },
+  "brad-pitt": null,
+  "quentin-tarantino": null,
+  "cliff-booth": null,
+  "ray-gunn": null,
+  "brad-bird": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Brad_bird_cropped_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: nicolas genin from Paris, France / <a href=\"https://commons.wikimedia.org/wiki/File:Brad_bird_cropped_2009.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY-SA 2.0)",
+   "img_alt": "Brad Bird"
+  },
+  "io-gomitolo-tu-filo": null,
+  "alberto-pellai": null,
+  "zecchino-d-oro": null,
+  "flow": null,
+  "gints-zilbalodis": null,
+  "rai-3": null,
+  "josie-gibson": null,
+  "this-morning": null,
+  "ben-shephard": null,
+  "lizzo": null,
+  "follemente": null,
+  "paolo-genovese": null,
+  "taylor-sheridan": null,
+  "yellowstone": null,
+  "una-poltrona-per-due": null,
+  "il-grinch": null,
+  "oceania": null
  }
 }
