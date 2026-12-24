@@ -1,6 +1,28 @@
 {
  "articles": [
   {
+   "id": "0efb496d0659",
+   "section": "gossip",
+   "title": "L'Isola dei Famosi, Lucarelli difende l'edizione mai andata in onda: \"Prima la visione, poi le critiche\"",
+   "summary": "La giornalista replica alle stroncature preventive sull'edizione registrata nelle Filippine e si dice convinta che il reality troverà spazio, forse anche su Mediaset Infinity.",
+   "body": "Selvaggia Lucarelli prende posizione sull'edizione de L'Isola dei Famosi registrata nelle Filippine e mai trasmessa. La giornalista difende il programma e replica alle stroncature arrivate prima ancora della messa in onda, come riporta Movieplayer.\n\nIl suo invito è riassunto nella frase \"Prima la visione, poi le critiche\": a suo avviso il reality va giudicato dopo averlo visto, non prima.\n\nLucarelli si dice convinta che il programma troverà comunque spazio, forse anche su Mediaset Infinity.",
+   "slug": "l-isola-dei-famosi-lucarelli-difende-l-edizione-mai-andata-i-0efb49",
+   "tags": [
+    "Selvaggia Lucarelli",
+    "L'Isola dei Famosi",
+    "Mediaset Infinity"
+   ],
+   "scene": "tv",
+   "work": "L'Isola dei Famosi",
+   "source": "Movieplayer",
+   "url": "https://movieplayer.it/news/selvaggia-lucarelli-isola-dei-famosi-futuro_172628/",
+   "published": "2026-12-24T17:31:49+00:00",
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/95/239871.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "031489081610",
    "section": "cinema",
    "title": "Avengers: Doomsday, 500 milioni di dollari in sette giorni in Nord America: eguagliato il record di Brand New Day",
@@ -805,7 +827,8 @@
    "scene": "tappeto",
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/11/22/celebrity-news/newlyweds-miley-cyrus-and-maxx-morando-show-off-new-matching-nameplate-tattoos/",
-   "published": "2026-11-22T23:26:25+00:00"
+   "published": "2026-11-22T23:26:25+00:00",
+   "photo_tried": true
   },
   {
    "id": "d6b6b95665b5",
@@ -820,7 +843,8 @@
    "scene": "premiere",
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/22/mahershala-ali-on-his-two-oscars-it-doesnt-translate-to-anything-real",
-   "published": "2026-11-22T23:24:51+00:00"
+   "published": "2026-11-22T23:24:51+00:00",
+   "photo_tried": true
   },
   {
    "id": "ad5ead3ca8b7",
@@ -837,7 +861,8 @@
    "scene": "sala",
    "source": "collider.com",
    "url": "https://collider.com/cat-in-the-hat-removed-from-700-theaters-box-office/",
-   "published": "2026-11-22T23:15:12+00:00"
+   "published": "2026-11-22T23:15:12+00:00",
+   "photo_tried": true
   },
   {
    "id": "ab1b7a3d8dc3",
@@ -853,7 +878,8 @@
    "scene": "premiere",
    "source": "deadline.com",
    "url": "https://deadline.com/2026/11/mahershala-ali-2-oscars-doesnt-matter-getting-cast-1237231259/",
-   "published": "2026-11-22T23:01:58+00:00"
+   "published": "2026-11-22T23:01:58+00:00",
+   "photo_tried": true
   },
   {
    "id": "f4de47556a61",
@@ -870,7 +896,11 @@
    "scene": "pellicola",
    "source": "Cinematografo",
    "url": "https://www.cinematografo.it/riflettori/nuove-uscite/la-notte-delle-fragole-ti-presento-i-fotter-e-tutti-i-film-in-arrivo-dal-26-novembre-h10j2env",
-   "published": "2026-11-22T23:00:00+00:00"
+   "published": "2026-11-22T23:00:00+00:00",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/4/44/Jovanotti_Aracataca.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Musica e Tv 2.0 / <a href=\"https://commons.wikimedia.org/wiki/File:Jovanotti_Aracataca.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
+   "img_alt": "Jovanotti",
+   "photo_tried": true
   },
   {
    "id": "fc7af9105674",
@@ -887,7 +917,8 @@
    "scene": "pellicola",
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/22/godzilla-minus-zero-is-getting-the-black-white-treatment-hitting-theaters-december-11",
-   "published": "2026-11-22T22:57:45+00:00"
+   "published": "2026-11-22T22:57:45+00:00",
+   "photo_tried": true
   },
   {
    "id": "42d2aeea9aea",
@@ -904,7 +935,8 @@
    "scene": "luci",
    "source": "parismatch.com",
    "url": "https://www.parismatch.com/sublime-en-louis-vuitton-cate-blanchett-illumine-champs-elysees-en-majeste-2oyDVl5B79prSeoF9ctXQx",
-   "published": "2026-11-22T22:47:34+00:00"
+   "published": "2026-11-22T22:47:34+00:00",
+   "photo_tried": true
   },
   {
    "id": "fb55df1a966d",
@@ -920,7 +952,8 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/denis-villeneuve-prisoners-streaming-success-apple-tv-november-2026/",
-   "published": "2026-11-22T22:30:12+00:00"
+   "published": "2026-11-22T22:30:12+00:00",
+   "photo_tried": true
   },
   {
    "id": "529d53cf1123",
@@ -936,7 +969,8 @@
    "scene": "palco",
    "source": "deadline.com",
    "url": "https://deadline.com/2026/11/two-strangers-carry-a-cake-across-new-york-off-broadway-1237230995/",
-   "published": "2026-11-22T22:30:00+00:00"
+   "published": "2026-11-22T22:30:00+00:00",
+   "photo_tried": true
   },
   {
    "id": "b8708facc744",
@@ -8376,31 +8410,9 @@
    "source": "thewrap.com",
    "url": "https://www.thewrap.com/culture-lifestyle/culture/gta-vi-pre-sales-record-grand-theft-auto-6-rockstar/",
    "published": "2026-11-20T16:11:29+00:00"
-  },
-  {
-   "id": "99baeecf6b34",
-   "section": "cinema",
-   "title": "Hunger Games: La ballata dell'usignolo, 21 milioni di dollari nelle anteprime al box office",
-   "summary": "Il prequel della saga Hunger Games, Sunrise on the Reaping, ha incassato 21 milioni di dollari nelle anteprime. Secondo le proiezioni, potrebbe diventare la prima apertura da oltre 100 milioni per Lionsgate in undici anni.",
-   "body": "Il prequel della saga tratta dai romanzi di Suzanne Collins, Hunger Games: Sunrise on the Reaping, ha raccolto circa 21 milioni di dollari negli incassi delle proiezioni di anteprima nelle sale americane. Il dato, riportato da TheWrap, fa prevedere un esordio complessivo che supererebbe i 100 milioni di dollari, un risultato che sarebbe il primo di questo livello per Lionsgate da undici anni a questa parte.\n\nIl film segue le vicende che precedono quelle dei capitoli già noti al pubblico, concentrandosi su un giovane protagonista nel periodo che porta agli Hunger Games. La notizia arriva dal box office del fine settimana di uscita, e le cifre definitive dell'apertura saranno chiare nei prossimi giorni. Secondo TheWrap, il risultato conferma l'interesse del pubblico per il ritorno della saga sul grande schermo.",
-   "slug": "hunger-games-la-ballata-dell-usignolo-21-milioni-di-dollari-99baee",
-   "tags": [
-    "Hunger Games: Sunrise on the Reaping",
-    "Lionsgate"
-   ],
-   "scene": "sala",
-   "source": "thewrap.com",
-   "url": "https://www.thewrap.com/creative-content/movies/hunger-games-sunrise-on-the-reaping-box-office-previews/",
-   "published": "2026-11-20T16:09:06+00:00"
   }
  ],
  "seen": [
-  "945628ca953d",
-  "a9814497fe01",
-  "bd9fe45499fa",
-  "14cc7a988f2a",
-  "95db45d3413c",
-  "b10cfda9adad",
   "c4878cea2cc6",
   "05ad831e8cf4",
   "e5f591e4a0ba",
@@ -12394,7 +12406,13 @@
   "866d30197532",
   "b3b50e3f091c",
   "c8d3786641e1",
-  "d15b5fb6fb5d"
+  "d15b5fb6fb5d",
+  "eb3f543e2564",
+  "af8d831a08ad",
+  "49b456dc5a7a",
+  "ae97fc5b8d2e",
+  "c48aa2637108",
+  "0efb496d0659"
  ],
  "version": 4,
  "digests": [
@@ -12646,9 +12664,38 @@
   "willie-jones": null,
   "the-bachelorette": null,
   "john-travolta": null,
-  "november-1963": null
+  "november-1963": null,
+  "selvaggia-lucarelli": null,
+  "l-isola-dei-famosi": null,
+  "mediaset-infinity": null,
+  "miley-cyrus": null,
+  "maxx-morando": null,
+  "mahershala-ali": null,
+  "the-cat-in-the-hat": null,
+  "warner-bros": null,
+  "dr-seuss": null,
+  "premi-oscar": null,
+  "robert-de-niro": null,
+  "ficarra-e-picone": null,
+  "jovanotti": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/4/44/Jovanotti_Aracataca.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Musica e Tv 2.0 / <a href=\"https://commons.wikimedia.org/wiki/File:Jovanotti_Aracataca.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
+   "img_alt": "Jovanotti"
+  },
+  "godzilla-minus-zero": null,
+  "godzilla-minus-one": null,
+  "cate-blanchett": null,
+  "feu-chatterton": null,
+  "louis-vuitton": null,
+  "denis-villeneuve": null,
+  "sam-tutty": null,
+  "christiani-pitts": null
  },
  "tvmaze": {
-  "avengers-doomsday": null
+  "avengers-doomsday": null,
+  "l-isola-dei-famosi": {
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/95/239871.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
+  }
  }
 }
