@@ -1,0 +1,117 @@
+name: Vigilia 2026 - due post su Anteprima News
+"on":
+  push:
+    branches: [ig-vigilia-2026-2post]
+    paths: ['.github/workflows/vigilia-2026.yml']
+permissions: {}
+concurrency: vigilia-anteprima-2026
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.before == '0229460c6a5122a1e4c610b074f9ceea46c196db'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Controlla account e immagini, pubblica il singolo e poi il carosello
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          
+          user = os.environ["ACCOUNT"].strip()
+          token = os.environ["TOKEN"].strip()
+          def require(test, message):
+              if not test:
+                  raise SystemExit(message)
+          def timely():
+              require(time.time() < 1798138800, "Finestra di pubblicazione chiusa.")
+          timely()
+          require(re.fullmatch(r"[0-9]{10,25}", user) and token and token.isascii() and not any(c.isspace() for c in token), "Verificare i segreti IG.")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          client = urllib.request.build_opener(Direct)
+          def graph(path, label, post=False, **params):
+              timely()
+              url = "https://graph.facebook.com/v25.0/" + path
+              encoded = urllib.parse.urlencode(params)
+              req = urllib.request.Request(url if post else url+"?"+encoded, data=encoded.encode() if post else None, headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data = {}
+                  try:
+                      data = json.load(ex)["error"]
+                  except Exception:
+                      pass
+                  codes = [str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  msg = str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
+                  msg = re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:220])
+              except Exception:
+                  raise SystemExit(label+" / Risposta non confermata. Controllare il profilo prima di qualsiasi altra azione.")
+          def identifier(row):
+              value = str(row.get("id",""))
+              require(re.fullmatch(r"\d+",value),"ID mancante.")
+              return value
+          account = graph(user,"Profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante.")
+          print("Confermato @anteprimanews",flush=True)
+          capra = """A casa Bailey c’è mezza Bedford Falls. Eppure, in mezzo a tutto quel chiasso, si sente benissimo il tintinnio di una campanella. Clarence ce l’ha fatta.
+          
+          Ottant’anni fa usciva «La vita è meravigliosa» di Frank Capra. Buona Vigilia a chi, come noi, conosce il finale a memoria e si commuove lo stesso.
+          
+          Illustrazione realizzata con IA per Anteprima News.
+          
+          #LaVitaÈMeravigliosa #FrankCapra #AnteprimaNews"""
+          scrooge = """Michael Caine volle recitare con Kermit come se avesse davanti un collega della Royal Shakespeare Company. Patrick Stewart, a teatro, faceva da solo un’intera compagnia.
+          
+          Due modi di portare Dickens a casa nostra la sera della Vigilia. A chi affidereste il vostro Scrooge?
+          
+          Il confronto tra i due film è su anteprimanews.com.
+          
+          Fonti per gli aneddoti di scena · The Guardian e Los Angeles Times.
+          Illustrazioni realizzate con IA per Anteprima News.
+          
+          #CantoDiNatale #MichaelCaine #PatrickStewart #AnteprimaNews"""
+          def unique(*captions):
+              recent = graph(user+"/media","Controllo duplicati",fields="caption",limit=25)["data"]
+              for caption in captions:
+                  require(not any((m.get("caption") or "").startswith(caption[:55]) for m in recent),"Testo già presente. Invio bloccato.")
+          unique(capra, scrooge)
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/0229460c6a5122a1e4c610b074f9ceea46c196db/social/vigilia-2026/"
+          files = {"capra.jpg":"6e54c9cdb0776bcba72fbbc0ba3216a445135d9b9806816e4412a58395a41888","scrooge-1.jpg":"3b48762ed14857dcb57b8105fb450f0df9ec4be40f334f36688ec625871298a1","scrooge-2.jpg":"1d1b756a705aab2f069a122859a8ff86ee80e713f15fec5a46f70bbf0dbceb79","scrooge-3.jpg":"d3df898cb3ac1b181bc5afda91e78a5ab057dfdea15f8c0a07b7b6842bd7d2f0"}
+          for name, digest in files.items():
+              with client.open(base+name, timeout=20) as res:
+                  require(res.headers.get_content_type()=="image/jpeg" and hashlib.sha256(res.read(800000)).hexdigest()==digest,"Immagine da verificare "+name)
+          print("Grafiche verificate",flush=True)
+          def stage(label, **options):
+              ref = identifier(graph(user+"/media",label, True, **options))
+              for delay in [2,3,5,10,15,20,30,45]:
+                  time.sleep(delay)
+                  state = graph(ref,label,fields="status_code").get("status_code")
+                  if state == "FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(state=="IN_PROGRESS",label+" / Preparazione non riuscita.")
+              raise SystemExit("Tempo di preparazione esaurito.")
+          def publish(ref, label, media_type, caption):
+              unique(caption)
+              mid = identifier(graph(user+"/media_publish",label,True,creation_id=ref))
+              print(label+" / Pubblicazione accettata da Meta",flush=True)
+              time.sleep(3)
+              result = graph(mid,label,fields="id,permalink,media_type,username,caption"+(",children{id}" if media_type=="CAROUSEL_ALBUM" else ""))
+              link = result.get("permalink","")
+              require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Controllare il link su Instagram.")
+              print(label+" / "+link,flush=True)
+              require(result.get("media_type")==media_type and result.get("caption","").startswith(caption[:55]),"Verificare formato e testo.")
+              if media_type=="CAROUSEL_ALBUM":
+                  require(len(result["children"]["data"])==3,"Controllare il numero di immagini.")
+          first = stage("Capra", image_url=base+"capra.jpg", caption=capra)
+          children = [stage("Scrooge "+str(i),image_url=base+"scrooge-"+str(i)+".jpg",is_carousel_item="true") for i in [1,2,3]]
+          second = stage("Carosello",media_type="CAROUSEL",children=",".join(children),caption=scrooge)
+          publish(first,"Capra","IMAGE",capra)
+          publish(second,"Scrooge","CAROUSEL_ALBUM",scrooge)
+          print("Verificati entrambi i post e le tre slide.")
