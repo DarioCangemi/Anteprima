@@ -653,6 +653,70 @@ def make_slug(title, uid):
     return f"{slugify(title) or 'notizia'}-{uid[:6]}"
 
 
+WIKI_UA = "AnteprimaBot/1.0 (https://www.anteprimanews.com; redazione@anteprimanews.com)"
+PERSON_RE = re.compile(r"\b(attore|attrice|cantante|cantautore|cantautrice|regista|conduttore|conduttrice|presentatore|presentatrice|"
+                       r"rapper|musicista|showgirl|modella|modello|comico|comica|ballerino|ballerina|doppiatore|doppiatrice|"
+                       r"produttore|sceneggiatore|sceneggiatrice|youtuber|influencer|giornalista|chitarrista|pianista|"
+                       r"gruppo musicale|band|duo)\b", re.I)
+FREE_LICENSE = re.compile(r"^(CC[ -]?BY|CC0|Public domain|PD|Pubblico dominio)", re.I)
+
+
+def wiki_json(base, params):
+    url = base + "?" + "&".join(f"{k}={quote(str(v))}" for k, v in params.items())
+    req = Request(url, headers={"User-Agent": WIKI_UA})
+    with urlopen(req, timeout=15) as r:
+        return json.loads(r.read().decode("utf-8", "ignore"))
+
+
+def find_photo(name):
+    """Foto con licenza libera da Wikimedia Commons per una persona o un gruppo. None se non sicura."""
+    try:
+        d = wiki_json("https://it.wikipedia.org/w/api.php", {
+            "action": "query", "format": "json", "redirects": 1, "titles": name,
+            "prop": "pageimages|extracts|pageprops", "piprop": "name", "exintro": 1, "explaintext": 1,
+            "exchars": 400, "ppprop": "disambiguation"})
+        page = next(iter(d["query"]["pages"].values()))
+        if "missing" in page or "pageprops" in page or not page.get("pageimage"):
+            return None
+        if not PERSON_RE.search(page.get("extract") or ""):
+            return None
+        fname = page["pageimage"]
+        c = wiki_json("https://commons.wikimedia.org/w/api.php", {
+            "action": "query", "format": "json", "titles": "File:" + fname,
+            "prop": "imageinfo", "iiprop": "extmetadata|url", "iiurlwidth": 900})
+        cp = next(iter(c["query"]["pages"].values()))
+        info = (cp.get("imageinfo") or [None])[0]
+        if not info:
+            return None
+        meta = info.get("extmetadata") or {}
+        lic = clean((meta.get("LicenseShortName") or {}).get("value", ""))
+        if not FREE_LICENSE.match(lic):
+            return None
+        artist = clean((meta.get("Artist") or {}).get("value", ""))[:60] or "autore"
+        thumb = info.get("thumburl") or ""
+        if not thumb.startswith("https://upload.wikimedia.org/"):
+            return None
+        page_url = info.get("descriptionurl") or "https://commons.wikimedia.org"
+        credit = (f'Foto: {esc(artist)} / <a href="{esc(page_url)}" target="_blank" rel="noopener noreferrer">'
+                  f'Wikimedia Commons</a> ({esc(lic)})')
+        return {"img": thumb, "img_credit": credit, "img_alt": name}
+    except Exception as e:  # noqa: BLE001
+        log(f"[foto] {name}: {e}")
+        return None
+
+
+def attach_photo(data, article):
+    cache = data.setdefault("photos", {})
+    for t in article.get("tags") or []:
+        k = slugify(t)
+        if k not in cache:
+            cache[k] = find_photo(t)
+        if cache[k]:
+            article.update(cache[k])
+            log(f"[foto] {t}")
+            return
+
+
 def fetch_fulltext(url):
     """Testo dei paragrafi della pagina della fonte (solo materiale per l'approfondimento)."""
     try:
@@ -821,6 +885,12 @@ nav a:hover{color:var(--text);border-color:var(--red-soft)}
 .latest strong,.mini strong{display:block;font-family:var(--serif);font-weight:700;font-size:1.08rem;line-height:1.28;margin-bottom:4px}
 .latest a:hover strong,.mini a:hover strong{color:var(--red)}
 .cover{display:block;border-radius:4px;overflow:hidden;aspect-ratio:16/9;background:var(--panel)}
+.tc{display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;box-sizing:border-box;padding:7% 7%;background:radial-gradient(120% 140% at 0% 0%,var(--tint) 0%,#171212 60%,#0f0c0c 100%);border-bottom:3px solid var(--red);color:#f3e9e6}
+.tc-top{font:600 .62rem/1 var(--sans,Inter,sans-serif);letter-spacing:.32em;color:var(--red)}
+.tc-main{font-family:var(--serif,"Playfair Display",serif);font-weight:700;line-height:1.08;letter-spacing:-.01em;overflow-wrap:anywhere}
+.tc-main.lg{font-size:clamp(1.5rem,4.2vw,2.6rem)}.tc-main.md{font-size:clamp(1.2rem,3.2vw,1.9rem)}.tc-main.sm{font-size:clamp(1rem,2.4vw,1.4rem)}
+.tc-bot{font:500 .66rem/1 var(--sans,Inter,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#a89893}
+.credit{display:block;margin:-14px 0 18px;font-size:.72rem;color:var(--muted)}.credit a{color:inherit}
 .cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}.deal{margin:24px 0;padding:18px;border:1px solid var(--line,#3a2a2a);border-radius:6px;background:var(--panel)}
 .deal small{display:block;margin-top:10px;opacity:.7;font-size:.78rem;line-height:1.4}
 .btn{display:inline-block;padding:10px 18px;background:#e8424f;color:#130f0f;font-weight:600;border-radius:4px;text-decoration:none}
@@ -862,6 +932,7 @@ a.chip:hover{border-color:var(--red);color:var(--text)}
 .share a:hover,.share button:hover{border-color:var(--red);color:var(--red)}
 .srcbox{margin:26px 0 0;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;font-size:.92rem;color:var(--muted)}
 .srcbox a{color:var(--red);font-weight:600}
+.srcinline{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
 .srcline{margin:22px 0 0;font-size:.8rem;color:var(--muted)}
 .srcline a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .related{max-width:1120px;padding:10px 0 24px}
@@ -893,10 +964,30 @@ SECTION_SCENES = {
 FLIPPABLE = {"proiettore", "vinile"}
 
 
+USE_SCENES = False   # True per riattivare le vecchie illustrazioni vettoriali
+
+COVER_TINT = {"cinema": "#3a1519", "tv": "#16233a", "musica": "#2c1a3b", "gossip": "#3b1a2d"}
+
+
+def typo_cover(a):
+    """Copertina tipografica elegante, usata quando non c'e' una foto."""
+    sec = a["section"]
+    label = dict(SECTIONS).get(sec, "")
+    main = (a.get("tags") or [""])[0] or label
+    size = "lg" if len(main) <= 18 else "md" if len(main) <= 34 else "sm"
+    return (f'<span class="tc tc-{sec}" style="--tint:{COVER_TINT.get(sec, "#3a1519")}">'
+            f'<span class="tc-top">ANTEPRIMA</span><span class="tc-main {size}">{esc(main)}</span>'
+            f'<span class="tc-bot">{esc(label)}</span></span>')
+
+
 def cover(a):
     """Illustrazione generata dal codice (nessuna immagine di terzi)."""
     if a.get("photo"):
         return f'<img src="/foto/{esc(a["photo"])}" alt="{esc(a["title"])}" loading="lazy">'
+    if a.get("img"):
+        return f'<img src="{esc(a["img"])}" alt="{esc(a.get("img_alt") or a["title"])}" loading="lazy" referrerpolicy="no-referrer">'
+    if not USE_SCENES:
+        return typo_cover(a)
     seed = a["id"]
     h = int(hashlib.sha1(seed.encode()).hexdigest(), 16)
     gid = "g" + seed
@@ -1011,13 +1102,22 @@ def related_for(a, arts):
 def card_html(a, summary=True):
     return (f'<a class="card" href="{esc(local_url(a))}"{link_attrs(a)}><span class="cover">{cover(a)}</span>'
             f'<h3>{esc(a["title"])}</h3>' + (f'<p>{esc(a["summary"])}</p>' if summary else '') +
-            f'<span class="meta">{esc(a["source"])} – {fmt_date(a["published"])}</span></a>')
+            f'<span class="meta">{esc(dict(SECTIONS)[a["section"]])} – {fmt_date(a["published"])}</span></a>')
 
 
 def render_article_page(a, arts, tag_pages):
     label = dict(SECTIONS)[a["section"]]
     url = f"{SITE}/{PAGES_DIR}/{a['slug']}.html"
-    paras = "".join(f"<p>{esc(p)}</p>" for p in a["body"].split("\n\n"))
+    paras_list = [esc(p) for p in a["body"].split("\n\n")]
+    src_linked = False
+    if not a.get("own"):
+        src_html = esc(a["source"])
+        for i, p in enumerate(paras_list):
+            if src_html in p:
+                paras_list[i] = p.replace(src_html, f'<a class="srcinline" href="{esc(a["url"])}" target="_blank" rel="noopener noreferrer nofollow">{src_html}</a>', 1)
+                src_linked = True
+                break
+    paras = "".join(f"<p>{p}</p>" for p in paras_list)
     words = len(a["body"].split())
     minutes = max(1, round(words / 200))
     chips = "".join((f'<a class="chip" href="/argomenti/{slugify(t)}.html">{esc(t)}</a>' if slugify(t) in tag_pages
@@ -1034,12 +1134,13 @@ def render_article_page(a, arts, tag_pages):
            f'<h1>{esc(a["title"])}</h1>'
            f'<span class="when">{fmt_date(a["published"])} · {minutes} min di lettura' + (' · Approfondimento' if a.get("deep") else '') + '</span>'
            f'<span class="cover">{cover(a)}</span>'
+           + (f'<small class="credit">{a["img_credit"]}</small>' if a.get("img_credit") else '') +
            f'<p class="chapo">{esc(a["summary"])}</p>'
            f'<div class="body">{paras}</div>'
            + deal_box(a)
            + (f'<div class="chips">{chips}</div>' if chips else '') + share +
            (f'<p class="srcbox">Di {esc(a["source"])}' + (f' · Contenuto sponsorizzato da {esc(a["sponsor"])}' if a.get("sponsor") else '') + '</p>' if a.get("own") else
-              f'<p class="srcline">Fonte: <a href="{esc(a["url"])}" target="_blank" rel="noopener noreferrer nofollow">{esc(a["source"])}</a></p>') +
+              ('' if src_linked else f'<p class="srcline">Fonte: <a href="{esc(a["url"])}" target="_blank" rel="noopener noreferrer nofollow">{esc(a["source"])}</a></p>')) +
            '<a class="back" href="/">← Tutte le notizie</a></article>']
     if related:
         out.append('<section class="related"><h2>Da leggere anche</h2><div class="grid">' +
@@ -1315,7 +1416,7 @@ def render(data):
                    f'<span class="tag">{esc(label)}</span>'
                    f'<h1><a href="{esc(local_url(lead))}"{link_attrs(lead)}>{esc(lead["title"])}</a></h1>'
                    f'<p>{esc(lead["summary"])}</p>'
-                   f'<span class="meta">Fonte: {esc(lead["source"])} – {fmt_date(lead["published"])}</span></article>'
+                   f'<span class="meta">{esc(label)} – {fmt_date(lead["published"])}</span></article>'
                    f'<aside class="latest"><h2>Ultime notizie</h2>{latest_html}</aside></div>\n')
         if digests:
             d = digests[0]
@@ -1486,11 +1587,20 @@ def main():
         if article and any(similar(article["title"], a["title"]) for a in data["articles"]):
             log(f"[doppione] {article['title'][:60]}")
         elif article:
+            attach_photo(data, article)
             data["articles"].append(article)
             published += 1
             log(f"[ok] {article['section']}: {article['title']}")
         else:
             log(f"[scartata] {item['title'][:60]} -> {reason}")
+
+    # foto anche per gli articoli gia' pubblicati (poche per volta)
+    todo = [x for x in sorted(data["articles"], key=lambda x: x["published"], reverse=True)[:60]
+            if not x.get("img") and not x.get("photo") and not x.get("own") and x.get("tags")
+            and not x.get("photo_tried")][:10]
+    for x in todo:
+        attach_photo(data, x)
+        x["photo_tried"] = True
 
     maybe_digest(client, data)
     save_data(data)
@@ -1501,11 +1611,5 @@ def main():
         sys.exit(1)
 
 
-if __name__ == "__main__":
-    main()
-
-
-if __name__ == "__main__":
-    main()
 if __name__ == "__main__":
     main()
