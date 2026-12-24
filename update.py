@@ -23,9 +23,10 @@ except Exception:  # noqa: BLE001
     ROME = timezone(timedelta(hours=1))
 
 # ----------------------------- IMPOSTAZIONI -----------------------------
-MODEL = os.environ.get("ANTEPRIMA_MODEL", "claude-haiku-5-5")
+MODEL = os.environ.get("ANTEPRIMA_MODEL", "claude-sonnet-5-5")   # scrittura degli articoli (qualita')
+MODEL_CHEAP = "claude-haiku-5-5"                                   # compiti semplici (rubrica settimanale)
 MAX_DEEP_PER_DAY = 4       # approfondimenti (300-400 parole) al giorno
-MAX_NEW_PER_RUN = 12      # notizie nuove elaborate a ogni esecuzione
+MAX_NEW_PER_RUN = 6       # notizie nuove elaborate a ogni esecuzione
 MAX_FOREIGN_PER_RUN = 7   # di queste, al massimo quante da fonti non italiane
 MAX_PER_SOURCE = 2        # massimo per singola fonte a ogni esecuzione
 MAX_AGE_HOURS = 48        # ignora notizie piu' vecchie
@@ -232,6 +233,10 @@ Regole generali:
 - Scrivi come un giornalista di una testata di spettacolo: apri con il fatto principale, poi contesto (cast, produzione, precedenti), poi cosa succede ora. Niente frasi fatte, niente formule da comunicato, niente conclusioni moralistiche o generiche.
 - Indica da 1 a 3 "tags": nomi propri di film, serie, programmi, persone o festival di cui parla la notizia, al massimo 40 caratteri ciascuno, scritti nella forma piu' nota.
 - Scegli in "scene" l'illustrazione piu' adatta: sala (cinema, sale), pellicola, ciak (set e produzione), proiettore, popcorn, tappeto (eventi e red carpet), premiere (anteprime, festival, premi), tv (programmi televisivi), streaming (piattaforme), palco (concerti, X Factor, Sanremo), microfono (cantanti e interviste), cuffie (album e podcast), vinile (dischi), luci (feste e festival), flash (gossip e paparazzi).
+- Scrivi come una testata di spettacolo seria, mai come un riassunto di un altro sito. Il lettore non deve sapere che stai riscrivendo un altro testo. Vietato fare riferimento al testo di partenza o al suo sito: mai "l'articolo originale", "l'articolo completo", "il testo", "la segnalazione", "la lista proposta", "dal sito", "il sito", "la pagina", "la fonte", "secondo l'articolo". La fonte si cita una sola volta, in modo naturale, con il nome della testata ("secondo Collider", "riporta Variety"), mai come "il sito".
+- Mai chiudere con una frase che valuta o commenta l'articolo stesso ("e' utile per chi cerca...", "una lettura interessante", "da tenere d'occhio", "un ottimo punto di partenza"). Chiudi con un fatto: una data, un nome, un dato, cio' che succede dopo.
+- Se il materiale e' una lista, una classifica o un elenco di consigli, non scrivere una recensione dell'elenco: presenta i titoli piu' importanti con i fatti essenziali (anno, cast, di cosa parlano) oppure scarta la notizia (publish=false).
+- Frasi complete, concrete, nessun giro di parole; nomi e ruoli esatti come nel materiale; niente aggettivi vaghi ("ampio", "ambizioso", "interessante") senza un fatto che li sostenga.
 - Tono sobrio e giornalistico, senza clickbait, senza maiuscole urlate, senza emoji.
 - Sezioni: cinema (film, sale, festival, registi), tv (programmi, serie, streaming, palinsesti), musica, gossip (personaggi dello spettacolo e vicende dei programmi).
 
@@ -649,6 +654,10 @@ class Technical(Exception):
     """Errore tecnico: la notizia non va segnata come vista, cosi' riprova al prossimo giro."""
 
 
+BAD_STYLE = re.compile(r"articolo (originale|completo)|la segnalazione|dal sito|sul sito|il sito|la pagina|la fonte|secondo l.articolo|"
+                       r"utile per chi|da tenere d.occhio|ottimo punto di partenza|una lettura|in conclusione|in definitiva", re.I)
+
+
 def make_slug(title, uid):
     return f"{slugify(title) or 'notizia'}-{uid[:6]}"
 
@@ -771,6 +780,8 @@ def rewrite(client, item, fulltext=""):
     lo, hi = (230, 520) if fulltext else (60, 230)
     if not lo <= words <= hi:
         return None, f"articolo di {words} parole"
+    if BAD_STYLE.search(body) or BAD_STYLE.search(summary):
+        return None, "testo con riferimenti alla fonte o frasi di commento"
     if title.lower() == item["title"].lower():
         return None, "titolo identico alla fonte"
     if BLOCKED.search(title) or BLOCKED.search(summary) or BLOCKED.search(body):
@@ -826,7 +837,7 @@ def maybe_digest(client, data):
     listing = "\n".join(f"{a['id']} | {a['section']} | {a['title']} | {a['summary']}" for a in recent)
     try:
         resp = client.messages.create(
-            model=MODEL, max_tokens=1500, system=DIGEST_SYSTEM,
+            model=MODEL_CHEAP, max_tokens=1500, system=DIGEST_SYSTEM,
             tools=[DIGEST_TOOL], tool_choice={"type": "tool", "name": "settimana"},
             messages=[{"role": "user", "content": listing}])
         out = next((b.input for b in resp.content if getattr(b, "type", "") == "tool_use"), None)
@@ -1532,6 +1543,18 @@ def sync_own(data):
 def main():
     data = load_data()
     sync_own(data)
+    # ritira gli articoli vecchi scritti male (rimandi alla fonte, frasi di commento)
+    keep = []
+    for x in data["articles"]:
+        if not x.get("own") and BAD_STYLE.search(x.get("body", "")):
+            try:
+                os.remove(os.path.join(PAGES_DIR, x["slug"] + ".html"))
+            except OSError:
+                pass
+            log(f"[ritirato] {x['title'][:60]}")
+        else:
+            keep.append(x)
+    data["articles"] = keep
     seen = set(data["seen"])
     sources = collect_sources()
     candidates = gather_candidates(sources, seen)
