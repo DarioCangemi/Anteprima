@@ -13,7 +13,8 @@
    "scene": "tv",
    "source": "telltaletv.com",
    "url": "https://telltaletv.com/2026/12/animal-control-season-5-episode-12-preview-coyotes-and-chicken-bones/?utm_source=rss&utm_medium=rss&utm_campaign=animal-control-season-5-episode-12-preview-coyotes-and-chicken-bones",
-   "published": "2026-12-24T13:00:28+00:00"
+   "published": "2026-12-24T13:00:28+00:00",
+   "photo_tried": true
   },
   {
    "id": "712d2650130f",
@@ -31,7 +32,8 @@
    "source": "decider.com",
    "url": "https://decider.com/2026/12/24/best-free-christmas-movies-watch-on-streaming-2026/",
    "published": "2026-12-24T12:00:00+00:00",
-   "deep": true
+   "deep": true,
+   "photo_tried": true
   },
   {
    "id": "f5030629132e",
@@ -49,7 +51,8 @@
    "source": "collider.com",
    "url": "https://collider.com/elite-hbo-shows-binge/",
    "published": "2026-12-24T11:53:12+00:00",
-   "deep": true
+   "deep": true,
+   "photo_tried": true
   },
   {
    "id": "c08fc8194f9d",
@@ -66,7 +69,11 @@
    "scene": "pellicola",
    "source": "moviepilot.de",
    "url": "https://www.moviepilot.de/news/weihnachtsgeschichte-patrick-stewart-und-michael-caine-verfilmungen-1165519",
-   "published": "2026-12-24T11:40:00+00:00"
+   "published": "2026-12-24T11:40:00+00:00",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Sir_Michael_Caine%2C_28th_EFA_Awards_2015%2C_Berlin_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: TonkBerlin / <a href=\"https://commons.wikimedia.org/wiki/File:Sir_Michael_Caine,_28th_EFA_Awards_2015,_Berlin_(cropped).jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY-SA 4.0)",
+   "img_alt": "Michael Caine",
+   "photo_tried": true
   },
   {
    "id": "21356b6b0546",
@@ -83,7 +90,11 @@
    "scene": "streaming",
    "source": "tvinsider.com",
    "url": "https://www.tvinsider.com/swooon/1326033/emily-in-paris-ending-emily-gabriel-mindy-end-up-with-together-season-6/",
-   "published": "2026-12-24T11:00:55+00:00"
+   "published": "2026-12-24T11:00:55+00:00",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/0/01/Lucas_Bravo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: am730 / <a href=\"https://commons.wikimedia.org/wiki/File:Lucas_Bravo.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
+   "img_alt": "Lucas Bravo",
+   "photo_tried": true
   },
   {
    "id": "957dfe866cef",
@@ -100,7 +111,11 @@
    "scene": "streaming",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/da-diego-abatantuono-a-danny-devito-su-prime-video-il-remake-americano-con-un-natale-fuori-stagione",
-   "published": "2026-12-24T11:00:33+00:00"
+   "published": "2026-12-24T11:00:33+00:00",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/2/29/Diego_Abatantuono_Funweek_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Funweek.it / <a href=\"https://commons.wikimedia.org/wiki/File:Diego_Abatantuono_Funweek_2024.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
+   "img_alt": "Diego Abatantuono",
+   "photo_tried": true
   },
   {
    "id": "a5c8e6db64fe",
@@ -116,7 +131,8 @@
    "scene": "ciak",
    "source": "ecranlarge.com",
    "url": "https://www.ecranlarge.com/films/news/david-fincher-depart-netflix-cliff-booth",
-   "published": "2026-12-24T11:00:00+00:00"
+   "published": "2026-12-24T11:00:00+00:00",
+   "photo_tried": true
   },
   {
    "id": "fe393a127310",
@@ -133,7 +149,8 @@
    "scene": "premiere",
    "source": "Movieplayer",
    "url": "https://movieplayer.it/news/monica-guerritore-alberto-ravagnani-ballando_172625/",
-   "published": "2026-12-24T10:50:37+00:00"
+   "published": "2026-12-24T10:50:37+00:00",
+   "photo_tried": true
   },
   {
    "id": "ae59de0e1aac",
@@ -150,7 +167,8 @@
    "scene": "ciak",
    "source": "gamesradar.com",
    "url": "https://www.gamesradar.com/entertainment/marvel-movies/the-russos-reveal-what-dooms-experiment-was-for-in-avengers-doomsday-and-it-explains-why-he-took-so-many-risks/",
-   "published": "2026-12-24T10:45:32+00:00"
+   "published": "2026-12-24T10:45:32+00:00",
+   "photo_tried": true
   },
   {
    "id": "e4b9ebedd48d",
@@ -166,7 +184,8 @@
    "scene": "tv",
    "source": "collider.com",
    "url": "https://collider.com/bbc-doctor-foster-season-3-trailer/",
-   "published": "2026-12-24T10:30:12+00:00"
+   "published": "2026-12-24T10:30:12+00:00",
+   "photo_tried": true
   },
   {
    "id": "02134341f367",
@@ -8318,18 +8337,6 @@
   }
  ],
  "seen": [
-  "b6bdb3da8109",
-  "801231ca9ef3",
-  "e6b1ced2c4aa",
-  "4a22ca83a74e",
-  "512e9505f940",
-  "b5427e970119",
-  "9b75e1a3aa2b",
-  "718c3db03e63",
-  "271b27550435",
-  "0381a6c145cb",
-  "61230684a8db",
-  "dc97fac519af",
   "2d94e03065b8",
   "2f141f10ae1c",
   "ca08efe926e8",
@@ -12317,7 +12324,19 @@
   "645135e249f9",
   "1224a7365748",
   "839dd375fa17",
-  "2ea0dfe51cef"
+  "2ea0dfe51cef",
+  "f45a8eb9eeb0",
+  "7912182c12d4",
+  "ea6b4786464a",
+  "83ecf4b79608",
+  "7e75be5d1157",
+  "2edebde1b660",
+  "5bd92b5b37d5",
+  "b2d0dc1d93ba",
+  "a337a3481808",
+  "4de54efc7851",
+  "e94daa50b91c",
+  "87284ed9774c"
  ],
  "version": 4,
  "digests": [
@@ -12441,5 +12460,43 @@
    ],
    "published": "2026-11-22T19:21:25.372593+00:00"
   }
- ]
+ ],
+ "photos": {
+  "animal-control": null,
+  "bad-santa": null,
+  "black-christmas": null,
+  "anna-and-the-apocalypse": null,
+  "hbo": null,
+  "the-pitt": null,
+  "succession": null,
+  "patrick-stewart": null,
+  "michael-caine": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Sir_Michael_Caine%2C_28th_EFA_Awards_2015%2C_Berlin_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: TonkBerlin / <a href=\"https://commons.wikimedia.org/wiki/File:Sir_Michael_Caine,_28th_EFA_Awards_2015,_Berlin_(cropped).jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY-SA 4.0)",
+   "img_alt": "Michael Caine"
+  },
+  "emily-in-paris": null,
+  "lily-collins": null,
+  "lucas-bravo": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/0/01/Lucas_Bravo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: am730 / <a href=\"https://commons.wikimedia.org/wiki/File:Lucas_Bravo.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
+   "img_alt": "Lucas Bravo"
+  },
+  "danny-devito": null,
+  "diego-abatantuono": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/2/29/Diego_Abatantuono_Funweek_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Funweek.it / <a href=\"https://commons.wikimedia.org/wiki/File:Diego_Abatantuono_Funweek_2024.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
+   "img_alt": "Diego Abatantuono"
+  },
+  "david-fincher": null,
+  "netflix": null,
+  "ballando-con-le-stelle": null,
+  "monica-guerritore": null,
+  "alberto-ravagnani": null,
+  "avengers-doomsday": null,
+  "anthony-russo": null,
+  "joe-russo": null,
+  "doctor-foster": null,
+  "bbc": null
+ }
 }
