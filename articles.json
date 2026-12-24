@@ -1,6 +1,26 @@
 {
  "articles": [
   {
+   "id": "1ad0b8ce51ea",
+   "section": "tv",
+   "title": "The Amazing Digital Circus, Glitch lancia la miniserie spin-off Sideshow: primo episodio su YouTube",
+   "summary": "Sideshow ha sette episodi ed è scritta e diretta da Sel, con la supervisione creativa di Gooseworx. Le storie ruotano attorno ai giocatori intrappolati nel circo digitale, prima, durante e forse dopo la serie principale.",
+   "body": "Glitch Productions ha avviato la serie spin-off di The Amazing Digital Circus con Sideshow, una miniserie in sette episodi. Il primo è già in streaming su YouTube, come riporta Animation World Network.\n\nLa miniserie è scritta e diretta da Sel. Gooseworx, creatrice di The Amazing Digital Circus, partecipa al progetto come supervisore creativa.\n\nGli episodi seguono i giocatori intrappolati nel circo digitale in avventure ambientate prima, durante e forse anche dopo gli eventi della serie principale. Sideshow si colloca quindi accanto alla storia centrale e ne amplia l'universo con racconti autonomi.\n\nIl materiale a disposizione non indica il calendario di uscita dei sei episodi successivi né una data specifica per l'Italia. Il primo capitolo, intanto, si può già vedere sul canale YouTube.",
+   "slug": "the-amazing-digital-circus-arriva-la-miniserie-spin-off-side-1ad0b8",
+   "tags": [
+    "The Amazing Digital Circus",
+    "Gooseworx",
+    "Glitch Productions"
+   ],
+   "scene": "streaming",
+   "work": "The Amazing Digital Circus: Sideshow",
+   "source": "Animation World Network",
+   "url": "https://www.awn.com/news/glitch-spins-amazing-digital-circus-sideshow-miniseries",
+   "published": "2026-12-24T19:16:33+00:00",
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "6917a0511494",
    "section": "cinema",
    "title": "Dune – Parte Tre supera i 100 milioni di dollari in sei giorni",
@@ -8403,31 +8423,9 @@
    "source": "ANSA Cultura e Spettacoli",
    "url": "https://www.ansa.it/sito/notizie/cultura/tv/2026/11/20/al-via-le-riprese-mobland-3-la-serie-crime-di-successo-paramount_76422247-385b-4cd6-ac70-67278361feab.html",
    "published": "2026-11-20T16:14:11+00:00"
-  },
-  {
-   "id": "69c19eac90af",
-   "section": "gossip",
-   "title": "Robert De Niro chiarisce la storia del rinfresco con Jennifer Lawrence",
-   "summary": "Robert De Niro ha messo a punto la versione dell'episodio che lo riguarda: nel 2019 Jennifer Lawrence gli avrebbe chiesto di lasciare la cena prematrimoniale. Lawrence ha ammesso pubblicamente di aver fatto quella richiesta.",
-   "body": "Robert De Niro è tornato a parlare di un episodio che coinvolge Jennifer Lawrence, la protagonista di Hunger Games. Secondo Page Six, l'attore ha voluto precisare come sono andate davvero le cose dopo che la stessa Lawrence aveva raccontato di avergli chiesto di lasciare la cena di prova del suo matrimonio, nel 2019.\n\nLawrence, dunque, ha confermato in prima persona di aver chiesto all'attore premio Oscar di allontanarsi dall'evento. La versione di De Niro è ora dichiarata pubblicamente, mentre il resto dei dettagli dell'accaduto non è stato reso noto nel materiale disponibile.",
-   "slug": "robert-de-niro-chiarisce-la-storia-del-rinfresco-con-jennife-69c19e",
-   "tags": [
-    "Robert De Niro",
-    "Jennifer Lawrence"
-   ],
-   "scene": "tappeto",
-   "source": "pagesix.com",
-   "url": "https://pagesix.com/2026/11/20/celebrity-news/robert-de-niro-sets-the-record-straight-on-jennifer-lawrence-kicking-him-out-of-her-wedding-rehearsal/",
-   "published": "2026-11-20T16:12:15+00:00"
   }
  ],
  "seen": [
-  "db31158cd456",
-  "8bee0b8359b1",
-  "a6e5096d9519",
-  "185727b958bc",
-  "cf1cd05923db",
-  "c7bbffd1b0f1",
   "6c965ba5be13",
   "b2ead07c3638",
   "1b7ddb25ed85",
@@ -12421,7 +12419,13 @@
   "dbf69ba99d15",
   "6917a0511494",
   "173ac06f692f",
-  "ccb994edc623"
+  "ccb994edc623",
+  "1ad0b8ce51ea",
+  "5cb2cbf44aa7",
+  "7bd9f3a78137",
+  "1e3bc95a1c97",
+  "cbe756f0f76b",
+  "dccc78363337"
  ],
  "version": 4,
  "digests": [
@@ -12711,7 +12715,10 @@
   "elsinore": null,
   "andrew-scott": null,
   "focus-features": null,
-  "dune-parte-tre": null
+  "dune-parte-tre": null,
+  "the-amazing-digital-circus": null,
+  "gooseworx": null,
+  "glitch-productions": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -12719,6 +12726,7 @@
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/95/239871.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
   },
-  "dune-part-three": null
+  "dune-part-three": null,
+  "the-amazing-digital-circus-sideshow": null
  }
 }
