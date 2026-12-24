@@ -1,6 +1,41 @@
 {
  "articles": [
   {
+   "id": "f5030629132e",
+   "section": "tv",
+   "title": "Sei serie HBO da vedere tutte d'un fiato: da The Wire a The Pitt",
+   "summary": "Collider ha selezionato sei serie HBO considerate imprescindibili, tra cui The Wire, The Pitt, True Detective e Mare of Easttown. Il filo comune è un equilibrio tra storie ambiziose e ritmo capace di tenere incollati allo schermo.",
+   "body": "Secondo Collider, HBO ha costruito negli anni una reputazione fondata sulla promessa di storie che altre emittenti non osavano raccontare, offrendo tempo e budget per svilupparle. Il risultato è una library così ampia da risultare, per chi non sa da dove iniziare, quasi intimidatoria. La selezione proposta dal sito punta su sei serie che uniscono ambizione narrativa e capacità di non lasciare lo spettatore fermo.\n\nTra i titoli scelti c'è The Pitt, la serie con Noah Wyle nei panni del dottor Michael \"Robby\" Robinavitch, primario di un pronto soccorso di Pittsburgh. Ogni stagione di 15 episodi copre un singolo turno ospedaliero, in un formato in tempo reale che tiene alta la pressione per tutta la durata. Accanto a Wyle recitano Katherine LaNasa e Patrick Ball. Collider annuncia inoltre che la terza stagione arriverà il mese prossimo, senza indicare una data precisa.\n\nUn altro titolo di peso è Succession, dramma familiare costruito attorno a Logan Roy, interpretato da Brian Cox, fondatore di un grande gruppo mediatico, Waystar RoyCo. I figli Kendall, Shiv e Roman, interpretati da Jeremy Strong, Sarah Snook e Kieran Culkin, si contendono la successione mentre il padre, la cui salute comincia a cedere, non ha intenzione di farsi da parte. La serie alterna toni tragici e comici, e il finale dell'ultima stagione è indicato dal sito come uno dei migliori mai visti in una serie HBO.\n\nL'articolo originale completa la lista con altri titoli, tra cui The Wire, True Detective e Mare of Easttown. La segnalazione è utile per chi cerca una base di partenza nel catalogo della rete.",
+   "slug": "sei-serie-hbo-da-vedere-tutte-d-un-fiato-da-the-wire-a-the-p-f50306",
+   "tags": [
+    "HBO",
+    "The Pitt",
+    "Succession"
+   ],
+   "scene": "streaming",
+   "source": "collider.com",
+   "url": "https://collider.com/elite-hbo-shows-binge/",
+   "published": "2026-12-24T11:53:12+00:00",
+   "deep": true
+  },
+  {
+   "id": "c08fc8194f9d",
+   "section": "cinema",
+   "title": "Canto di Natale: le versioni con Patrick Stewart e Michael Caine nei panni di Scrooge",
+   "summary": "Tra le oltre cento trasposizioni del Canto di Natale di Dickens, la fonte indica come tra le migliori quelle con Patrick Stewart e Michael Caine nel ruolo di Scrooge. Il racconto resta un classico delle festività natalizie.",
+   "body": "Tra le oltre cento trasposizioni cinematografiche e televisive del Canto di Natale di Charles Dickens, secondo MoviePilot due interpretazioni di Ebenezer Scrooge si distinguono per qualità: quella di Patrick Stewart e quella di Michael Caine.\n\nIl romanzo breve di Dickens, pubblicato nel 1843, racconta la storia dell'avaro Scrooge, che la notte di Natale viene visitato da tre spiriti che gli mostrano il passato, il presente e il futuro. Il personaggio è da sempre uno dei ruoli più amati dagli attori, e la fonte lo definisce il \"Weihnachtsmuffel\" per eccellenza, cioè il burbero che detesta il Natale.\n\nLa testata tedesca sottolinea che le due versioni vengono considerate vere e proprie trasposizioni riuscite del racconto. Il materiale disponibile non entra nel dettaglio su date di uscita, produzione o altre versioni citate, e non offre ulteriori dettagli sulle interpretazioni.",
+   "slug": "canto-di-natale-le-versioni-con-patrick-stewart-e-michael-ca-c08fc8",
+   "tags": [
+    "Patrick Stewart",
+    "Michael Caine",
+    "Canto di Natale"
+   ],
+   "scene": "pellicola",
+   "source": "moviepilot.de",
+   "url": "https://www.moviepilot.de/news/weihnachtsgeschichte-patrick-stewart-und-michael-caine-verfilmungen-1165519",
+   "published": "2026-12-24T11:40:00+00:00"
+  },
+  {
    "id": "957dfe866cef",
    "section": "cinema",
    "title": "Danny DeVito in un remake americano di Natale in agosto su Prime Video",
@@ -300,6 +335,23 @@
    "published": "2026-12-24T08:37:04+00:00"
   },
   {
+   "id": "aff0fb185ed0",
+   "section": "tv",
+   "title": "Pluribus 2, Apple TV diffonde un primo sguardo dal set",
+   "summary": "Apple TV ha pubblicato un'immagine dietro le quinte della seconda stagione di Pluribus, la serie creata da Vince Gilligan. Le riprese sono già in corso ad Albuquerque, in New Mexico, ma non è ancora stata comunicata una data di uscita.",
+   "body": "Apple TV ha diffuso un primo scatto dal set della seconda stagione di Pluribus, la serie ideata da Vince Gilligan. Secondo Cinefilos, l'immagine è stata pubblicata a dicembre e mostra un primo sguardo dietro le quinte del ritorno della produzione.\n\nLa serie è firmata da Gilligan, già autore di Breaking Bad e Better Call Saul, e la nuova stagione è in lavorazione ad Albuquerque, nel New Mexico, la stessa città in cui è ambientata gran parte del suo lavoro precedente. Le riprese risultano dunque già avviate.\n\nAl momento non è stata comunicata una data di uscita per la seconda stagione. La fonte non fornisce ulteriori dettagli su trama, cast o finestra di distribuzione, quindi per aggiornamenti sarà necessario attendere nuove comunicazioni ufficiali da Apple TV.",
+   "slug": "pluribus-2-apple-tv-diffonde-un-primo-sguardo-dal-set-aff0fb",
+   "tags": [
+    "Pluribus",
+    "Vince Gilligan",
+    "Apple TV"
+   ],
+   "scene": "streaming",
+   "source": "Cinefilos",
+   "url": "https://cinefilos.it/serie-tv/news/pluribus-2-apple-tv-pubblica-un-primo-sguardo-alla-nuova-stagione-736208",
+   "published": "2026-12-24T08:24:33+00:00"
+  },
+  {
    "id": "4d2574ca3fa9",
    "section": "cinema",
    "title": "Antonio Albanese e Virginia Raffaele raccontano Salute!, commedia natalizia dal 25 dicembre",
@@ -361,6 +413,40 @@
    "source": "superguidatv.it",
    "url": "https://www.superguidatv.it/tutto-per-la-mia-famiglia-non-in-onda-oggi-dicembre/",
    "published": "2026-12-24T07:35:55+00:00"
+  },
+  {
+   "id": "0119328cbe26",
+   "section": "tv",
+   "title": "Una poltrona per due torna su Italia 1 la vigilia di Natale 2026",
+   "summary": "Il film di John Landis del 1983 tornerà in programmazione su Italia 1 il 24 dicembre, come da tradizione natalizia. La commedia con Dan Aykroyd ed Eddie Murphy resta uno dei titoli più replicati in TV durante le feste.",
+   "body": "Anche quest'anno Italia 1 ripropone Una poltrona per due nella serata della vigilia di Natale, il 24 dicembre. Il film, diretto da John Landis e uscito nel 1983, è da decenni uno dei titoli più attesi del periodo natalizio in televisione, spesso più dei classici film di Natale o dei concerti di fine anno.\n\nLa commedia racconta l'incontro tra due uomini di mondi opposti, interpretati da Dan Aykroyd ed Eddie Murphy, e la scommessa che li coinvolge. Il film è diventato un cult soprattutto grazie al tono satirico e al ritmo della sceneggiatura, che hanno contribuito a fissarlo nell'immaginario di più generazioni di spettatori italiani.\n\nSecondo quanto riporta Dituttounpop.it, la programmazione del 24 dicembre conferma la presenza fissa del film nel palinsesto festivo della rete. Il materiale disponibile non indica altri dettagli sull'edizione o sul palinsesto della serata.",
+   "slug": "una-poltrona-per-due-torna-su-italia-1-la-vigilia-di-natale-011932",
+   "tags": [
+    "Una poltrona per due",
+    "John Landis",
+    "Italia 1"
+   ],
+   "scene": "tv",
+   "source": "dituttounpop.it",
+   "url": "https://www.dituttounpop.it/una-poltrona-per-due-trama-completa-trailer-ita-cast-dove-guardare-in-streaming-in-onda-stasera/",
+   "published": "2026-12-24T07:22:18+00:00"
+  },
+  {
+   "id": "ecee8ecf00f0",
+   "section": "tv",
+   "title": "Affari Tuoi, De Martino scherza con Herbert Ballerina e Pietro rifiuta 22mila euro",
+   "summary": "Nell'ultima puntata di Affari Tuoi Stefano De Martino ha coinvolto Martina Miliddi e Herbert Ballerina in un siparietto. Pietro e la sorella hanno rifiutato un'offerta da 22mila euro per il Pacco Nero.",
+   "body": "Nell'ultima puntata di Affari Tuoi, il conduttore Stefano De Martino ha coinvolto in un siparietto la valletta Martina Miliddi e Herbert Ballerina, il noto personaggio che da anni accompagna il programma. Lo scambio, secondo quanto riporta BadTaste, ha animato la serata prima della parte più attesa del gioco.\n\nIl momento clou è arrivato con Pietro e la sorella, che hanno scelto di proseguire la partita rifiutando un'offerta del Dottore da 22mila euro. In palio c'era il Pacco Nero, la cui scelta ha tenuto il pubblico con il fiato sospeso fino all'ultimo.\n\nLa fonte non specifica l'esito finale del pacco né l'importo effettivamente vinto. Il rifiuto dell'offerta conferma l'impostazione del gioco, in cui ogni decisione può cambiare il risultato della serata.",
+   "slug": "affari-tuoi-de-martino-scherza-con-herbert-ballerina-e-pietr-ecee8e",
+   "tags": [
+    "Affari Tuoi",
+    "Stefano De Martino",
+    "Herbert Ballerina"
+   ],
+   "scene": "tv",
+   "source": "BadTaste",
+   "url": "https://www.badtaste.it/articoli/affari-tuoi-de-martino-si-scatena-con-herbert-poi-pietro-rifiuta-22mila-euro-per-il-pacco-nero",
+   "published": "2026-12-24T07:00:26+00:00"
   },
   {
    "id": "99b9e89aed43",
@@ -8229,127 +8315,9 @@
    "source": "thewrap.com",
    "url": "https://www.thewrap.com/industry-news/business/fremantle-group-coo-andrea-scrosati-exit/",
    "published": "2026-11-20T15:14:11+00:00"
-  },
-  {
-   "id": "d3f94d61cfff",
-   "section": "gossip",
-   "title": "Victoria Beckham condivide un selfie dalla sua palestra",
-   "summary": "Victoria Beckham ha pubblicato un selfie mentre si allena nella sua palestra, con reggiseno sportivo e leggings. Lo scatto è stato condiviso sui social e riportato da Hello! Magazine.",
-   "body": "Victoria Beckham ha condiviso sui social un selfie che la ritrae durante un allenamento nella sua palestra privata. Nella foto indossa un reggiseno sportivo e leggings, in un'immagine che mostra la sua routine di allenamento.\n\nSecondo Hello! Magazine, lo scatto è stato pubblicato dalla stessa ex Spice Girl, che ha scelto di mostrare il lato quotidiano della sua attività fisica. La notizia riprende il post con cui Beckham ha raccontato la sua passione per il fitness, un tema che l'ex cantante e stilista torna spesso a condividere con i suoi follower.",
-   "slug": "victoria-beckham-condivide-un-selfie-dalla-sua-palestra-d3f94d",
-   "tags": [
-    "Victoria Beckham"
-   ],
-   "scene": "flash",
-   "source": "hellomagazine.com",
-   "url": "https://www.hellomagazine.com/fashion/celebrity-style/936299/victoria-beckham-52-sports-bra-and-sculpted-leggings/",
-   "published": "2026-11-20T15:12:25+00:00"
-  },
-  {
-   "id": "f966a7196443",
-   "section": "cinema",
-   "title": "Joseph Zada è il giovane Haymitch nel prequel di Hunger Games",
-   "summary": "Joseph Zada interpreta il giovane Haymitch nel prequel di Hunger Games, dedicato alla storia precedente agli eventi della saga. Il nuovo volto della serie è un attore in ascesa che il pubblico sta iniziando a conoscere.",
-   "body": "Joseph Zada sarà il giovane Haymitch nel prequel di Hunger Games, il film che racconta le vicende precedenti a quelle della saga originale. Il ruolo mette in primo piano il personaggio che nei romanzi e nei film accompagna Katniss Everdeen come mentore, qui visto nella sua giovinezza.\n\nSecondo HollywoodLife, Zada è un attore emergente e la sua interpretazione rappresenta un passaggio importante per il progetto. La testata ha dedicato al nuovo interprete un approfondimento con cinque informazioni essenziali sulla sua carriera, utili a chi vuole conoscerlo prima dell'uscita del film.",
-   "slug": "joseph-zada-e-il-giovane-haymitch-nel-prequel-di-hunger-game-f966a7",
-   "tags": [
-    "Hunger Games",
-    "Joseph Zada"
-   ],
-   "scene": "pellicola",
-   "source": "hollywoodlife.com",
-   "url": "https://hollywoodlife.com/feature/who-is-joseph-zada-hunger-games-5382868/",
-   "published": "2026-11-20T15:05:34+00:00"
-  },
-  {
-   "id": "8d69a9df4ced",
-   "section": "cinema",
-   "title": "Asghar Farhadi e Storie parallele: il cinema come racconto della realtà",
-   "summary": "Il regista iraniano Asghar Farhadi torna al cinema con Storie parallele, distribuito in Italia da Lucky Red. In un'intervista a BadTaste riflette sull'importanza di raccontare la realtà attraverso il cinema.",
-   "body": "Il regista iraniano Asghar Farhadi torna nelle sale con Storie parallele, film distribuito in Italia da Lucky Red. Secondo BadTaste, che ha intervistato l'autore, il nuovo lavoro nasce dalla convinzione che il cinema debba confrontarsi con la realtà e con le sue contraddizioni.\n\nNel colloquio Farhadi affronta il rapporto tra finzione e vita reale, sostenendo che la narrazione è il punto da cui passa ogni possibile comprensione del mondo. Il titolo della conversazione riassume la sua posizione: al di fuori del racconto, secondo il regista, non c'è altro da cui partire per leggere ciò che accade.",
-   "slug": "asghar-farhadi-e-storie-parallele-il-cinema-come-racconto-de-8d69a9",
-   "tags": [
-    "Asghar Farhadi",
-    "Storie parallele",
-    "Lucky Red"
-   ],
-   "scene": "pellicola",
-   "source": "BadTaste",
-   "url": "https://www.badtaste.it/articoli/non-esiste-nientaltro-al-di-fuori-della-narrazione-asghar-farhadi-svela-cosa-si-nasconde-dietro-storie-parallele",
-   "published": "2026-11-20T14:59:36+00:00"
-  },
-  {
-   "id": "ae40448505aa",
-   "section": "tv",
-   "title": "Giovanni lascia il trono di Uomini e Donne: «Voglio stare da solo»",
-   "summary": "Giovanni, ex protagonista di Temptation Island, ha deciso di abbandonare il trono di Uomini e Donne prima che il suo percorso entrasse nel vivo. Ha spiegato di voler stare da solo e ritrovare se stesso.",
-   "body": "Il percorso di Giovanni sul trono di Uomini e Donne si chiude prima ancora di entrare nel vivo. L'ex concorrente di Temptation Island ha annunciato di voler lasciare la trasmissione di Canale 5, spiegando le ragioni di una scelta maturata nelle ultime settimane. Secondo quanto riportato da SuperGuidaTV, il giovane ha comunicato la decisione direttamente, in un video diffuso sui canali social del programma.\n\nNelle sue parole, Giovanni ha dichiarato di sentire il bisogno di stare da solo e di riprendere il controllo di sé. Una frase che riassume il senso dell'annuncio: un passo indietro dal percorso sentimentale televisivo per dedicarsi a se stesso, senza ulteriori commenti su eventuali dinamiche interne alla redazione.",
-   "slug": "giovanni-lascia-il-trono-di-uomini-e-donne-voglio-stare-da-s-ae4044",
-   "tags": [
-    "Uomini e Donne",
-    "Temptation Island",
-    "Giovanni"
-   ],
-   "scene": "tv",
-   "source": "superguidatv.it",
-   "url": "https://www.superguidatv.it/uomini-e-donne-giovanni-di-temptation-island-lascia-trono-video/",
-   "published": "2026-11-20T14:59:26+00:00"
-  },
-  {
-   "id": "96ebd0dd4972",
-   "section": "tv",
-   "title": "Charles Spencer, il fratello di Lady Diana ospite a Verissimo",
-   "summary": "Charles Spencer, fratello di Lady Diana, sarà ospite di Verissimo dopo l'uscita del suo libro \"Canto del cigno. Diana, mia sorella\". Il volume ha acceso il dibattito nel Regno Unito e in Italia.",
-   "body": "Charles Spencer, fratello minore di Lady Diana, è stato ospite di Verissimo, il programma di Canale 5 condotto da Silvia Toffanin. L'occasione è l'uscita del suo libro \"Canto del cigno. Diana, mia sorella\", un best seller che ha riacceso il dibattito sulla principessa di Galles nel Regno Unito e anche in Italia.\n\nSecondo Davide Maggio, la testata che ha riportato la notizia, il racconto dell'intervista si concentra sul ricordo della sorella e sul libro che porta il suo nome. Il materiale disponibile non riporta altri dettagli sulle dichiarazioni rilasciate in studio.",
-   "slug": "charles-spencer-il-fratello-di-lady-diana-ospite-a-verissimo-96ebd0",
-   "tags": [
-    "Charles Spencer",
-    "Verissimo",
-    "Lady Diana"
-   ],
-   "scene": "tv",
-   "source": "davidemaggio.it",
-   "url": "https://www.davidemaggio.it/verissimo/charles-spencer-il-fratello-di-lady-diana-a-verissimo",
-   "published": "2026-11-20T14:52:02+00:00"
   }
  ],
  "seen": [
-  "7673dcb0551a",
-  "255b90feb822",
-  "72cded958ff1",
-  "bd8f82965ed6",
-  "7417f5d04876",
-  "410d258db19a",
-  "eef43c8de1d9",
-  "6036bbcda800",
-  "ff457b65a393",
-  "3249809adc15",
-  "528e9d7b91e5",
-  "3f7e87d62869",
-  "6401c0bdf122",
-  "d15247e84395",
-  "15ca4107d481",
-  "e81df7180248",
-  "3460beeadf8d",
-  "3ad999ebc2c6",
-  "e1042851bec2",
-  "fe90c42867cb",
-  "ddf2e64d26d5",
-  "ba5a509a362c",
-  "98d51fc9e109",
-  "aebbb8aa71ce",
-  "c4aecea1165f",
-  "bb27f0870ae7",
-  "235a2c263137",
-  "5145cc39740a",
-  "9d54c1fc1c7f",
-  "c8b652f7ebcf",
-  "4cb13b80ed83",
-  "863848d9af88",
-  "bee5db60c7d7",
-  "1f6286fffc50",
-  "392a28dfa7ec",
-  "15e5bcc847ee",
   "0a589b5d7621",
   "160574269bd5",
   "00b1ad40108e",
@@ -12313,7 +12281,43 @@
   "b834fc8aef17",
   "f7b64e1a76c6",
   "89e402b86bcf",
-  "89f1a9bb3b06"
+  "89f1a9bb3b06",
+  "3fc4c10bb741",
+  "d5331d21219f",
+  "94ea92c8b8e4",
+  "4c959adecc34",
+  "0a396b4c4868",
+  "65f90c315ac1",
+  "1e4ce23d1ecf",
+  "767a040a3263",
+  "440d008ec193",
+  "d4d1b479039b",
+  "1be12cc046eb",
+  "37867016f267",
+  "2956e109a458",
+  "f5030629132e",
+  "87f6026e5d6d",
+  "c08fc8194f9d",
+  "f3805ade5eac",
+  "080bc556e1dc",
+  "2506f58d24eb",
+  "aff0fb185ed0",
+  "0119328cbe26",
+  "44b900afa927",
+  "d2a643333805",
+  "ecee8ecf00f0",
+  "1d0520684bb6",
+  "50fae381481d",
+  "de7cc55ab75c",
+  "9830ce904be7",
+  "65d89fbfbaf5",
+  "cae7217aaf77",
+  "37a3a2f68206",
+  "4368d69dd42c",
+  "882758eb31a7",
+  "457e30bedf5a",
+  "d18da586b16a",
+  "3d19d0d17130"
  ],
  "version": 4,
  "digests": [
