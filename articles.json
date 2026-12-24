@@ -1,6 +1,27 @@
 {
  "articles": [
   {
+   "id": "d551fdaf5c60",
+   "section": "tv",
+   "title": "Timothée Chalamet a SNL: il monologo tra le ballerine e l'appello per regole sull'intelligenza artificiale",
+   "summary": "Nella puntata di Saturday Night Live del 19 dicembre l'attore ha aperto davanti a una fila di ballerine impassibili e chiuso lo show chiedendo limiti all'intelligenza artificiale. Secondo un'analisi psicologica, a rendere efficace il messaggio sono state le sue ripetute premesse.",
+   "body": "Timothée Chalamet ha condotto la puntata di Saturday Night Live del 19 dicembre e ha chiuso la serata con un appello per fissare dei limiti all'intelligenza artificiale, pronunciato con una parolaccia non censurata.\n\nIl monologo d'apertura era iniziato con un tono diverso. Mentre l'attore diceva «ma spero che stasera il pubblico sia caloroso», la regia ha inquadrato una fila di ballerine dall'espressione impassibile.\n\nSull'intervento finale è arrivata ora un'analisi psicologica raccolta da OK!. Secondo questa lettura, a far arrivare il messaggio è stato anche il fatto che Chalamet abbia ripetuto più volte di non essere un esperto in materia. Quelle precisazioni, si legge nell'analisi, hanno aiutato l'appello a risultare efficace.",
+   "slug": "timothee-chalamet-a-snl-il-monologo-tra-le-ballerine-e-l-app-d551fd",
+   "tags": [
+    "Timothée Chalamet",
+    "Saturday Night Live"
+   ],
+   "scene": "tv",
+   "work": "Saturday Night Live",
+   "source": "OK!",
+   "url": "https://okmagazine.com/p/timothee-chalamet-jokes-ballet-snl-ends-night-with-warning-on-ai/",
+   "published": "2026-12-24T22:05:00+00:00",
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/589/1474771.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "1ad0b8ce51ea",
    "section": "tv",
    "title": "The Amazing Digital Circus, Glitch lancia la miniserie spin-off Sideshow: primo episodio su YouTube",
@@ -8406,32 +8427,9 @@
    "source": "ecranlarge.com",
    "url": "https://www.ecranlarge.com/films/news/lodyssee-version-longue-scenes-coupees-nolan",
    "published": "2026-11-20T16:15:00+00:00"
-  },
-  {
-   "id": "1d83f0c69c8b",
-   "section": "tv",
-   "title": "Mobland 3, al via le riprese della serie crime Paramount+",
-   "summary": "Sono iniziate le riprese della terza stagione di Mobland, la serie crime di successo di Paramount+. Tornano nel cast Tom Hardy, Pierce Brosnan e Helen Mirren.",
-   "body": "Sono partite le riprese di Mobland 3, la nuova stagione della serie crime prodotta per Paramount+. Secondo ANSA, il progetto ha già raccolto un buon successo di pubblico, che ha spinto la piattaforma a confermare il seguito.\n\nNel cast torneranno Tom Hardy, Pierce Brosnan e Helen Mirren, protagonisti delle precedenti stagioni. La serie racconta le vicende di una famiglia criminale londinese e delle sue lotte di potere. Per ora non sono stati diffusi dettagli sulla data di uscita né sulla trama della nuova stagione.",
-   "slug": "mobland-3-al-via-le-riprese-della-serie-crime-paramount-1d83f0",
-   "tags": [
-    "Mobland",
-    "Tom Hardy",
-    "Paramount+"
-   ],
-   "scene": "ciak",
-   "source": "ANSA Cultura e Spettacoli",
-   "url": "https://www.ansa.it/sito/notizie/cultura/tv/2026/11/20/al-via-le-riprese-mobland-3-la-serie-crime-di-successo-paramount_76422247-385b-4cd6-ac70-67278361feab.html",
-   "published": "2026-11-20T16:14:11+00:00"
   }
  ],
  "seen": [
-  "b7fb59a81a85",
-  "e1d4290881f4",
-  "b986222ab780",
-  "6f0b54e88bfd",
-  "54e361c2714b",
-  "3ff4f491e205",
   "7dcea641bfba",
   "b57717e80b08",
   "f881c39ac941",
@@ -12425,7 +12423,13 @@
   "2a9778185abc",
   "f29d08aed107",
   "d656a04e900b",
-  "f800d6fc6c10"
+  "f800d6fc6c10",
+  "cfa9fc814e50",
+  "7b18eaf2e5ce",
+  "7c7bdc352226",
+  "66519ab8ac0c",
+  "1afe31ca57d0",
+  "d551fdaf5c60"
  ],
  "version": 4,
  "digests": [
@@ -12718,7 +12722,9 @@
   "dune-parte-tre": null,
   "the-amazing-digital-circus": null,
   "gooseworx": null,
-  "glitch-productions": null
+  "glitch-productions": null,
+  "timothee-chalamet": null,
+  "saturday-night-live": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -12727,6 +12733,10 @@
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
   },
   "dune-part-three": null,
-  "the-amazing-digital-circus-sideshow": null
+  "the-amazing-digital-circus-sideshow": null,
+  "saturday-night-live": {
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/589/1474771.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
+  }
  }
 }
