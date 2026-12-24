@@ -1,6 +1,25 @@
 {
  "articles": [
   {
+   "id": "6917a0511494",
+   "section": "cinema",
+   "title": "Dune – Parte Tre supera i 100 milioni di dollari in sei giorni",
+   "summary": "Il film ha raggiunto circa 109,7 milioni di dollari al sesto giorno, sei volte più velocemente del primo capitolo. Nello stesso weekend è uscito Avengers: Doomsday, primo al botteghino.",
+   "body": "Dune – Parte Tre ha superato la soglia dei 100 milioni di dollari al box office in meno di una settimana. Al sesto giorno di programmazione il film ha raggiunto circa 109,7 milioni, come riporta Cinefilos.\n\nIl film è uscito nello stesso fine settimana di Avengers: Doomsday, che ha conquistato il primo posto della classifica del botteghino. Pur senza il primato, il nuovo capitolo della saga ha toccato rapidamente quota 100 milioni.\n\nIl traguardo è stato raggiunto sei volte più velocemente rispetto al primo film della serie.",
+   "slug": "dune-parte-tre-supera-i-100-milioni-di-dollari-in-sei-giorni-6917a0",
+   "tags": [
+    "Dune – Parte Tre",
+    "Avengers: Doomsday"
+   ],
+   "scene": "sala",
+   "work": "Dune: Part Three",
+   "source": "Cinefilos",
+   "url": "https://cinefilos.it/cinema-news/2026/dune-parte-tre-box-office-100-milioni-sei-giorni-736269",
+   "published": "2026-12-24T19:05:42+00:00",
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "0efb496d0659",
    "section": "gossip",
    "title": "L'Isola dei Famosi, Lucarelli difende l'edizione mai andata in onda: \"Prima la visione, poi le critiche\"",
@@ -8400,32 +8419,9 @@
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/11/20/celebrity-news/robert-de-niro-sets-the-record-straight-on-jennifer-lawrence-kicking-him-out-of-her-wedding-rehearsal/",
    "published": "2026-11-20T16:12:15+00:00"
-  },
-  {
-   "id": "b85b901638fc",
-   "section": "musica",
-   "title": "GTA VI supera i 2 miliardi di dollari di incassi in prevendita",
-   "summary": "Secondo la società di analisi di mercato Sensor Tower, Grand Theft Auto VI di Rockstar avrebbe venduto 24,5 milioni di copie prima del lancio, raggiungendo 2 miliardi di dollari di ricavi. Il dato è riferito da TheWrap.",
-   "body": "Il nuovo capitolo della saga Grand Theft Auto, sviluppato da Rockstar, avrebbe superato quota 2 miliardi di dollari di incassi in prevendita, un risultato che TheWrap attribuisce ai dati della società di analisi Sensor Tower. Secondo le stime riportate, le copie vendute prima dell'uscita sarebbero circa 24,5 milioni.\n\nIl dato, se confermato, indicherebbe un interesse commerciale eccezionale per il videogioco, già prima della sua disponibilità sul mercato. Le cifre riguardano il periodo precedente al lancio e non includono, dal materiale disponibile, le vendite successive.",
-   "slug": "gta-vi-supera-i-2-miliardi-di-dollari-di-incassi-in-prevendi-b85b90",
-   "tags": [
-    "GTA VI",
-    "Rockstar",
-    "Sensor Tower"
-   ],
-   "scene": "streaming",
-   "source": "thewrap.com",
-   "url": "https://www.thewrap.com/culture-lifestyle/culture/gta-vi-pre-sales-record-grand-theft-auto-6-rockstar/",
-   "published": "2026-11-20T16:11:29+00:00"
   }
  ],
  "seen": [
-  "b3c9f4dba6bb",
-  "03df0129f1ae",
-  "a55f8025e166",
-  "f9ee6869ad63",
-  "d135cc84a034",
-  "29bac185cf51",
   "db31158cd456",
   "8bee0b8359b1",
   "a6e5096d9519",
@@ -12419,7 +12415,13 @@
   "05f6c627170a",
   "a8db1f32545f",
   "277f4627338e",
-  "ac5a2f371668"
+  "ac5a2f371668",
+  "53eb4da7db2a",
+  "1ddd822c19a1",
+  "dbf69ba99d15",
+  "6917a0511494",
+  "173ac06f692f",
+  "ccb994edc623"
  ],
  "version": 4,
  "digests": [
@@ -12708,13 +12710,15 @@
   "the-hunger-games-sunrise-on-the-reaping": null,
   "elsinore": null,
   "andrew-scott": null,
-  "focus-features": null
+  "focus-features": null,
+  "dune-parte-tre": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
   "l-isola-dei-famosi": {
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/95/239871.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
-  }
+  },
+  "dune-part-three": null
  }
 }
