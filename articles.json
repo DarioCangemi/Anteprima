@@ -1,6 +1,25 @@
 {
  "articles": [
   {
+   "id": "623c814a938b",
+   "section": "gossip",
+   "title": "Bianca Guaccero dice sì a Giovanni Pernice: la proposta di matrimonio alla Vigilia di Natale",
+   "summary": "Con una dedica sui social, che si apre con \"Oggi ti dico sì\", Guaccero ha ripercorso l'inizio della storia con Pernice e svelato una data che riguarda entrambi.",
+   "body": "Bianca Guaccero ha accettato la proposta di matrimonio di Giovanni Pernice. Lo ha annunciato sui social: il sì è arrivato nella Vigilia di Natale del 2026, quando Pernice le ha chiesto di diventare sua moglie, come riporta Biccy.\n\nNella dedica pubblicata online, Guaccero ha scritto \"Oggi ti dico sì\". Nel messaggio ha ripercorso l'inizio della loro storia d'amore e ha svelato anche una data che riguarda entrambi.\n\nLa dedica è stata pubblicata lo stesso giorno in cui Guaccero ha detto sì alla richiesta di Pernice.",
+   "slug": "bianca-guaccero-dice-si-a-giovanni-pernice-l-annuncio-delle-623c81",
+   "tags": [
+    "Bianca Guaccero",
+    "Giovanni Pernice"
+   ],
+   "scene": "flash",
+   "work": "",
+   "source": "Biccy",
+   "url": "https://www.biccy.it/bianca-guaccero-si-sposa-il-romantico-annuncio-sui-social-oggi-ti-dico-si/",
+   "published": "2026-12-24T23:08:49+00:00",
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "d551fdaf5c60",
    "section": "tv",
    "title": "Timothée Chalamet a SNL: il monologo tra le ballerine e l'appello per regole sull'intelligenza artificiale",
@@ -8411,31 +8430,9 @@
    "source": "davidemaggio.it",
    "url": "https://www.davidemaggio.it/musica/meravigliosamente-sal-da-vinci-debutta-su-rai-1-con-renato-zero-massimo-ranieri-e-gianna-nannini",
    "published": "2026-11-20T16:18:44+00:00"
-  },
-  {
-   "id": "67bfde1e0e7f",
-   "section": "cinema",
-   "title": "The Odyssey di Nolan: una versione più lunga esiste, ma non uscirà",
-   "summary": "Christopher Nolan ha spiegato che esiste una versione più lunga di The Odyssey, ma non ha intenzione di mostrarla: la versione nelle sale è quella definitiva. Intanto il film si prepara alla stagione dei premi Oscar.",
-   "body": "Il regista Christopher Nolan ha dichiarato che potrebbe realizzare una versione estesa di The Odyssey, ma che non ha alcuna intenzione di farlo. Secondo quanto riportato da Ecran Large, la cut approdata nelle sale è quella definitiva e non sono previste altre edizioni del film.\n\nLa notizia arriva mentre la stagione dei premi Oscar entra nel vivo. Il tema, secondo la fonte, non è tanto se il film sarà tra i candidati, quanto il livello di riconoscimenti che potrà ottenere.",
-   "slug": "the-odyssey-di-nolan-una-versione-piu-lunga-esiste-ma-non-us-67bfde",
-   "tags": [
-    "Christopher Nolan",
-    "The Odyssey"
-   ],
-   "scene": "premiere",
-   "source": "ecranlarge.com",
-   "url": "https://www.ecranlarge.com/films/news/lodyssee-version-longue-scenes-coupees-nolan",
-   "published": "2026-11-20T16:15:00+00:00"
   }
  ],
  "seen": [
-  "2f22a9c8f73f",
-  "1104273d62e5",
-  "3e8ca521aaaf",
-  "96cb113417b0",
-  "723eb9429aaa",
-  "75f78e91f54e",
   "9940fd67a7db",
   "53cd54834d3d",
   "4292d8bc32e5",
@@ -12429,7 +12426,13 @@
   "20ae30ed4d0d",
   "ec4f96809d13",
   "1c46a2d1e282",
-  "86e7e46cc512"
+  "86e7e46cc512",
+  "fb8864d13ddc",
+  "bd1f14cf37d1",
+  "98a8d59c0869",
+  "623c814a938b",
+  "d47054e142c5",
+  "676a8f4a019b"
  ],
  "version": 4,
  "digests": [
@@ -12724,7 +12727,9 @@
   "gooseworx": null,
   "glitch-productions": null,
   "timothee-chalamet": null,
-  "saturday-night-live": null
+  "saturday-night-live": null,
+  "bianca-guaccero": null,
+  "giovanni-pernice": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
