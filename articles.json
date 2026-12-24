@@ -986,7 +986,8 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/robert-pattinson-the-take-netflix-release-date-january-2027/",
-   "published": "2026-11-22T22:15:12+00:00"
+   "published": "2026-11-22T22:15:12+00:00",
+   "photo_tried": true
   },
   {
    "id": "6813d44ff886",
@@ -1003,7 +1004,8 @@
    "scene": "tv",
    "source": "biccy.it",
    "url": "https://www.biccy.it/domenica-in-mara-venier-durso-mariotto/",
-   "published": "2026-11-22T21:57:38+00:00"
+   "published": "2026-11-22T21:57:38+00:00",
+   "photo_tried": true
   },
   {
    "id": "2156f248918d",
@@ -1020,7 +1022,8 @@
    "scene": "pellicola",
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/22/rian-johnson-says-his-next-film-isnt-star-wars-or-knives-out-its-a-70s-style-paranoid-thriller",
-   "published": "2026-11-22T21:50:04+00:00"
+   "published": "2026-11-22T21:50:04+00:00",
+   "photo_tried": true
   },
   {
    "id": "e1cdfba2192a",
@@ -1035,7 +1038,8 @@
    "scene": "sala",
    "source": "collider.com",
    "url": "https://collider.com/dc-clayface-removed-from-2300-theaters-box-office-digital-debut/",
-   "published": "2026-11-22T21:45:12+00:00"
+   "published": "2026-11-22T21:45:12+00:00",
+   "photo_tried": true
   },
   {
    "id": "937181eb2af8",
@@ -1050,7 +1054,8 @@
    "scene": "premiere",
    "source": "okmagazine.com",
    "url": "https://okmagazine.com/p/bo-derek-embarrassment-riches-entertainment-industry/",
-   "published": "2026-11-22T21:33:00+00:00"
+   "published": "2026-11-22T21:33:00+00:00",
+   "photo_tried": true
   },
   {
    "id": "04dff757b117",
@@ -1065,7 +1070,8 @@
    "scene": "pellicola",
    "source": "collider.com",
    "url": "https://collider.com/hunger-games-sunrise-on-the-reaping-rotten-tomatoes-audience-score/",
-   "published": "2026-11-22T21:31:12+00:00"
+   "published": "2026-11-22T21:31:12+00:00",
+   "photo_tried": true
   },
   {
    "id": "9231842a5a35",
@@ -1082,7 +1088,8 @@
    "scene": "sala",
    "source": "deadline.com",
    "url": "https://deadline.com/2026/11/indie-film-box-office-elisnore-cameron-winter-at-carnegie-hall-1237231210/",
-   "published": "2026-11-22T21:30:29+00:00"
+   "published": "2026-11-22T21:30:29+00:00",
+   "photo_tried": true
   },
   {
    "id": "bf0f169b6bbd",
@@ -8413,12 +8420,6 @@
   }
  ],
  "seen": [
-  "c4878cea2cc6",
-  "05ad831e8cf4",
-  "e5f591e4a0ba",
-  "a1b1687eabb5",
-  "ec034c190875",
-  "20423bf35817",
   "b3c9f4dba6bb",
   "03df0129f1ae",
   "a55f8025e166",
@@ -12412,7 +12413,13 @@
   "49b456dc5a7a",
   "ae97fc5b8d2e",
   "c48aa2637108",
-  "0efb496d0659"
+  "0efb496d0659",
+  "d00f9270ada0",
+  "5630f561d185",
+  "05f6c627170a",
+  "a8db1f32545f",
+  "277f4627338e",
+  "ac5a2f371668"
  ],
  "version": 4,
  "digests": [
@@ -12689,7 +12696,19 @@
   "louis-vuitton": null,
   "denis-villeneuve": null,
   "sam-tutty": null,
-  "christiani-pitts": null
+  "christiani-pitts": null,
+  "robert-pattinson": null,
+  "domenica-in": null,
+  "mara-venier": null,
+  "rian-johnson": null,
+  "knives-out": null,
+  "looper": null,
+  "clayface": null,
+  "bo-derek": null,
+  "the-hunger-games-sunrise-on-the-reaping": null,
+  "elsinore": null,
+  "andrew-scott": null,
+  "focus-features": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
