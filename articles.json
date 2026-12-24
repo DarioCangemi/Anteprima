@@ -1,6 +1,28 @@
 {
  "articles": [
   {
+   "id": "3859aedab85a",
+   "section": "tv",
+   "title": "Amazon cancella Citadel dopo due stagioni: chiusi anche i due spin-off",
+   "summary": "La serie spionistica prodotta dai fratelli Russo, con Richard Madden e Priyanka Chopra-Jonas, non avrà una terza stagione. Con lo stop si ferma anche il progetto di franchise: i due spin-off internazionali sono stati interrotti dopo una sola stagione.",
+   "body": "Amazon ha cancellato Citadel dopo due stagioni. La serie spionistica prodotta dai fratelli Russo e interpretata da Richard Madden e Priyanka Chopra-Jonas non avrà quindi un seguito, come riporta TV Line, notizia ripresa da Dark Horizons.\n\nLa decisione mette fine anche al tentativo di trasformare lo show in un franchise. Attorno alla serie principale era stata costruita una rete di due spin-off internazionali, che sono stati chiusi dopo una sola stagione ciascuno.",
+   "slug": "amazon-cancella-citadel-dopo-due-stagioni-chiusa-anche-l-ide-3859ae",
+   "tags": [
+    "Citadel",
+    "Richard Madden",
+    "Priyanka Chopra-Jonas"
+   ],
+   "scene": "streaming",
+   "work": "Citadel",
+   "source": "Dark Horizons",
+   "url": "https://www.darkhorizons.com/amazon-cancels-citadel-after-two-seasons/",
+   "published": "2026-12-24T23:40:58+00:00",
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/624/1560435.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "623c814a938b",
    "section": "gossip",
    "title": "Bianca Guaccero dice sì a Giovanni Pernice: la proposta di matrimonio alla Vigilia di Natale",
@@ -8413,32 +8435,9 @@
    "source": "ANSA Cinema",
    "url": "https://www.ansa.it/sito/notizie/cultura/cinema/2026/11/20/ti-presento-i-fotter-in-famiglia-spunta-ariana-grande_93417865-9aaf-407a-829c-f16d389f4abe.html",
    "published": "2026-11-20T16:23:02+00:00"
-  },
-  {
-   "id": "57118c90fa79",
-   "section": "tv",
-   "title": "Meravigliosamente, Sal Da Vinci debutta su Rai 1 in prime time",
-   "summary": "Sal Da Vinci conduce Meravigliosamente, nuovo varietà di Rai 1 in prime time. Nella prima puntata sono previsti ospiti come Renato Zero, Massimo Ranieri, Gianna Nannini, Iaia Forte e Bianca Balti.",
-   "body": "Debutta nel prime time di Rai 1 Meravigliosamente, il programma condotto da Sal Da Vinci. Secondo quanto riportato da Davide Maggio, la prima puntata vedrà sul palco ospiti di primo piano della musica e dello spettacolo, tra cui Renato Zero, Massimo Ranieri e Gianna Nannini, oltre alle attrici Iaia Forte e Bianca Balti.\n\nIl titolo rientra nella programmazione serale della rete ammiraglia della Rai e segna il ritorno di Sal Da Vinci davanti alle telecamere del servizio pubblico in una serata dedicata alla canzone e allo spettacolo. Per conoscere orari e modalità di messa in onda, è utile consultare il palinsesto ufficiale della rete.",
-   "slug": "meravigliosamente-sal-da-vinci-debutta-su-rai-1-in-prime-tim-57118c",
-   "tags": [
-    "Sal Da Vinci",
-    "Renato Zero",
-    "Rai 1"
-   ],
-   "scene": "tv",
-   "source": "davidemaggio.it",
-   "url": "https://www.davidemaggio.it/musica/meravigliosamente-sal-da-vinci-debutta-su-rai-1-con-renato-zero-massimo-ranieri-e-gianna-nannini",
-   "published": "2026-11-20T16:18:44+00:00"
   }
  ],
  "seen": [
-  "9940fd67a7db",
-  "53cd54834d3d",
-  "4292d8bc32e5",
-  "de7c56d86c81",
-  "840adc3201bb",
-  "dcf8ca55dff3",
   "9b69207f7049",
   "729b93b28ae5",
   "86c7426c0cb0",
@@ -12432,7 +12431,13 @@
   "98a8d59c0869",
   "623c814a938b",
   "d47054e142c5",
-  "676a8f4a019b"
+  "676a8f4a019b",
+  "a0fa9afe8de8",
+  "3859aedab85a",
+  "e18a6886ef14",
+  "4def973facc7",
+  "ddc58af017a6",
+  "1efba88909bf"
  ],
  "version": 4,
  "digests": [
@@ -12729,7 +12734,10 @@
   "timothee-chalamet": null,
   "saturday-night-live": null,
   "bianca-guaccero": null,
-  "giovanni-pernice": null
+  "giovanni-pernice": null,
+  "citadel": null,
+  "richard-madden": null,
+  "priyanka-chopra-jonas": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -12741,6 +12749,10 @@
   "the-amazing-digital-circus-sideshow": null,
   "saturday-night-live": {
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/589/1474771.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
+  },
+  "citadel": {
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/624/1560435.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
   }
  }
