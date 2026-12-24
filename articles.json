@@ -1,6 +1,26 @@
 {
  "articles": [
   {
+   "id": "031489081610",
+   "section": "cinema",
+   "title": "Avengers: Doomsday, 500 milioni di dollari in sette giorni in Nord America: eguagliato il record di Brand New Day",
+   "summary": "Il film dei Marvel Studios raggiunge il traguardo alla vigilia di Natale, giornata di solito debole per il botteghino, e pareggia il primato di velocità di Brand New Day.",
+   "body": "Avengers: Doomsday, il film di Disney e Marvel Studios, è pronto a superare i 500 milioni di dollari al box office nordamericano nel suo settimo giorno in sala. Lo riporta Deadline, che indica la soglia come raggiungibile già oggi, vigilia di Natale.\n\nCon questo risultato il film eguaglia il primato di velocità per il traguardo del mezzo miliardo di dollari sul mercato interno, record che appartiene a Brand New Day.\n\nLa vigilia di Natale è di norma una delle giornate più deboli per gli incassi, ma secondo Deadline la presenza di un titolo di richiamo come questo porta comunque un volume d'affari molto alto.",
+   "slug": "avengers-doomsday-supera-i-500-milioni-di-dollari-in-usa-in-031489",
+   "tags": [
+    "Avengers: Doomsday",
+    "Brand New Day",
+    "Marvel Studios"
+   ],
+   "scene": "sala",
+   "work": "Avengers: Doomsday",
+   "source": "Deadline",
+   "url": "https://deadline.com/2026/12/box-office-doomsday-spider-man-brand-new-day-record-1237258127/",
+   "published": "2026-12-24T17:19:21+00:00",
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "809b4f1e7f8e",
    "section": "tv",
    "title": "Le migliori nuove serie del 2026: East of Eden, VisionQuest, Off Campus, Lanterns e Bait",
@@ -618,7 +638,11 @@
    "scene": "tv",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/affari-tuoi-de-martino-si-scatena-con-herbert-poi-pietro-rifiuta-22mila-euro-per-il-pacco-nero",
-   "published": "2026-12-24T07:00:26+00:00"
+   "published": "2026-12-24T07:00:26+00:00",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/5/55/Stefano_De_Martino_2024_Funweek.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Funweek.it / <a href=\"https://commons.wikimedia.org/wiki/File:Stefano_De_Martino_2024_Funweek.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
+   "img_alt": "Stefano De Martino",
+   "photo_tried": true
   },
   {
    "id": "e9334015e360",
@@ -635,7 +659,8 @@
    "scene": "streaming",
    "source": "RB Casting",
    "url": "https://www.rbcasting.com/flash-news/2026/12/23/flow-un-mondo-da-salvare-lanimazione-premio-oscar-la-sera-di-natale-su-rai-3/",
-   "published": "2026-12-23T22:34:25+00:00"
+   "published": "2026-12-23T22:34:25+00:00",
+   "photo_tried": true
   },
   {
    "id": "99b9e89aed43",
@@ -651,7 +676,8 @@
    "scene": "sala",
    "source": "collider.com",
    "url": "https://collider.com/street-fighter-removed-from-3000-theaters-box-office-digital-debut/",
-   "published": "2026-11-23T00:45:12+00:00"
+   "published": "2026-11-23T00:45:12+00:00",
+   "photo_tried": true
   },
   {
    "id": "8f9b72e4b35a",
@@ -668,7 +694,8 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/neuromancer-drake-ep-apple-tv-release-date/",
-   "published": "2026-11-23T00:15:12+00:00"
+   "published": "2026-11-23T00:15:12+00:00",
+   "photo_tried": true
   },
   {
    "id": "df9806300615",
@@ -685,7 +712,11 @@
    "scene": "tv",
    "source": "biccy.it",
    "url": "https://www.biccy.it/federica-nargi-bacchetta-noemi-bocchi-per-una-battuta-su-matri/",
-   "published": "2026-11-23T00:08:47+00:00"
+   "published": "2026-11-23T00:08:47+00:00",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Federica_Nargi_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: BomberTuccio / <a href=\"https://commons.wikimedia.org/wiki/File:Federica_Nargi_(cropped).JPG\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (Public domain)",
+   "img_alt": "Federica Nargi",
+   "photo_tried": true
   },
   {
    "id": "e959a2ff35f0",
@@ -702,7 +733,8 @@
    "scene": null,
    "source": "justjared.com",
    "url": "https://www.justjared.com/2026/11/22/tracker-marshals-schedule-shakeup-confirmed-for-november-22-why-the-shows-are-delayed-tonight/",
-   "published": "2026-11-23T00:00:00+00:00"
+   "published": "2026-11-23T00:00:00+00:00",
+   "photo_tried": true
   },
   {
    "id": "668f04f0b7f4",
@@ -718,7 +750,11 @@
    "scene": "premiere",
    "source": "hellomagazine.com",
    "url": "https://www.hellomagazine.com/us/936513/william-shatner-supported-by-fans-as-he-celebrates-special-news/",
-   "published": "2026-11-22T23:56:39+00:00"
+   "published": "2026-11-22T23:56:39+00:00",
+   "img": "https://upload.wikimedia.org/wikipedia/commons/8/86/William_Shatner_Photo_Op_GalaxyCon_Richmond_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Super Festivals from Ft. Lauderdale, USA / <a href=\"https://commons.wikimedia.org/wiki/File:William_Shatner_Photo_Op_GalaxyCon_Richmond_2026.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 4.0)",
+   "img_alt": "William Shatner",
+   "photo_tried": true
   },
   {
    "id": "94d82d19a221",
@@ -735,7 +771,8 @@
    "scene": "flash",
    "source": "justjared.com",
    "url": "https://www.justjared.com/2026/11/22/the-bachelorettes-rachel-lindsay-singer-willie-jones-split-after-nearly-2-years-of-dating/",
-   "published": "2026-11-22T23:56:38+00:00"
+   "published": "2026-11-22T23:56:38+00:00",
+   "photo_tried": true
   },
   {
    "id": "13f033b66fd8",
@@ -751,7 +788,8 @@
    "scene": "premiere",
    "source": "okmagazine.com",
    "url": "https://okmagazine.com/p/john-travolta-had-very-dark-state-of-mind-play-mobster-movie/",
-   "published": "2026-11-22T23:26:47+00:00"
+   "published": "2026-11-22T23:26:47+00:00",
+   "photo_tried": true
   },
   {
    "id": "fe60e7a45faf",
@@ -8354,32 +8392,9 @@
    "source": "thewrap.com",
    "url": "https://www.thewrap.com/creative-content/movies/hunger-games-sunrise-on-the-reaping-box-office-previews/",
    "published": "2026-11-20T16:09:06+00:00"
-  },
-  {
-   "id": "cefefe51d876",
-   "section": "tv",
-   "title": "MobLand 3: uscita, cast e cosa succederà a Harry",
-   "summary": "MobLand tornerà con una terza stagione su Paramount+, con Tom Hardy, Pierce Brosnan e Helen Mirren. La produzione è già iniziata e il rinnovo è stato annunciato prima dell'esordio della seconda stagione.",
-   "body": "La serie crime di Paramount+ MobLand, interpretata da Tom Hardy, Pierce Brosnan e Helen Mirren, avrà una terza stagione. Secondo quanto riporta Cinefilos, le riprese sono già partite nel novembre 2026. Il rinnovo era stato annunciato il 3 settembre, prima ancora che debuttasse la seconda stagione.\n\nAl centro della storia resta la famiglia Harrigan, che non ha ancora finito di combattere per il proprio impero criminale. La fonte promette di spiegare cosa attende Harry, ma il materiale disponibile non riporta ulteriori dettagli su trama, data di uscita o nuovi nomi nel cast.",
-   "slug": "mobland-3-uscita-cast-e-cosa-succedera-a-harry-cefefe",
-   "tags": [
-    "MobLand",
-    "Tom Hardy",
-    "Paramount+"
-   ],
-   "scene": "streaming",
-   "source": "Cinefilos",
-   "url": "https://cinefilos.it/serie-tv/approfondimento/mobland-3-uscita-cast-trama-copia-731842",
-   "published": "2026-11-20T16:00:51+00:00"
   }
  ],
  "seen": [
-  "261b6f368d80",
-  "8bf89be5de25",
-  "9e4c55787192",
-  "2ca160a27fd3",
-  "c97b0e9a1771",
-  "9d025d251c12",
   "945628ca953d",
   "a9814497fe01",
   "bd9fe45499fa",
@@ -12373,7 +12388,13 @@
   "5f362eec849f",
   "117eb1dd091c",
   "cc91b08f2196",
-  "aabe89e8fcf5"
+  "aabe89e8fcf5",
+  "031489081610",
+  "17325058a73b",
+  "866d30197532",
+  "b3b50e3f091c",
+  "c8d3786641e1",
+  "d15b5fb6fb5d"
  ],
  "version": 4,
  "digests": [
@@ -12594,6 +12615,40 @@
   },
   "tutto-per-la-mia-famiglia": null,
   "john-landis": null,
-  "italia-1": null
+  "italia-1": null,
+  "brand-new-day": null,
+  "marvel-studios": null,
+  "affari-tuoi": null,
+  "stefano-de-martino": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/5/55/Stefano_De_Martino_2024_Funweek.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Funweek.it / <a href=\"https://commons.wikimedia.org/wiki/File:Stefano_De_Martino_2024_Funweek.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
+   "img_alt": "Stefano De Martino"
+  },
+  "flow-un-mondo-da-salvare": null,
+  "street-fighter": null,
+  "paramount": null,
+  "drake": null,
+  "euphoria": null,
+  "federica-nargi": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Federica_Nargi_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: BomberTuccio / <a href=\"https://commons.wikimedia.org/wiki/File:Federica_Nargi_(cropped).JPG\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (Public domain)",
+   "img_alt": "Federica Nargi"
+  },
+  "tracker": null,
+  "marshals": null,
+  "justin-hartley": null,
+  "william-shatner": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/8/86/William_Shatner_Photo_Op_GalaxyCon_Richmond_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Super Festivals from Ft. Lauderdale, USA / <a href=\"https://commons.wikimedia.org/wiki/File:William_Shatner_Photo_Op_GalaxyCon_Richmond_2026.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 4.0)",
+   "img_alt": "William Shatner"
+  },
+  "rachel-lindsay": null,
+  "willie-jones": null,
+  "the-bachelorette": null,
+  "john-travolta": null,
+  "november-1963": null
+ },
+ "tvmaze": {
+  "avengers-doomsday": null
  }
 }
