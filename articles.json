@@ -1,6 +1,28 @@
 {
  "articles": [
   {
+   "id": "23dcd932d4e3",
+   "section": "tv",
+   "title": "A Thousand Blows cancellata da Hulu dopo due stagioni: niente terza stagione",
+   "summary": "La serie in costume creata da Steven Knight, con Stephen Graham e Malachi Kirby, non tornerà: Sugar Goodson e Hezekiah Moscow non risaliranno sul ring.",
+   "body": "A Thousand Blows si ferma alla seconda stagione. Hulu ha deciso di non rinnovare la serie per un terzo ciclo di episodi, come riporta TV Insider, e Sugar Goodson e Hezekiah Moscow non torneranno quindi sul ring.\n\nIl period drama criminale è creato da Steven Knight, l'autore di Peaky Blinders. Nel cast ci sono Stephen Graham, che interpreta Sugar Goodson, e Malachi Kirby, nel ruolo di Hezekiah Moscow, i due protagonisti attorno ai quali ruota la storia.\n\nLa cancellazione chiude quindi il racconto dopo due stagioni. Al momento non risultano progetti alternativi per proseguire la serie.",
+   "slug": "a-thousand-blows-cancellata-da-hulu-dopo-due-stagioni-niente-23dcd9",
+   "tags": [
+    "A Thousand Blows",
+    "Stephen Graham",
+    "Steven Knight"
+   ],
+   "scene": "streaming",
+   "work": "A Thousand Blows",
+   "source": "TV Insider",
+   "url": "https://www.tvinsider.com/1238303/a-thousand-blows-season-3-cast-premiere-date-details/",
+   "published": "2026-12-25T17:10:00+00:00",
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/607/1518917.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "487f11a5204b",
    "section": "cinema",
    "title": "Avengers: Doomsday verso 1,28 miliardi nel mondo, prima settimana record in Nord America",
@@ -8461,32 +8483,9 @@
    "source": "deadline.com",
    "url": "https://deadline.com/2026/11/elin-hilderbrand-28-summers-the-rumor-tv-series-adaptation-1237229505/",
    "published": "2026-11-20T18:15:00+00:00"
-  },
-  {
-   "id": "0599890e0b42",
-   "section": "cinema",
-   "title": "Wanda Maximoff potrebbe tornare in Avengers: Doomsday",
-   "summary": "Il finale di VisionQuest potrebbe aver aperto la strada al ritorno di Wanda Maximoff in Avengers: Doomsday. A suggerirlo è Joe Locke, interprete di Billy Maximoff, durante un'apparizione al programma The View.",
-   "body": "Il ritorno di Wanda Maximoff nel prossimo film degli Avengers è un'ipotesi che prende forma dopo il finale della serie VisionQuest. Secondo quanto riportato da Cinefilos, a sostenerla è Joe Locke, che interpreta Billy Maximoff nell'universo Marvel. Intervenuto al programma televisivo statunitense The View, l'attore ha commentato la possibilità di rivedere in Avengers: Doomsday alcuni dei personaggi introdotti nelle recenti produzioni del franchise.\n\nLocke non ha però confermato alcuna presenza concreta, e la notizia resta quindi una riflessione dell'attore più che un annuncio ufficiale. Il film, atteso al cinema, è uno dei titoli più attesi della fase successiva del Marvel Cinematic Universe, e il destino dei personaggi legati alla famiglia Maximoff è uno dei temi di maggiore interesse per i fan.",
-   "slug": "wanda-maximoff-potrebbe-tornare-in-avengers-doomsday-059989",
-   "tags": [
-    "Avengers: Doomsday",
-    "Joe Locke",
-    "VisionQuest"
-   ],
-   "scene": "premiere",
-   "source": "Cinefilos",
-   "url": "https://cinefilos.it/cinema-news/2026/cosa-significherebbe-il-ritorno-di-wanda-maximoff-per-gli-eroi-di-avengers-doomsday-731864",
-   "published": "2026-11-20T18:06:48+00:00"
   }
  ],
  "seen": [
-  "6e12f99b7b78",
-  "e507d6ce9df5",
-  "a3c6fa0ff432",
-  "748bcf65823f",
-  "365d0180d048",
-  "aa0988eb4b0e",
   "e107adaa417e",
   "d80df4cc7de9",
   "b6f76f8fe770",
@@ -12480,7 +12479,13 @@
   "0ee3cdca9714",
   "487f11a5204b",
   "9cc71881e0e8",
-  "c84b220065f9"
+  "c84b220065f9",
+  "894c1ee0ad4e",
+  "d9775bd4455b",
+  "0725ec240170",
+  "23dcd932d4e3",
+  "fe0e9efc2c07",
+  "fbd117393456"
  ],
  "version": 4,
  "digests": [
@@ -12803,7 +12808,10 @@
   "seminci": null,
   "ryan-condal": null,
   "dune-3": null,
-  "werewulf": null
+  "werewulf": null,
+  "a-thousand-blows": null,
+  "stephen-graham": null,
+  "steven-knight": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -12841,6 +12849,10 @@
   "tres-adioses": null,
   "house-of-the-dragon": {
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/627/1568449.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
+  },
+  "a-thousand-blows": {
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/607/1518917.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
   }
  }
