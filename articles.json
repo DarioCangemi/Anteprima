@@ -1,6 +1,25 @@
 {
  "articles": [
   {
+   "id": "666b10382182",
+   "section": "cinema",
+   "title": "Avengers: Doomsday, 24,2 milioni alla vigilia di Natale: secondo miglior esordio natalizio di sempre",
+   "summary": "Il film Marvel ha incassato 24,2 milioni di dollari giovedì, meno solo di Star Wars: Il risveglio della Forza (27,4). Per il weekend si stimano 120-130 milioni.",
+   "body": "Avengers: Doomsday domina il box office americano nel periodo natalizio. Il film dei Marvel Studios ha incassato 24,2 milioni di dollari giovedì, vigilia di Natale, come riporta Dark Horizons.\n\nÈ il secondo miglior incasso di sempre per un 24 dicembre. Davanti c'è soltanto Star Wars: Il risveglio della Forza, che in quella giornata aveva raccolto 27,4 milioni di dollari.\n\nPer il fine settimana si prevede che il film resti in testa alla classifica. Le stime per il secondo weekend di programmazione sul mercato interno indicano un incasso tra 120 e 130 milioni di dollari.",
+   "slug": "avengers-doomsday-24-2-milioni-alla-vigilia-di-natale-second-666b10",
+   "tags": [
+    "Avengers: Doomsday",
+    "Marvel Studios"
+   ],
+   "scene": "sala",
+   "work": "Avengers: Doomsday",
+   "source": "Dark Horizons",
+   "url": "https://www.darkhorizons.com/doomsday-to-win-christmas-box-office/",
+   "published": "2026-12-25T22:39:07+00:00",
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "03503cb38a7d",
    "section": "cinema",
    "title": "Il grande divorzio di C.S. Lewis diventa un film: lo sviluppa Angel Studios",
@@ -8481,32 +8500,9 @@
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/su-netflix-trovi-una-nuova-serie-horror-in-soli-4-episodi-che-sfida-la-casa-aprirai-il-libro-maledetto",
    "published": "2026-11-20T18:30:59+00:00"
-  },
-  {
-   "id": "44d39ba0c2b8",
-   "section": "gossip",
-   "title": "Jennifer Lawrence confessa di essersi sottoposta a un intervento al seno",
-   "summary": "Jennifer Lawrence ha dichiarato in tv di essersi sottoposta a un intervento di chirurgia estetica al seno. La notizia è emersa durante un'ospitata al talk show WWHL con Andy Cohen.",
-   "body": "Jennifer Lawrence ha confermato in diretta televisiva di aver fatto un nuovo intervento di chirurgia estetica al seno. L'attrice premio Oscar ha raccontato la scelta durante un'ospitata nel programma WWHL, condotto da Andy Cohen, dove era presente insieme al collega Josh Hutcherson, suo partner di scena in Hunger Games: La ballata dell'usignolo e del serpente.\n\nSecondo Perez Hilton, la conversazione è nata da una domanda sul tema e l'attrice ha ammesso apertamente l'operazione. Nel materiale disponibile non sono riportati ulteriori dettagli sulle sue dichiarazioni, né sul medico o sulle misure scelte, che la fonte annuncia ma che non sono stati verificati in questa segnalazione.",
-   "slug": "jennifer-lawrence-confessa-di-essersi-sottoposta-a-un-interv-44d39b",
-   "tags": [
-    "Jennifer Lawrence",
-    "Andy Cohen",
-    "Josh Hutcherson"
-   ],
-   "scene": "palco",
-   "source": "perezhilton.com",
-   "url": "https://perezhilton.com/jennifer-lawrence-reveals-breast-implants-doctor-cup-size/",
-   "published": "2026-11-20T18:16:13+00:00"
   }
  ],
  "seen": [
-  "709c09d05b81",
-  "f9608195bd7e",
-  "95adb8ee7054",
-  "090e49ed06a0",
-  "8e78011695ed",
-  "725b86e69abe",
   "94268b5b346c",
   "e7c53fa363b4",
   "df5d8811a4b9",
@@ -12500,7 +12496,13 @@
   "f4f32fa312ba",
   "7e063dc2ecd0",
   "17338be8aa46",
-  "e9c0f5673199"
+  "e9c0f5673199",
+  "3e595d0377fd",
+  "323313acb367",
+  "1290f9068dde",
+  "666b10382182",
+  "57a251a3c295",
+  "8f311471b18e"
  ],
  "version": 4,
  "digests": [
