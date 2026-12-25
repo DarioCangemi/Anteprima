@@ -1,6 +1,28 @@
 {
  "articles": [
   {
+   "id": "0ac6b5a93174",
+   "section": "tv",
+   "title": "House of the Dragon, Condal ai fan sull'attesa tra le stagioni: \"Fate i conti\"",
+   "summary": "Alla conferenza stampa HBO per la terza stagione, in arrivo a giugno, lo showrunner ha risposto alle lamentele sui due anni di pausa. La quarta e ultima stagione non è attesa prima del 2028.",
+   "body": "Ryan Condal, showrunner di House of the Dragon, ha risposto ai fan che si lamentano dei lunghi tempi di attesa tra una stagione e l'altra invitandoli a \"fare i conti\": \"Do the math\", ha detto. Lo ha fatto durante una conferenza stampa di HBO in vista del debutto della terza stagione, in programma a giugno, come riporta OK!.\n\nCondal ha spiegato di capire la frustrazione del pubblico. Tra la seconda e la terza stagione è passato un intervallo di due anni.\n\nLa quarta e ultima stagione della serie non è attesa prima del 2028.",
+   "slug": "house-of-the-dragon-condal-risponde-ai-fan-sull-attesa-tra-l-0ac6b5",
+   "tags": [
+    "House of the Dragon",
+    "Ryan Condal",
+    "HBO"
+   ],
+   "scene": "tv",
+   "work": "House of the Dragon",
+   "source": "OK!",
+   "url": "https://okmagazine.com/p/house-of-the-dragon-showrunner-ryan-condal-responds-fans-frustration-wait-between-seasons/",
+   "published": "2026-12-25T14:01:00+00:00",
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/627/1568449.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "27b1e5c4b320",
    "section": "cinema",
    "title": "Isabel Coixet sul turismo di massa a Barcellona: \"I turisti hanno invaso anche il mio quartiere\"",
@@ -8453,32 +8475,9 @@
    "source": "ANSA Cultura e Spettacoli",
    "url": "https://www.ansa.it/sito/notizie/cultura/tv/2026/11/20/oltre-135mila-firme-per-far-rimuovere-da-netflix-la-serie-the-body_c3d1a92b-06ce-400b-a9d5-24f67e7ef4a6.html",
    "published": "2026-11-20T18:02:38+00:00"
-  },
-  {
-   "id": "c5736c5f65cf",
-   "section": "tv",
-   "title": "Percy Jackson 3, le principali differenze dal romanzo nei primi due episodi",
-   "summary": "La terza stagione di Percy Jackson e gli Dei dell'Olimpo adatta La maledizione del Titano, il romanzo di Rick Riordan. I primi due episodi introducono già diverse modifiche rispetto al libro, alcune per approfondire i personaggi.",
-   "body": "La terza stagione di Percy Jackson e gli Dei dell'Olimpo porta sul piccolo schermo La maledizione del Titano, uno dei romanzi più amati della saga di Rick Riordan. Secondo Cinefilos, i primi due episodi della nuova stagione presentano già numerose differenze rispetto al libro originale.\n\nAlcuni cambiamenti servono ad approfondire i personaggi, mentre altri riguardano la struttura della storia e il modo in cui vengono introdotti alcuni momenti chiave. Il sito elenca dieci modifiche principali, che mostrano come la serie intenda rielaborare il materiale di partenza pur restando fedele allo spirito del romanzo.",
-   "slug": "percy-jackson-3-le-principali-differenze-dal-romanzo-nei-pri-c5736c",
-   "tags": [
-    "Percy Jackson e gli Dei dell'Olimpo",
-    "La maledizione del Titano",
-    "Rick Riordan"
-   ],
-   "scene": "streaming",
-   "source": "Cinefilos",
-   "url": "https://cinefilos.it/photogallery/i-10-cambiamenti-piu-importanti-apportati-da-percy-jackson-3-a-la-maledizione-del-titano-episodi-1-e-2-731852",
-   "published": "2026-11-20T18:02:18+00:00"
   }
  ],
  "seen": [
-  "d379b3e724a1",
-  "0a40abf2c619",
-  "d4add5f1bdcc",
-  "2ab027439df9",
-  "776924580386",
-  "ebb0ceefd275",
   "c070f154d752",
   "a73533bf86a4",
   "3982f2dabfe2",
@@ -12472,7 +12471,13 @@
   "11309165b87f",
   "90b50af9d6e8",
   "16fd8b462d04",
-  "13aaa54e8f5a"
+  "13aaa54e8f5a",
+  "4407a3503ee5",
+  "b75c4d11e7f8",
+  "f1e7063a61b9",
+  "0cc0a7780c89",
+  "c396bae7da3a",
+  "0ac6b5a93174"
  ],
  "version": 4,
  "digests": [
@@ -12792,7 +12797,8 @@
   "masterchef-italia": null,
   "isabel-coixet": null,
   "tres-adioses": null,
-  "seminci": null
+  "seminci": null,
+  "ryan-condal": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -12827,6 +12833,10 @@
   "stanotte-a-palermo": null,
   "il-volo-christmas-night": null,
   "masterchef-italia": null,
-  "tres-adioses": null
+  "tres-adioses": null,
+  "house-of-the-dragon": {
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/627/1568449.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
+  }
  }
 }
