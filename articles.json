@@ -1,6 +1,29 @@
 {
  "articles": [
   {
+   "id": "7c8c546dcc1a",
+   "section": "tv",
+   "title": "Emily in Paris dice addio: su Netflix arriva la sesta e ultima stagione",
+   "summary": "La serie con Lily Collins chiude dopo sei anni: nei nuovi episodi Emily va in Grecia e a Monaco. Il creatore Darren Star promette finali «inattesi ma per lo più felici» e vorrebbe fare un'altra serie a Parigi.",
+   "body": "La sesta e ultima stagione di Emily in Paris è disponibile da oggi su Netflix, in tempo per Natale. Lo riporta Collider: dopo sei anni la serie con Lily Collins chiude il percorso di Emily Cooper, arrivata a Parigi come aspirante dirigente del marketing, conoscendo poco il francese, e diventata una professionista sicura di sé, con uno stile eccentrico.\n\nNel trailer ufficiale, diffuso a dicembre, Emily e la migliore amica Mindy, interpretata da Ashley Park, guardano con entusiasmo alla nuova fase. La loro amicizia, nata su una panchina di un parco parigino nella prima stagione, è stata uno dei cardini della serie. Nei nuovi episodi Emily andrà in Grecia e a Monaco. La Grecia era già comparsa alla fine della quinta stagione: dopo la rottura definitiva con l'italiano Marcello Muratori, interpretato da Eugenio Franceschini, Emily è tornata a Parigi. Gabriel, interpretato da Lucas Bravo, le ha poi mandato una cartolina per invitarla sullo yacht del suo capo, in Grecia. Dovrebbe tornare anche Alfie, l'ex di Emily, interpretato da Lucien Laviscount.\n\nIl creatore Darren Star ha raccontato a Variety che vivere e lavorare a Parigi era un suo sogno e che non vuole perdere quel legame. Sullo spin-off ha detto di non sapere, ma di voler fare un'altra serie nella capitale francese. A Netflix Tudum ha descritto la sesta stagione come «più grande» e ha spiegato che i personaggi arrivano a finali inattesi ma per lo più felici.",
+   "slug": "emily-in-paris-dice-addio-su-netflix-arriva-la-sesta-e-ultim-7c8c54",
+   "tags": [
+    "Emily in Paris",
+    "Lily Collins",
+    "Darren Star"
+   ],
+   "scene": "streaming",
+   "work": "Emily in Paris",
+   "source": "Collider",
+   "url": "https://collider.com/emily-in-paris-final-season-premiere-date-netflix/",
+   "published": "2026-12-25T01:15:12+00:00",
+   "deep": true,
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/652/1630937.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "f7ed24e1029a",
    "section": "tv",
    "title": "The Curse, su Paramount+ la miniserie di Nathan Fielder ed Emma Stone tra thriller e commedia nera",
@@ -8424,32 +8447,9 @@
    "source": "davidemaggio.it",
    "url": "https://www.davidemaggio.it/propaganda-live/propaganda-live-kasia-smutniak-tra-gli-ospiti",
    "published": "2026-11-20T16:50:06+00:00"
-  },
-  {
-   "id": "999e5d218290",
-   "section": "musica",
-   "title": "Mogol firma un brano inedito contro la violenza sulle donne per la Croce Rossa",
-   "summary": "Il paroliere Mogol ha scritto un brano inedito contro la violenza sulle donne, destinato alla Croce Rossa. Il pezzo sarà interpretato da Giusy Ferreri.",
-   "body": "Il paroliere Mogol ha scritto un brano inedito dedicato al contrasto della violenza sulle donne, realizzato in collaborazione con la Croce Rossa Italiana. Secondo ANSA, la canzone sarà interpretata da Giusy Ferreri, che darà voce al messaggio dell'iniziativa.\n\nIl progetto unisce la musica d'autore a una causa sociale di forte attualità, con l'obiettivo di sensibilizzare il pubblico su un tema che riguarda da vicino molte famiglie. Il materiale disponibile non fornisce altri dettagli su data di uscita, formato o modalità di diffusione del brano.",
-   "slug": "mogol-firma-un-brano-inedito-contro-la-violenza-sulle-donne-999e5d",
-   "tags": [
-    "Mogol",
-    "Giusy Ferreri",
-    "Croce Rossa"
-   ],
-   "scene": "microfono",
-   "source": "ANSA Cultura e Spettacoli",
-   "url": "https://www.ansa.it/sito/notizie/cultura/musica/2026/11/20/contro-la-violenza-sulle-donne-un-brano-inedito-di-mogol-per-la-croce-rossa_ecdb11cf-f6e1-4b0e-bfa4-601bec1a59b7.html",
-   "published": "2026-11-20T16:40:19+00:00"
   }
  ],
  "seen": [
-  "e566167dd702",
-  "5b6b72748800",
-  "223e3aedd398",
-  "fc6331159f7f",
-  "313b1d6bd8ad",
-  "64cd7f380766",
   "44d0349aec90",
   "eaf077faf7c7",
   "80811245a2c2",
@@ -12443,7 +12443,13 @@
   "cb81a68d54f4",
   "f205477fcbb9",
   "65bb8c7e0f58",
-  "96569e81e417"
+  "96569e81e417",
+  "7c8c546dcc1a",
+  "1b8774052cec",
+  "e8d9f3e82947",
+  "16aea84f3a98",
+  "b1f60c154ee4",
+  "361ace14fe09"
  ],
  "version": 4,
  "digests": [
@@ -12746,7 +12752,8 @@
   "priyanka-chopra-jonas": null,
   "the-curse": null,
   "nathan-fielder": null,
-  "emma-stone": null
+  "emma-stone": null,
+  "darren-star": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -12766,6 +12773,10 @@
   },
   "the-curse": {
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/485/1214662.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
+  },
+  "emily-in-paris": {
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/652/1630937.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
   }
  }
