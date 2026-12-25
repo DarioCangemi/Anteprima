@@ -22,6 +22,29 @@
    "photo_tried": true
   },
   {
+   "id": "e9cbfd1dad26",
+   "section": "tv",
+   "title": "HBO, le serie fantasy in arrivo: da Harry Potter a Baldur's Gate fino a House of the Dragon",
+   "summary": "I primi due episodi di Harry Potter vanno in onda il giorno di Natale. In programma anche la seconda stagione di Dune: Prophecy, la serie su Baldur's Gate di Craig Mazin e la quarta e ultima stagione di House of the Dragon.",
+   "body": "HBO ha in cantiere diversi progetti fantasy, tra cui la serie tv di Harry Potter, i cui primi due episodi andranno in onda il giorno di Natale. Lo riporta Collider. La prima stagione adatta La pietra filosofale e segue Harry, interpretato da Dominic McLaughlin, che scopre di essere un mago e comincia gli studi alla Scuola di Magia e Stregoneria di Hogwarts. Con lui ci sono Alastair Stout nel ruolo di Ron Weasley e Arabella Stanton in quello di Hermione Granger.\n\nProsegue anche Dune: Prophecy, ambientata 10.000 anni prima dell'ascesa di Paul Atreides e dedicata alle origini delle Bene Gesserit. La prima stagione ruota attorno alle sorelle Valya e Tula Harkonnen, interpretate da Emily Watson e Olivia Williams. Entrambe tornano nella seconda stagione, insieme ai nuovi ingressi nel cast Indira Varma, Ashley Walters e Tom Hollander.\n\nPiù lontano è il progetto tratto da Baldur's Gate 3, il videogioco di ruolo di enorme successo. La serie è scritta da Craig Mazin, creatore di Chernobyl e The Last of Us, che ne sarà anche showrunner e che ha raccontato di aver giocato al titolo per quasi 1000 ore. Non dovrebbe rifare la trama del gioco: continuerebbe la storia dopo i suoi molti finali possibili, con un nuovo gruppo di avventurieri e, forse, il ritorno di alcuni personaggi già noti. Non sono ancora stati comunicati cast e data di uscita.\n\nLa quarta stagione di House of the Dragon sarà invece l'ultima. Chiuderà la guerra civile dei Targaryen, la Danza dei Draghi, che contrappone Rhaenyra, interpretata da Emma D'Arcy, ai suoi fratellastri. Nel cast figurano anche Olivia Cooke e Matt Smith. La serie si basa sul romanzo di George R. R. Martin.",
+   "slug": "hbo-e-il-fantasy-da-harry-potter-a-baldur-s-gate-le-serie-in-e9cbfd",
+   "tags": [
+    "Harry Potter",
+    "Baldur's Gate",
+    "House of the Dragon"
+   ],
+   "scene": "streaming",
+   "work": "Harry Potter",
+   "source": "Collider",
+   "url": "https://collider.com/upcoming-hbo-fantasy-shows-ranked-by-hype/",
+   "published": "2026-12-25T02:24:12+00:00",
+   "deep": true,
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/648/1621498.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "7c8c546dcc1a",
    "section": "tv",
    "title": "Emily in Paris dice addio: su Netflix arriva la sesta e ultima stagione",
@@ -8434,32 +8457,9 @@
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/questa-nuova-serie-coreana-su-netflix-mescola-se7en-e-saw-in-8-episodi-ed-e-la-piu-inquietante-dellanno",
    "published": "2026-11-20T17:00:52+00:00"
-  },
-  {
-   "id": "9a87fc8d7a21",
-   "section": "gossip",
-   "title": "Ballando con le Stelle, Ornella Muti risponde a Barbara d'Urso in diretta",
-   "summary": "Nel corso di Ballando con le Stelle, Ornella Muti ha replicato a Barbara d'Urso, giurata del programma, dicendole che si paragona sempre a lei. Lo scambio è avvenuto sabato scorso dopo sei puntate di silenzio dell'attrice.",
-   "body": "Nel programma di Rai 1 Ballando con le Stelle, Ornella Muti ha risposto per la prima volta alle osservazioni di Barbara d'Urso, giurata della trasmissione. Dopo sei puntate in cui non aveva mai replicato, sabato scorso l'attrice ha detto alla giurata: \"Tu ti metti sempre in paragone con me\". Secondo la ricostruzione di Biccy, il confronto è avvenuto dietro le quinte e ha portato a una discussione tra le due.\n\nIl racconto riportato dalla fonte riferisce che Muti avrebbe poi commentato l'episodio con parole più dure, esprimendo fastidio per il comportamento della giurata. Le dichiarazioni citate dalla testata sono quindi quelle raccolte fuori dalla messa in onda, mentre lo scambio in studio è stato il primo segnale di tensione tra le due.",
-   "slug": "ballando-con-le-stelle-ornella-muti-risponde-a-barbara-d-urs-9a87fc",
-   "tags": [
-    "Ballando con le Stelle",
-    "Ornella Muti",
-    "Barbara d'Urso"
-   ],
-   "scene": "palco",
-   "source": "biccy.it",
-   "url": "https://www.biccy.it/ballando-ornella-muti-durso-si-sfoga-dietro-le-quinte/",
-   "published": "2026-11-20T17:00:27+00:00"
   }
  ],
  "seen": [
-  "271243b57d20",
-  "dd37709bb69b",
-  "61be3f4306cb",
-  "0d240531de75",
-  "04abd6890fed",
-  "44ce63280b41",
   "0125b0ec1c92",
   "a1d5cb41878f",
   "211b7f112513",
@@ -12453,7 +12453,13 @@
   "5ed9482605a2",
   "450071407c26",
   "27d4ac49cfa4",
-  "04c7d6a6d1c0"
+  "04c7d6a6d1c0",
+  "c36bb2547bc6",
+  "0a4bffe5c022",
+  "bca84c0dd290",
+  "e9cbfd1dad26",
+  "d1aa10f827b3",
+  "5e51a0fdba7d"
  ],
  "version": 4,
  "digests": [
@@ -12760,7 +12766,10 @@
   "darren-star": null,
   "mortal-kombat-ii": null,
   "simon-mcquoid": null,
-  "karl-urban": null
+  "karl-urban": null,
+  "harry-potter": null,
+  "baldur-s-gate": null,
+  "house-of-the-dragon": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -12786,6 +12795,10 @@
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/652/1630937.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
   },
-  "mortal-kombat-ii": null
+  "mortal-kombat-ii": null,
+  "harry-potter": {
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/648/1621498.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
+  }
  }
 }
