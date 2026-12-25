@@ -1,0 +1,100 @@
+name: Natale 2026 - auguri di Anteprima News
+"on":
+  push:
+    branches: [ig-auguri-natale-2026]
+    paths: ['.github/workflows/natale-2026.yml']
+permissions: {}
+concurrency: natale-anteprima-2026
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.before == '825b2a0dfcc97e6b94218c093376e36fdb64362d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verifica account e grafica, pubblica una volta e controlla la didascalia
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          
+          user = os.environ["ACCOUNT"].strip()
+          token = os.environ["TOKEN"].strip()
+          def require(test, message):
+              if not test:
+                  raise SystemExit(message)
+          def timely():
+              require(time.time() < 1798205823, "Finestra di pubblicazione chiusa.")
+          timely()
+          require(re.fullmatch(r"[0-9]{10,25}", user) and token and token.isascii() and not any(c.isspace() for c in token), "Verificare i segreti IG.")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          client = urllib.request.build_opener(Direct)
+          def graph(path, label, post=False, **params):
+              timely()
+              url = "https://graph.facebook.com/v25.0/" + path
+              encoded = urllib.parse.urlencode(params)
+              req = urllib.request.Request(url if post else url+"?"+encoded, data=encoded.encode() if post else None, headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data = {}
+                  try:
+                      data = json.load(ex)["error"]
+                  except Exception:
+                      pass
+                  codes = [str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  msg = str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
+                  msg = re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:220])
+              except Exception:
+                  raise SystemExit(label+" / Risposta non confermata. Controllare il profilo prima di qualsiasi altra azione.")
+          def identifier(row):
+              value = str(row.get("id",""))
+              require(re.fullmatch(r"\d+",value),"ID mancante.")
+              return value
+          account = graph(user,"Profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante.")
+          print("Confermato @anteprimanews",flush=True)
+          caption = "«Prendiamo l’albero e torniamo subito.»\n\nPoi, sulla strada di casa, abbiamo trovato un cinema aperto.\n\nBuon Natale da Anteprima News. ❤️"
+          import datetime
+          from zoneinfo import ZoneInfo
+          def unique(caption):
+              recent = graph(user+"/media","Controllo duplicati",fields="caption,timestamp",limit=25)["data"]
+              for m in recent:
+                  body = (m.get("caption") or "").lower()
+                  date = datetime.datetime.fromisoformat(m["timestamp"].replace("Z","+00:00")).astimezone(ZoneInfo("Europe/Rome")).date().isoformat()
+                  require("prendiamo l’albero" not in body and not (date=="2026-12-25" and ("buon natale" in body or "auguri" in body)),"Auguri già presenti, invio bloccato.")
+          unique(caption)
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/825b2a0dfcc97e6b94218c093376e36fdb64362d/social/natale-2026/"
+          files = {"Natale-Anteprima-News.jpg":"57c5ed57357828bbc7084477407ef150ac0d3275f223f75a0f64ddd3122def7a"}
+          for name, digest in files.items():
+              with client.open(base+name, timeout=20) as res:
+                  require(res.headers.get_content_type()=="image/jpeg" and hashlib.sha256(res.read(800000)).hexdigest()==digest,"Immagine da verificare "+name)
+          print("Cartolina verificata",flush=True)
+          def stage(label, **options):
+              ref = identifier(graph(user+"/media",label, True, **options))
+              for delay in [2,3,5,10,15,20,30,45]:
+                  time.sleep(delay)
+                  state = graph(ref,label,fields="status_code").get("status_code")
+                  if state == "FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(state=="IN_PROGRESS",label+" / Preparazione non riuscita.")
+              raise SystemExit("Tempo di preparazione esaurito.")
+          def publish(ref, label, media_type, caption):
+              unique(caption)
+              mid = identifier(graph(user+"/media_publish",label,True,creation_id=ref))
+              print(label+" / Pubblicazione accettata da Meta",flush=True)
+              time.sleep(3)
+              result = graph(mid,label,fields="id,permalink,media_type,username,caption")
+              link = result.get("permalink","")
+              require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Controllare il link su Instagram.")
+              print(label+" / "+link,flush=True)
+              require(result.get("media_type")==media_type and result.get("caption","")==caption,"Verificare formato e testo.")
+          card = stage("Natale", image_url=base+"Natale-Anteprima-News.jpg", caption=caption)
+          publish(card,"Natale","IMAGE",caption)
+          print("Verificati profilo, formato e testo integrale.")
