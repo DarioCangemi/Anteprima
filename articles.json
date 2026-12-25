@@ -1,6 +1,26 @@
 {
  "articles": [
   {
+   "id": "487f11a5204b",
+   "section": "cinema",
+   "title": "Avengers: Doomsday verso 1,28 miliardi nel mondo, prima settimana record in Nord America",
+   "summary": "Avengers: Doomsday ha incassato circa 24 milioni di dollari giovedì e chiude la prima settimana nordamericana a 519 milioni, un record. Con i 758 milioni all'estero, il totale mondiale è vicino a 1,28 miliardi.",
+   "body": "Avengers: Doomsday ha incassato circa 24 milioni di dollari giovedì in Nord America, portando il totale della prima settimana a 519 milioni: è il miglior risultato di sempre nell'area per un film nei primi sette giorni di programmazione.\n\nAi 519 milioni nordamericani si aggiungono i 758 milioni già raccolti sui mercati internazionali. Il totale mondiale si avvicina così a 1,28 miliardi di dollari, secondo i dati di World of Reel.\n\nPer il secondo weekend la stessa testata stima un incasso di circa 125 milioni di dollari. Dune 3 tiene, mentre Werewulf punta a un esordio da oltre 18 milioni di dollari.",
+   "slug": "avengers-doomsday-verso-1-28-miliardi-nel-mondo-prima-settim-487f11",
+   "tags": [
+    "Avengers: Doomsday",
+    "Dune 3",
+    "Werewulf"
+   ],
+   "scene": "sala",
+   "work": "Avengers: Doomsday",
+   "source": "World of Reel",
+   "url": "https://www.worldofreel.com/blog/2026/12/24/box-office-doomsday-24m",
+   "published": "2026-12-25T16:09:19+00:00",
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "0ac6b5a93174",
    "section": "tv",
    "title": "House of the Dragon, Condal ai fan sull'attesa tra le stagioni: \"Fate i conti\"",
@@ -8458,32 +8478,9 @@
    "source": "Cinefilos",
    "url": "https://cinefilos.it/cinema-news/2026/cosa-significherebbe-il-ritorno-di-wanda-maximoff-per-gli-eroi-di-avengers-doomsday-731864",
    "published": "2026-11-20T18:06:48+00:00"
-  },
-  {
-   "id": "f3dffce35c37",
-   "section": "tv",
-   "title": "Oltre 135mila firme per rimuovere da Netflix la serie The Body",
-   "summary": "Una petizione online sulla piattaforma Citizengo ha raccolto oltre 135mila firme per chiedere a Netflix di rimuovere la serie The Body, definita blasfema e anticristiana. La serie è stata ideata da Quinn Shephard.",
-   "body": "Una petizione lanciata sulla piattaforma Citizengo ha superato le 135mila firme e chiede a Netflix di togliere dal proprio catalogo la serie The Body. I promotori la giudicano blasfema e anticristiana, e a sostenere questa accusa è il testo stesso della raccolta firme, che non entra nel dettaglio dei singoli episodi.\n\nIl progetto porta la firma di Quinn Shephard, che ne ha curato la creazione. Secondo ANSA, la vicenda riguarda la visibilità di una produzione distribuita da una delle principali piattaforme di streaming, e la risposta di Netflix alla richiesta non risulta al momento dalle informazioni disponibili.",
-   "slug": "oltre-135mila-firme-per-rimuovere-da-netflix-la-serie-the-bo-f3dffc",
-   "tags": [
-    "The Body",
-    "Quinn Shephard",
-    "Netflix"
-   ],
-   "scene": "streaming",
-   "source": "ANSA Cultura e Spettacoli",
-   "url": "https://www.ansa.it/sito/notizie/cultura/tv/2026/11/20/oltre-135mila-firme-per-far-rimuovere-da-netflix-la-serie-the-body_c3d1a92b-06ce-400b-a9d5-24f67e7ef4a6.html",
-   "published": "2026-11-20T18:02:38+00:00"
   }
  ],
  "seen": [
-  "49ad3aeaed14",
-  "e013d16c601a",
-  "a0d4c33c42cf",
-  "eabfb620720e",
-  "271872da0183",
-  "315295092ad6",
   "6e12f99b7b78",
   "e507d6ce9df5",
   "a3c6fa0ff432",
@@ -12477,7 +12474,13 @@
   "2c1ba6630434",
   "c6f38a1d3f55",
   "5f76597ae066",
-  "06a948067b90"
+  "06a948067b90",
+  "af0fa726ca95",
+  "249a5b076b31",
+  "0ee3cdca9714",
+  "487f11a5204b",
+  "9cc71881e0e8",
+  "c84b220065f9"
  ],
  "version": 4,
  "digests": [
@@ -12798,7 +12801,9 @@
   "isabel-coixet": null,
   "tres-adioses": null,
   "seminci": null,
-  "ryan-condal": null
+  "ryan-condal": null,
+  "dune-3": null,
+  "werewulf": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
