@@ -1,6 +1,29 @@
 {
  "articles": [
   {
+   "id": "f7ed24e1029a",
+   "section": "tv",
+   "title": "The Curse, su Paramount+ la miniserie di Nathan Fielder ed Emma Stone tra thriller e commedia nera",
+   "summary": "Dieci episodi scritti da Fielder e Benny Safdie: una coppia sviluppa un reality sulla riqualificazione immobiliare, cerca un figlio e teme di essere stata maledetta.",
+   "body": "The Curse, miniserie in dieci episodi disponibile su Paramount+ e nata per Showtime, viene indicata da Collider come uno dei thriller psicologici più inquietanti degli ultimi anni, capace di mettere a disagio più di molti episodi di Black Mirror. Il giudizio della testata, però, non è un elogio incondizionato: la serie viene descritta come televisione d'autore, a tratti avvincente e a tratti quasi vuota.\n\nNathan Fielder è protagonista, co-sceneggiatore e co-regista. Al suo fianco c'è Benny Safdie, che non ha diretto episodi ma ha recitato e collaborato alla scrittura. Il cast principale è completato da Emma Stone, che nello stesso anno di otto dei dieci episodi era anche in Poor Things di Yorgos Lanthimos. Per Collider è il progetto più strano di Fielder, molto meno accessibile di Nathan for You, The Rehearsal e del documentario di tre ore You Can See Everything.\n\nFielder e Stone interpretano Asher e Whitney Siegel, coppia piena di difetti e con una relazione già incrinata all'inizio della storia. I due sviluppano Fliplanthropy, un reality sulla riqualificazione immobiliare, e cercano di avere un figlio. Le cose si complicano quando una bambina li maledice, forse. Safdie è Dougie Schecter, il produttore del programma.\n\nIl meccanismo del thriller si regge sull'ambiguità: i personaggi non sanno se le disgrazie siano sfortuna, soprannaturale o qualcosa di diverso. Secondo Collider la serie prende direzioni narrative molto lente e a volte le abbandona a metà. Fa ridere raramente per essere una commedia, e il dramma coinvolge poco perché i protagonisti sono volutamente detestabili. Funziona invece nel disorientare lo spettatore.\n\nIl confronto più calzante, per la testata, non è con Black Mirror o con le prime due stagioni di Twin Peaks, ma con Twin Peaks: The Return. Collider osserva anche che l'umorismo di Fielder resta più incisivo, con Nathan for You come vertice, mentre You Can See Everything riprende in modo più interessante alcuni temi di The Curse, a partire dall'egocentrismo dei personaggi.",
+   "slug": "the-curse-la-miniserie-con-emma-stone-e-nathan-fielder-che-m-f7ed24",
+   "tags": [
+    "The Curse",
+    "Nathan Fielder",
+    "Emma Stone"
+   ],
+   "scene": "streaming",
+   "work": "The Curse",
+   "source": "Collider",
+   "url": "https://collider.com/the-curse-paramount-plus-thriller-series-better-than-black-mirror/",
+   "published": "2026-12-25T00:04:12+00:00",
+   "deep": true,
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/485/1214662.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "3859aedab85a",
    "section": "tv",
    "title": "Amazon cancella Citadel dopo due stagioni: chiusi anche i due spin-off",
@@ -8418,32 +8441,9 @@
    "source": "ANSA Cultura e Spettacoli",
    "url": "https://www.ansa.it/sito/notizie/cultura/musica/2026/11/20/contro-la-violenza-sulle-donne-un-brano-inedito-di-mogol-per-la-croce-rossa_ecdb11cf-f6e1-4b0e-bfa4-601bec1a59b7.html",
    "published": "2026-11-20T16:40:19+00:00"
-  },
-  {
-   "id": "1dedf550100a",
-   "section": "cinema",
-   "title": "Ti presento i Fotter, nel quarto film spunta Ariana Grande",
-   "summary": "Esce nelle sale italiane dal 25 novembre Ti presento i Fotter, quarto capitolo della saga comica con Ben Stiller e Robert De Niro. Nel cast familiare compare anche Ariana Grande.",
-   "body": "Dal 25 novembre arriva nelle sale italiane Ti presento i Fotter, quarto film della serie di commedie che ruota attorno alla famiglia Fotter. Al fianco di Ben Stiller e Robert De Niro, protagonisti dei capitoli precedenti, figura questa volta anche Ariana Grande, che entra nel nucleo familiare della storia.\n\nSecondo ANSA Cinema, il film prosegue il tono leggero della saga, costruito sulle situazioni imbarazzanti che nascono dall'incontro tra due famiglie molto diverse. La presenza della cantante nel cast è la novità più evidente di questo nuovo capitolo, annunciata insieme alla data di uscita italiana.",
-   "slug": "ti-presento-i-fotter-nel-quarto-film-spunta-ariana-grande-1dedf5",
-   "tags": [
-    "Ti presento i Fotter",
-    "Ben Stiller",
-    "Ariana Grande"
-   ],
-   "scene": "sala",
-   "source": "ANSA Cinema",
-   "url": "https://www.ansa.it/sito/notizie/cultura/cinema/2026/11/20/ti-presento-i-fotter-in-famiglia-spunta-ariana-grande_93417865-9aaf-407a-829c-f16d389f4abe.html",
-   "published": "2026-11-20T16:23:02+00:00"
   }
  ],
  "seen": [
-  "9b69207f7049",
-  "729b93b28ae5",
-  "86c7426c0cb0",
-  "406130cba224",
-  "ea0ec976eb40",
-  "e8dd45325910",
   "e566167dd702",
   "5b6b72748800",
   "223e3aedd398",
@@ -12437,7 +12437,13 @@
   "e18a6886ef14",
   "4def973facc7",
   "ddc58af017a6",
-  "1efba88909bf"
+  "1efba88909bf",
+  "23eba82a38a8",
+  "f7ed24e1029a",
+  "cb81a68d54f4",
+  "f205477fcbb9",
+  "65bb8c7e0f58",
+  "96569e81e417"
  ],
  "version": 4,
  "digests": [
@@ -12737,7 +12743,10 @@
   "giovanni-pernice": null,
   "citadel": null,
   "richard-madden": null,
-  "priyanka-chopra-jonas": null
+  "priyanka-chopra-jonas": null,
+  "the-curse": null,
+  "nathan-fielder": null,
+  "emma-stone": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -12753,6 +12762,10 @@
   },
   "citadel": {
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/624/1560435.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
+  },
+  "the-curse": {
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/485/1214662.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
   }
  }
