@@ -1,6 +1,28 @@
 {
  "articles": [
   {
+   "id": "03503cb38a7d",
+   "section": "cinema",
+   "title": "Il grande divorzio di C.S. Lewis diventa un film: lo sviluppa Angel Studios",
+   "summary": "Alla regia andrà Monteverde, autore di Sound of Freedom e legato allo studio da un contratto decennale firmato nel 2024, che includeva anche una casa da cinque milioni di dollari.",
+   "body": "Angel Studios sta sviluppando l'adattamento cinematografico di The Great Divorce, opera di C.S. Lewis. Come riporta World of Reel, a dirigere il film sarà Alejandro Monteverde, il regista di Sound of Freedom.\n\nLa scelta riflette il rapporto stretto tra lo studio e Monteverde. Nel 2024 il regista ha firmato con Angel un contratto di dieci anni, che comprendeva anche una casa da cinque milioni di dollari. L'accordo è arrivato dopo il successo di Sound of Freedom, uno dei titoli di maggior peso nella storia recente dello studio.\n\nIl materiale disponibile non indica cast, data di uscita o tempi di produzione del film.",
+   "slug": "the-great-divorce-di-c-s-lewis-diventa-un-film-lo-produce-an-03503c",
+   "tags": [
+    "The Great Divorce",
+    "Alejandro Monteverde",
+    "Angel Studios"
+   ],
+   "scene": "ciak",
+   "work": "The Great Divorce",
+   "source": "World of Reel",
+   "url": "https://www.worldofreel.com/blog/2026/12/24/alejandro-monteverde-angel-cs-lewis-the-great-divorce",
+   "published": "2026-12-25T19:06:30+00:00",
+   "cited": true,
+   "img": "https://upload.wikimedia.org/wikipedia/commons/0/0c/AlejandroMonteverde06TIFF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: gdcgraphics at https://www.flickr.com/photos/gdcgraphics/ / <a href=\"https://commons.wikimedia.org/wiki/File:AlejandroMonteverde06TIFF.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 2.0)",
+   "img_alt": "Alejandro Monteverde"
+  },
+  {
    "id": "aa36f86ab94c",
    "section": "tv",
    "title": "Harry Potter, la serie HBO si apre con Voldemort a Godric's Hollow",
@@ -8476,32 +8498,9 @@
    "source": "perezhilton.com",
    "url": "https://perezhilton.com/jennifer-lawrence-reveals-breast-implants-doctor-cup-size/",
    "published": "2026-11-20T18:16:13+00:00"
-  },
-  {
-   "id": "1bfe7d0ca653",
-   "section": "cinema",
-   "title": "Steps, Ali Wong e Stephanie Hsu raccontano la storia delle sorellastre di Cenerentola",
-   "summary": "Netflix presenta Steps, musical animato che rilegge Cenerentola dal punto di vista delle sorellastre. Le due attrici protagoniste, Ali Wong e Stephanie Hsu, ne parlano in un'intervista.",
-   "body": "Il nuovo musical animato Netflix Steps rovescia il punto di vista della fiaba di Cenerentola e dà finalmente voce alle sorellastre, che per generazioni sono state soltanto le cattive della storia altrui. Il film mostra due personaggi con una personalità più complessa della semplice gelosia, della scortesia e di una madre difficile. Le protagoniste della versione originale sono Ali Wong e Stephanie Hsu.\n\nSecondo The Playlist, le due attrici hanno parlato in un'intervista del modo in cui il film reinventa la fiaba, del legame tra le due sorelle e di quanto sia importante per loro il ruolo di questa storia nella loro carriera. Il materiale disponibile non include dettagli ulteriori su trama, data di uscita o altri interpreti.",
-   "slug": "steps-ali-wong-e-stephanie-hsu-raccontano-la-storia-delle-so-1bfe7d",
-   "tags": [
-    "Steps",
-    "Ali Wong",
-    "Stephanie Hsu"
-   ],
-   "scene": "streaming",
-   "source": "theplaylist.net",
-   "url": "https://theplaylist.net/ali-wong-stephanie-hsu-steps-cinderella-weird-science-interview-20261120/",
-   "published": "2026-11-20T18:16:09+00:00"
   }
  ],
  "seen": [
-  "dac41ac35e37",
-  "59573af44d16",
-  "f11458838328",
-  "34edcd3d0ba1",
-  "bec2c95fccfa",
-  "d016baf09ab3",
   "2eced39c1a2a",
   "3bee0d315d13",
   "8b0df96a6996",
@@ -12495,7 +12494,13 @@
   "b5dbc0fe852e",
   "4bae54a2338b",
   "d776a792aa18",
-  "89f24c438ba4"
+  "89f24c438ba4",
+  "afa58f6a1cc5",
+  "a0dae81672f1",
+  "568fecab0996",
+  "03503cb38a7d",
+  "1ad4a65ffb31",
+  "b5628bd20c0d"
  ],
  "version": 4,
  "digests": [
@@ -12824,7 +12829,13 @@
   "steven-knight": null,
   "voldemort": null,
   "j-k-rowling": null,
-  "rotten-tomatoes": null
+  "rotten-tomatoes": null,
+  "the-great-divorce": null,
+  "alejandro-monteverde": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/0/0c/AlejandroMonteverde06TIFF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: gdcgraphics at https://www.flickr.com/photos/gdcgraphics/ / <a href=\"https://commons.wikimedia.org/wiki/File:AlejandroMonteverde06TIFF.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 2.0)",
+   "img_alt": "Alejandro Monteverde"
+  }
  },
  "tvmaze": {
   "avengers-doomsday": null,
