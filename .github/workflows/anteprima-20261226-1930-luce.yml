@@ -1,0 +1,142 @@
+name: Anteprima News | Luce 26 dicembre 2026
+"on":
+  push:
+    branches: [ig-20261226-1930-luce]
+    paths:
+      - 'social/20261226/1930/uscita.json'
+permissions: {}
+concurrency: anteprimanews-20261226
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Controlla video e copertina senza accesso a Instagram
+        shell: python
+        env:
+          CHECK: ${{ github.event.head_commit.message }}
+        run: |
+          import hashlib,urllib.request,time,os
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/c7e90c86aec22563f61337383381784ccfc5f2d6/social/20261226/1930/"
+          if os.environ.get("CHECK") != "Pubblica Reel Luce 26 dicembre":
+              raise SystemExit("Richiesta sconosciuta")
+          for name,digest in {"reel-luce.mp4":"b8fc6ca0b1062be9e4ceba6458d8ad9f7d6002892b31e80661a2a8e9db23691a","copertina.jpg":"f2ef47771b9bee6ca980be0e0a6a7347c27c89aa1ea47a60dc8b8781c674bc5b"}.items():
+              for delay in (0,4,8,16,30):
+                  time.sleep(delay)
+                  try:
+                      with urllib.request.urlopen(base+name,timeout=30) as r:
+                          if hashlib.sha256(r.read(18000000)).hexdigest()!=digest:
+                              raise SystemExit("File non conforme "+name)
+                          print("OK",name,flush=True)
+                          break
+                  except OSError:
+                      continue
+              else:
+                  raise SystemExit("File non disponibile "+name)
+  pubblica:
+    needs: verifica
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica Reel Luce 26 dicembre' && github.ref == 'refs/heads/ig-20261226-1930-luce'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verifica profilo e orario, pubblica una volta e controlla su Instagram
+        shell: python
+        env:
+          REQUEST: ${{ github.event.head_commit.message }}
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          
+          user = os.environ["ACCOUNT"].strip()
+          token = os.environ["TOKEN"].strip()
+          def require(test, message):
+              if not test:
+                  raise SystemExit(message)
+          import datetime
+          from zoneinfo import ZoneInfo
+          task = os.environ["REQUEST"]
+          require(task == "Pubblica Reel Luce 26 dicembre","Richiesta sconosciuta")
+          reel = True
+          path = "social/20261226/1930/uscita.json"
+          def timely():
+              now = datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              start = 19*60+30
+              require(now.date().isoformat()=="2026-12-26" and 0<=now.hour*60+now.minute-start<55, "Fuori orario.")
+          timely()
+          require(re.fullmatch(r"[0-9]{10,25}", user) and token and token.isascii() and not any(c.isspace() for c in token), "Verificare i segreti IG.")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          client = urllib.request.build_opener(Direct)
+          def graph(path, label, post=False, **params):
+              timely()
+              url = "https://graph.facebook.com/v25.0/" + path
+              encoded = urllib.parse.urlencode(params)
+              req = urllib.request.Request(url if post else url+"?"+encoded, data=encoded.encode() if post else None, headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data = {}
+                  try:
+                      data = json.load(ex)["error"]
+                  except Exception:
+                      pass
+                  codes = [str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  msg = str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
+                  msg = re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:220])
+              except Exception:
+                  raise SystemExit(label+" / Risposta non confermata. Controllare il profilo prima di qualsiasi altra azione.")
+          def identifier(row):
+              value = str(row.get("id",""))
+              require(re.fullmatch(r"\d+",value),"ID mancante.")
+              return value
+          marker = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/"+path
+          for delay in (0,4,8,16):
+              time.sleep(delay)
+              try:
+                  with client.open(marker, timeout=20) as r:
+                      require(r.read(32).strip()==b"{}", "File di avvio non valido.")
+                  break
+              except OSError:
+                  continue
+          else:
+              raise SystemExit("File di avvio non disponibile.")
+          account = graph(user,"Profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante.")
+          print("Confermato @anteprimanews",flush=True)
+          caption = "La poltrona, la tazza, il quadro. Non abbiamo mosso nulla.\n\nAbbiamo costruito una piccola scena in 3D. Nella prima versione la luce è ampia e diffusa: le ombre sono più morbide. Nella seconda arriva lateralmente, più bassa e concentrata: le ombre diventano nette, il contrasto cresce.\n\nStessa macchina da presa, stesso ambiente, stessa musica. Eppure l’atmosfera cambia.\n\nQuale delle due scene vi sembra più inquietante?\n\nSeguite @anteprimanews: dentro la scena, un esperimento alla volta."
+          def unique(caption):
+              recent = graph(user+"/media","Controllo duplicati",fields="caption",limit=25)["data"]
+              require(not any((m.get("caption") or "").startswith(caption[:55]) for m in recent),"Testo già presente. Invio bloccato.")
+          unique(caption)
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/c7e90c86aec22563f61337383381784ccfc5f2d6/social/20261226/1930/"
+          def stage(label, **options):
+              ref = identifier(graph(user+"/media",label, True, **options))
+              for delay in ([8,15,25,40,50,60,60,60] if reel else [2,3,5,10,15,20,30,45]):
+                  time.sleep(delay)
+                  state = graph(ref,label,fields="status_code").get("status_code")
+                  if state == "FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(state=="IN_PROGRESS",label+" / Preparazione non riuscita.")
+              raise SystemExit("Tempo di preparazione esaurito.")
+          def publish(ref, label, media_type, caption):
+              unique(caption)
+              mid = identifier(graph(user+"/media_publish",label,True,creation_id=ref))
+              print(label+" / Pubblicazione accettata da Meta",flush=True)
+              time.sleep(3)
+              result = graph(mid,label,fields="id,permalink,media_type,username,caption,media_product_type"+("" if reel else ",children{id}"))
+              link = result.get("permalink","")
+              require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?(?:reel|p)/[\w-]+/?",link),"Controllare il link su Instagram.")
+              print(label+" / "+link,flush=True)
+              require(result.get("media_type")==media_type and result.get("caption","")==caption,"Verificare formato e testo.")
+              if reel:
+                  require(result.get("media_product_type")=="REELS","Controllare il formato Reel.")
+              else:
+                  require(len(result["children"]["data"])==4,"Controllare le quattro immagini.")
+          ref = stage("Reel",media_type="REELS",video_url=base+"reel-luce.mp4",cover_url=base+"copertina.jpg",share_to_feed="true",caption=caption)
+          publish(ref,"Reel","VIDEO",caption)
+          print("Verificati profilo, formato e testo integrale.")
