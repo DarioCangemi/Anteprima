@@ -1,6 +1,24 @@
 {
  "articles": [
   {
+   "id": "ca439f30dd9d",
+   "section": "tv",
+   "title": "L’Eredità, a Natale Barbara è campionessa e gioca la Ghigliottina da 50mila euro",
+   "summary": "Nella puntata di Natale de L’Eredità Barbara ha ottenuto il titolo di campionessa. Nella Ghigliottina, con cinque indizi a disposizione, ha puntato sulla parola \"Oro\".",
+   "body": "Nella puntata di Natale de L’Eredità, Barbara ha conquistato il titolo di campionessa e ha avuto accesso alla Ghigliottina, il gioco finale del programma.\n\nIn palio c’erano 50mila euro. Secondo BadTaste, la concorrente ha dovuto ragionare su cinque indizi per trovare la parola che li collega tutti.\n\nPer tentare di portare a casa la cifra, Barbara ha scelto la parola \"Oro\".",
+   "slug": "l-eredita-puntata-di-natale-barbara-e-campionessa-e-va-alla-ca439f",
+   "tags": [
+    "L'Eredità"
+   ],
+   "scene": "tv",
+   "work": "L'Eredità",
+   "source": "BadTaste",
+   "url": "https://www.badtaste.it/articoli/leredita-barbara-conquista-il-titolo-di-campionessa-a-natale-e-si-gioca-50mila-euro-con-cinque-indizi",
+   "published": "2026-12-26T08:00:45+00:00",
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "acdd3967fb2e",
    "section": "gossip",
    "title": "Dalton Gomez è fidanzato con l'attrice Maika Monroe",
@@ -8513,32 +8531,9 @@
    "source": "okmagazine.com",
    "url": "https://okmagazine.com/p/sarah-huckabee-sanders-the-view-hosts-unhappy-groups-people-immigration-clash/",
    "published": "2026-11-20T19:13:59+00:00"
-  },
-  {
-   "id": "e0d4225fad99",
-   "section": "cinema",
-   "title": "Atomica bionda: la storia vera dietro il film con Charlize Theron",
-   "summary": "Atomica bionda, diretto da David Leitch, è ambientato a Berlino nel novembre 1989, negli ultimi giorni della Guerra fredda. Charlize Theron interpreta Lorraine Broughton, agente dell'MI6 inviata nella capitale tedesca per recuperare un dossier con i nomi di agenti occidentali.",
-   "body": "Il film Atomica bionda, diretto da David Leitch, si svolge a Berlino nel novembre del 1989, nei giorni che precedono la caduta del Muro. Al centro della storia c'è Lorraine Broughton, interpretata da Charlize Theron, agente dell'MI6 mandata nella capitale tedesca per recuperare un dossier che contiene i nomi di spie occidentali infiltrate dietro la cortina di ferro.\n\nSecondo Cinefilos, la pellicola porta sullo schermo una vicenda di spionaggio costruita sugli ultimi momenti della Guerra fredda, con un'ambientazione storica precisa e un intreccio legato a un'operazione reale di intelligence. La notizia si concentra sul rapporto tra la finzione e il contesto storico in cui il racconto si colloca.",
-   "slug": "atomica-bionda-la-storia-vera-dietro-il-film-con-charlize-th-e0d422",
-   "tags": [
-    "Atomica bionda",
-    "Charlize Theron",
-    "David Leitch"
-   ],
-   "scene": "pellicola",
-   "source": "Cinefilos",
-   "url": "https://cinefilos.it/tutto-film/approfondimenti/atomica-bionda-storia-vera-film-charlize-theron-731796",
-   "published": "2026-11-20T19:10:18+00:00"
   }
  ],
  "seen": [
-  "39b235232eae",
-  "c3418cb121e5",
-  "344cd701a0b2",
-  "0b738ef69837",
-  "17dc5bcad6e1",
-  "1b3697af70d4",
   "9ab4c94c27e5",
   "181f3a653b9f",
   "3daaefbf4d38",
@@ -12532,7 +12527,13 @@
   "5925c347fedc",
   "43b3b70f5a4e",
   "013c1cbe0c3e",
-  "e1e6afec48fd"
+  "e1e6afec48fd",
+  "68ada77094fb",
+  "3d41404ad365",
+  "a0090cbc7f9a",
+  "ca439f30dd9d",
+  "26727a6cd215",
+  "89f461201017"
  ],
  "version": 4,
  "digests": [
@@ -12888,7 +12889,8 @@
    "img": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Maika_Monroe_June_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "img_credit": "Foto: Dick Thomas Johnson from Tokyo, Japan / <a href=\"https://commons.wikimedia.org/wiki/File:Maika_Monroe_June_2016.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 2.0)",
    "img_alt": "Maika Monroe"
-  }
+  },
+  "l-eredita": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -12940,6 +12942,7 @@
   "city-of-god-the-fight-rages-on": {
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/647/1619761.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
-  }
+  },
+  "l-eredita": null
  }
 }
