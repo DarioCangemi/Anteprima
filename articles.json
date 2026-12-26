@@ -1,6 +1,28 @@
 {
  "articles": [
   {
+   "id": "acdd3967fb2e",
+   "section": "gossip",
+   "title": "Dalton Gomez è fidanzato con l'attrice Maika Monroe",
+   "summary": "L'ex marito di Ariana Grande, agente immobiliare nel settore del lusso, si risposerà dopo quasi tre anni di relazione. Il fidanzamento è stato confermato da un suo rappresentante.",
+   "body": "Dalton Gomez e Maika Monroe sono fidanzati. La notizia, riportata da OK!, è stata confermata da un rappresentante di Gomez: l'uomo si prepara dunque a risposarsi.\n\nGomez, agente immobiliare nel settore del lusso, è l'ex marito di Ariana Grande. Dopo il divorzio ha iniziato una relazione con l'attrice Maika Monroe, che ora è pronto a sposare. La coppia sta insieme da quasi tre anni.",
+   "slug": "dalton-gomez-si-fidanza-con-l-attrice-maika-monroe-dopo-il-d-acdd39",
+   "tags": [
+    "Dalton Gomez",
+    "Maika Monroe",
+    "Ariana Grande"
+   ],
+   "scene": "flash",
+   "work": "",
+   "source": "OK!",
+   "url": "https://okmagazine.com/p/dalton-gomez-engaged-ariana-grande-ex-husband-fiancee-maika-monroe/",
+   "published": "2026-12-26T05:01:00+00:00",
+   "cited": true,
+   "img": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Maika_Monroe_June_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Dick Thomas Johnson from Tokyo, Japan / <a href=\"https://commons.wikimedia.org/wiki/File:Maika_Monroe_June_2016.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 2.0)",
+   "img_alt": "Maika Monroe"
+  },
+  {
    "id": "c35ba6a80e56",
    "section": "tv",
    "title": "City of God: The Fight Rages On, il sequel in serie tra Quei bravi ragazzi e Guy Ritchie",
@@ -8508,32 +8530,9 @@
    "source": "Cinefilos",
    "url": "https://cinefilos.it/tutto-film/approfondimenti/atomica-bionda-storia-vera-film-charlize-theron-731796",
    "published": "2026-11-20T19:10:18+00:00"
-  },
-  {
-   "id": "72acc83b6539",
-   "section": "cinema",
-   "title": "The Walk e la storia vera della traversata di Philippe Petit",
-   "summary": "Il film di Robert Zemeckis con Joseph Gordon-Levitt ricostruisce l'impresa del funambolo francese che il 7 agosto 1974 camminò su un cavo d'acciaio tra le Torri Gemelle di New York. Il confronto con i fatti reali è al centro dell'approfondimento.",
-   "body": "Il 7 agosto 1974 il funambolo francese Philippe Petit attraversò su un cavo d'acciaio lo spazio che separava le due Torri Gemelle del World Trade Center di New York, a grande altezza sopra la strada. Il racconto cinematografico di Robert Zemeckis, interpretato da Joseph Gordon-Levitt, si concentra su questa impresa e sulla sua preparazione, uno dei momenti più celebri della cronaca newyorkese degli anni Settanta.\n\nSecondo Cinefilos, la domanda che molti spettatori si pongono riguarda il rapporto tra il film e i fatti realmente accaduti. La fonte si propone di verificare quanto la ricostruzione sia fedele alla storia vera della traversata, distinguendo tra ciò che è documentato e ciò che è stato drammatizzato per il grande schermo.",
-   "slug": "the-walk-e-la-storia-vera-della-traversata-di-philippe-petit-72acc8",
-   "tags": [
-    "The Walk",
-    "Philippe Petit",
-    "Robert Zemeckis"
-   ],
-   "scene": null,
-   "source": "Cinefilos",
-   "url": "https://cinefilos.it/tutto-film/approfondimenti/the-walk-storia-vera-philippe-petit-torri-gemelle-731813",
-   "published": "2026-11-20T19:06:04+00:00"
   }
  ],
  "seen": [
-  "944efbe4df07",
-  "94365d414fef",
-  "05648992f428",
-  "ba25f589c8ba",
-  "38946c62f0fa",
-  "d4e9b4e11efd",
   "827110576f04",
   "5e732e8c96ce",
   "a9046598b8d1",
@@ -12527,7 +12526,13 @@
   "6c5e6337cdbf",
   "85defe28e96f",
   "e6538a9dc8ac",
-  "0d753048f115"
+  "0d753048f115",
+  "82141d513755",
+  "c08413ddbb6f",
+  "acdd3967fb2e",
+  "e49e795fb6e7",
+  "1974cbb13bf3",
+  "c2dac774d7d3"
  ],
  "version": 4,
  "digests": [
@@ -12877,7 +12882,13 @@
   "michael-connelly": null,
   "city-of-god-the-fight-rages-on": null,
   "alexandre-rodrigues": null,
-  "guy-ritchie": null
+  "guy-ritchie": null,
+  "dalton-gomez": null,
+  "maika-monroe": {
+   "img": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Maika_Monroe_June_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Dick Thomas Johnson from Tokyo, Japan / <a href=\"https://commons.wikimedia.org/wiki/File:Maika_Monroe_June_2016.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 2.0)",
+   "img_alt": "Maika Monroe"
+  }
  },
  "tvmaze": {
   "avengers-doomsday": null,
