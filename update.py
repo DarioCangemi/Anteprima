@@ -41,7 +41,7 @@ DIGEST_WEEKDAY = 6        # rubrica settimanale: 6 = domenica
 DIGEST_HOUR = 20          # ... dalle 20:00 (ora italiana)
 HEAD_EXTRA = ""            # qui va incollato il tag di verifica di Google Search Console, se serve
 CONTACT_EMAIL = "redazione@anteprimanews.com"        # indirizzo email pubblico per la pagina Contatti (lascia vuoto per non mostrarlo)
-ANALYTICS = ""            # qui va incollato il codice di GoatCounter (o simili), tra le virgolette triple
+ANALYTICS = """<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "91901a647320460fa591ae3be1a7f0c4"}'></script>"""  # Cloudflare Web Analytics (senza cookie)
 UA = "AnteprimaBot/1.0 (+https://www.anteprimanews.com)"
 DATA_FILE = "articles.json"
 FEEDS_FILE = "feeds.json"
