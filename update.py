@@ -267,8 +267,17 @@ BLOCKED_FOREIGN = re.compile(
 )
 
 
+POLITICS = re.compile(r"\b(?:trump|biden|obama|meloni|schlein|salvini|casa bianca|white house|repubblican\w*|democratic\w*|"
+                      r"elezion\w*|election\w*|congress\w*|senato|parlamento|maga|gop)\b", re.IGNORECASE)
+
+
 def title_blocked(title):
-    return bool(BLOCKED.search(title) or BLOCKED_FOREIGN.search(title))
+    return bool(BLOCKED.search(title) or BLOCKED_FOREIGN.search(title) or POLITICS.search(title))
+
+
+# Articoli da ritirare dal sito (frammento dell'indirizzo/slug o del titolo). Si possono aggiungere anche
+# scrivendoli, uno per riga, in un file "rimuovi.txt" nella cartella principale del sito.
+REMOVE_SLUGS = ["jimmy-kimmel-davanti-ai-video-di-trump"]
 
 
 SYSTEM = """Sei la redazione di Anteprima, un sito italiano dedicato a cinema, serie TV e streaming: uscite, trailer, produzioni, cast, programmazione e novita' dal mondo dell'audiovisivo.
@@ -971,6 +980,8 @@ def rewrite(client, item, fulltext="", recent=None):
         return None, f"articolo di {words} parole"
     if BAD_STYLE.search(body) or BAD_STYLE.search(summary):
         return None, "testo con riferimenti alla fonte o frasi di commento"
+    if len(POLITICS.findall(body)) >= 2 or POLITICS.search(summary):
+        return None, "argomento politico"
     if pretty_source(item["source"]).lower() not in body.lower():
         return None, "testata non citata nel testo"
     if title.lower() == item["title"].lower():
@@ -1095,10 +1106,15 @@ nav a:hover{color:var(--text);border-color:var(--red-soft)}
 .latest strong,.mini strong{display:block;font-family:var(--serif);font-weight:700;font-size:1.08rem;line-height:1.28;margin-bottom:4px}
 .latest a:hover strong,.mini a:hover strong{color:var(--red)}
 .cover{display:block;border-radius:4px;overflow:hidden;aspect-ratio:16/9;background:var(--panel)}
-.tc{display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;box-sizing:border-box;padding:7% 7%;background:radial-gradient(120% 140% at 0% 0%,var(--tint) 0%,#171212 60%,#0f0c0c 100%);border-bottom:3px solid var(--red);color:#f3e9e6}
+.tc{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;box-sizing:border-box;padding:7% 7%;background:radial-gradient(120% 140% at 0% 0%,var(--tint) 0%,#171212 60%,#0f0c0c 100%);border-bottom:3px solid var(--red);color:#f3e9e6}
+.tc:before{content:"";position:absolute;inset:0;background:conic-gradient(from 195deg at 92% -8%,rgba(232,66,79,.30),rgba(232,66,79,0) 30%),radial-gradient(60% 80% at 100% 100%,rgba(255,255,255,.05),transparent 70%)}
+.tc:after{content:"";position:absolute;top:0;bottom:0;right:5%;width:15px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.14) 0 12px,transparent 12px 26px);border-radius:2px;opacity:.9}
+.tc-tv:after{right:0;left:0;width:auto;top:0;bottom:0;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.045) 0 2px,transparent 2px 5px);border-radius:0}
+.tc>span{position:relative;z-index:1}
+.tc-main{max-width:82%}
 .tc-top{font:600 .62rem/1 var(--sans,Inter,sans-serif);letter-spacing:.32em;color:var(--red)}
 .tc-main{font-family:var(--serif,"Playfair Display",serif);font-weight:700;line-height:1.08;letter-spacing:-.01em;overflow-wrap:anywhere}
-.tc-main.lg{font-size:clamp(1.5rem,4.2vw,2.6rem)}.tc-main.md{font-size:clamp(1.2rem,3.2vw,1.9rem)}.tc-main.sm{font-size:clamp(1rem,2.4vw,1.4rem)}
+.lead .tc-main.lg{font-size:clamp(2.2rem,5.2vw,3.8rem)}.lead .tc-main.md{font-size:clamp(1.8rem,4vw,2.8rem)}.tc-main.lg{font-size:clamp(1.5rem,4.2vw,2.6rem)}.tc-main.md{font-size:clamp(1.2rem,3.2vw,1.9rem)}.tc-main.sm{font-size:clamp(1rem,2.4vw,1.4rem)}
 .tc-bot{font:500 .66rem/1 var(--sans,Inter,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#a89893}
 .cover{position:relative}
 .play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(15,12,12,.72);border:2px solid #f3e9e6}
@@ -1287,7 +1303,7 @@ def header_html(extra=""):
 FOOTER = ('<footer class="wrap"><div><span class="logo">Anteprima</span>'
           '<p class="fnote">Cinema, serie TV e streaming. Testi redatti con l’ausilio di strumenti di intelligenza artificiale.</p></div>'
           '<nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a>'
-          '<a href="/contatti.html">Contatti</a><a href="/privacy.html">Privacy</a>'
+          '<a href="/contatti.html">Contatti</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a>'
           f'<a href="{INSTAGRAM}" rel="noopener" target="_blank">Instagram</a></nav></footer>\n</body>\n</html>\n')
 
 
@@ -1399,12 +1415,25 @@ STATIC_PAGES = {
         "<p>Per segnalazioni, correzioni, richieste di rimozione o collaborazioni:</p><ul>"
         + (f'<li>Email: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li>' if CONTACT_EMAIL else "")
         + f"<li>Instagram: <a href=\"{INSTAGRAM}\" rel=\"noopener\">@anteprimanews</a></li></ul>"),
+    "pubblicita": ("Per le aziende", "Collaborazioni, sponsorizzazioni e pubblicita su Anteprima.",
+        "<p>Anteprima è un sito italiano dedicato a cinema, serie TV e streaming: uscite, trailer, produzioni e novità dal mondo "
+        "dell’audiovisivo, aggiornato ogni giorno. Il pubblico è fatto di persone interessate a cosa vedere al cinema e in streaming.</p>"
+        "<h2>Formati disponibili</h2><ul>"
+        "<li><strong>Contenuto sponsorizzato</strong>: un articolo dedicato a un film, una serie o un evento, sempre segnalato come "
+        "contenuto sponsorizzato.</li>"
+        "<li><strong>Banner</strong> nelle pagine del sito, in home e negli articoli.</li>"
+        "<li><strong>Segnalazione in evidenza</strong> di un’uscita o di una anteprima, per un periodo concordato.</li>"
+        "<li><strong>Pacchetto con i social</strong> di Anteprima (Instagram) su richiesta.</li></ul>"
+        "<h2>Dati di pubblico</h2><p>Visite, pagine più lette e provenienza dei lettori sono disponibili su richiesta, aggiornati al mese in corso.</p>"
+        "<h2>Come contattarci</h2><p>Scrivi a " + (f'<a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>' if CONTACT_EMAIL else "la redazione dalla pagina Contatti") +
+        " indicando il film, la serie o l’evento da promuovere e il periodo: rispondiamo con una proposta.</p>"
+        "<p class=\"note\">I contenuti sponsorizzati sono sempre contrassegnati come tali e non influenzano le notizie della redazione.</p>"),
     "privacy": ("Privacy", "Informativa sulla privacy di Anteprima.",
         "<p>Anteprima non richiede registrazione e non raccoglie dati personali degli utenti attraverso moduli o commenti. "
         "La ricerca nel sito funziona nel tuo browser e non invia ciò che scrivi.</p>"
-        "<h2>Cookie</h2><p>Il sito non usa cookie di profilazione.</p>"
+        "<h2>Cookie e statistiche</h2><p>Il sito non usa cookie di profilazione. Per conoscere in forma aggregata il numero di visite usiamo Cloudflare Web Analytics, che non usa cookie e non traccia i singoli visitatori.</p>"
         "<h2>Servizi esterni</h2><p>Per mostrare i caratteri tipografici le pagine caricano i font da Google Fonts: in questo caso Google può "
-        "ricevere l’indirizzo IP del visitatore. I link alle fonti e ai social portano a siti di terzi, che hanno le proprie informative.</p>"
+        "ricevere l’indirizzo IP del visitatore. Dove presente, il trailer di un film o una serie è incorporato da YouTube (youtube-nocookie.com), che può ricevere l’indirizzo IP del visitatore quando il video viene riprodotto. I link alle fonti e ai social portano a siti di terzi, che hanno le proprie informative.</p>"
         "<h2>Contatti</h2><p>Per qualsiasi richiesta sui dati personali usa la pagina <a href=\"/contatti.html\">Contatti</a>.</p>"),
 }
 
@@ -1761,6 +1790,21 @@ def sync_own(data):
 def main():
     data = load_data()
     sync_own(data)
+    # ritiro manuale: elenco nel codice + eventuale file rimuovi.txt
+    remove = list(REMOVE_SLUGS)
+    if os.path.exists("rimuovi.txt"):
+        with open("rimuovi.txt", encoding="utf-8") as f:
+            remove += [l.strip().rstrip("/").split("/")[-1].removesuffix(".html").lower() for l in f if l.strip() and not l.startswith("#")]
+    gone = [x for x in data["articles"] if not x.get("own") and any(k and (k in x["slug"].lower() or k in x["title"].lower()) for k in remove)]
+    if gone and len(gone) <= 10:
+        for x in gone:
+            try:
+                os.remove(os.path.join(PAGES_DIR, x["slug"] + ".html"))
+            except OSError:
+                pass
+            log(f"[rimosso] {x['title'][:60]}")
+        ids = {x["id"] for x in gone}
+        data["articles"] = [x for x in data["articles"] if x["id"] not in ids]
     # ritira gli articoli vecchi scritti male (rimandi alla fonte, frasi di commento), con un limite di sicurezza
     bad = [x for x in data["articles"] if not x.get("own") and BAD_STYLE.search(x.get("body", ""))]
     if bad and len(bad) <= MAX_RETIRE_PER_RUN:
