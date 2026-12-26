@@ -1,0 +1,28 @@
+name: Ricomponi il master del 26 dicembre
+on:
+  push:
+    branches: [ig-26dic-video]
+    paths: ['.github/workflows/ricomponi.yml']
+permissions:
+  contents: write
+jobs:
+  master:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.event.before == '7e2670f4ba01428d62ee8409c71c268eddf0b8de'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Controlla il master e salva il video come oggetto Git
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import urllib.request as http, json, os, hashlib, base64
+          root = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/7e2670f4ba01428d62ee8409c71c268eddf0b8de/social/26dic/pezzo-0"
+          video = b"".join(http.urlopen(root+str(i),timeout=30).read(3000001) for i in range(6))
+          if hashlib.sha256(video).hexdigest() != "822e832ec6436b9669a1a95c6c7dfc0ea7146522be352a0e75b3557cfad06e05":
+              raise SystemExit("Verifica del master fallita")
+          print("Master verificato", len(video))
+          req = http.Request("https://api.github.com/repos/DarioCangemi/Anteprima/git/blobs",data=json.dumps({"encoding":"base64","content":base64.b64encode(video).decode()}).encode(),headers={"Content-Type":"application/json","Authorization":"Bearer "+os.environ["GH_TOKEN"]})
+          if json.load(http.urlopen(req,timeout=90))["sha"] != "5b6ff5cdeba0117ab7deb925c05c9d22d263d3f4":
+              raise SystemExit("Oggetto da verificare")
+          print("Video pronto e identico al master.")
