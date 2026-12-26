@@ -1,6 +1,26 @@
 {
  "articles": [
   {
+   "id": "6bad7b77705b",
+   "section": "tv",
+   "title": "These Summer Storms, Hulu sviluppa una serie dal romanzo di Sarah MacLean",
+   "summary": "Il libro è uscito a luglio 2025. A sviluppare l'adattamento sono Erin Foster e Sara Foster, insieme a 20th Television.",
+   "body": "Hulu ha confermato che è in lavorazione una serie tratta da These Summer Storms, il romanzo di Sarah MacLean pubblicato nel luglio 2025. La conferma è arrivata a ottobre 2026, più di un anno dopo l'uscita del libro, come riporta TV Insider.\n\nA occuparsi del progetto sono Erin Foster e Sara Foster, che lo stanno sviluppando attraverso 20th Television.\n\nLa serie è per ora in fase di sviluppo.",
+   "slug": "these-summer-storms-il-romanzo-di-sarah-maclean-diventa-una-6bad7b",
+   "tags": [
+    "These Summer Storms",
+    "Sarah MacLean",
+    "Hulu"
+   ],
+   "scene": "streaming",
+   "work": "These Summer Storms",
+   "source": "TV Insider",
+   "url": "https://www.tvinsider.com/swooon/1344118/these-summer-storms-show-cast-premiere-date-plot-details/",
+   "published": "2026-12-26T22:00:05+00:00",
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "20a872a17497",
    "section": "tv",
    "title": "Harry Potter, la serie HBO debutta con 2,7 milioni di visualizzazioni nel Regno Unito",
@@ -8523,31 +8543,9 @@
    "source": "extratv.com",
    "url": "https://extratv.com/photos/image_jpg_20261120_43d93afd0330450b9faa42b509c9e0c6/",
    "published": "2026-11-20T19:19:14+00:00"
-  },
-  {
-   "id": "b024a1b1e891",
-   "section": "cinema",
-   "title": "Dan Berk e Robert Olsen dirigeranno un thriller d'azione per Lionsgate",
-   "summary": "I registi e sceneggiatori di Novocaine, Dan Berk e Robert Olsen, hanno venduto a Lionsgate un progetto di thriller d'azione ambientato in uno spazio chiuso. Scriveranno la sceneggiatura e ne cureranno la regia, mentre la trama resta riservata.",
-   "body": "Dan Berk e Robert Olsen, autori e registi della commedia d'azione Novocaine, hanno venduto a Lionsgate una proposta non ancora titolata per un thriller d'azione ambientato in un luogo chiuso. Secondo Deadline, la coppia scriverà la sceneggiatura e ne sarà anche regista. Non sono stati ancora rivelati dettagli sulla trama.\n\nIl film segue il successo di Novocaine, prodotto da Paramount, che ha fatto conoscere il duo al pubblico di genere. Il progetto si inserisce in una stagione in cui Lionsgate continua a puntare su thriller e action a budget contenuto. Ulteriori informazioni sul cast e sulla produzione non sono ancora state annunciate.",
-   "slug": "dan-berk-e-robert-olsen-dirigeranno-un-thriller-d-azione-per-b024a1",
-   "tags": [
-    "Dan Berk",
-    "Robert Olsen",
-    "Novocaine"
-   ],
-   "scene": "ciak",
-   "source": "deadline.com",
-   "url": "https://deadline.com/2026/11/dan-berk-robert-olsen-sell-pitch-lionsgate-1237230188/",
-   "published": "2026-11-20T19:15:00+00:00"
   }
  ],
  "seen": [
-  "e20f209fc875",
-  "7de08c80fa2c",
-  "a5d8b18f5ae3",
-  "a9bb3d34bc16",
-  "c73224aa12e8",
   "d4173c1ff208",
   "23045f3234e5",
   "353fca34ac33",
@@ -12542,7 +12540,12 @@
   "02ea07a20379",
   "c056811c4cdb",
   "e01ea34f9fdc",
-  "fc2cbba28cb8"
+  "fc2cbba28cb8",
+  "b754bc5a77e3",
+  "9a20edb92ff5",
+  "234e57c9aedb",
+  "dde8081abe68",
+  "6bad7b77705b"
  ],
  "version": 4,
  "digests": [
@@ -12902,7 +12905,10 @@
   "l-eredita": null,
   "the-queen-s-gambit": null,
   "anya-taylor-joy": null,
-  "wind-river": null
+  "wind-river": null,
+  "these-summer-storms": null,
+  "sarah-maclean": null,
+  "hulu": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -12963,6 +12969,7 @@
   "yellowstone": {
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/545/1362616.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
-  }
+  },
+  "these-summer-storms": null
  }
 }
