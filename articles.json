@@ -1,6 +1,26 @@
 {
  "articles": [
   {
+   "id": "7b8cbfb95242",
+   "section": "gossip",
+   "title": "Madonna passa il Natale in un castello inglese con Akeem Morris e le figlie",
+   "summary": "La cantante ha pubblicato sui social le foto della festa al Chilham Castle, nel Kent, con il compagno di quasi due anni e mezzo e le quattro figlie. La didascalia: «Christmas in the Castle with my Queens and one King».",
+   "body": "Madonna ha trascorso il Natale in un castello della campagna inglese insieme al compagno Akeem Morris e alle figlie. Lo ha mostrato lei stessa sui social, con una serie di foto scattate al Chilham Castle e accompagnate dalla didascalia «Christmas in the Castle with my Queens and one King», cioè «Natale al castello con le mie regine e un solo re».\n\nNelle immagini, come riporta Page Six, la cantante di \"Vogue\", 68 anni, e l'ex calciatore professionista, 30, indossano cappelli di pelo coordinati e bevono una bevanda calda all'aperto, davanti al lago della tenuta. In un altro scatto Madonna appoggia la testa sulla spalla di Morris, mentre in un altro ancora i due si tengono per mano su una scalinata, vestiti di nero, diretti alla cena di Natale. Non manca una foto in cui si guardano negli occhi. I due stanno insieme da quasi due anni e mezzo.\n\nLa cena si è svolta a lume di candela, con rose rosse sulla tavola, drappeggi verdi alle pareti e stoviglie dorate. Nelle foto compaiono anche le quattro figlie di Madonna, Lourdes Ciccone Leon, Chifundo «Mercy» James e le gemelle Stella ed Estere Ciccone, che hanno partecipato ai festeggiamenti. Il castello ha 16 camere da letto su quattro piani, una biblioteca, un salotto del mattino, una sala da pranzo, un salone e una piscina coperta. Sorge su 33 acri di terreno ed è di proprietà di Tishya e Udit Amin dal 2022.\n\nMadonna e Morris si sono conosciuti nell'agosto 2022 a un servizio fotografico per Paper Magazine, per il quale lui era stato ingaggiato come modello accanto alla cantante. Sono rimasti in rapporti amichevoli e hanno iniziato a frequentarsi nell'estate del 2024, quando entrambi erano single. Dopo essere stati visti mano nella mano a New York il 4 luglio, hanno festeggiato in Italia il 66° compleanno di lei, mostrandosi affettuosi in pubblico.",
+   "slug": "madonna-passa-il-natale-in-un-castello-inglese-con-akeem-mor-7b8cbf",
+   "tags": [
+    "Madonna",
+    "Akeem Morris"
+   ],
+   "scene": "flash",
+   "work": "",
+   "source": "Page Six",
+   "url": "https://pagesix.com/2026/12/25/celebrity-news/madonna-celebrates-christmas-in-a-castle-with-boyfriend-akeem-morris-and-four-daughters/",
+   "published": "2026-12-26T01:07:10+00:00",
+   "deep": true,
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "8a2ac83438a7",
    "section": "cinema",
    "title": "Dopo Disclosure Day, tre film sugli UFO da recuperare: da Nope a Fire in the Sky",
@@ -8488,32 +8508,9 @@
    "source": "ANSA Cinema",
    "url": "https://www.ansa.it/sito/notizie/cultura/cinema/2026/11/20/sorrento-torna-capitale-del-cinema-e-omaggia-greenaway_9fc6cb3f-4d5c-4ade-a899-eb8ea705f847.html",
    "published": "2026-11-20T18:34:05+00:00"
-  },
-  {
-   "id": "f7620a201fb7",
-   "section": "musica",
-   "title": "Natale con Ditony: Ditonellapiaga e TonyPitony reinterpretano i classici",
-   "summary": "Ditonellapiaga e TonyPitony tornano con Natale con Ditony, progetto di canzoni natalizie classiche rilette in chiave personale, da Scende la neve a Jingle Bells. Il progetto include anche una sitcom diffusa su social e YouTube.",
-   "body": "Ditonellapiaga e TonyPitony portano le canzoni classiche del Natale nel loro progetto Natale con Ditony. Tra i brani scelti figurano Scende la neve e Jingle Bells, riletti dal duo con il proprio stile.\n\nSecondo ANSA, il progetto non si limita alla musica: è prevista anche una sitcom pensata per essere seguita sui social e su YouTube. La notizia riporta solo le linee generali del progetto, senza ulteriori dettagli su date, formato o piattaforme specifiche.",
-   "slug": "natale-con-ditony-ditonellapiaga-e-tonypitony-reinterpretano-f7620a",
-   "tags": [
-    "Ditonellapiaga",
-    "TonyPitony",
-    "Natale con Ditony"
-   ],
-   "scene": "microfono",
-   "source": "ANSA Cultura e Spettacoli",
-   "url": "https://www.ansa.it/sito/notizie/cultura/musica/2026/11/20/natale-con-ditony-le-canzoni-classiche-secondo-ditonellapiaga-e-tonypitony_c63a8601-293c-4727-a9d7-7a0bd4d986c9.html",
-   "published": "2026-11-20T18:33:22+00:00"
   }
  ],
  "seen": [
-  "79dfd46ff521",
-  "b448e18bac72",
-  "9059f361770a",
-  "a4cc7e4211f1",
-  "d6b4ec327ef5",
-  "9f25a482bd84",
   "7bdb18b2ce6b",
   "c83f7251482b",
   "96646e0e61fb",
@@ -12507,7 +12504,13 @@
   "8a2ac83438a7",
   "40fac27fa62e",
   "3a7958bab465",
-  "d9d6ea468d00"
+  "d9d6ea468d00",
+  "938a871f96fc",
+  "7b8cbfb95242",
+  "b61953200cd7",
+  "e0140f79544f",
+  "2077b57d8c00",
+  "68932090e61c"
  ],
  "version": 4,
  "digests": [
@@ -12845,7 +12848,9 @@
   },
   "disclosure-day": null,
   "steven-spielberg": null,
-  "nope": null
+  "nope": null,
+  "madonna": null,
+  "akeem-morris": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
