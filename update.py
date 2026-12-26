@@ -25,6 +25,8 @@ except Exception:  # noqa: BLE001
 # ----------------------------- IMPOSTAZIONI -----------------------------
 MODEL = os.environ.get("ANTEPRIMA_MODEL", "claude-sonnet-5-5")   # scrittura degli articoli (qualita')
 MODEL_CHEAP = "claude-haiku-5-5"                                   # compiti semplici (rubrica settimanale)
+DAILY_CAP = 10           # notizie al giorno (ore 7-23), distribuite nell'arco della giornata
+PER_RUN_CAP = 2          # al massimo per ogni esecuzione
 MAX_DEEP_PER_DAY = 4       # approfondimenti (300-400 parole) al giorno
 MAX_NEW_PER_RUN = 6       # notizie nuove elaborate a ogni esecuzione
 MAX_FOREIGN_PER_RUN = 7   # di queste, al massimo quante da fonti non italiane
@@ -46,8 +48,7 @@ FEEDS_FILE = "feeds.json"
 OUT_FILE = "index.html"
 SITEMAP_FILE = "sitemap.xml"
 
-SECTIONS = [("cinema", "Cinema"), ("tv", "TV e streaming"),
-            ("musica", "Musica"), ("gossip", "Gossip")]
+SECTIONS = [("cinema", "Cinema"), ("tv", "Serie TV e streaming")]
 
 # Feed verificati
 DIRECT_FEEDS = [
@@ -225,11 +226,18 @@ def host_of(url):
     return h[4:] if h.startswith("www.") else h
 
 
+GOSSIP_HOSTS = {"tmz.com", "justjared.com", "hollywoodlife.com", "eonline.com", "extratv.com", "etonline.com", "usmagazine.com",
+                "pagesix.com", "dailymail.co.uk", "hellomagazine.com", "okmagazine.com", "intouchweekly.com", "lifeandstylemag.com",
+                "thehollywoodgossip.com", "celebuzz.com", "toofab.com", "theblast.com", "perezhilton.com", "accessonline.com",
+                "buzzfeed.com", "popsugar.com", "celebrityinsider.org", "closerweekly.com", "parismatch.com", "purepeople.com",
+                "thedailybeast.com", "showbizjunkies.com", "biccy.it", "dituttounpop.it", "superguidatv.it"}
+
+
 def build_sites():
     seen, out = set(), []
     for name, url in OLD_SITES + [(host_of(u), u) for u in NEW_SITE_URLS]:
         h = host_of(url)
-        if h in seen:
+        if h in seen or h in GOSSIP_HOSTS:
             continue
         seen.add(h)
         out.append((name, url))
@@ -263,7 +271,7 @@ def title_blocked(title):
     return bool(BLOCKED.search(title) or BLOCKED_FOREIGN.search(title))
 
 
-SYSTEM = """Sei la redazione di Anteprima, un sito italiano di cinema, TV, musica e spettacolo.
+SYSTEM = """Sei la redazione di Anteprima, un sito italiano dedicato a cinema, serie TV e streaming: uscite, trailer, produzioni, cast, programmazione e novita' dal mondo dell'audiovisivo.
 Ricevi titolo e anteprima di una notizia pubblicata da un'altra testata. Devi decidere se pubblicare una segnalazione e, in caso, scriverla da zero in italiano.
 
 Regole generali:
@@ -281,7 +289,8 @@ Regole generali:
 - Se il materiale e' una lista, una classifica o un elenco di consigli, non scrivere una recensione dell'elenco: presenta i titoli piu' importanti con i fatti essenziali (anno, cast, di cosa parlano) oppure scarta la notizia (publish=false).
 - Frasi complete, concrete, nessun giro di parole; nomi e ruoli esatti come nel materiale; niente aggettivi vaghi ("ampio", "ambizioso", "interessante") senza un fatto che li sostenga.
 - Tono sobrio e giornalistico, senza clickbait, senza maiuscole urlate, senza emoji.
-- Sezioni: cinema (film, sale, festival, registi), tv (programmi, serie, streaming, palinsesti), musica, gossip (personaggi dello spettacolo e vicende dei programmi).
+- Sezioni: solo cinema (film, sale, festival, registi, box office) e tv (serie, programmi, streaming, palinsesti). Tutto il resto va scartato con publish=false: musica, gossip, vita privata di personaggi, politica, sport, notizie di costume, talk show e monologhi su temi non legati a un film o a una serie, videogiochi, libri.
+- Dai la precedenza a cio' che serve al lettore: uscite e date (in Italia se indicate), trailer, cast, produzione, incassi, piattaforme, rinnovi e cancellazioni di serie. Scarta curiosita' deboli, classifiche e liste prive di fatti nuovi, interviste vaghe.
 
 Non pubblicare mai (publish=false) notizie su:
 - morte, lutti, malattie, ricoveri o condizioni di salute di persone reali;
@@ -291,7 +300,7 @@ Non pubblicare mai (publish=false) notizie su:
 - voci, indiscrezioni o "retroscena" non confermati dagli interessati (le testate di gossip estere ne pubblicano molti: scarta tutto cio' che e' presentato come voce, sospetto, "si dice" o "secondo fonti");
 - argomenti estranei allo spettacolo; interventi estetici, diete, salute o aspetto fisico di persone; qualunque notizia poco chiara.
 
-Gossip: pubblica fatti pubblici e gia' avvenuti, cioe' quello che e' accaduto davanti al pubblico o che i protagonisti hanno detto in prima persona: polemiche, scontri e colpi di scena nei programmi (Grande Fratello, Amici, Ballando con le stelle, X Factor e simili), dichiarazioni in interviste e sui social, ospitate, ritorni in TV, apparizioni e look. Attribuisci sempre le parole a chi le ha dette ("ha dichiarato", "ha detto", "ha scritto"). Non usare giudizi o insulti tuoi: se il testo riporta insulti, descrivi lo scontro senza ripeterli. Relazioni sentimentali, rotture, gravidanze e vita familiare solo se dichiarate dagli interessati; altrimenti scarta.
+Notizie gia' pubblicate di recente: se la notizia riguarda lo stesso argomento di una di quelle elencate nel messaggio e non aggiunge fatti nuovi e importanti, scartala (publish=false, reason="gia' trattata").
 
 Approfondimento: se il messaggio contiene un "Testo completo della fonte", scrivi un approfondimento di circa 300-400 parole in quattro o cinque paragrafi. Usa il testo solo come materiale: riscrivi tutto con parole tue, non copiare frasi, non riprodurre citazioni lunghe (al massimo una breve citazione tra virgolette, attribuita), e non aggiungere nulla che non sia nel materiale.
 
@@ -680,7 +689,7 @@ DECIDE_TOOL = {
         "type": "object",
         "properties": {
             "publish": {"type": "boolean", "description": "true se la notizia va pubblicata"},
-            "section": {"type": "string", "enum": ["cinema", "tv", "musica", "gossip"]},
+            "section": {"type": "string", "enum": ["cinema", "tv"]},
             "title": {"type": "string", "description": "Titolo nuovo, massimo 100 caratteri"},
             "summary": {"type": "string", "description": "Sintesi di due frasi, massimo 280 caratteri"},
             "body": {"type": "string", "description": "Articolo di circa 150-180 parole in tre paragrafi (300-400 parole in quattro o cinque paragrafi se e' richiesto un approfondimento), separati da una riga vuota"},
@@ -868,7 +877,7 @@ def fetch_fulltext(url):
 
 REVIEW = True   # seconda lettura da "caporedattore" prima di pubblicare (costa circa il doppio)
 
-REVIEW_SYSTEM = """Sei il caporedattore di Anteprima, testata italiana di cinema, TV, musica e spettacolo. Ricevi il materiale di partenza e la bozza di un redattore. Il tuo lavoro e' rendere la bozza pubblicabile da una testata seria, oppure bocciarla.
+REVIEW_SYSTEM = """Sei il caporedattore di Anteprima, testata italiana di cinema, serie TV e streaming. Ricevi il materiale di partenza e la bozza di un redattore. Il tuo lavoro e' rendere la bozza pubblicabile da una testata seria, oppure bocciarla.
 
 Controlla, nell'ordine:
 1. Fatti: ogni nome, titolo, data, numero e attribuzione della bozza deve essere nel materiale. Cancella o correggi tutto cio' che non lo e'. Mai inventare.
@@ -916,10 +925,12 @@ def review(client, prompt, art, lo, hi):
     return {"title": title, "summary": summary, "body": body}
 
 
-def rewrite(client, item, fulltext=""):
+def rewrite(client, item, fulltext="", recent=None):
     """Restituisce (articolo, motivo). Se l'articolo e' None, il motivo spiega perche'."""
     prompt = (f"Fonte: {pretty_source(item['source'])}\nTitolo originale: {item['title']}\n"
               f"Anteprima: {item['snippet'] or '(nessuna)'}")
+    if recent:
+        prompt += "\n\nNotizie gia' pubblicate di recente:\n- " + "\n- ".join(recent)
     if fulltext:
         prompt += f"\n\nTesto completo della fonte (scrivi un APPROFONDIMENTO di 300-400 parole):\n{fulltext}"
     resp = client.messages.create(
@@ -982,7 +993,7 @@ def rewrite(client, item, fulltext=""):
 
 
 # --------------------------- RUBRICA SETTIMANALE -------------------------
-DIGEST_SYSTEM = """Sei la redazione di Anteprima, sito italiano di cinema, TV, musica e spettacolo.
+DIGEST_SYSTEM = """Sei la redazione di Anteprima, sito italiano di cinema, serie TV e streaming.
 Ti viene dato l'elenco delle notizie pubblicate nell'ultima settimana (id, sezione, titolo, sintesi).
 Scrivi la rubrica "La settimana in breve": un titolo (massimo 90 caratteri), un'introduzione di circa 80-100 parole che racconta i temi della settimana con parole tue e senza inventare nulla, e da 5 a 8 notizie da ricordare, ciascuna con una breve nota di una frase (massimo 160 caratteri).
 Usa solo informazioni presenti nell'elenco. Tono sobrio, senza emoji. Usa lo strumento "settimana"."""
@@ -1099,6 +1110,7 @@ nav a:hover{color:var(--text);border-color:var(--red-soft)}
 .cover .pc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.45);transform:scale(1.25)}
 .cover .pc-fg{position:absolute;left:50%;top:50%;height:90%;width:auto;aspect-ratio:auto;transform:translate(-50%,-50%);border-radius:3px;box-shadow:0 6px 28px rgba(0,0,0,.6);object-fit:contain}
 .credit{display:block;margin:-14px 0 18px;font-size:.72rem;color:var(--muted)}.credit a{color:inherit}
+.cover img{object-position:50% 18%}
 .cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}.deal{margin:24px 0;padding:18px;border:1px solid var(--line,#3a2a2a);border-radius:6px;background:var(--panel)}
 .deal small{display:block;margin-top:10px;opacity:.7;font-size:.78rem;line-height:1.4}
 .btn{display:inline-block;padding:10px 18px;background:#e8424f;color:#130f0f;font-weight:600;border-radius:4px;text-decoration:none}
@@ -1273,7 +1285,7 @@ def header_html(extra=""):
 
 
 FOOTER = ('<footer class="wrap"><div><span class="logo">Anteprima</span>'
-          '<p class="fnote">Cinema, TV, musica e spettacolo. Testi redatti con l’ausilio di strumenti di intelligenza artificiale.</p></div>'
+          '<p class="fnote">Cinema, serie TV e streaming. Testi redatti con l’ausilio di strumenti di intelligenza artificiale.</p></div>'
           '<nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a>'
           '<a href="/contatti.html">Contatti</a><a href="/privacy.html">Privacy</a>'
           f'<a href="{INSTAGRAM}" rel="noopener" target="_blank">Instagram</a></nav></footer>\n</body>\n</html>\n')
@@ -1374,13 +1386,13 @@ def render_article_page(a, arts, tag_pages):
 
 
 STATIC_PAGES = {
-    "chi-siamo": ("Chi siamo", "Anteprima è un sito italiano di notizie su cinema, TV, musica e spettacolo.",
-        "<p>Anteprima racconta ogni giorno le notizie di cinema, TV e streaming, musica e spettacolo.</p>"
+    "chi-siamo": ("Chi siamo", "Anteprima è un sito italiano di notizie su cinema, serie TV e streaming.",
+        "<p>Anteprima racconta ogni giorno le notizie di cinema, serie TV e streaming: uscite in Italia, trailer, produzioni e cast.</p>"
         "<h2>Come lavoriamo</h2><p>Seguiamo le principali testate italiane e internazionali di settore. Per ogni notizia "
-        "scriviamo un testo breve con parole nostre, usando strumenti di intelligenza artificiale, e indichiamo sempre la fonte "
-        "originale con il link all’articolo completo.</p>"
+        "scriviamo un testo breve con parole nostre, usando strumenti di intelligenza artificiale, e citiamo sempre la testata da cui "
+        "proviene la notizia, con il link all’articolo originale.</p>"
         "<h2>Cosa non pubblichiamo</h2><p>Non trattiamo lutti, malattie, indagini giudiziarie, minorenni e voci non confermate dagli "
-        "interessati. Nel gossip riportiamo solo fatti pubblici e dichiarazioni attribuite a chi le ha fatte.</p>"
+        "interessati.</p>"
         "<h2>Errori e segnalazioni</h2><p>Se trovi un errore o vuoi chiedere una correzione o la rimozione di un testo, scrivici dalla pagina "
         "<a href=\"/contatti.html\">Contatti</a>: rispondiamo il prima possibile.</p>"),
     "contatti": ("Contatti", "Come contattare la redazione di Anteprima.",
@@ -1550,7 +1562,7 @@ def render_digests(data, by_id):
               '<a class="back" href="/settimana/">← Tutte le settimane</a></div></main>\n' + FOOTER)
     items = "".join(f'<li><a href="/settimana/{d["week"]}.html">{esc(d["title"])}</a><small>{fmt_date(d["published"])}</small></li>' for d in digests)
     write("settimana/index.html",
-          head("La settimana in breve – Anteprima", "Ogni domenica, le notizie della settimana di cinema, TV e musica.", f"{SITE}/settimana/") +
+          head("La settimana in breve – Anteprima", "Ogni domenica, le notizie della settimana di cinema e serie TV.", f"{SITE}/settimana/") +
           header_html() + '<main class="wrap"><div class="static"><h1>La settimana in breve</h1>'
           + (f'<ul class="list">{items}</ul>' if items else '<p>La prima uscita arriva domenica sera.</p>') +
           '</div></main>\n' + FOOTER)
@@ -1607,15 +1619,16 @@ def last_update_label(arts, now):
 def render(data):
     global _TICKER, _CONSIGLI
     _CONSIGLI = read_consigli()
-    arts = sorted(data["articles"], key=lambda a: a["published"], reverse=True)
+    active = dict(SECTIONS)
+    arts = sorted([a for a in data["articles"] if a["section"] in active], key=lambda a: a["published"], reverse=True)
     _TICKER = arts[:6]
     now = datetime.now(ROME)
     tags = build_tags(arts)
     tag_pages = render_tag_pages(tags)
     by_id = {a["id"]: a for a in arts}
     digests = render_digests(data, by_id)
-    out = [head("Anteprima – Cinema, TV, musica e spettacolo",
-                "Le notizie di cinema, TV, musica e spettacolo, riscritte da Anteprima con i link alle fonti.", SITE + "/"),
+    out = [head("Anteprima – Cinema, serie TV e streaming",
+                "Le notizie di cinema, serie TV e streaming: uscite, trailer e produzioni, raccontate da Anteprima.", SITE + "/"),
            header_html(last_update_label(arts, now)),
            '<main class="wrap">\n']
     shown = set()
@@ -1654,9 +1667,8 @@ def render(data):
             items += [a for a in sec if a["id"] in shown][:5 - len(items)]
         out.append(section_block(key, label, items))
 
-    out.append('<p class="note">Anteprima racconta le notizie di cinema, TV, musica e spettacolo con testi riscritti '
-               'con l’aiuto dell’intelligenza artificiale. Ogni articolo indica la fonte originale e rimanda alla pagina '
-               'della testata.</p>\n</main>\n' + FOOTER)
+    out.append('<p class="note">Anteprima racconta le notizie di cinema, serie TV e streaming con testi riscritti '
+               'con l’aiuto dell’intelligenza artificiale. Ogni articolo cita la testata da cui proviene la notizia.</p>\n</main>\n' + FOOTER)
     write(OUT_FILE, "".join(out))
     for a in arts:
         if a.get("body") and a.get("slug"):
@@ -1778,9 +1790,19 @@ def main():
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     deep_today = sum(1 for a in data["articles"] if a.get("deep") and str(a["published"])[:10] == today)
     deep_run = 0
+    rome_now = datetime.now(ROME)
+    day = rome_now.date()
+    pub_today = sum(1 for x in data["articles"] if not x.get("own") and datetime.fromisoformat(x["published"]).astimezone(ROME).date() == day)
+    allowed = min(DAILY_CAP, 1 + int(DAILY_CAP * (rome_now.hour - 7) / 16)) if 7 <= rome_now.hour <= 23 else 0
+    log(f"[ritmo] oggi {pub_today} pubblicate, consentite fino a ora {allowed}")
+    active_secs = dict(SECTIONS)
+    recent = [x["title"] for x in sorted(data["articles"], key=lambda x: x["published"], reverse=True)
+              if x["section"] in active_secs][:14]
     fatal = False
     api_errors = 0
     for item in candidates:
+        if published >= PER_RUN_CAP or pub_today + published >= allowed:
+            break
         if title_blocked(item["title"]):
             log(f"[filtro] scartata: {item['title'][:70]}")
             data["seen"].append(item["id"])
@@ -1791,7 +1813,7 @@ def main():
                 fulltext = fetch_fulltext(item["url"])
                 if len(fulltext) < 1500:
                     fulltext = ""
-            article, reason = rewrite(client, item, fulltext)
+            article, reason = rewrite(client, item, fulltext, recent)
             if article and article.get("deep"):
                 deep_run += 1
         except anthropic.AuthenticationError:
@@ -1821,6 +1843,7 @@ def main():
             attach_trailer(data, article)
             attach_poster(data, article)
             data["articles"].append(article)
+            recent.insert(0, article["title"])
             published += 1
             log(f"[ok] {article['section']}: {article['title']}")
         else:
