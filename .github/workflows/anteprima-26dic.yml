@@ -1,0 +1,130 @@
+name: Anteprima News | 26 dicembre 2026
+"on":
+  push:
+    branches: [ig-26dic-redazione]
+    paths:
+      - '.github/workflows/anteprima-26dic.yml'
+      - 'social/26dic/uscite/carosello.json'
+      - 'social/26dic/uscite/reel.json'
+permissions: {}
+concurrency: anteprimanews-20261226
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Controlla i file originali senza accesso a Instagram
+        shell: python
+        run: |
+          import hashlib,urllib.request
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/bbe85631c1e45200fadd39679dcf62af2cf4aa76/social/26dic/"
+          for name, digest in {"Carosello/01.jpg":"7c078c5e6f71b0d0144102e1e9847c5614f5484ebfb116498abb4ba276586a64","Carosello/02.jpg":"7f9be4c4ead3e561062050ad2fe2d6c1c6757e4bb4116697b67f97349db86af1","Carosello/03.jpg":"2c5840c6858b5299d9cb458867516cd058452cc40ba5afaa4cea6cd5893f5f72","Carosello/04.jpg":"e21285b57301977f3a066238ef40c46bb55eecf339156f02417fcf6bcbd5a708","Copertina-Reel.jpg":"c7c094dacd4c1a2a2e5a79101006adbaf4b6755a9ff34e5a299b61710755371b","Effetto-Vertigo.mp4":"822e832ec6436b9669a1a95c6c7dfc0ea7146522be352a0e75b3557cfad06e05"}.items():
+              with urllib.request.urlopen(base+name,timeout=45) as r:
+                  kind = r.headers.get_content_type()
+                  if hashlib.sha256(r.read(18000000)).hexdigest()!=digest:
+                      raise SystemExit("File non conforme "+name)
+                  print("OK",name,kind)
+  pubblica:
+    needs: verifica
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && (github.event.head_commit.message == 'Pubblica carosello 26 dicembre' || github.event.head_commit.message == 'Pubblica reel 26 dicembre')
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verifica profilo e orario, pubblica una volta e controlla su Instagram
+        shell: python
+        env:
+          REQUEST: ${{ github.event.head_commit.message }}
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          
+          user = os.environ["ACCOUNT"].strip()
+          token = os.environ["TOKEN"].strip()
+          def require(test, message):
+              if not test:
+                  raise SystemExit(message)
+          import datetime
+          from zoneinfo import ZoneInfo
+          task = os.environ["REQUEST"]
+          require(task in ["Pubblica carosello 26 dicembre","Pubblica reel 26 dicembre"],"Richiesta sconosciuta")
+          reel = task == "Pubblica reel 26 dicembre"
+          path = "social/26dic/uscite/"+("reel" if reel else "carosello")+".json"
+          def timely():
+              now = datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              start = (19 if reel else 12)*60+30
+              require(now.date().isoformat()=="2026-12-26" and 0<=now.hour*60+now.minute-start<55, "Fuori orario.")
+          timely()
+          require(re.fullmatch(r"[0-9]{10,25}", user) and token and token.isascii() and not any(c.isspace() for c in token), "Verificare i segreti IG.")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          client = urllib.request.build_opener(Direct)
+          def graph(path, label, post=False, **params):
+              timely()
+              url = "https://graph.facebook.com/v25.0/" + path
+              encoded = urllib.parse.urlencode(params)
+              req = urllib.request.Request(url if post else url+"?"+encoded, data=encoded.encode() if post else None, headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data = {}
+                  try:
+                      data = json.load(ex)["error"]
+                  except Exception:
+                      pass
+                  codes = [str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  msg = str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
+                  msg = re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:220])
+              except Exception:
+                  raise SystemExit(label+" / Risposta non confermata. Controllare il profilo prima di qualsiasi altra azione.")
+          def identifier(row):
+              value = str(row.get("id",""))
+              require(re.fullmatch(r"\d+",value),"ID mancante.")
+              return value
+          marker = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/"+path
+          with client.open(marker, timeout=20) as r:
+              require(r.read(32).strip()==b"{}", "File di avvio non valido.")
+          account = graph(user,"Profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante.")
+          print("Confermato @anteprimanews",flush=True)
+          caption = "Avete guardato la valigia o le porte?\n\nAbbiamo costruito un corridoio in 3D per provare un trucco che Alfred Hitchcock usò nel 1958, sulle scale del campanile di La donna che visse due volte.\n\nQuando la macchina da presa avanza, allarghiamo l’inquadratura con lo zoom. La valigia occupa quasi lo stesso spazio sullo schermo. Il corridoio, invece, sembra allungarsi.\n\nSi chiama dolly zoom. A trovare la soluzione per Hitchcock fu l’operatore Irmin Roberts.\n\nSeguite @anteprimanews per il prossimo esperimento. Cosa succede se cambiamo la musica e lasciamo intatta la scena?" if reel else "La prossima volta che vedete una nuvola ferma, fateci caso. Da quanto tempo è lì?\n\nÈ il piccolo dispetto che ci ha fatto Jordan Peele con Nope. Philip Kaufman è stato anche più crudele. Ci ha lasciato il dubbio che la persona seduta accanto a noi sia una copia quasi perfetta dell’originale.\n\nIn mezzo, un film del 1993 che chi ha visto da ragazzino ricorda benissimo. Soprattutto per una certa scena a bordo di un’astronave.\n\nQuale dei tre vi ha fatto più paura?\n\nSalvate la lista per stasera. Su @anteprimanews scegliamo tre film alla volta, a partire da una sensazione."
+          def unique(caption):
+              recent = graph(user+"/media","Controllo duplicati",fields="caption",limit=25)["data"]
+              require(not any((m.get("caption") or "").startswith(caption[:55]) for m in recent),"Testo già presente. Invio bloccato.")
+          unique(caption)
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/bbe85631c1e45200fadd39679dcf62af2cf4aa76/social/26dic/"
+          def stage(label, **options):
+              ref = identifier(graph(user+"/media",label, True, **options))
+              for delay in ([8,15,25,40,50,60,60,60] if reel else [2,3,5,10,15,20,30,45]):
+                  time.sleep(delay)
+                  state = graph(ref,label,fields="status_code").get("status_code")
+                  if state == "FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(state=="IN_PROGRESS",label+" / Preparazione non riuscita.")
+              raise SystemExit("Tempo di preparazione esaurito.")
+          def publish(ref, label, media_type, caption):
+              unique(caption)
+              mid = identifier(graph(user+"/media_publish",label,True,creation_id=ref))
+              print(label+" / Pubblicazione accettata da Meta",flush=True)
+              time.sleep(3)
+              result = graph(mid,label,fields="id,permalink,media_type,username,caption,media_product_type"+("" if reel else ",children{id}"))
+              link = result.get("permalink","")
+              require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?(?:reel|p)/[\w-]+/?",link),"Controllare il link su Instagram.")
+              print(label+" / "+link,flush=True)
+              require(result.get("media_type")==media_type and result.get("caption","")==caption,"Verificare formato e testo.")
+              if reel:
+                  require(result.get("media_product_type")=="REELS","Controllare il formato Reel.")
+              else:
+                  require(len(result["children"]["data"])==4,"Controllare le quattro immagini.")
+          if reel:
+              ref = stage("Reel",media_type="REELS",video_url=base+"Effetto-Vertigo.mp4",cover_url=base+"Copertina-Reel.jpg",share_to_feed="true",caption=caption)
+              publish(ref,"Reel","VIDEO",caption)
+          else:
+              children = [stage("Tavola "+str(i),image_url=base+f"Carosello/{i:02}.jpg",is_carousel_item="true") for i in range(1,5)]
+              ref = stage("Carosello",media_type="CAROUSEL",children=",".join(children),caption=caption)
+              publish(ref,"Carosello","CAROUSEL_ALBUM",caption)
+          print("Verificati profilo, formato e testo integrale.")
