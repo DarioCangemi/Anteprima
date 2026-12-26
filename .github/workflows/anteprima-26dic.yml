@@ -15,15 +15,28 @@ jobs:
     steps:
       - name: Controlla i file originali senza accesso a Instagram
         shell: python
+        env:
+          CHECK: ${{ github.event.head_commit.message }}
         run: |
-          import hashlib,urllib.request
+          import hashlib,urllib.request,time,os
           base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/bbe85631c1e45200fadd39679dcf62af2cf4aa76/social/26dic/"
+          command = os.environ.get("CHECK", "")
           for name, digest in {"Carosello/01.jpg":"7c078c5e6f71b0d0144102e1e9847c5614f5484ebfb116498abb4ba276586a64","Carosello/02.jpg":"7f9be4c4ead3e561062050ad2fe2d6c1c6757e4bb4116697b67f97349db86af1","Carosello/03.jpg":"2c5840c6858b5299d9cb458867516cd058452cc40ba5afaa4cea6cd5893f5f72","Carosello/04.jpg":"e21285b57301977f3a066238ef40c46bb55eecf339156f02417fcf6bcbd5a708","Copertina-Reel.jpg":"c7c094dacd4c1a2a2e5a79101006adbaf4b6755a9ff34e5a299b61710755371b","Effetto-Vertigo.mp4":"822e832ec6436b9669a1a95c6c7dfc0ea7146522be352a0e75b3557cfad06e05"}.items():
-              with urllib.request.urlopen(base+name,timeout=45) as r:
-                  kind = r.headers.get_content_type()
-                  if hashlib.sha256(r.read(18000000)).hexdigest()!=digest:
-                      raise SystemExit("File non conforme "+name)
-                  print("OK",name,kind)
+              if command=="Pubblica carosello 26 dicembre" and not name.startswith("Carosello/"): continue
+              if command=="Pubblica reel 26 dicembre" and name.startswith("Carosello/"): continue
+              for wait in (0,4,8,16,30):
+                  time.sleep(wait)
+                  try:
+                      with urllib.request.urlopen(base+name,timeout=30) as r:
+                          kind = r.headers.get_content_type()
+                          if hashlib.sha256(r.read(18000000)).hexdigest()!=digest:
+                              raise SystemExit("File non conforme "+name)
+                          print("OK",name,kind,flush=True)
+                          break
+                  except OSError as err:
+                      print(name, str(err),flush=True)
+              else:
+                  raise SystemExit("File non disponibile "+name)
   pubblica:
     needs: verifica
     if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && (github.event.head_commit.message == 'Pubblica carosello 26 dicembre' || github.event.head_commit.message == 'Pubblica reel 26 dicembre')
@@ -85,8 +98,16 @@ jobs:
               require(re.fullmatch(r"\d+",value),"ID mancante.")
               return value
           marker = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/"+path
-          with client.open(marker, timeout=20) as r:
-              require(r.read(32).strip()==b"{}", "File di avvio non valido.")
+          for delay in (0,4,8,16):
+              time.sleep(delay)
+              try:
+                  with client.open(marker, timeout=20) as r:
+                      require(r.read(32).strip()==b"{}", "File di avvio non valido.")
+                  break
+              except OSError:
+                  continue
+          else:
+              raise SystemExit("File di avvio non disponibile.")
           account = graph(user,"Profilo",fields="id,username")
           require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante.")
           print("Confermato @anteprimanews",flush=True)
