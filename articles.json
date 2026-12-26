@@ -1,6 +1,29 @@
 {
  "articles": [
   {
+   "id": "c35ba6a80e56",
+   "section": "tv",
+   "title": "City of God: The Fight Rages On, il sequel in serie tra Quei bravi ragazzi e Guy Ritchie",
+   "summary": "Il seguito televisivo del film del 2002, su HBO Max in due stagioni, riporta Rocket a Rio de Janeiro con un cast quasi tutto nuovo, il ritorno di Bradock e un'inchiesta su polizia e politica.",
+   "body": "City of God: The Fight Rages On, il sequel in forma di serie del film del 2002 ambientato nelle favelas di Rio de Janeiro, è disponibile su HBO Max in due stagioni. Come scrive Collider, la scelta sorprende, perché raramente un titolo così legato al proprio stile riceve un seguito a distanza di anni. La serie, indicata con data di uscita 25 agosto 2024, racconta una storia nuova con un cast in larga parte rinnovato. Resta Alexandre Rodrigues nel ruolo di Rocket, o Wilson.\n\nNel film diretto da Fernando Meirelles e Katia Lund, Rocket era un osservatore sensibile che si era allontanato dalla violenza delle gang con una macchina fotografica in mano. Ora è un uomo di mezza età, ancora fotografo, ancora deciso a cambiare le cose dove può. Prova anche a riavvicinarsi alla figlia, una linea che secondo Collider ha meno presa televisiva delle vicende criminali, ma che non resta in disparte a lungo.\n\nIl motore della trama è l'uscita di prigione di Bradock, interpretato da Thiago Martins: nel film originale era un bambino assassino, qui è presentato come un pugile detenuto e il suo ritorno porta paura nelle baraccopoli. Rocket collabora con Lígia (Eli Ferreira), giornalista d'inchiesta, per indagare sulle organizzazioni criminali. Tra i personaggi c'è Curió (Marcos Palmeira), che gestisce il quartiere in un equilibrio fragile. L'inchiesta mostra come anche polizia e politici siano coinvolti nel racket.\n\nSul piano dello stile, Collider parla di personaggi lanciati addosso allo spettatore con la rapidità di Goodfellas, dove Henry Hill, interpretato da Ray Liotta, racconta tutto a ritmo vertiginoso. Il tono tra il comico e il cupo e la guerra tra fazioni ricordano invece The Gentlemen di Guy Ritchie, nella versione cinematografica con Matthew McConaughey e in quella seriale con Theo James.\n\nLa serie recupera anche il linguaggio visivo del film: schermo diviso, camera a mano e una resa cromatica che richiama il 16mm. Collider la definisce un successore degno, più incisivo di City of Men, lo spin-off brasiliano da cui nel 2007 fu tratto anche un film.",
+   "slug": "city-of-god-the-fight-rages-on-il-sequel-in-serie-tra-quei-b-c35ba6",
+   "tags": [
+    "City of God: The Fight Rages On",
+    "Alexandre Rodrigues",
+    "Guy Ritchie"
+   ],
+   "scene": "streaming",
+   "work": "City of God: The Fight Rages On",
+   "source": "Collider",
+   "url": "https://collider.com/city-of-god-the-fight-rages-on-hbo-max-crime-thriller-goodfellas-meets-guy-ritchie/",
+   "published": "2026-12-26T02:14:12+00:00",
+   "deep": true,
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/647/1619761.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "ef655f7694fe",
    "section": "tv",
    "title": "Kimmel: davanti ai video di Trump mia moglie esce depressa, io ho voglia di rispondere",
@@ -8502,32 +8525,9 @@
    "source": "Cinefilos",
    "url": "https://cinefilos.it/tutto-film/approfondimenti/the-walk-storia-vera-philippe-petit-torri-gemelle-731813",
    "published": "2026-11-20T19:06:04+00:00"
-  },
-  {
-   "id": "77a139081508",
-   "section": "tv",
-   "title": "La Preside 2 arriverà nel 2027, Luisa Ranieri verso la fine delle riprese",
-   "summary": "La seconda stagione de La Preside, fiction Rai, arriverà in televisione nel 2027 e le riprese sono in fase di chiusura. Luisa Ranieri tornerà nel ruolo di Eugenia Liguori prima di riprendere quello di Lolita Lobosco.",
-   "body": "La Preside 2 è prevista in televisione nel 2027. Secondo TVBlog, le riprese della nuova stagione della fiction Rai sono in fase di conclusione e Luisa Ranieri sta lavorando al ruolo di Eugenia Liguori, la preside protagonista della storia.\n\nIl materiale disponibile indica anche che Ranieri tornerà, per l'ultima volta, nei panni di Lolita Lobosco, il personaggio della serie Le indagini di Lolita Lobosco. Non sono ancora noti dettagli sul cast completo o sulla data precisa di messa in onda.",
-   "slug": "la-preside-2-arrivera-nel-2027-luisa-ranieri-verso-la-fine-d-77a139",
-   "tags": [
-    "La Preside",
-    "Luisa Ranieri",
-    "Lolita Lobosco"
-   ],
-   "scene": "ciak",
-   "source": "tvblog.it",
-   "url": "https://www.tvblog.it/post/la-preside-2-arrivera-nel-2027-luisa-ranieri-sta-terminando-le-riprese-della-fiction-rai",
-   "published": "2026-11-20T19:00:52+00:00"
   }
  ],
  "seen": [
-  "f9390224ce13",
-  "c74fec10d240",
-  "9cf7989007b4",
-  "1445e80b239f",
-  "40a61bfea64f",
-  "5156b8d0f582",
   "b9ac77811442",
   "37e9d1f7621c",
   "daccb7df2dc7",
@@ -12521,7 +12521,13 @@
   "376f23cef688",
   "97793dedbaf3",
   "15ce2eaae8a1",
-  "66c227ce1dd2"
+  "66c227ce1dd2",
+  "c35ba6a80e56",
+  "139074f46ce2",
+  "2a91e280cdef",
+  "9549653ed6b7",
+  "1f5c3d889b50",
+  "16e8ad4a8598"
  ],
  "version": 4,
  "digests": [
@@ -12868,7 +12874,10 @@
    "img_alt": "Jimmy Kimmel"
   },
   "the-lincoln-lawyer": null,
-  "michael-connelly": null
+  "michael-connelly": null,
+  "city-of-god-the-fight-rages-on": null,
+  "alexandre-rodrigues": null,
+  "guy-ritchie": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -12915,6 +12924,10 @@
   "disclosure-day": null,
   "the-lincoln-lawyer": {
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/613/1532917.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
+  },
+  "city-of-god-the-fight-rages-on": {
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/647/1619761.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
   }
  }
