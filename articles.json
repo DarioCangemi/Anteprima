@@ -1,6 +1,27 @@
 {
  "articles": [
   {
+   "id": "20a872a17497",
+   "section": "tv",
+   "title": "Harry Potter, la serie HBO debutta con 2,7 milioni di visualizzazioni nel Regno Unito",
+   "summary": "Il dato si riferisce alle prime 24 ore e al solo mercato britannico. La serie ha esordito con l'83% su Rotten Tomatoes e 71 su Metacritic.",
+   "body": "La serie HBO tratta da Harry Potter ha totalizzato 2,7 milioni di visualizzazioni nel Regno Unito nelle prime 24 ore. Secondo Collider, il risultato la colloca tra i record dello streaming.\n\nIl dato riguarda soltanto il mercato britannico e il primo giorno di disponibilità della serie.\n\nIl debutto segue l'apertura con Voldemort a Godric's Hollow. Le prime recensioni hanno portato il titolo all'83% su Rotten Tomatoes e a 71 su Metacritic.",
+   "slug": "harry-potter-la-serie-hbo-esordisce-con-2-7-milioni-di-visua-20a872",
+   "tags": [
+    "Harry Potter",
+    "HBO"
+   ],
+   "scene": "streaming",
+   "work": "Harry Potter",
+   "source": "Collider",
+   "url": "https://collider.com/hbo-harry-potter-series-streaming-success-uk-december-2026/",
+   "published": "2026-12-26T20:18:49+00:00",
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/648/1621498.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "f0655e2f8a1a",
    "section": "tv",
    "title": "Taylor Sheridan: per HBO Yellowstone era troppo \"red-state-y\"",
@@ -8519,27 +8540,9 @@
    "source": "deadline.com",
    "url": "https://deadline.com/2026/11/dan-berk-robert-olsen-sell-pitch-lionsgate-1237230188/",
    "published": "2026-11-20T19:15:00+00:00"
-  },
-  {
-   "id": "4780b98cf052",
-   "section": "cinema",
-   "title": "Onslaught di Adam Wingard arriva su HBO Max il 22 dicembre",
-   "summary": "Il nuovo film di Adam Wingard, Onslaught, debutta in streaming su HBO Max il 22 dicembre, in tempo per le festività. Protagonista Adria Arjona nel ruolo di Celeste, una veterana dell'esercito con disturbo da stress post-traumatico.",
-   "body": "Il regista Adam Wingard porta su HBO Max Onslaught, thriller d'azione che si presenta come alternativa natalizia a Die Hard. Il film, ambientato nello stesso universo di The Guest, sarà disponibile in streaming dal 22 dicembre.\n\nAdria Arjona interpreta Celeste, ex militare con disturbo da stress post-traumatico, descritta come una donna sempre arrabbiata. Secondo Bloody Disgusting, la storia segue le sue giornate, ma la trama completa non è stata rivelata nell'anteprima. Arjona è nota al pubblico anche per The Belko Experiment e Morbius.",
-   "slug": "onslaught-di-adam-wingard-arriva-su-hbo-max-il-22-dicembre-4780b9",
-   "tags": [
-    "Adam Wingard",
-    "Adria Arjona",
-    "Onslaught"
-   ],
-   "scene": "streaming",
-   "source": "bloody-disgusting.com",
-   "url": "https://bloody-disgusting.com/home-video/3976457/adam-wingards-onslaught-sets-holiday-streaming-debut/",
-   "published": "2026-11-20T19:14:46+00:00"
   }
  ],
  "seen": [
-  "dad88c151e19",
   "28ee8ed908d1",
   "88722f732f45",
   "db94e06fd911",
@@ -12538,7 +12541,8 @@
   "6482f1300f4f",
   "8f5d8a5080b6",
   "d6d61d09fc9a",
-  "7cc34830f857"
+  "7cc34830f857",
+  "20a872a17497"
  ],
  "version": 4,
  "digests": [
