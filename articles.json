@@ -1,6 +1,27 @@
 {
  "articles": [
   {
+   "id": "fe29a50eee0c",
+   "section": "cinema",
+   "title": "Dune: Parte Tre, Villeneuve spiega perché Gurney Halleck non c'è",
+   "summary": "Il regista ha puntato sul duo Paul e Alia e lasciato fuori il personaggio di Josh Brolin, assente anche nel romanzo Il Messia di Dune. Il film ha esordito con 181 milioni di dollari nel mondo.",
+   "body": "Gurney Halleck, il maestro d'armi degli Atreides interpretato da Josh Brolin, non compare in Dune: Parte Tre, e Denis Villeneuve ne ha spiegato il motivo. Il regista ha raccontato di aver pensato a lungo di tenere almeno una piccola parte per il personaggio, e di aver voluto anche più spazio per Lady Jessica. Alla fine ha preferito costruire il film sul duo formato da Paul e Alia e sulle loro traiettorie parallele. Ammette però che un po' di Gurney avrebbe potuto trovare posto.\n\nLa scelta è coerente con il libro. Nel Messia di Dune, secondo romanzo di Frank Herbert, pubblicato nel 1969, Gurney non appare mai, mentre Jessica non è presente fisicamente e viene solo citata. Nel film la madre di Paul, interpretata da Rebecca Ferguson, ha comunque una scena di pochi secondi, già vista in diversi trailer, che apre il capitolo finale della trilogia. Il romanzo è più breve e intimo dei precedenti, e Villeneuve ha dovuto sfoltire il numero di personaggi.\n\nResta un dubbio sul percorso di Brolin. Nell'agosto 2025, ospite del podcast Happy Sad Confused, l'attore aveva detto di far parte del film, pur non avendo ancora lavorato sul set. Non è chiaro se abbia girato scene poi tagliate o se non sapesse della sua esclusione: né lui né il regista sono tornati sull'argomento, nota Écran Large.\n\nSul fronte degli incassi, il film ha esordito con 181 milioni di dollari nel mondo nel primo weekend, in concorrenza con Avengers: Doomsday, uscito lo stesso giorno. Il budget, promozione esclusa, è stimato tra 250 e 270 milioni di dollari, contro i 165 milioni del primo Dune e i 190 del secondo. Quest'ultimo ha chiuso a 714 milioni di dollari.\n\nPer rivedere Gurney e Jessica protagonisti bisognerebbe passare a I figli di Dune, terzo romanzo della saga. Warner Bros. e Legendary non hanno però annunciato un quarto film, e Villeneuve ha già detto che questo sarà il suo ultimo viaggio su Arrakis. In Francia Dune: Parte Tre è uscito il 16 dicembre.",
+   "slug": "dune-parte-tre-villeneuve-spiega-perche-gurney-halleck-non-c-fe29a5",
+   "tags": [
+    "Dune: Parte Tre",
+    "Denis Villeneuve",
+    "Josh Brolin"
+   ],
+   "scene": "sala",
+   "work": "Dune: Part Three",
+   "source": "Écran Large",
+   "url": "https://www.ecranlarge.com/films/news/dune-3-absence-personnage-gurney-brolin-explications",
+   "published": "2026-12-27T06:00:00+00:00",
+   "deep": true,
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "6bad7b77705b",
    "section": "tv",
    "title": "These Summer Storms, Hulu sviluppa una serie dal romanzo di Sarah MacLean",
@@ -8526,28 +8547,9 @@
    "source": "thewrap.com",
    "url": "https://www.thewrap.com/creative-content/movies/home-alone-sequel-in-the-works-with-macaulay-culkin/",
    "published": "2026-11-20T19:19:19+00:00"
-  },
-  {
-   "id": "0f27de7638ce",
-   "section": "gossip",
-   "title": "Katie Holmes, Mandy Moore e Jamie Chung al pop-up di Meiomi a Bryant Park",
-   "summary": "Katie Holmes, Mandy Moore e Jamie Chung hanno partecipato all'inaugurazione del pop-up invernale di tre giorni della cantina Meiomi a Bryant Park, a New York. L'evento porta in città un assaggio della California.",
-   "body": "Katie Holmes, Mandy Moore e Jamie Chung hanno preso parte all'apertura del pop-up invernale di tre giorni della cantina Meiomi a Bryant Park, nel cuore di New York. L'iniziativa vuole portare in città un assaggio della California, regione d'origine dei vini del marchio.\n\nSecondo extratv, l'evento è stato accolto con la presenza delle tre attrici, che hanno celebrato l'inaugurazione davanti al pubblico. Il materiale disponibile non specifica ulteriori dettagli sul programma delle giornate né sulle attività previste nel corso del pop-up.",
-   "slug": "katie-holmes-mandy-moore-e-jamie-chung-al-pop-up-di-meiomi-a-0f27de",
-   "tags": [
-    "Katie Holmes",
-    "Mandy Moore",
-    "Jamie Chung"
-   ],
-   "scene": "tappeto",
-   "source": "extratv.com",
-   "url": "https://extratv.com/photos/image_jpg_20261120_43d93afd0330450b9faa42b509c9e0c6/",
-   "published": "2026-11-20T19:19:14+00:00"
   }
  ],
  "seen": [
-  "d4173c1ff208",
-  "23045f3234e5",
   "353fca34ac33",
   "d4fad52b0eaf",
   "379fe4afbf9e",
@@ -12545,7 +12547,9 @@
   "9a20edb92ff5",
   "234e57c9aedb",
   "dde8081abe68",
-  "6bad7b77705b"
+  "6bad7b77705b",
+  "67fff6c682c8",
+  "fe29a50eee0c"
  ],
  "version": 4,
  "digests": [
@@ -12908,7 +12912,8 @@
   "wind-river": null,
   "these-summer-storms": null,
   "sarah-maclean": null,
-  "hulu": null
+  "hulu": null,
+  "josh-brolin": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
