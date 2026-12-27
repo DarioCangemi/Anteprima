@@ -1,6 +1,26 @@
 {
  "articles": [
   {
+   "id": "41d56523063e",
+   "section": "cinema",
+   "title": "Box office di Natale: Avengers: Doomsday incassa 118 milioni, Jumanji esordisce con 56",
+   "summary": "Il weekend natalizio in Nord America vale circa 273 milioni di dollari, vicino al record. Il secondo fine settimana del film Marvel porta Disney oltre i 6 miliardi nel mondo, primo studio a riuscirci in un anno.",
+   "body": "Avengers: Doomsday guida il box office nordamericano nel weekend di Natale con un incasso stimato di 118 milioni di dollari nel secondo fine settimana di programmazione. Secondo le stime di domenica mattina diffuse da fonti citate da Deadline, l'intero weekend si attesta a circa 273 milioni di dollari: non è il miglior Natale di sempre, ma ci va vicino.\n\nIl risultato del film Marvel pesa anche sui conti dello studio. Disney ha superato la soglia dei 6 miliardi di dollari di incassi globali nell'anno solare ed è il primo studio a riuscirci.\n\nNello stesso weekend esordisce Jumanji, che in Nord America incassa 56 milioni di dollari. È il secondo miglior debutto nella storia del franchise.",
+   "slug": "box-office-di-natale-avengers-doomsday-incassa-118-milioni-j-41d565",
+   "tags": [
+    "Avengers: Doomsday",
+    "Jumanji",
+    "Disney"
+   ],
+   "scene": "sala",
+   "work": "Avengers: Doomsday",
+   "source": "Deadline",
+   "url": "https://deadline.com/2026/12/box-office-christmas-doomsday-jumanji-werwulf-1237258800/",
+   "published": "2026-12-27T16:15:00+00:00",
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "988b73b12202",
    "section": "cinema",
    "title": "Polar Express, su Prime Video il viaggio di Zemeckis con Tom Hanks verso il Polo Nord",
@@ -8542,32 +8562,9 @@
    "source": "Cinefilos",
    "url": "https://cinefilos.it/tutto-film/approfondimenti/guarding-stars-spiegazione-del-finale-731942",
    "published": "2026-11-20T19:40:43+00:00"
-  },
-  {
-   "id": "a0dcbc3d8a15",
-   "section": "cinema",
-   "title": "Scusate se esisto, le location del film con Paola Cortellesi",
-   "summary": "Il film Scusate se esisto, con Paola Cortellesi, è stato girato tra Roma, il quartiere Corviale e alcune zone dell'Abruzzo. Le location fanno da sfondo alla storia e ne caratterizzano l'ambientazione.",
-   "body": "Le riprese di Scusate se esisto, il film diretto e interpretato da Paola Cortellesi, si sono svolte in diversi luoghi, a partire da Roma. Secondo BadTaste, nella capitale è stato scelto anche un luogo simbolo della città, che fa da sfondo a parte della vicenda.\n\nTra le location citate figura il Corviale, il grande complesso residenziale della periferia romana, e alcune zone dell'Abruzzo. La scelta di ambientazioni così diverse contribuisce a restituire il racconto della storia, tra città e paesaggi più lontani dal centro.",
-   "slug": "scusate-se-esisto-le-location-del-film-con-paola-cortellesi-a0dcbc",
-   "tags": [
-    "Scusate se esisto",
-    "Paola Cortellesi",
-    "Corviale"
-   ],
-   "scene": "ciak",
-   "source": "BadTaste",
-   "url": "https://www.badtaste.it/articoli/scusate-se-esisto-dove-stato-girato-il-film-con-paola-cortellesi-il-set-nasconde-un-luogo-simbolo-di-roma",
-   "published": "2026-11-20T19:30:24+00:00"
   }
  ],
  "seen": [
-  "16d573d6fdb6",
-  "da0367969e24",
-  "9604699dfcdc",
-  "5d0781b7c2b9",
-  "3098be982cc6",
-  "d99a8e19d3d2",
   "4bfa24a918c6",
   "75a22f5b669a",
   "393854401eb4",
@@ -12561,7 +12558,13 @@
   "cb6df460ef71",
   "293cdd996bdd",
   "f7cf2ade1a8b",
-  "46afa1585fb5"
+  "46afa1585fb5",
+  "9b198a9ed23d",
+  "41d56523063e",
+  "b349e0d834ac",
+  "7687e44444e7",
+  "27de70a7e9df",
+  "35a899e011b1"
  ],
  "version": 4,
  "digests": [
@@ -12931,7 +12934,9 @@
   "the-invite": null,
   "polar-express": null,
   "tom-hanks": null,
-  "robert-zemeckis": null
+  "robert-zemeckis": null,
+  "jumanji": null,
+  "disney": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
