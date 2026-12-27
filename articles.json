@@ -1,6 +1,26 @@
 {
  "articles": [
   {
+   "id": "fcc3c5ffcad8",
+   "section": "cinema",
+   "title": "Avengers: Doomsday arriva a 1,5 miliardi nel mondo, a Natale 274,3 milioni negli Usa",
+   "summary": "Avengers: Doomsday guida il weekend di Natale e arriva a 1,5 miliardi di dollari globali. Il fine settimana vale 274,3 milioni negli Stati Uniti, vicino al record del 2015 di Star Wars: Il risveglio della Forza.",
+   "body": "Avengers: Doomsday ha superato quota 1,5 miliardi di dollari al box office mondiale, nel weekend di Natale che ha incassato 274,3 milioni di dollari negli Stati Uniti. Il cinecomic ha guidato la classifica con altri 118 milioni in 4.020 sale, per un totale nordamericano di 637,1 milioni.\n\nCome riporta The Playlist, il fine settimana natalizio non ha stabilito un nuovo primato, ma ci è andato vicino. Il record resta quello del 2015, quando Star Wars: Il risveglio della Forza guidò un tre giorni da quasi 300 milioni di dollari.\n\nIl risultato complessivo è stato sostenuto da una programmazione variegata. Oltre ai Vendicatori, hanno contribuito agli incassi anche Werwulf, The Debut e Artificial, i titoli indicati come protagonisti del periodo festivo insieme al film Marvel.",
+   "slug": "avengers-doomsday-supera-1-5-miliardi-nel-mondo-a-natale-inc-fcc3c5",
+   "tags": [
+    "Avengers: Doomsday",
+    "Werwulf",
+    "Artificial"
+   ],
+   "scene": "sala",
+   "work": "Avengers: Doomsday",
+   "source": "The Playlist",
+   "url": "https://theplaylist.net/avengers-doomsday-hits-1-5-billion-global-werwulf-the-debut-artificial-christmas-box-office-20261227/",
+   "published": "2026-12-27T21:02:25+00:00",
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "392df563c60a",
    "section": "cinema",
    "title": "Artificial di Guadagnino parte forte: 91mila dollari di media per sala",
@@ -8555,32 +8575,9 @@
    "source": "joblo.com",
    "url": "https://www.joblo.com/china-ai-generated-feature-film-flops/",
    "published": "2026-11-20T19:58:14+00:00"
-  },
-  {
-   "id": "f5de48555128",
-   "section": "gossip",
-   "title": "Bowen Yang si scusa per un termine antisemita usato parlando di Regina Spektor",
-   "summary": "L'ex comico del Saturday Night Live Bowen Yang ha chiesto scusa dopo le critiche per aver usato un insulto antisemita riferendosi alla cantante ebrea Regina Spektor. Secondo Page Six, Yang ha detto di essere dispiaciuto per il disagio causato.",
-   "body": "Bowen Yang, ex membro del cast del Saturday Night Live, ha chiesto scusa dopo le polemiche sollevate da un suo commento. Durante una conversazione sulla cantante Regina Spektor, di origine ebraica, l'attore ha usato un termine antisemita, provocando una reazione negativa del pubblico e di molti utenti sui social.\n\nSecondo quanto riportato da Page Six, Yang ha spiegato di essere dispiaciuto per aver urtato le persone con le sue parole. La fonte non riporta ulteriori dettagli sul contesto dell'intervento né sulle reazioni ufficiali degli altri protagonisti della vicenda.",
-   "slug": "bowen-yang-si-scusa-per-un-termine-antisemita-usato-parlando-f5de48",
-   "tags": [
-    "Bowen Yang",
-    "Regina Spektor",
-    "Saturday Night Live"
-   ],
-   "scene": "microfono",
-   "source": "pagesix.com",
-   "url": "https://pagesix.com/2026/11/20/celebrity-news/snl-alum-bowen-yang-apologizes-for-using-an-upsetting-antisemitic-slur/",
-   "published": "2026-11-20T19:54:30+00:00"
   }
  ],
  "seen": [
-  "ed7a693ff91a",
-  "70802267e7ca",
-  "e64b1766ad62",
-  "ec82c30589a0",
-  "d007ce5d43a2",
-  "a335ef813b60",
   "63950c744148",
   "e0b0d2c4e2e4",
   "f0d453b29905",
@@ -12574,7 +12571,13 @@
   "d47dc4b789eb",
   "e74f3e084870",
   "1e7caa51c6ba",
-  "31159346050d"
+  "31159346050d",
+  "fcc3c5ffcad8",
+  "a78f7fca5fd7",
+  "bfc0e6f7d2b0",
+  "3870e40b02b6",
+  "32eebafacf28",
+  "5fd4f6519779"
  ],
  "version": 4,
  "digests": [
@@ -12992,7 +12995,8 @@
   "juani-feliz": null,
   "luca-guadagnino": null,
   "artificial": null,
-  "the-debut": null
+  "the-debut": null,
+  "werwulf": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
