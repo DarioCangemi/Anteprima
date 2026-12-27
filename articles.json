@@ -1,6 +1,28 @@
 {
  "articles": [
   {
+   "id": "392df563c60a",
+   "section": "cinema",
+   "title": "Artificial di Guadagnino parte forte: 91mila dollari di media per sala",
+   "summary": "Il film di Neon incassa 456mila dollari in cinque sale, con proiezioni esaurite, nel secondo weekend festivo più ricco di sempre. The Debut arriva a 8 milioni su 1.230 schermi.",
+   "body": "Artificial di Luca Guadagnino ha esordito con un risultato molto solido nelle sale statunitensi. Il film, distribuito da Neon, ha incassato 456mila dollari nel fine settimana di tre giorni, stimati, in sole cinque sale. La media per schermo è di 91mila dollari, tra le migliori tra le uscite limitate, con proiezioni esaurite.\n\nIl weekend era quello di Natale, il secondo migliore di sempre per il box office americano, e la cifra assume un peso maggiore in un periodo dominato dai grandi titoli. Lo riporta Deadline, che definisce il fine settimana \"super indie\" per il mercato specializzato.\n\nNella stessa classifica si è fatto notare anche The Debut, che ha ampliato l'uscita in modo molto efficace. Il film ha raccolto 8 milioni di dollari su 1.230 schermi. Il materiale ricevuto non indica la data di uscita italiana di Artificial.",
+   "slug": "artificial-di-guadagnino-parte-forte-91mila-dollari-di-media-392df5",
+   "tags": [
+    "Luca Guadagnino",
+    "Artificial",
+    "The Debut"
+   ],
+   "scene": "sala",
+   "work": "Artificial",
+   "source": "Deadline",
+   "url": "https://deadline.com/2026/12/indie-film-box-office-strong-with-artificial-the-debut-1237258979/",
+   "published": "2026-12-27T18:09:34+00:00",
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/265/664381.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "774ab59ca5f2",
    "section": "tv",
    "title": "9-1-1: Nashville, Ronen Rubinstein sarà T.K. Strand nel 2027",
@@ -8550,32 +8572,9 @@
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/11/20/celebrity-news/snl-alum-bowen-yang-apologizes-for-using-an-upsetting-antisemitic-slur/",
    "published": "2026-11-20T19:54:30+00:00"
-  },
-  {
-   "id": "f5ee4d0bd887",
-   "section": "cinema",
-   "title": "Aaron Pierre parla del futuro di Lanterna Verde nel DCU",
-   "summary": "Aaron Pierre, interprete di John Stewart in Lanterns, ha parlato del suo futuro nel DC Universe dopo il cambio ai vertici di DC Studios. L'attore è atteso anche nel film Man of Tomorrow.",
-   "body": "Aaron Pierre, interprete di John Stewart nella serie Lanterns, è tra gli attori coinvolti nei prossimi progetti del DC Universe, che continua a far discutere dopo il cambio di vertice di DC Studios guidato finora da James Gunn. L'attore è atteso anche nel film Man of Tomorrow.\n\nSecondo quanto riporta Cinefilos, in un'intervista al podcast ScreenTalk di IndieWire l'attore britannico ha parlato del futuro del personaggio nel nuovo corso del franchise. Il materiale disponibile non riporta nel dettaglio le sue parole complete, quindi restano da verificare eventuali sviluppi ufficiali sul percorso di John Stewart nei prossimi progetti.",
-   "slug": "aaron-pierre-parla-del-futuro-di-lanterna-verde-nel-dcu-f5ee4d",
-   "tags": [
-    "Aaron Pierre",
-    "Lanterns",
-    "James Gunn"
-   ],
-   "scene": "premiere",
-   "source": "Cinefilos",
-   "url": "https://cinefilos.it/cinema-news/2026/aaron-pierre-parla-del-futuro-di-lanterna-verde-nel-dcu-dopo-il-terremoto-che-ha-coinvolto-james-gunn-731946",
-   "published": "2026-11-20T19:52:19+00:00"
   }
  ],
  "seen": [
-  "55d138ae462c",
-  "a3c0bf324cfd",
-  "89553d78661e",
-  "ac996cbef912",
-  "0ec0ac825649",
-  "e0a14016978c",
   "833cfab05e18",
   "b6dae7d98caa",
   "e7bd0c45e6b8",
@@ -12569,7 +12568,13 @@
   "d1dffe05d763",
   "28c688f0842c",
   "512ad4f734bc",
-  "774ab59ca5f2"
+  "774ab59ca5f2",
+  "8aa8fe42fc92",
+  "c5e3d35714d5",
+  "392df563c60a",
+  "dd95c1249129",
+  "8ab0da125d08",
+  "21b3e9abde2d"
  ],
  "version": 4,
  "digests": [
@@ -12944,7 +12949,10 @@
   "disney": null,
   "9-1-1-nashville": null,
   "ronen-rubinstein": null,
-  "juani-feliz": null
+  "juani-feliz": null,
+  "luca-guadagnino": null,
+  "artificial": null,
+  "the-debut": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -13011,6 +13019,10 @@
   "the-polar-express": null,
   "9-1-1-nashville": {
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/642/1605098.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
+  },
+  "artificial": {
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/265/664381.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
   }
  }
