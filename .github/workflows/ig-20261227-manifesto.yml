@@ -1,0 +1,140 @@
+name: Anteprima News | Manifesto 27 dicembre 2026
+"on":
+  push:
+    branches: [ig-20261227-manifesto]
+    paths:
+      - 'social/20261227/manifesto/uscita.json'
+permissions: {}
+concurrency: anteprimanews-20261227
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Controlla le sei tavole senza accesso a Instagram
+        shell: python
+        env:
+          CHECK: ${{ github.event.head_commit.message }}
+        run: |
+          import hashlib,urllib.request,time,os
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/e02d23e797def739ee322ffd9f4052830ad11648/social/20261227/manifesto/"
+          if os.environ.get("CHECK") != "Pubblica manifesto Anteprima 27 dicembre":
+              raise SystemExit("Richiesta sconosciuta")
+          for name,digest in {"01.jpg":"3b3d1d4293ed16aee462b04346ef57a1a3645d3ccaa18c52338042ff1a705708","02.jpg":"02777cc641b07b4c89e3655ca9ce2f6a8bc0725a198677a920ee9229af244947","03.jpg":"b37e8e62f7f355c5e548e07c09e6040ce81105f57f89fe0b89636a9fbf88d58c","04.jpg":"233fe2e30744eee60a92a57a7ab2f0c06e98f6dafb8738687e3708a3e190a57d","05.jpg":"287390eaa7dcab01f819fa384a0c8cf3d43f959265aad2c6ed7d08dddafbea33","06.jpg":"e6fc89809c0addeafe1c9c813ec0baec59dae2074f1993021823cf569961b3ca"}.items():
+              for delay in (0,4,8,16,30):
+                  time.sleep(delay)
+                  try:
+                      with urllib.request.urlopen(base+name,timeout=30) as r:
+                          if hashlib.sha256(r.read(18000000)).hexdigest()!=digest:
+                              raise SystemExit("File non conforme "+name)
+                          print("OK",name,flush=True)
+                          break
+                  except OSError:
+                      continue
+              else:
+                  raise SystemExit("File non disponibile "+name)
+  pubblica:
+    needs: verifica
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica manifesto Anteprima 27 dicembre' && github.ref == 'refs/heads/ig-20261227-manifesto'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verifica profilo e orario, pubblica una volta e controlla su Instagram
+        shell: python
+        env:
+          REQUEST: ${{ github.event.head_commit.message }}
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          
+          user = os.environ["ACCOUNT"].strip()
+          token = os.environ["TOKEN"].strip()
+          def require(test, message):
+              if not test:
+                  raise SystemExit(message)
+          import datetime
+          from zoneinfo import ZoneInfo
+          task = os.environ["REQUEST"]
+          require(task == "Pubblica manifesto Anteprima 27 dicembre","Richiesta sconosciuta")
+          reel = False
+          path = "social/20261227/manifesto/uscita.json"
+          def timely():
+              now = datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              start = 8*60+50
+              require(now.date().isoformat()=="2026-12-27" and 0<=now.hour*60+now.minute-start<55, "Fuori orario.")
+          timely()
+          require(re.fullmatch(r"[0-9]{10,25}", user) and token and token.isascii() and not any(c.isspace() for c in token), "Verificare i segreti IG.")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          client = urllib.request.build_opener(Direct)
+          def graph(path, label, post=False, **params):
+              timely()
+              url = "https://graph.facebook.com/v25.0/" + path
+              encoded = urllib.parse.urlencode(params)
+              req = urllib.request.Request(url if post else url+"?"+encoded, data=encoded.encode() if post else None, headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data = {}
+                  try:
+                      data = json.load(ex)["error"]
+                  except Exception:
+                      pass
+                  codes = [str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  msg = str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
+                  msg = re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:220])
+              except Exception:
+                  raise SystemExit(label+" / Risposta non confermata. Controllare il profilo prima di qualsiasi altra azione.")
+          def identifier(row):
+              value = str(row.get("id",""))
+              require(re.fullmatch(r"\d+",value),"ID mancante.")
+              return value
+          marker = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/"+path
+          for delay in (0,4,8,16):
+              time.sleep(delay)
+              try:
+                  with client.open(marker, timeout=20) as r:
+                      require(r.read(32).strip()==b"{}", "File di avvio non valido.")
+                  break
+              except OSError:
+                  continue
+          else:
+              raise SystemExit("File di avvio non disponibile.")
+          account = graph(user,"Profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante.")
+          print("Confermato @anteprimanews",flush=True)
+          caption = "Il cinema non finisce quando si riaccendono le luci in sala.\n\nAnteprima News nasce per raccontare quello che accade prima, durante e dopo un film. Le notizie che meritano attenzione, le storie che rischiano di essere dimenticate, il linguaggio delle immagini e le scelte invisibili che ci fanno provare un'emozione.\n\nVogliamo costruire una testata digitale indipendente in cui cultura editoriale e tecnologia si incontrino. Un progetto che cresca attraverso la qualità, la cura delle fonti e il dialogo con chi ama il cinema.\n\nIl sito anteprimanews.com, Instagram e YouTube sono tre modi diversi di raccontare la stessa passione.\n\nSe per voi il cinema non è soltanto qualcosa da guardare, questo spazio è anche vostro. Costruiamolo insieme."
+          def unique(caption):
+              recent = graph(user+"/media","Controllo duplicati",fields="caption",limit=25)["data"]
+              require(not any((m.get("caption") or "").startswith(caption[:55]) for m in recent),"Testo già presente. Invio bloccato.")
+          unique(caption)
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/e02d23e797def739ee322ffd9f4052830ad11648/social/20261227/manifesto/"
+          def stage(label, **options):
+              ref = identifier(graph(user+"/media",label, True, **options))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  state = graph(ref,label,fields="status_code").get("status_code")
+                  if state == "FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(state=="IN_PROGRESS",label+" / Preparazione non riuscita.")
+              raise SystemExit("Tempo di preparazione esaurito.")
+          def publish(ref, label, media_type, caption):
+              unique(caption)
+              mid = identifier(graph(user+"/media_publish",label,True,creation_id=ref))
+              print(label+" / Pubblicazione accettata da Meta",flush=True)
+              time.sleep(3)
+              result = graph(mid,label,fields="id,permalink,media_type,username,caption,children{id}")
+              link = result.get("permalink","")
+              require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?(?:reel|p)/[\w-]+/?",link),"Controllare il link su Instagram.")
+              print(label+" / "+link,flush=True)
+              require(result.get("media_type")==media_type and result.get("caption","")==caption,"Verificare formato e testo.")
+              require(len(result["children"]["data"])==6,"Controllare le sei immagini.")
+          children = [stage("Tavola "+str(i),image_url=base+f"{i:02}.jpg",is_carousel_item="true") for i in range(1,7)]
+          ref = stage("Carosello",media_type="CAROUSEL",children=",".join(children),caption=caption)
+          publish(ref,"Carosello","CAROUSEL_ALBUM",caption)
+          print("Verificati profilo, formato e testo integrale; sei tavole.")
