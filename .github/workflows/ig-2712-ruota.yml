@@ -1,0 +1,117 @@
+name: Anteprima News | Ruota 27 dicembre
+"on":
+  push:
+    branches: [ig-20261227-1030-ruota]
+    paths: ['.github/workflows/ig-2712-ruota.yml', 'social/27dic/1030/vai.sha256']
+permissions: {}
+concurrency: anteprimanews-20261227-1030
+jobs:
+  reel:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Controllo del Reel e invio solo su richiesta
+        shell: python
+        env:
+          REQUEST: ${{ github.event.head_commit.message }}
+          TOKEN: ${{ github.event.head_commit.message == 'Pubblica ruota 27 dicembre' && secrets.IG_ACCESS_TOKEN || '' }}
+          ACCOUNT: ${{ github.event.head_commit.message == 'Pubblica ruota 27 dicembre' && secrets.IG_USER_ID || '' }}
+        run: |
+          import hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          caption = "Segui un raggio della ruota. Ora prova a farlo quando sono tutti dello stesso colore.\n\nAbbiamo costruito una ruota con otto raggi identici e l’abbiamo filmata virtualmente a 24 fotogrammi al secondo. Tra un’immagine e la successiva avanza di 42 gradi. Ne bastano altri tre perché un raggio prenda il posto di quello davanti.\n\nQuei tre gradi che mancano diventano, per i nostri occhi, un piccolo passo indietro.\n\nRiguarda il video tenendo d’occhio il rosso. Quand’è che la ruota cambia verso?\n\nDentro la scena · 02\nSegui @anteprimanews per il prossimo esperimento di cinema."
+          if os.environ["REQUEST"] != "Pubblica ruota 27 dicembre":
+              assert len(caption) < 2200 and not os.getenv("TOKEN") and not os.getenv("ACCOUNT")
+              print("Verifica preliminare completata senza pubblicare.")
+              raise SystemExit(0)
+          reel = True
+          user = os.environ["ACCOUNT"].strip()
+          token = os.environ["TOKEN"].strip()
+          def require(test, message):
+              if not test:
+                  raise SystemExit(message)
+          import datetime
+          from zoneinfo import ZoneInfo
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/social/27dic/1030/"
+          def timely():
+              now = datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              start = 10*60+30
+              require(now.date().isoformat()=="2026-12-27" and 0<=now.hour*60+now.minute-start<55, "Fuori orario.")
+          timely()
+          require(re.fullmatch(r"[0-9]{10,25}", user) and token and token.isascii() and not any(c.isspace() for c in token), "Verificare i segreti IG.")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          client = urllib.request.build_opener(Direct)
+          def graph(path, label, post=False, **params):
+              timely()
+              url = "https://graph.facebook.com/v25.0/" + path
+              encoded = urllib.parse.urlencode(params)
+              req = urllib.request.Request(url if post else url+"?"+encoded, data=encoded.encode() if post else None, headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data = {}
+                  try:
+                      data = json.load(ex)["error"]
+                  except Exception:
+                      pass
+                  codes = [str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  msg = str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
+                  msg = re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:220])
+              except Exception:
+                  raise SystemExit(label+" / Risposta non confermata. Controllare il profilo prima di qualsiasi altra azione.")
+          def identifier(row):
+              value = str(row.get("id",""))
+              require(re.fullmatch(r"\d+",value),"ID mancante.")
+              return value
+          for delay in (0,5,12,25):
+              time.sleep(delay)
+              try:
+                  with client.open(base+"vai.sha256",timeout=15) as resp:
+                      digest = resp.read(100).decode("ascii").strip()
+                  require(re.fullmatch("[a-f0-9]{64}", digest), "Controlla la firma del file")
+                  with client.open(base+"Ruota-al-contrario.mp4",timeout=40) as resp:
+                      video = resp.read(5319082)
+                  require(len(video)==5319081 and video[4:8]==b"ftyp" and hashlib.sha256(video).hexdigest()==digest, "Video non conforme")
+                  break
+              except OSError:
+                  continue
+          else:
+              raise SystemExit("Video non disponibile")
+          account = graph(user,"Profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante.")
+          print("Confermato @anteprimanews",flush=True)
+          def unique(caption):
+              recent = graph(user+"/media","Controllo duplicati",fields="caption",limit=25)["data"]
+              require(not any((m.get("caption") or "").startswith(caption[:55]) for m in recent),"Testo già presente. Invio bloccato.")
+          unique(caption)
+          def stage(label, **options):
+              ref = identifier(graph(user+"/media",label, True, **options))
+              for delay in ([8,15,25,40,50,60,60,60] if reel else [2,3,5,10,15,20,30,45]):
+                  time.sleep(delay)
+                  state = graph(ref,label,fields="status_code").get("status_code")
+                  if state == "FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(state=="IN_PROGRESS",label+" / Preparazione non riuscita.")
+              raise SystemExit("Tempo di preparazione esaurito.")
+          def publish(ref, label, media_type, caption):
+              unique(caption)
+              mid = identifier(graph(user+"/media_publish",label,True,creation_id=ref))
+              print(label+" / Pubblicazione accettata da Meta",flush=True)
+              time.sleep(3)
+              result = graph(mid,label,fields="id,permalink,media_type,username,caption,media_product_type"+("" if reel else ",children{id}"))
+              link = result.get("permalink","")
+              require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?(?:reel|p)/[\w-]+/?",link),"Controllare il link su Instagram.")
+              print(label+" / "+link,flush=True)
+              require(result.get("media_type")==media_type and result.get("caption","")==caption,"Verificare formato e testo.")
+              if reel:
+                  require(result.get("media_product_type")=="REELS","Controllare il formato Reel.")
+              else:
+                  require(len(result["children"]["data"])==4,"Controllare le quattro immagini.")
+          ref = stage("Reel",media_type="REELS",video_url=base+"Ruota-al-contrario.mp4",share_to_feed="true",caption=caption)
+          publish(ref,"Reel","VIDEO",caption)
+          print("Verificati profilo, formato e testo integrale.")
