@@ -1,6 +1,27 @@
 {
  "articles": [
   {
+   "id": "5c214cbb29cf",
+   "section": "cinema",
+   "title": "Dune – Parte Tre tiene meglio di Avengers: Doomsday nel secondo weekend: stimati 40 milioni",
+   "summary": "Secondo le proiezioni del 26 dicembre, il film di Villeneuve perderebbe il 45-50% nel secondo weekend USA. Avengers: Doomsday, ancora primo, potrebbe calare di oltre il 65% dopo i 365 milioni d'esordio.",
+   "body": "Dune – Parte Tre resiste meglio di Avengers: Doomsday nel secondo weekend nordamericano. Secondo le proiezioni diffuse sabato 26 dicembre e riportate da Cinefilos, il film di Denis Villeneuve potrebbe incassare circa 40 milioni di dollari, con un calo stimato tra il 45 e il 50% rispetto all'apertura. Il film Marvel di Anthony e Joe Russo, che continua a guidare il box office, potrebbe invece perdere oltre il 65%.\n\nLe distanze restano però enormi. Nel weekend d'esordio del 18-20 dicembre, quello del cosiddetto Dunesday, Doomsday aveva incassato 365 milioni di dollari, contro i 78 milioni di Dune – Parte Tre. Un calo percentuale così marcato, dopo un debutto di quelle dimensioni, non indica di per sé una crisi del blockbuster Marvel, che resta largamente in testa per incassi complessivi.\n\nAnche il confronto con i capitoli precedenti della saga è favorevole al nuovo film. Il primo Dune, uscito nel 2021 in una fase ancora condizionata dalla pandemia e distribuito in contemporanea in streaming negli Stati Uniti, aveva perso il 62,4% nel secondo fine settimana. Dune – Parte Due, nel 2024, aveva limitato il calo al 44%, dopo un debutto da 82,5 milioni. Il terzo film sembra quindi seguire una traiettoria simile, nonostante un'apertura leggermente più bassa.\n\nA sostenere la permanenza in sala potrebbero essere le festività natalizie e le proiezioni IMAX, che hanno rappresentato una quota considerevole degli incassi iniziali. Il film ha ottenuto un CinemaScore A- e valutazioni generalmente favorevoli, ma senza il consenso critico raccolto da Dune – Parte Due.\n\nResta aperta la questione economica. Il budget è indicato tra 250 e 270 milioni di dollari e il superamento dei 650 milioni a livello mondiale sarebbe un risultato importante, ma per ora resta solo una possibilità. Le stime dovranno essere confermate dai dati definitivi del weekend.",
+   "slug": "dune-parte-tre-tiene-meglio-di-avengers-doomsday-nel-secondo-5c214c",
+   "tags": [
+    "Dune – Parte Tre",
+    "Avengers: Doomsday",
+    "Denis Villeneuve"
+   ],
+   "scene": "sala",
+   "work": "Dune: Part Three",
+   "source": "Cinefilos",
+   "url": "https://cinefilos.it/business/dune-parte-tre-avengers-doomsday-box-office-secondo-weekend-736343",
+   "published": "2026-12-27T08:20:02+00:00",
+   "deep": true,
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "fe29a50eee0c",
    "section": "cinema",
    "title": "Dune: Parte Tre, Villeneuve spiega perché Gurney Halleck non c'è",
@@ -8530,27 +8551,9 @@
    "source": "bloody-disgusting.com",
    "url": "https://bloody-disgusting.com/news/3976452/supernatural-sequel-series-jared-padalecki-reaction/",
    "published": "2026-11-20T19:20:08+00:00"
-  },
-  {
-   "id": "65f90b240b0c",
-   "section": "cinema",
-   "title": "Home Alone, in lavorazione un sequel con Macaulay Culkin",
-   "summary": "Seth Rogen ed Evan Goldberg scrivono e producono un nuovo capitolo di Home Alone con Macaulay Culkin. La notizia è riportata da TheWrap.",
-   "body": "Secondo TheWrap, è in lavorazione un sequel di Home Alone che vedrà il ritorno di Macaulay Culkin, il piccolo Kevin McCallister del film che nel 1990 ha segnato il botteghino e l'immaginario di intere generazioni.\n\nIl progetto è scritto e prodotto da Seth Rogen ed Evan Goldberg, duo noto per commedie come Superbad e The Interview. Il materiale disponibile non indica ancora una data di uscita, una piattaforma di distribuzione né il ruolo preciso che Culkin ricoprirà nella storia.",
-   "slug": "home-alone-in-lavorazione-un-sequel-con-macaulay-culkin-65f90b",
-   "tags": [
-    "Home Alone",
-    "Macaulay Culkin",
-    "Seth Rogen"
-   ],
-   "scene": "pellicola",
-   "source": "thewrap.com",
-   "url": "https://www.thewrap.com/creative-content/movies/home-alone-sequel-in-the-works-with-macaulay-culkin/",
-   "published": "2026-11-20T19:19:19+00:00"
   }
  ],
  "seen": [
-  "353fca34ac33",
   "d4fad52b0eaf",
   "379fe4afbf9e",
   "3f6a134ffd1b",
@@ -12549,7 +12552,8 @@
   "dde8081abe68",
   "6bad7b77705b",
   "67fff6c682c8",
-  "fe29a50eee0c"
+  "fe29a50eee0c",
+  "5c214cbb29cf"
  ],
  "version": 4,
  "digests": [
