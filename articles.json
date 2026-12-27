@@ -8575,12 +8575,6 @@
   }
  ],
  "seen": [
-  "833cfab05e18",
-  "b6dae7d98caa",
-  "e7bd0c45e6b8",
-  "7b2cdda7a7fb",
-  "dfe21eb4d423",
-  "c82515cc3e89",
   "27fb36d14a17",
   "415d377b1c40",
   "3a5b81f8ed92",
@@ -12574,7 +12568,13 @@
   "392df563c60a",
   "dd95c1249129",
   "8ab0da125d08",
-  "21b3e9abde2d"
+  "21b3e9abde2d",
+  "d66923184dce",
+  "def7f3037f71",
+  "3f5de080a618",
+  "fac01a773d14",
+  "2cc493f50bfa",
+  "f6e89d04df51"
  ],
  "version": 4,
  "digests": [
@@ -12697,6 +12697,46 @@
     }
    ],
    "published": "2026-11-22T19:21:25.372593+00:00"
+  },
+  {
+   "week": "2026-w52",
+   "title": "La settimana in breve: Avengers, Harry Potter e le serie che cambiano",
+   "intro": "Le feste di Natale hanno dominato il botteghino: Avengers: Doomsday ha superato i 500 milioni in Nord America in sette giorni e si avvicina a 1,28 miliardi nel mondo, mentre Dune – Parte Tre tiene bene e supera i 100 milioni in sei giorni. Sul fronte televisivo arriva Harry Potter su HBO, accolto da buoni numeri di pubblico e critica. Intanto diverse serie concludono il loro percorso, da Emily in Paris a Citadel, e altre tornano con nuove stagioni o nuovi progetti. Spazio anche alle uscite su piattaforma e alle curiosità dal mondo dello spettacolo.",
+   "items": [
+    {
+     "id": "031489081610",
+     "note": "Avengers: Doomsday raggiunge 500 milioni in sette giorni in Nord America, pareggiando il record di Brand New Day."
+    },
+    {
+     "id": "d776a792aa18",
+     "note": "La serie Harry Potter di HBO debutta con l'83% su Rotten Tomatoes e 71 su Metacritic, dopo tre anni di attesa."
+    },
+    {
+     "id": "20a872a17497",
+     "note": "Nel Regno Unito la serie HBO conta 2,7 milioni di visualizzazioni nelle prime 24 ore."
+    },
+    {
+     "id": "6917a0511494",
+     "note": "Dune – Parte Tre supera i 100 milioni di dollari in sei giorni, sei volte più veloce del primo capitolo."
+    },
+    {
+     "id": "3859aedab85a",
+     "note": "Amazon cancella Citadel dopo due stagioni, chiudendo anche i due spin-off."
+    },
+    {
+     "id": "7c8c546dcc1a",
+     "note": "Emily in Paris si chiude con la sesta e ultima stagione su Netflix, con Lily Collins."
+    },
+    {
+     "id": "a3545f7a0ddb",
+     "note": "La regina degli scacchi resta tra le serie Netflix in inglese più viste di sempre, con 112,8 milioni di visualizzazioni in 91 giorni."
+    },
+    {
+     "id": "27d4ac49cfa4",
+     "note": "Mortal Kombat II arriva su Prime Video il 28 dicembre dopo 130 milioni di incasso al cinema."
+    }
+   ],
+   "published": "2026-12-27T19:04:37.550478+00:00"
   }
  ],
  "photos": {
