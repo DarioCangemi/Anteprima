@@ -1,6 +1,28 @@
 {
  "articles": [
   {
+   "id": "774ab59ca5f2",
+   "section": "tv",
+   "title": "9-1-1: Nashville, Ronen Rubinstein sarà T.K. Strand nel 2027",
+   "summary": "Il personaggio di 9-1-1: Lone Star arriverà nella serie ambientata a Nashville. In un promo Rubinstein compare accanto a Roxie, interpretata da Juani Feliz, durante un'emergenza.",
+   "body": "Ronen Rubinstein tornerà nel ruolo di T.K. Strand, il personaggio di 9-1-1: Lone Star, all'interno di 9-1-1: Nashville. L'arrivo è previsto nel 2027, come riporta TV Insider, e porta nella serie ambientata a Nashville un volto noto dello spin-off texano.\n\nI motivi della visita di T.K. e quello che accadrà durante la sua permanenza non sono ancora stati rivelati. Il promo diffuso finora offre un'unica indicazione: Rubinstein compare accanto a Roxie, il personaggio di Juani Feliz, e i due intervengono insieme per aiutare durante un'emergenza.\n\nNon sono state comunicate né la data di messa in onda dell'episodio né informazioni sull'uscita italiana.",
+   "slug": "9-1-1-nashville-ronen-rubinstein-riporta-t-k-strand-nella-se-774ab5",
+   "tags": [
+    "9-1-1: Nashville",
+    "Ronen Rubinstein",
+    "Juani Feliz"
+   ],
+   "scene": "tv",
+   "work": "9-1-1: Nashville",
+   "source": "TV Insider",
+   "url": "https://www.tvinsider.com/1345870/911-nashville-ronen-rubinstein-tk-episode-wish-list-tarlos/",
+   "published": "2026-12-27T17:00:59+00:00",
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/642/1605098.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "41d56523063e",
    "section": "cinema",
    "title": "Box office di Natale: Avengers: Doomsday incassa 118 milioni, Jumanji esordisce con 56",
@@ -8545,32 +8567,9 @@
    "source": "Cinefilos",
    "url": "https://cinefilos.it/cinema-news/2026/aaron-pierre-parla-del-futuro-di-lanterna-verde-nel-dcu-dopo-il-terremoto-che-ha-coinvolto-james-gunn-731946",
    "published": "2026-11-20T19:52:19+00:00"
-  },
-  {
-   "id": "8fed3f0238de",
-   "section": "tv",
-   "title": "Guarding Stars: chi è lo stalker e come finisce il film Netflix",
-   "summary": "Guarding Stars è la commedia romantica natalizia di Netflix con Jared Padalecki e Leighton Meester. La trama ruota intorno alla protezione di una star del cinema minacciata da uno stalker, ma la missione si complica presto.",
-   "body": "Il film Netflix Guarding Stars, commedia romantica natalizia con Jared Padalecki e Leighton Meester, parte da un incarico di sicurezza. Hannah Brooks, agente abituata a tenere sotto controllo ogni situazione, deve proteggere Jack Stapleton, attore cinematografico minacciato da qualcuno che lo perseguita. Il lavoro professionale, però, lascia presto spazio a dinamiche personali più complesse.\n\nSecondo Cinefilos, la spiegazione del finale chiarisce l'identità dello stalker e il modo in cui si chiude la vicenda. Il materiale disponibile non entra nei dettagli della rivelazione, quindi per conoscere la soluzione del mistero e l'epilogo della storia è necessario vedere il film sulla piattaforma.",
-   "slug": "guarding-stars-chi-e-lo-stalker-e-come-finisce-il-film-netfl-8fed3f",
-   "tags": [
-    "Guarding Stars",
-    "Jared Padalecki",
-    "Leighton Meester"
-   ],
-   "scene": "streaming",
-   "source": "Cinefilos",
-   "url": "https://cinefilos.it/tutto-film/approfondimenti/guarding-stars-spiegazione-del-finale-731942",
-   "published": "2026-11-20T19:40:43+00:00"
   }
  ],
  "seen": [
-  "4bfa24a918c6",
-  "75a22f5b669a",
-  "393854401eb4",
-  "4fad60161d3b",
-  "eb668aec0b4a",
-  "cb73b4c6add3",
   "55d138ae462c",
   "a3c0bf324cfd",
   "89553d78661e",
@@ -12564,7 +12563,13 @@
   "b349e0d834ac",
   "7687e44444e7",
   "27de70a7e9df",
-  "35a899e011b1"
+  "35a899e011b1",
+  "515bdcbb10d0",
+  "1a914dea0bdc",
+  "d1dffe05d763",
+  "28c688f0842c",
+  "512ad4f734bc",
+  "774ab59ca5f2"
  ],
  "version": 4,
  "digests": [
@@ -12936,7 +12941,10 @@
   "tom-hanks": null,
   "robert-zemeckis": null,
   "jumanji": null,
-  "disney": null
+  "disney": null,
+  "9-1-1-nashville": null,
+  "ronen-rubinstein": null,
+  "juani-feliz": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -13000,6 +13008,10 @@
   },
   "these-summer-storms": null,
   "the-invite": null,
-  "the-polar-express": null
+  "the-polar-express": null,
+  "9-1-1-nashville": {
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/642/1605098.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
+  }
  }
 }
