@@ -1,0 +1,94 @@
+name: Anteprima News | Una porta due film
+"on":
+  push:
+    branches: [ig-20261228-manuale-porta]
+    paths: ['.github/workflows/ig-20261228-manuale-porta.yml']
+permissions: {}
+concurrency: ig-anteprima-door-20261228
+jobs:
+  publish:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica Una porta Due film 28 dicembre'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verifica il master, pubblica una volta su Anteprima News, verifica esito
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import datetime, hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          from zoneinfo import ZoneInfo
+          caption = "Una porta. Due film.\n\nLa stessa inquadratura, due musiche originali. Nel primo ascolto quella porta potrebbe aprirsi su qualcuno che aspettavamo. Nel secondo preferiremmo forse che restasse chiusa.\n\nIl cinema comincia anche prima che accada qualcosa. Quale delle due versioni vi ha cambiato la percezione della scena?\n\nDentro la scena, la nuova rubrica di Anteprima News.\n#cinema #sounddesign #linguaggiodelcinema #anteprimanews"
+          def require(test, message):
+              if not test:
+                  raise SystemExit(message)
+          def timely():
+              now = datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              require(now.date().isoformat()=="2026-12-28" and 20<=now.hour<=22, "Autorizzazione temporale scaduta.")
+          timely()
+          video_url = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/social/20261228/Una-porta-due-film.mp4"
+          for delay in (0,4,8,16,30):
+              time.sleep(delay)
+              try:
+                  with urllib.request.urlopen(video_url,timeout=30) as f:
+                      data = f.read(1200000)
+                  require(len(data)==1012615 and hashlib.sha256(data).hexdigest()=="b3dc320ee953cb88f746d7c2b9cd1a06e8660234ed3a8d335b9a9c82d8d35a78", "Master non conforme.")
+                  break
+              except OSError:
+                  continue
+          else:
+              raise SystemExit("Master non raggiungibile.")
+          print("Master MP4 verificato.", flush=True)
+          user=os.environ["ACCOUNT"].strip()
+          token=os.environ["TOKEN"].strip()
+          require(re.fullmatch(r"[0-9]{10,25}",user) and token and token.isascii() and not any(c.isspace() for c in token), "Credenziali Instagram mancanti o non valide.")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          def graph(path, label, post=False, **params):
+              timely()
+              url="https://graph.facebook.com/v25.0/"+path
+              encoded=urllib.parse.urlencode(params)
+              req=urllib.request.Request(url if post else url+"?"+encoded,data=encoded.encode() if post else None,headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as f: return json.load(f)
+              except urllib.error.HTTPError as ex:
+                  code=""
+                  try:
+                      err=json.load(ex)["error"]
+                      code=str(err.get("code",""))+" / "+str(err.get("error_subcode",""))
+                  except Exception: pass
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+code+"; non ripetere l'invio senza verifica.")
+              except Exception:
+                  raise SystemExit(label+" / Risposta non confermata: verificare il profilo prima di qualsiasi altra azione.")
+          def identifier(data):
+              v=str(data.get("id",""))
+              require(re.fullmatch(r"\d+",v), "ID mancante")
+              return v
+          account=graph(user,"Identita",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identita non corrispondente; stop.")
+          print("Confermato @anteprimanews.",flush=True)
+          def unique():
+              recent=graph(user+"/media","Controllo duplicati",fields="caption",limit=30).get("data")
+              require(isinstance(recent,list),"Impossibile verificare duplicati.")
+              for entry in recent:
+                  text=(entry.get("caption") or "").lower()
+                  require(not ("una porta" in text and "due film" in text), "Contenuto potenzialmente gia pubblicato; invio bloccato.")
+          unique()
+          container=identifier(graph(user+"/media","Prepara Reel",True,media_type="REELS",video_url=video_url,share_to_feed="true",caption=caption))
+          for delay in (8,15,25,40,50,60,60,60):
+              time.sleep(delay)
+              status=graph(container,"Stato Reel",fields="status_code").get("status_code")
+              if status=="FINISHED": break
+              require(status=="IN_PROGRESS","Meta non ha preparato il Reel; stop.")
+          else: raise SystemExit("Tempo di preparazione esaurito.")
+          unique()
+          mid=identifier(graph(user+"/media_publish","Pubblica Reel",True,creation_id=container))
+          print("Pubblicazione accettata da Meta; verifica finale.",flush=True)
+          time.sleep(3)
+          result=graph(mid,"Verifica post",fields="id,permalink,media_type,media_product_type,username,caption")
+          require(identifier(result)==mid and result.get("username")=="anteprimanews" and result.get("media_product_type")=="REELS" and result.get("media_type")=="VIDEO" and result.get("caption")==caption,"Meta ha accettato il post ma la verifica non e completa; controllare il profilo.")
+          link=result.get("permalink","")
+          require(re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?(?:reel|p)/[\w-]+/?",link),"Permalink non verificato.")
+          print("PUBBLICATO E VERIFICATO: "+link,flush=True)
