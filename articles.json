@@ -1,34 +1,11 @@
 {
  "articles": [
   {
-   "id": "0438b3e291a160e8bb8e0afd8e154732160f89bf",
-   "section": "visioni",
-   "title": "Il suono cambia il film, anche quando l'immagine resta la stessa",
-   "summary": "Una porta, una maniglia, una mano che esita. Bastano pochi secondi e due diverse scelte sonore per capire quanto l'ascolto condizioni il nostro modo di guardare una scena.",
-   "body": "Una mano si avvicina alla maniglia di una porta. Non sappiamo chi ci sia dall'altra parte, né perché il personaggio abbia esitato prima di entrare. È un'immagine povera di informazioni, almeno in apparenza. Immaginiamo però di accompagnarla prima con una musica appena accennata, poi con un suono grave e progressivamente più presente. La stessa azione può suggerire un ritorno atteso oppure un pericolo. Nel primo caso vorremmo che la porta si aprisse; nel secondo, temiamo che accada.\n\nÈ qui che il suono diventa una forma di racconto. Non occorre che descriva ciò che l'immagine mostra: può aggiungere un elemento che l'inquadratura, da sola, non contiene. Il rumore dei passi oltre una parete ci informa di una presenza senza mostrarla. Una pausa prima di una battuta può modificare il senso delle parole che seguiranno. Persino il silenzio, preparato da un ambiente sonoro denso, può assumere una funzione drammatica.\n\nLa questione riguarda anche il rapporto con i personaggi. Se ascoltiamo il mondo come lo ascolta chi vediamo sullo schermo, la scena può portarci dentro la sua esperienza. Se il suono suggerisce invece qualcosa che il personaggio non ha ancora percepito, ci troviamo in una posizione diversa: sappiamo o immaginiamo più di lui. Da questa distanza nasce una parte importante della suspense.\n\nLa musica, naturalmente, non determina da sola il significato di una sequenza. Contano la durata dell'inquadratura, il gesto, il montaggio, la luce e ciò che è accaduto prima. Proprio per questo l'esperimento della porta funziona: separare per un attimo le componenti di una scena permette di osservare quanto ciascuna contribuisca alla sua costruzione.\n\nLa prossima volta che riguardiamo una scena capace di commuoverci o metterci a disagio, proviamo a togliere il sonoro. Poi ascoltiamola senza guardare lo schermo. Nel passaggio tra le due esperienze ritroveremo una parte del lavoro invisibile di chi fa cinema.",
-   "slug": "il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3",
-   "tags": [
-    "Linguaggio cinematografico",
-    "Suono",
-    "Regia"
-   ],
-   "scene": null,
-   "priority": 4,
-   "photo": "visioni-una-porta.webp",
-   "link": null,
-   "linklabel": "Scopri di più",
-   "sponsor": null,
-   "source": "Redazione Anteprima",
-   "own": true,
-   "url": "https://www.anteprimanews.com/notizie/il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3.html",
-   "published": "2026-12-28T21:00:37.169000+01:00"
-  },
-  {
    "id": "c63c59fa1ad6",
    "section": "tv",
-   "title": "Don Matteo, Fremantle non proseguirà con Raoul Bova: l'attore lo annuncia",
-   "summary": "Bova dice che la decisione gli è stata comunicata il 23 dicembre, per ragioni economiche e di rinnovamento editoriale. «Non è stata una mia scelta». Protagonista della serie di Rai 1 dal 2022, è fuori da Don Matteo 16.",
-   "body": "«Il 23 dicembre mi è stata comunicata da Fremantle la decisione di non proseguire con me l'avventura di Don Matteo, per ragioni economiche e di rinnovamento editoriale». Lo dice Raoul Bova, nelle parole riportate da DavideMaggio.it.\n\nL'attore è il protagonista della serie di Rai 1 dal 2022, nel ruolo del sacerdote che prima di lui era di Terence Hill. Aggiunge: «Non è stata una mia scelta».\n\nSecondo DavideMaggio.it, Bova è quindi fuori da Don Matteo 16.",
+   "title": "Don Matteo, Raoul Bova annuncia l'addio alla serie",
+   "summary": "L'attore, protagonista della fiction di Rai 1 dal 2022, dice di aver ricevuto la comunicazione da Fremantle il 23 dicembre.",
+   "body": "Raoul Bova non farà parte della prossima stagione di Don Matteo. A renderlo noto è l'attore stesso, in una dichiarazione riportata da DavideMaggio.it. La decisione, ha spiegato, gli è stata comunicata da Fremantle il 23 dicembre: la produzione gli ha indicato motivazioni economiche e di rinnovamento editoriale.\n\n«Non è stata una mia scelta», ha precisato Bova. Era entrato nella fiction di Rai 1 nel 2022, raccogliendo il testimone di Terence Hill. Con la sedicesima stagione si chiude dunque la sua esperienza nella serie.",
    "slug": "don-matteo-fremantle-non-proseguira-con-raoul-bova-l-attore-c63c59",
    "tags": [
     "Raoul Bova",
@@ -44,21 +21,25 @@
    "priority": 4,
    "cited": true,
    "news_image": {
-    "source": "https://commons.wikimedia.org/wiki/File:LizSolari016_(cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:LizSolari016.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "author": "PIETRO COCCIA / GRANATA IMAGES",
-    "subject": "Raoul Bova",
-    "file": "File:LizSolari016 (cropped).jpg",
-    "path": "/foto/notizie/1ee78320a20150ad747f.webp"
-   }
+    "subject": "Raoul Bova e Liz Solari alla presentazione di Sei mai stata sulla Luna?, 2015",
+    "file": "File:LizSolari016.jpg",
+    "width": 3012,
+    "height": 2008,
+    "path": "/foto/notizie/4841a1ee39fb5553f511.webp"
+   },
+   "editorial_revision": "5bc1b9b586c3ace2852a82e692627b8a0ae0c174d1e637f4c93a6fa9ffc14dba",
+   "modified": "2026-12-28T22:38:30.583977+00:00"
   },
   {
    "id": "78911583c0ab",
    "section": "cinema",
-   "title": "Wolf Cre3k, il teaser del terzo film: Mick Taylor torna nell'outback",
-   "summary": "È online il primo teaser di Wolf Cre3k, terzo capitolo della saga horror australiana in uscita nel 2027. John Jarratt riprende il ruolo del serial killer Mick Taylor, con Greg McLean di nuovo alla regia.",
-   "body": "È online il primo teaser trailer di Wolf Cre3k, terzo film della serie horror australiana Wolf Creek. Il debutto è previsto nel 2027, con uscita indicata a marzo, come riporta The Playlist.\n\nJohn Jarratt torna nel ruolo del serial killer Mick Taylor. Dietro la macchina da presa c'è ancora il creatore della serie, Greg McLean, già regista di Rogue, The Belko Experiment e Jungle.\n\nMcLean è anche produttore, insieme a Kristian Moliere (The Babadook), Bianca Martino (The Darkness) e Jeremy Bolt, produttore di Resident Evil e Death Race.",
+   "title": "Wolf Cre3k, il ritorno di Mick Taylor nel primo teaser",
+   "summary": "John Jarratt torna nell'horror australiano di Greg McLean. Il terzo capitolo della saga è atteso nel 2027.",
+   "body": "L'outback australiano torna a fare da sfondo alla saga di Wolf Creek. Nel primo teaser del terzo film, intitolato Wolf Cre3k, ritroviamo John Jarratt nei panni di Mick Taylor.\n\nAlla regia torna Greg McLean, il creatore della serie, che nel corso della sua carriera ha diretto anche Rogue, The Belko Experiment e Jungle. McLean figura inoltre tra i produttori accanto a Kristian Moliere (The Babadook), Bianca Martino e Jeremy Bolt, già produttore di Resident Evil. L'uscita è prevista nel 2027.",
    "slug": "wolf-cre3k-il-teaser-del-terzo-film-mick-taylor-torna-nell-o-789115",
    "tags": [
     "Wolf Creek",
@@ -82,14 +63,16 @@
     "subject": "John Jarratt",
     "file": "File:John Jarratt.jpg",
     "path": "/foto/notizie/630d4ee1aaed649c283c.webp"
-   }
+   },
+   "editorial_revision": "fa8e4f1ddbbeeaf81e9047764d29489b3952131b7cc613d868c39868c25b92f1",
+   "modified": "2026-12-28T22:38:30.584007+00:00"
   },
   {
    "id": "8133b269ece5",
    "section": "tv",
-   "title": "Gundam RG XARX-ZERO, nel nuovo trailer tre voci del cast: Nakamura, Sakura e Ishikawa",
-   "summary": "Yuichi Nakamura, Ayane Sakura e Yui Ishikawa affiancano Takeo Otsuka nell'anime di Kenji Kamiyama, ambientato su una Luna dove si risveglia un ragazzo dopo l'abbandono della Terra. Debutto in TV ad aprile 2027.",
-   "body": "Il nuovo trailer di Gundam RG XARX-ZERO, serie anime TV diretta da Kenji Kamiyama, annuncia tre nuove voci del cast: Yuichi Nakamura, Ayane Sakura e Yui Ishikawa si uniscono a Takeo Otsuka. Lo riporta Animation World Network.\n\nLa storia è ambientata in un futuro in cui la Terra è stata abbandonata. Il protagonista è un ragazzo che si risveglia sulla Luna.\n\nKamiyama è il regista di Ghost in the Shell: Stand Alone Complex. La serie debutterà in TV ad aprile 2027.",
+   "title": "Gundam RG XARX-ZERO, tre nuovi interpreti per la serie anime",
+   "summary": "Yuichi Nakamura, Ayane Sakura e Yui Ishikawa si aggiungono al cast vocale guidato da Takeo Otsuka.",
+   "body": "Un ragazzo si risveglia sulla Luna, in un futuro in cui la Terra è stata abbandonata. È la premessa di Gundam RG XARX-ZERO, la serie anime diretta da Kenji Kamiyama.\n\nIl nuovo trailer dà spazio a tre interpreti del cast vocale: Yuichi Nakamura, Ayane Sakura e Yui Ishikawa, che si aggiungono a Takeo Otsuka. Per Kamiyama, già regista di Ghost in the Shell: Stand Alone Complex, il debutto televisivo della serie è previsto ad aprile 2027.",
    "slug": "gundam-rg-xarx-zero-nuovo-trailer-tre-voci-si-uniscono-al-ca-8133b2",
    "tags": [
     "Gundam RG XARX-ZERO",
@@ -102,14 +85,16 @@
    "url": "https://www.awn.com/news/kenji-kamiyamas-gundam-rg-xarx-zero-adds-3-voices-new-trailer",
    "published": "2026-12-28T18:18:10+00:00",
    "cited": true,
-   "photo_tried": true
+   "photo_tried": true,
+   "editorial_revision": "23ab96795c45debcda2e0c0c0aad477056d86c8a2e23e7a8bf71b42f908854f2",
+   "modified": "2026-12-28T22:38:30.584026+00:00"
   },
   {
    "id": "3ebd2d428095",
    "section": "cinema",
-   "title": "Avengers: Doomsday, Joe Russo sulla scena post-credit: per Secret Wars \"high fantasy\" e un \"big swing\"",
-   "summary": "Doomsday ha superato 1,5 miliardi di dollari nel mondo. I Russo parlano anche della variante di Tony Stark e delle sequenze riservate alle sale Infinity Vision, poi ritirate da Disney.",
-   "body": "Dopo l'uscita di Avengers: Doomsday, l'attenzione si sposta su Avengers: Secret Wars. Joe Russo, che dirige il film insieme al fratello Anthony, ha indicato nella scena post-credit di Doomsday un segnale del tono del prossimo capitolo, da lui descritto con le espressioni \"high fantasy\" e \"big swing\", come riporta The Playlist.\n\nDoomsday continua intanto a incassare e ha superato quota 1,5 miliardi di dollari nel mondo. Le ultime inquadrature e le scene a metà e dopo i titoli di coda mostrano, tra l'altro, una variante di Tony Stark: sulla capsula di fuga compare la scritta Stark Solutions. Anche di questo i fratelli Russo avevano già parlato in precedenza.\n\nNelle stesse dichiarazioni i registi sono tornati sulle sequenze brevi che Disney aveva riservato alle proiezioni Infinity Vision, una scelta che aveva suscitato polemiche e che lo studio ha poi ritirato. Nel materiale non sono indicati una data di uscita di Secret Wars né dettagli sul cast.",
+   "title": "Avengers: Secret Wars, le anticipazioni di Joe Russo dopo Doomsday",
+   "summary": "Il regista descrive un prossimo capitolo dalle atmosfere fantasy. Intanto Doomsday ha oltrepassato 1,5 miliardi di dollari nel mondo.",
+   "body": "La scena dopo i titoli di coda di Avengers: Doomsday anticipa una parte del tono che Joe e Anthony Russo hanno immaginato per Secret Wars. Interpellato sul prossimo film, Joe lo ha descritto in termini di «high fantasy», secondo le dichiarazioni riportate da The Playlist.\n\nIl nuovo capitolo arriva dopo il successo commerciale di Doomsday, che ha superato 1,5 miliardi di dollari di incassi nel mondo. Tra gli elementi lasciati in sospeso dal film c'è la variante di Tony Stark, richiamata dalla scritta Stark Solutions sulla capsula di fuga.\n\nI fratelli Russo sono tornati anche sulle sequenze che Disney aveva riservato alle sale Infinity Vision. Dopo le polemiche, lo studio ha rinunciato a quella scelta.",
    "slug": "avengers-doomsday-joe-russo-sulla-scena-post-credit-per-secr-3ebd2d",
    "tags": [
     "Avengers: Doomsday",
@@ -131,14 +116,16 @@
     "subject": "Joe e Anthony Russo al Comic-Con, 2019",
     "file": "File:Joe & Anthony Russo (48385334971).jpg",
     "path": "/foto/notizie/ba10e4a54f32139f8fcd.webp"
-   }
+   },
+   "editorial_revision": "e74596d81de765e11ff28fb2e60e9f7c821a653948461a2924f02ec999475c69",
+   "modified": "2026-12-28T22:38:30.584077+00:00"
   },
   {
    "id": "637d4bbe0bb3",
    "section": "cinema",
-   "title": "Il Pianista di Polanski torna al cinema il 27 gennaio in versione restaurata 4K",
-   "summary": "Per il Giorno della Memoria il film del 2002 con Adrien Brody, Palma d'Oro a Cannes e tre Oscar, torna in sala in una nuova versione 4K. Previste anche proiezioni mattutine per le scuole.",
-   "body": "Il Pianista di Roman Polański torna nelle sale italiane il 27 gennaio, in occasione del Giorno della Memoria, in una nuova versione restaurata in 4K. Lo riporta ComingSoon. Il film, uscito nel 2002, ha come protagonista Adrien Brody ed è considerato una delle opere cinematografiche più importanti sulla Shoah.\n\nLa storia è tratta dal romanzo autobiografico di Władysław Szpilman, pianista e compositore ebreo polacco. Il film segue la sua sopravvivenza all'occupazione nazista di Varsavia e alla distruzione del ghetto. Per Polański è il lavoro più personale della sua carriera. Al centro del racconto ci sono la persecuzione e la forza dell'arte e della musica di Fryderyk Chopin, capaci di resistere anche nei momenti più bui.\n\nIl film ha ottenuto un ampio riconoscimento internazionale: ha vinto la Palma d'Oro al Festival di Cannes e tre Premi Oscar. Le statuette sono andate a Polański per la regia, ad Adrien Brody come miglior attore protagonista e a Ronald Harwood per la sceneggiatura non originale.\n\nIl restauro è stato realizzato da STUDIOCANAL e DI Factory a partire dal negativo originale in 35mm. I lavori si sono svolti nei laboratori polacchi DI Factory e reKino, sotto la supervisione di Paweł Edelman, direttore della fotografia del film.\n\nSulla sua opera Polański ha detto: «Il Pianista è una testimonianza del potere della musica, della volontà di vivere e del coraggio per opporsi al male». Oltre alle normali programmazioni, il film sarà disponibile per attività e proiezioni mattutine dedicate alle scuole, pensate per permettere a studenti e docenti di approfondire la memoria della Shoah.",
+   "title": "Il pianista, il film di Roman Polański torna in sala restaurato in 4K",
+   "summary": "Dal 27 gennaio, Giorno della Memoria, il film con Adrien Brody sarà nuovamente al cinema. Previste anche proiezioni per le scuole.",
+   "body": "A quasi venticinque anni dalla Palma d'oro di Cannes, Il pianista torna nelle sale italiane. L'appuntamento è il 27 gennaio, in occasione del Giorno della Memoria, con una versione restaurata in 4K del film diretto da Roman Polański.\n\nTratto dalle memorie di Władysław Szpilman, il film segue un pianista e compositore ebreo polacco attraverso gli anni dell'occupazione nazista di Varsavia. Adrien Brody, che interpreta Szpilman, vinse l'Oscar come miglior attore protagonista. Al film andarono altre due statuette, per la regia di Polański e per la sceneggiatura non originale di Ronald Harwood.\n\nIl restauro è stato realizzato da STUDIOCANAL e DI Factory a partire dal negativo originale in 35 mm. A supervisionare il lavoro nei laboratori DI Factory e reKino è stato Paweł Edelman, direttore della fotografia del film.\n\nAccanto alla programmazione ordinaria sono previste proiezioni mattutine riservate agli istituti scolastici.",
    "slug": "il-pianista-di-polanski-torna-al-cinema-il-27-gennaio-in-ver-637d4b",
    "tags": [
     "Il Pianista",
@@ -161,14 +148,16 @@
     "subject": "Adrien Brody alla Berlinale, 2023",
     "file": "File:Adrien Brody-61934.jpg",
     "path": "/foto/notizie/f52b5a5a02ccdf52e0c8.webp"
-   }
+   },
+   "editorial_revision": "120e122af35c570bd11004296dd8861c02a744f88dab38776c8e63bbd630ef3c",
+   "modified": "2026-12-28T22:38:30.584105+00:00"
   },
   {
    "id": "7a130b29799f",
    "section": "tv",
-   "title": "Sanremo 2027, di cosa parlano le canzoni in gara: amore, crisi del presente e segreti",
-   "summary": "Il 77° Festival, condotto da Stefano De Martino, si apre a febbraio. Ghali e Bertè guardano alle crisi in corso, i Jalisse tornano a trent'anni da Fiumi di parole, i Tamango tengono segreto il testo.",
-   "body": "Il 77° Festival di Sanremo, condotto da Stefano De Martino, si aprirà a febbraio all'Ariston, ma i temi delle canzoni in gara sono già in parte noti. Il quadro che emerge dalle anticipazioni, riassunte da BadTaste, mescola intimità e disincanto: l'amore resta il centro di molti brani, spesso intrecciato a fragilità, bilanci personali e inquietudini collettive.\n\nAlcuni artisti guardano al presente. Ghali, con Utopia, mette a confronto il bisogno di leggerezza e intrattenimento con le grandi crisi in corso. Loredana Bertè, con Primafila, affronta l'idea della fine di un'epoca e la trasforma in materia scenica. Sul versante dei sentimenti, Gaia con Bonita parla di amor proprio, i The Kolors con Tra di noi evocano un legame dalle molte letture e dal sapore retrò, Paola & Chiara si chiedono Dov'è l'amore? e Primogenito, con Una carezza a mano chiusa, esplora la zona grigia tra affetto e sofferenza.\n\nAltri brani puntano su riscatto e memoria. Diodato con È stato bellissimo celebra una rivoluzione intima, Lumiero con Ridere cerca serenità a Milano, i Santamarea con Chiamami temporale richiamano l'identità e la forza interiore. I Jalisse tornano in gara con Dai e dai, all'insegna della perseveranza, a trent'anni da Fiumi di parole.\n\nAltri titoli restano avvolti nel mistero. Emma, con Sempre sempre, rimanda ogni chiarimento a febbraio, Sarah Toscano con Si vive di notte annuncia passaggi rischiosi e Tananai con Cara killer sceglie l'ironia ed evita anticipazioni. Riserbo stretto anche per il collettivo Tamango, in gara con Canzone per il festival della canzone: il gruppo ha pubblicato su YouTube un video-manifesto in cui rivendica la scelta di arrivare a Sanremo senza smussare la propria identità né cedere a logiche commerciali.\n\nI brani si potranno ascoltare per intero solo durante le serate del Festival, sul palco dell'Ariston e con l'orchestra.",
+   "title": "Sanremo 2027, da Ghali ai Jalisse: i temi delle canzoni in gara",
+   "summary": "Il Festival di Stefano De Martino si aprirà a febbraio. Le prime anticipazioni raccontano il rapporto con il presente, l'amore e la memoria.",
+   "body": "I Jalisse tornano a Sanremo con Dai e dai, trent'anni dopo Fiumi di parole. È uno dei brani di cui sono emerse le prime anticipazioni in vista della 77ª edizione del Festival, condotta da Stefano De Martino.\n\nGhali, in Utopia, mette in relazione le crisi del presente con il bisogno di leggerezza. Loredana Bertè affronta l'idea della fine di un'epoca in Primafila. Per Gaia, con Bonita, il tema è invece l'amore per sé stessi; Paola & Chiara portano in gara Dov'è l'amore?, mentre i The Kolors presentano Tra di noi.\n\nDiodato torna con È stato bellissimo, Lumiero con Ridere e i Santamarea con Chiamami temporale. Non tutti hanno scelto di anticipare i contenuti dei brani: Emma, Sarah Toscano e Tananai hanno mantenuto un certo riserbo. I Tamango hanno pubblicato un video-manifesto su YouTube, rivendicando la propria identità musicale in vista dell'Ariston.\n\nPer ascoltare le canzoni nella loro interezza bisognerà aspettare le serate di febbraio.",
    "slug": "sanremo-2027-di-cosa-parlano-le-canzoni-in-gara-amore-crisi-7a130b",
    "tags": [
     "Sanremo 2027",
@@ -193,14 +182,16 @@
     "subject": "Stefano De Martino",
     "file": "File:Stefano De Martino 2024 Funweek.png",
     "path": "/foto/notizie/0c85c61d067744f3d154.webp"
-   }
+   },
+   "editorial_revision": "2189fccafd8a39db7c233df890c3748c55ecd03885aab983dfccd5fb805a94d4",
+   "modified": "2026-12-28T22:38:30.584131+00:00"
   },
   {
    "id": "5eeaf95d15db",
    "section": "cinema",
-   "title": "La bola negra, il montatore Alberto Gutiérrez: da 100 ore di girato a un film di due ore e mezza",
-   "summary": "Gutiérrez lavora con Javier Ambrossi e Javier Calvo da Paquita Salas. Racconta il metodo a tre in sala di montaggio, le scene tagliate e il trailer che i registi gli hanno chiesto a film finito.",
-   "body": "Alberto Gutiérrez, nato a Barcellona nel 1989 e considerato da molti il \"terzo Javi\", è il montatore di La bola negra, il film di Javier Ambrossi e Javier Calvo entrato nelle shortlist degli Oscar in cinque categorie. In un'intervista a Fotogramas spiega che il lavoro è consistito nel ricavare un film di due ore e mezza da circa 100 ore di girato. Gutiérrez lavora con i due registi da più di dieci anni, da Paquita Salas a Veneno fino a La Mesías.\n\nL'incontro risale al periodo in cui Ambrossi e Calvo preparavano La llamada, inizialmente prevista a Barcellona. Un produttore li mise in contatto, ma i due scelsero di girare prima una webserie per fare pratica: Paquita Salas. Chiamarono Gutiérrez per montare il secondo episodio e da allora, racconta, non si sono più separati. Per lui Paquita Salas è stato il progetto che gli ha dato visibilità, anche per la mole di improvvisazione da riordinare: per una scena di yoga, Betsy Túrnez preparò una lezione intera di quattro o cinque ore.\n\nIl metodo resta lo stesso anche su La bola negra. Gutiérrez comincia dal primo giorno di riprese, così quando i registi arrivano in sala di montaggio c'è già una prima versione, su cui si discute. Nella stanza sono in tre e, spiega, non si va avanti finché non c'è un accordo. Con i Javis si parla più di cosa raccontare e di come farlo che di singole inquadrature. Il montatore dice di essere andato in panico quando gli chiesero di realizzare anche il trailer a film finito, una pratica poco comune.\n\nTra le scene sacrificate ci sono parti della storia di Rafael e Sebastián. Nella sequenza del treno, con Alberto (Carlos González) che legge l'opera di Lorca, Gutiérrez aveva proposto un montaggio più classico. I registi gli suggerirono di essere più libero: da quel punto lo spettatore sa di trovarsi davanti a un testo teatrale, quindi anche il montaggio doveva diventare poesia. Gutiérrez ricorda che Lorca era una presenza fissa nella sua famiglia di insegnanti e definisce il film quello che avrebbe voluto vedere da adolescente.",
+   "title": "La bola negra, come Alberto Gutiérrez ha montato cento ore di girato",
+   "summary": "Il collaboratore di Javier Ambrossi e Javier Calvo racconta la lavorazione del film e il metodo sviluppato dal loro primo incontro su Paquita Salas.",
+   "body": "Quando i registi entrano in sala di montaggio, Alberto Gutiérrez ha già preparato una prima versione del film. Su La bola negra, come ha spiegato in un'intervista a Fotogramas, le ore di girato erano circa cento: il risultato finale dura due ore e mezza.\n\nIl sodalizio con Javier Ambrossi e Javier Calvo risale a Paquita Salas, la webserie di cui Gutiérrez montò il secondo episodio. Fu il primo di una serie di lavori insieme, proseguita con Veneno e La Mesías.\n\nLa discussione in sala di montaggio coinvolge tutti e tre. Più che sulle singole inquadrature, racconta Gutiérrez, ci si confronta su come raccontare la storia. Nel nuovo film questo metodo ha portato a ridurre parti del racconto di Rafael e Sebastián e a rivedere la sequenza del treno in cui Alberto legge Lorca. I registi cercavano, in quel passaggio, una forma più libera del montaggio inizialmente proposto.\n\nLa bola negra è entrato nelle shortlist degli Oscar in cinque categorie. A Gutiérrez è stato affidato anche il trailer, realizzato dopo il completamento del montaggio del film.",
    "slug": "la-bola-negra-il-montatore-alberto-gutierrez-100-ore-di-gira-5eeaf9",
    "tags": [
     "La bola negra",
@@ -223,14 +214,16 @@
     "subject": "Javier Ambrossi e Javier Calvo ai Goya, 2020",
     "file": "File:Premios Goya 2020 - Los Javis (cropped).jpg",
     "path": "/foto/notizie/2347e735eab6d213d69a.webp"
-   }
+   },
+   "editorial_revision": "cc760fe54d1fb44663cd2a1ec63ea642b7f3662043f79f891400d93332114546",
+   "modified": "2026-12-28T22:38:30.584162+00:00"
   },
   {
    "id": "2239dfd05396",
    "section": "cinema",
-   "title": "Box office Italia, Bentornati al Sud vince il weekend di Natale con 7,7 milioni",
-   "summary": "Per la commedia di Miniero con Bisio e Siani quasi un milione di spettatori, davanti ad Avengers: Doomsday e Jumanji: Open World. Il weekend è il secondo migliore del 2026 e l'anno supera il 2019.",
-   "body": "Bentornati al Sud, distribuito da Medusa Film, è il film più visto del weekend di Natale in Italia. Come riporta Box Office Biz, nei primi tre giorni di programmazione la commedia di Luca Miniero con Claudio Bisio e Alessandro Siani ha registrato 955.802 spettatori e 7.731.168 euro in 587 cinema. È il quinto miglior esordio del 2026 per incassi. Il film riporta in sala i protagonisti di Benvenuti al Sud, uscito nell'ottobre 2010 e chiuso a 29,8 milioni di euro, e di Benvenuti al Nord, che nel gennaio 2012 aveva esordito con 12,5 milioni per un totale di 27,2 milioni.\n\nAl secondo posto c'è Avengers: Doomsday (Disney), con 480.303 spettatori (-63%) e 4.484.592 euro nel secondo weekend. Dal 16 dicembre il cinecomic dei fratelli Russo ha raggiunto 24.749.570 euro e 2.754.409 presenze, e si avvicina al totale di Spider-Man: No Way Home (24.938.772 euro). Completa il podio Jumanji: Open World (Eagle Pictures), uscito il giorno di Natale, con 390.536 spettatori e 3.316.688 euro. Il capitolo precedente, The Next Level, aveva esordito nel 2019 con 6.113.708 euro.\n\nQuarto esordio per Salute!, la commedia di Riccardo Milani con Antonio Albanese e Virginia Raffaele: 334.493 spettatori e 2.594.012 euro. Il risultato supera i debutti di Un mondo a parte e di Come un gatto in tangenziale. Quinto Nella gioia e nel dolore di Ferzan Özpetek, che con 1.901.911 euro cresce dell'1,4% rispetto al primo weekend e arriva a 4.404.803 euro. Sesto Dune – Parte tre con 1.663.162 euro (-30%) e un totale di 5.927.362 euro. Succederà questa notte di Nanni Moretti ha superato l'incasso finale di Aprile, fermo a 3.113.643 euro.\n\nSecondo i dati Cinetel, tra il 24 e il 27 dicembre sono stati incassati 23.050.567 euro, con 2.764.795 spettatori. È il secondo miglior weekend dell'anno, dopo quello dell'1-4 gennaio. Rispetto al fine settimana precedente gli incassi salgono del 29,4%, mentre il confronto con lo stesso periodo del 2025 è negativo: -39,4%. Un anno fa il Natale era stato dominato dall'esordio di Buen Camino di Checco Zalone, con 27,1 milioni in quattro giorni.\n\nIl box office italiano del 2026 è arrivato a 643.251.169 euro, in crescita del 36% sul 2025. Supera così i 635.936.579 euro del 2019, con quattro giornate ancora da contabilizzare. Gli ingressi sono 83.946.106, ancora lontani dai 97,6 milioni di quell'anno.",
+   "title": "Box office Italia, Bentornati al Sud domina il Natale con 7,7 milioni",
+   "summary": "La commedia di Luca Miniero sfiora il milione di spettatori. Avengers e Jumanji completano il podio; gli incassi del 2026 superano quelli del 2019.",
+   "body": "Claudio Bisio e Alessandro Siani hanno riportato al cinema quasi un milione di spettatori nei primi tre giorni di Bentornati al Sud. La commedia di Luca Miniero, distribuita da Medusa Film, ha incassato 7,7 milioni di euro in 587 cinema: è il quinto miglior esordio dell'anno per incassi.\n\nAvengers: Doomsday, al secondo weekend, occupa la seconda posizione con 4,48 milioni. Il totale italiano del film Marvel sfiora ormai i 25 milioni. Al terzo posto si piazza Jumanji: Open World, uscito a Natale, con 3,32 milioni. Seguono Salute! di Riccardo Milani (2,59 milioni) e Nella gioia e nel dolore di Ferzan Özpetek (1,9 milioni), in lieve crescita rispetto al fine settimana precedente.\n\nIl dato complessivo del mercato, secondo Cinetel, è di 23,05 milioni di euro e 2,76 milioni di ingressi tra il 24 e il 27 dicembre. È il secondo miglior fine settimana del 2026, ma gli incassi restano inferiori del 39,4% a quelli del Natale 2025, segnato dal successo di Buen Camino.\n\nCon quattro giornate ancora da contabilizzare, gli incassi annuali hanno raggiunto 643,25 milioni di euro: più dei 635,94 milioni del 2019. Il recupero non è completo sul fronte delle presenze: gli ingressi sono circa 83,95 milioni, contro i 97,6 del 2019.",
    "slug": "box-office-italia-bentornati-al-sud-vince-il-weekend-di-nata-2239df",
    "tags": [
     "Bentornati al Sud",
@@ -248,21 +241,25 @@
    "img_credit": "Foto: Original: Zdravkopetrov Derivative work: StomboyCarGeek / <a href=\"https://commons.wikimedia.org/wiki/File:Claudio_Bisio.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY-SA 3.0)",
    "img_alt": "Claudio Bisio",
    "news_image": {
-    "source": "https://commons.wikimedia.org/wiki/File:Claudio_Bisio-SanremoIMG_6786.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Claudio_Bisio_Alessandro_Gassmann_e_Luca_Miniero.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Zdravkopetrov",
-    "subject": "Claudio Bisio a Sanremo, 2019",
-    "file": "File:Claudio Bisio-SanremoIMG 6786.JPG",
-    "path": "/foto/notizie/4844abb2dac1bec2f19f.webp"
-   }
+    "author": "Mounir echchaoui",
+    "subject": "Claudio Bisio, Alessandro Gassmann e Luca Miniero in conferenza stampa, 2016",
+    "file": "File:Claudio Bisio Alessandro Gassmann e Luca Miniero.jpg",
+    "width": 1600,
+    "height": 1200,
+    "path": "/foto/notizie/729e88566e533ec6b6d2.webp"
+   },
+   "editorial_revision": "100681ccc8b251225752503cb12de3e765f990726cc8b5776564d3a89f41aaa2",
+   "modified": "2026-12-28T22:38:30.584192+00:00"
   },
   {
    "id": "8cf3216b3699",
    "section": "tv",
-   "title": "Harry Potter, Warwick Davis è di nuovo il Professor Vitious nella serie HBO",
-   "summary": "L'attore torna nel ruolo di Filius Vitious a 25 anni dal debutto cinematografico nel mondo magico. I primi due episodi sono arrivati a Natale e Davis ha pubblicato un messaggio sui social.",
-   "body": "Warwick Davis veste di nuovo i panni del Professor Filius Vitious nella serie televisiva di HBO dedicata a Harry Potter. Lo riporta Cinefilos: l'attore torna nel personaggio a venticinque anni dal suo esordio cinematografico nel mondo magico.\n\nI primi due episodi della serie sono arrivati il giorno di Natale. Dopo la première, Davis ha condiviso sui social un messaggio dedicato al suo ritorno nel ruolo.\n\nIntanto sono arrivati i primi dati sul debutto: nel Regno Unito la serie HBO ha esordito con 2,7 milioni di visualizzazioni.",
+   "title": "Harry Potter, Warwick Davis torna a interpretare il professor Vitious",
+   "summary": "L'attore riprende il ruolo del docente di Hogwarts nella serie HBO, i cui primi due episodi sono arrivati a Natale.",
+   "body": "Venticinque anni dopo il debutto cinematografico nel mondo di Harry Potter, Warwick Davis torna a Hogwarts nei panni del professor Filius Vitious. L'attore ha ricordato il suo ritorno nel ruolo con un messaggio pubblicato sui social dopo il debutto della nuova serie HBO.\n\nI primi due episodi sono usciti il giorno di Natale. Il programma ha registrato 2,7 milioni di visualizzazioni al debutto nel Regno Unito, stando ai primi dati diffusi.",
    "slug": "harry-potter-warwick-davis-e-di-nuovo-il-professor-vitious-n-8cf321",
    "tags": [
     "Warwick Davis",
@@ -286,14 +283,16 @@
     "subject": "Warwick Davis a Norwich, 2006",
     "file": "File:Warwick Davis, 2006.jpg",
     "path": "/foto/notizie/d259be66b7426f055c4e.webp"
-   }
+   },
+   "editorial_revision": "ba16031c5205488950ab83d39ea75981869d1be934d0c70727951aa6fbc238af",
+   "modified": "2026-12-28T22:38:30.584206+00:00"
   },
   {
    "id": "fcc3c5ffcad8",
    "section": "cinema",
-   "title": "Avengers: Doomsday arriva a 1,5 miliardi nel mondo, a Natale 274,3 milioni negli Usa",
-   "summary": "Avengers: Doomsday guida il weekend di Natale e arriva a 1,5 miliardi di dollari globali. Il fine settimana vale 274,3 milioni negli Stati Uniti, vicino al record del 2015 di Star Wars: Il risveglio della Forza.",
-   "body": "Avengers: Doomsday ha superato quota 1,5 miliardi di dollari al box office mondiale, nel weekend di Natale che ha incassato 274,3 milioni di dollari negli Stati Uniti. Il cinecomic ha guidato la classifica con altri 118 milioni in 4.020 sale, per un totale nordamericano di 637,1 milioni.\n\nCome riporta The Playlist, il fine settimana natalizio non ha stabilito un nuovo primato, ma ci è andato vicino. Il record resta quello del 2015, quando Star Wars: Il risveglio della Forza guidò un tre giorni da quasi 300 milioni di dollari.\n\nIl risultato complessivo è stato sostenuto da una programmazione variegata. Oltre ai Vendicatori, hanno contribuito agli incassi anche Werwulf, The Debut e Artificial, i titoli indicati come protagonisti del periodo festivo insieme al film Marvel.",
+   "title": "Avengers: Doomsday oltre 1,5 miliardi nel mondo dopo Natale",
+   "summary": "Il film Marvel guida un fine settimana da 274,3 milioni di dollari al box office statunitense, vicino al primato del 2015.",
+   "body": "Il Natale ha aggiunto altri 118 milioni di dollari al box office nordamericano di Avengers: Doomsday. Proiettato in 4.020 sale, il film dei fratelli Russo è arrivato a 637,1 milioni nel mercato domestico e ha superato 1,5 miliardi a livello mondiale.\n\nNel complesso, il fine settimana natalizio negli Stati Uniti ha generato 274,3 milioni di dollari. Si avvicina così al record del 2015, quando Star Wars: Il risveglio della Forza trascinò il mercato a quasi 300 milioni in tre giorni.\n\nAgli incassi di Doomsday si sono aggiunti quelli di Werwulf, The Debut e Artificial.",
    "slug": "avengers-doomsday-supera-1-5-miliardi-nel-mondo-a-natale-inc-fcc3c5",
    "tags": [
     "Avengers: Doomsday",
@@ -306,7 +305,9 @@
    "url": "https://theplaylist.net/avengers-doomsday-hits-1-5-billion-global-werwulf-the-debut-artificial-christmas-box-office-20261227/",
    "published": "2026-12-27T21:02:25+00:00",
    "cited": true,
-   "photo_tried": true
+   "photo_tried": true,
+   "editorial_revision": "acae48605fa2fc692aa57b4f8b10c0c0953149b8bdaf6cbc72699b5c331f5491",
+   "modified": "2026-12-28T22:38:30.584222+00:00"
   },
   {
    "id": "392df563c60a",
@@ -3917,7 +3918,18 @@
    "scene": "tappeto",
    "source": "tvinsider.com",
    "url": "https://www.tvinsider.com/1305090/alicia-silverstone-cary-elwes-reunite-friendsgiving-33-years-after-the-crush/",
-   "published": "2026-11-22T13:48:32+00:00"
+   "published": "2026-11-22T13:48:32+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Alicia_Silverstone_2019_by_Glenn_Francis.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Toglenn",
+    "subject": "Alicia Silverstone",
+    "file": "File:Alicia Silverstone 2019 by Glenn Francis.jpg",
+    "width": 1998,
+    "height": 2498,
+    "path": "/foto/notizie/6542abcd027b924dcb57.webp"
+   }
   },
   {
    "id": "9c9c56ecdc60",
@@ -3934,7 +3946,18 @@
    "scene": "tv",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/dexter-resurrection-gabriel-luna-svela-il-segreto-oscuro-del-nuovo-killer-che-terrorizza-new-york",
-   "published": "2026-11-22T13:30:34+00:00"
+   "published": "2026-11-22T13:30:34+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Gabriel_Luna_at_CCBP_2025.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Kevin Paul",
+    "subject": "Gabriel Luna",
+    "file": "File:Gabriel Luna at CCBP 2025.jpg",
+    "width": 1600,
+    "height": 2000,
+    "path": "/foto/notizie/74a9d922c50c7ce2cc36.webp"
+   }
   },
   {
    "id": "e475cc1c698f",
@@ -3951,7 +3974,18 @@
    "scene": "tv",
    "source": "davidemaggio.it",
    "url": "https://www.davidemaggio.it/da-noi-a-ruota-libera/da-noi-a-ruota-libera-con-alessandro-matri-barbara-foria-e-chiara-francini-tra-gli-ospiti",
-   "published": "2026-11-22T13:25:55+00:00"
+   "published": "2026-11-22T13:25:55+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Francesca_Fialdini_in_Carrara_-_April_2017_(edited).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "RemaG",
+    "subject": "Francesca Fialdini",
+    "file": "File:Francesca Fialdini in Carrara - April 2017 (edited).jpg",
+    "width": 1161,
+    "height": 1741,
+    "path": "/foto/notizie/cf68bfb80bbf477981d2.webp"
+   }
   },
   {
    "id": "5aace138170d",
@@ -3967,7 +4001,18 @@
    "scene": "pellicola",
    "source": "Cineblog",
    "url": "https://www.cineblog.it/post/il-ciclone-compie-30-anni-che-fine-hanno-fatto-gli-attori-del-film-di-leonardo-pieraccioni",
-   "published": "2026-11-22T13:00:15+00:00"
+   "published": "2026-11-22T13:00:15+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Leonardo_Pieraccioni_cropped.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Leonardo_Pieraccioni.jpg : Elena Torre from Viareggio, Italia derivative work: RanZag ( talk )",
+    "subject": "Leonardo Pieraccioni",
+    "file": "File:Leonardo Pieraccioni cropped.jpg",
+    "width": 1749,
+    "height": 2614,
+    "path": "/foto/notizie/0f4df18fa1d01e8c88be.webp"
+   }
   },
   {
    "id": "06c87a564c0b",
@@ -4058,7 +4103,18 @@
    "scene": "tv",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/la-ruota-della-fortuna-e-i-200mila-euro-persi-quanto-ha-portato-a-casa-aurora",
-   "published": "2026-11-22T12:51:00+00:00"
+   "published": "2026-11-22T12:51:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Gerry_Scotti_2010.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Xina.cappa",
+    "subject": "Gerry Scotti",
+    "file": "File:Gerry Scotti 2010.jpg",
+    "width": 848,
+    "height": 1233,
+    "path": "/foto/notizie/e2b360a947902c1ae83d.webp"
+   }
   },
   {
    "id": "2395aa32f750",
@@ -4101,7 +4157,18 @@
    "scene": "premiere",
    "source": "ANSA Cinema",
    "url": "https://www.ansa.it/sito/notizie/cultura/cinema/2026/11/22/le-angelesse-tante-ali-tra-le-sbarre-di-bollate-e-san-vittore_05bfce30-a564-4790-830f-e72ec2de1e0c.html",
-   "published": "2026-11-22T12:32:49+00:00"
+   "published": "2026-11-22T12:32:49+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Roberta_torre.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Gorup de Besanez",
+    "subject": "Roberta Torre",
+    "file": "File:Roberta torre.jpg",
+    "width": 3570,
+    "height": 5221,
+    "path": "/foto/notizie/ab3fefc6c9a27716e8fa.webp"
+   }
   },
   {
    "id": "b7fdc1ea9705",
@@ -4117,7 +4184,18 @@
    "scene": "tv",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/ballando-con-le-stelle-andy-diaz-svela-linfanzia-a-cuba-mangiavo-riso-senza-sale",
-   "published": "2026-11-22T12:26:22+00:00"
+   "published": "2026-11-22T12:26:22+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Andy_D%C3%ADaz_(ITA)_2025.jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Bubici",
+    "subject": "Andy Diaz",
+    "file": "File:Andy Díaz (ITA) 2025.jpg",
+    "width": 1884,
+    "height": 2305,
+    "path": "/foto/notizie/9c03fbdc09986f8b7328.webp"
+   }
   },
   {
    "id": "26ce86d7593e",
@@ -4185,7 +4263,18 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/anne-hathaway-the-end-of-oak-street-streaming-hit-hbo-max-november-2026/",
-   "published": "2026-11-22T12:00:12+00:00"
+   "published": "2026-11-22T12:00:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Anne_Hathaway-_Press_conference_for_the_film_%22The_Devil_Wears_Prada_2%22_-_55194764955_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Ministry of culture, sports and Tourism- Lee Jeong-woo",
+    "subject": "Anne Hathaway",
+    "file": "File:Anne Hathaway- Press conference for the film \"The Devil Wears Prada 2\" - 55194764955 (cropped).jpg",
+    "width": 1454,
+    "height": 1945,
+    "path": "/foto/notizie/7206ca9f5a3df8c55ea9.webp"
+   }
   },
   {
    "id": "8702a7f80fd5",
@@ -4202,7 +4291,18 @@
    "scene": "tappeto",
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/11/22/celebrity-news/tommy-lee-jones-says-god-loved-him-for-texas-home/",
-   "published": "2026-11-22T11:02:58+00:00"
+   "published": "2026-11-22T11:02:58+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tommy_Lee_Jones_2017.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Dick Thomas Johnson",
+    "subject": "Tommy Lee Jones",
+    "file": "File:Tommy Lee Jones 2017.jpg",
+    "width": 2814,
+    "height": 3607,
+    "path": "/foto/notizie/ef838ba36766faf93e2c.webp"
+   }
   },
   {
    "id": "a9e46d04b5dd",
@@ -4236,7 +4336,18 @@
    "scene": "ciak",
    "source": "moviepilot.de",
    "url": "https://www.moviepilot.de/news/sunrise-on-the-reaping-interview-francis-lawrence-1165414",
-   "published": "2026-11-22T11:00:00+00:00"
+   "published": "2026-11-22T11:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Francis_Lawrence_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Francis Lawrence",
+    "file": "File:Francis Lawrence by Gage Skidmore.jpg",
+    "width": 2622,
+    "height": 3084,
+    "path": "/foto/notizie/eedf9b1d58bfef952b79.webp"
+   }
   },
   {
    "id": "6baf65ce3e33",
@@ -4311,7 +4422,18 @@
    "scene": "premiere",
    "source": "fotogramas.es",
    "url": "https://www.fotogramas.es/noticias-cine/a74466857/adam-sandler-actor-bofetada-will-smith-chris-rock-premios-oscar-opinion/",
-   "published": "2026-11-22T10:11:00+00:00"
+   "published": "2026-11-22T10:11:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:TechCrunch_Disrupt_2019_(48834434641)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "TechCrunch",
+    "subject": "Will Smith",
+    "file": "File:TechCrunch Disrupt 2019 (48834434641) (cropped).jpg",
+    "width": 941,
+    "height": 1397,
+    "path": "/foto/notizie/1c198b7f2c0f199d00b2.webp"
+   }
   },
   {
    "id": "fbe1680b33db",
@@ -4327,7 +4449,18 @@
    "scene": "tappeto",
    "source": "hellomagazine.com",
    "url": "https://www.hellomagazine.com/fashion/royal-style/936468/princess-charlene-golden-goddess-in-most-glittering-gown/",
-   "published": "2026-11-22T10:08:21+00:00"
+   "published": "2026-11-22T10:08:21+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Elie_Saab_at_his_Spring_2012_Fashion_Show.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Maison Chaplin",
+    "subject": "Elie Saab",
+    "file": "File:Elie Saab at his Spring 2012 Fashion Show.jpg",
+    "width": 534,
+    "height": 809,
+    "path": "/foto/notizie/40e4494f3e52ac93141b.webp"
+   }
   },
   {
    "id": "b27640ec8402",
@@ -4360,7 +4493,18 @@
    "scene": "vinile",
    "source": "collider.com",
    "url": "https://collider.com/brandon-sanderson-fires-of-december-cosmere-hardcover-release/",
-   "published": "2026-11-22T10:00:12+00:00"
+   "published": "2026-11-22T10:00:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Brandon_Sanderson_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Brandon Sanderson",
+    "file": "File:Brandon Sanderson by Gage Skidmore.jpg",
+    "width": 3348,
+    "height": 4159,
+    "path": "/foto/notizie/a4a8d8db1d8df560d904.webp"
+   }
   },
   {
    "id": "0908ca4d3af9",
@@ -4392,7 +4536,18 @@
    "scene": "tv",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/ballando-con-le-stelle-il-profumo-gate-diventa-uno-show-i-maestri-ballano-con-le-boccette-in-mano",
-   "published": "2026-11-22T09:50:40+00:00"
+   "published": "2026-11-22T09:50:40+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Barbara_D%27Urso_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Elena Torre",
+    "subject": "Barbara d'Urso",
+    "file": "File:Barbara D'Urso (cropped).jpg",
+    "width": 666,
+    "height": 671,
+    "path": "/foto/notizie/d13a4d912c4bbad61cf1.webp"
+   }
   },
   {
    "id": "037acf769696",
@@ -4533,7 +4688,18 @@
    "scene": "tv",
    "source": "superguidatv.it",
    "url": "https://www.superguidatv.it/da-noi-a-ruota-libera-oggi-rai-1-anticipazioni-22-novembre-2026/",
-   "published": "2026-11-22T08:53:35+00:00"
+   "published": "2026-11-22T08:53:35+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Francesca_Fialdini_in_Carrara_-_April_2017_(edited).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "RemaG",
+    "subject": "Francesca Fialdini",
+    "file": "File:Francesca Fialdini in Carrara - April 2017 (edited).jpg",
+    "width": 1161,
+    "height": 1741,
+    "path": "/foto/notizie/cf68bfb80bbf477981d2.webp"
+   }
   },
   {
    "id": "81d3f4cb0926",
@@ -6760,7 +6926,18 @@
    "scene": "tv",
    "source": "biccy.it",
    "url": "https://www.biccy.it/milly-carlucci-mariotto-durso-aggressione/",
-   "published": "2026-11-21T16:03:45+00:00"
+   "published": "2026-11-21T16:03:45+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Barbara_D%27Urso_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Elena Torre",
+    "subject": "Barbara d'Urso",
+    "file": "File:Barbara D'Urso (cropped).jpg",
+    "width": 666,
+    "height": 671,
+    "path": "/foto/notizie/d13a4d912c4bbad61cf1.webp"
+   }
   },
   {
    "id": "601f01bdd924",
@@ -6927,13 +7104,15 @@
    "url": "https://www.ansa.it/sito/notizie/cultura/cinema/2026/11/21/claudio-bisio-nominato-commendatore-da-mattarella-pensavo-fosse-uno-scherzo_c3b97e8b-a42f-406f-989d-a7797963e902.html",
    "published": "2026-11-21T14:54:35+00:00",
    "news_image": {
-    "source": "https://commons.wikimedia.org/wiki/File:Claudio_Bisio-SanremoIMG_6786.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Claudio_Bisio_Alessandro_Gassmann_e_Luca_Miniero.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Zdravkopetrov",
-    "subject": "Claudio Bisio a Sanremo, 2019",
-    "file": "File:Claudio Bisio-SanremoIMG 6786.JPG",
-    "path": "/foto/notizie/4844abb2dac1bec2f19f.webp"
+    "author": "Mounir echchaoui",
+    "subject": "Claudio Bisio, Alessandro Gassmann e Luca Miniero in conferenza stampa, 2016",
+    "file": "File:Claudio Bisio Alessandro Gassmann e Luca Miniero.jpg",
+    "width": 1600,
+    "height": 1200,
+    "path": "/foto/notizie/729e88566e533ec6b6d2.webp"
    }
   },
   {
@@ -7533,7 +7712,18 @@
    "scene": "cuffie",
    "source": "collider.com",
    "url": "https://collider.com/brandon-sanderson-stormlight-archive-book-6-writing-timeline/",
-   "published": "2026-11-21T12:00:12+00:00"
+   "published": "2026-11-21T12:00:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Brandon_Sanderson_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Brandon Sanderson",
+    "file": "File:Brandon Sanderson by Gage Skidmore.jpg",
+    "width": 3348,
+    "height": 4159,
+    "path": "/foto/notizie/a4a8d8db1d8df560d904.webp"
+   }
   },
   {
    "id": "f4e2ab2d3f71",
@@ -8677,7 +8867,18 @@
    "scene": "pellicola",
    "source": "collider.com",
    "url": "https://collider.com/tommy-lee-jones-pokemon-ad/",
-   "published": "2026-11-21T03:00:22+00:00"
+   "published": "2026-11-21T03:00:22+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tommy_Lee_Jones_2017.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Dick Thomas Johnson",
+    "subject": "Tommy Lee Jones",
+    "file": "File:Tommy Lee Jones 2017.jpg",
+    "width": 2814,
+    "height": 3607,
+    "path": "/foto/notizie/ef838ba36766faf93e2c.webp"
+   }
   },
   {
    "id": "015f0d5c8c88",
@@ -9695,6 +9896,29 @@
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/20/sterling-k-brown-to-join-nicolas-cage-in-osgood-perkins-new-longlegs-movie",
    "published": "2026-11-20T20:16:33+00:00"
+  },
+  {
+   "id": "0438b3e291a160e8bb8e0afd8e154732160f89bf",
+   "section": "visioni",
+   "title": "Il suono cambia il film, anche quando l'immagine resta la stessa",
+   "summary": "Una porta, una maniglia, una mano che esita. Bastano pochi secondi e due diverse scelte sonore per capire quanto l'ascolto condizioni il nostro modo di guardare una scena.",
+   "body": "Una mano si avvicina alla maniglia di una porta. Non sappiamo chi ci sia dall'altra parte, né perché il personaggio abbia esitato prima di entrare. È un'immagine povera di informazioni, almeno in apparenza. Immaginiamo però di accompagnarla prima con una musica appena accennata, poi con un suono grave e progressivamente più presente. La stessa azione può suggerire un ritorno atteso oppure un pericolo. Nel primo caso vorremmo che la porta si aprisse; nel secondo, temiamo che accada.\n\nÈ qui che il suono diventa una forma di racconto. Non occorre che descriva ciò che l'immagine mostra: può aggiungere un elemento che l'inquadratura, da sola, non contiene. Il rumore dei passi oltre una parete ci informa di una presenza senza mostrarla. Una pausa prima di una battuta può modificare il senso delle parole che seguiranno. Persino il silenzio, preparato da un ambiente sonoro denso, può assumere una funzione drammatica.\n\nLa questione riguarda anche il rapporto con i personaggi. Se ascoltiamo il mondo come lo ascolta chi vediamo sullo schermo, la scena può portarci dentro la sua esperienza. Se il suono suggerisce invece qualcosa che il personaggio non ha ancora percepito, ci troviamo in una posizione diversa: sappiamo o immaginiamo più di lui. Da questa distanza nasce una parte importante della suspense.\n\nLa musica, naturalmente, non determina da sola il significato di una sequenza. Contano la durata dell'inquadratura, il gesto, il montaggio, la luce e ciò che è accaduto prima. Proprio per questo l'esperimento della porta funziona: separare per un attimo le componenti di una scena permette di osservare quanto ciascuna contribuisca alla sua costruzione.\n\nLa prossima volta che riguardiamo una scena capace di commuoverci o metterci a disagio, proviamo a togliere il sonoro. Poi ascoltiamola senza guardare lo schermo. Nel passaggio tra le due esperienze ritroveremo una parte del lavoro invisibile di chi fa cinema.",
+   "slug": "il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3",
+   "tags": [
+    "Linguaggio cinematografico",
+    "Suono",
+    "Regia"
+   ],
+   "scene": null,
+   "priority": 4,
+   "photo": "visioni-una-porta.webp",
+   "link": null,
+   "linklabel": "Scopri di più",
+   "sponsor": null,
+   "source": "Redazione Anteprima",
+   "own": true,
+   "url": "https://www.anteprimanews.com/notizie/il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3.html",
+   "published": "2026-12-28T21:00:37.169000+01:00"
   }
  ],
  "seen": [
@@ -14256,15 +14480,8 @@
    "catalog_file": "Joe & Anthony Russo (48385334971).jpg"
   },
   "adrien brody": {
-   "asset": {
-    "source": "https://commons.wikimedia.org/wiki/File:Adrien_Brody-61934.jpg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "author": "Harald Krichel",
-    "subject": "Adrien Brody alla Berlinale, 2023",
-    "file": "File:Adrien Brody-61934.jpg",
-    "path": "/foto/notizie/f52b5a5a02ccdf52e0c8.webp"
-   }
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": "Adrien Brody 273.jpg"
   },
   "sanremo 2027": {
    "retry_after": "2027-01-02T20:00:37.169096+00:00"
@@ -14296,15 +14513,17 @@
   },
   "claudio bisio": {
    "asset": {
-    "source": "https://commons.wikimedia.org/wiki/File:Claudio_Bisio-SanremoIMG_6786.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Claudio_Bisio_Alessandro_Gassmann_e_Luca_Miniero.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Zdravkopetrov",
-    "subject": "Claudio Bisio a Sanremo, 2019",
-    "file": "File:Claudio Bisio-SanremoIMG 6786.JPG",
-    "path": "/foto/notizie/4844abb2dac1bec2f19f.webp"
+    "author": "Mounir echchaoui",
+    "subject": "Claudio Bisio, Alessandro Gassmann e Luca Miniero in conferenza stampa, 2016",
+    "file": "File:Claudio Bisio Alessandro Gassmann e Luca Miniero.jpg",
+    "width": 1600,
+    "height": 1200,
+    "path": "/foto/notizie/729e88566e533ec6b6d2.webp"
    },
-   "catalog_file": "Claudio Bisio-SanremoIMG 6786.JPG"
+   "catalog_file": "Claudio Bisio Alessandro Gassmann e Luca Miniero.jpg"
   },
   "warwick davis": {
    "asset": {
@@ -14713,15 +14932,17 @@
   },
   "raoul bova": {
    "asset": {
-    "source": "https://commons.wikimedia.org/wiki/File:LizSolari016_(cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:LizSolari016.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "author": "PIETRO COCCIA / GRANATA IMAGES",
-    "subject": "Raoul Bova",
-    "file": "File:LizSolari016 (cropped).jpg",
-    "path": "/foto/notizie/1ee78320a20150ad747f.webp"
+    "subject": "Raoul Bova e Liz Solari alla presentazione di Sei mai stata sulla Luna?, 2015",
+    "file": "File:LizSolari016.jpg",
+    "width": 3012,
+    "height": 2008,
+    "path": "/foto/notizie/4841a1ee39fb5553f511.webp"
    },
-   "catalog_file": null
+   "catalog_file": "LizSolari016.jpg"
   },
   "una poltrona per due": {
    "retry_after": "2027-01-02T20:21:53.342058+00:00",
@@ -15726,7 +15947,295 @@
   "mariah carey": {
    "retry_after": "2027-01-02T22:21:42.116659+00:00",
    "catalog_file": null
+  },
+  "alicia silverstone": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Alicia_Silverstone_2019_by_Glenn_Francis.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Toglenn",
+    "subject": "Alicia Silverstone",
+    "file": "File:Alicia Silverstone 2019 by Glenn Francis.jpg",
+    "width": 1998,
+    "height": 2498,
+    "path": "/foto/notizie/6542abcd027b924dcb57.webp"
+   },
+   "catalog_file": null
+  },
+  "gabriel luna": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Gabriel_Luna_at_CCBP_2025.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Kevin Paul",
+    "subject": "Gabriel Luna",
+    "file": "File:Gabriel Luna at CCBP 2025.jpg",
+    "width": 1600,
+    "height": 2000,
+    "path": "/foto/notizie/74a9d922c50c7ce2cc36.webp"
+   },
+   "catalog_file": null
+  },
+  "da noi a ruota libera": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "francesca fialdini": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Francesca_Fialdini_in_Carrara_-_April_2017_(edited).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "RemaG",
+    "subject": "Francesca Fialdini",
+    "file": "File:Francesca Fialdini in Carrara - April 2017 (edited).jpg",
+    "width": 1161,
+    "height": 1741,
+    "path": "/foto/notizie/cf68bfb80bbf477981d2.webp"
+   },
+   "catalog_file": null
+  },
+  "il ciclone": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "leonardo pieraccioni": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Leonardo_Pieraccioni_cropped.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Leonardo_Pieraccioni.jpg : Elena Torre from Viareggio, Italia derivative work: RanZag ( talk )",
+    "subject": "Leonardo Pieraccioni",
+    "file": "File:Leonardo Pieraccioni cropped.jpg",
+    "width": 1749,
+    "height": 2614,
+    "path": "/foto/notizie/0f4df18fa1d01e8c88be.webp"
+   },
+   "catalog_file": null
+  },
+  "albus silente": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "star trek primo contatto": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "star wars": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "sanremo giovani": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "festival di sanremo": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "ruota della fortuna": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "gerry scotti": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Gerry_Scotti_2010.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Xina.cappa",
+    "subject": "Gerry Scotti",
+    "file": "File:Gerry Scotti 2010.jpg",
+    "width": 848,
+    "height": 1233,
+    "path": "/foto/notizie/e2b360a947902c1ae83d.webp"
+   },
+   "catalog_file": null
+  },
+  "le angelesse": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "roberta torre": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Roberta_torre.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Gorup de Besanez",
+    "subject": "Roberta Torre",
+    "file": "File:Roberta torre.jpg",
+    "width": 3570,
+    "height": 5221,
+    "path": "/foto/notizie/ab3fefc6c9a27716e8fa.webp"
+   },
+   "catalog_file": null
+  },
+  "andy diaz": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Andy_D%C3%ADaz_(ITA)_2025.jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Bubici",
+    "subject": "Andy Diaz",
+    "file": "File:Andy Díaz (ITA) 2025.jpg",
+    "width": 1884,
+    "height": 2305,
+    "path": "/foto/notizie/9c03fbdc09986f8b7328.webp"
+   },
+   "catalog_file": null
+  },
+  "gli anelli del potere": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "the man in the high castle": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "the hunger games": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "riccardo chailly": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "opera awards": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "lorenzo passarini": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "the end of oak street": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "anne hathaway": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Anne_Hathaway-_Press_conference_for_the_film_%22The_Devil_Wears_Prada_2%22_-_55194764955_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Ministry of culture, sports and Tourism- Lee Jeong-woo",
+    "subject": "Anne Hathaway",
+    "file": "File:Anne Hathaway- Press conference for the film \"The Devil Wears Prada 2\" - 55194764955 (cropped).jpg",
+    "width": 1454,
+    "height": 1945,
+    "path": "/foto/notizie/7206ca9f5a3df8c55ea9.webp"
+   },
+   "catalog_file": null
+  },
+  "tommy lee jones": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tommy_Lee_Jones_2017.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Dick Thomas Johnson",
+    "subject": "Tommy Lee Jones",
+    "file": "File:Tommy Lee Jones 2017.jpg",
+    "width": 2814,
+    "height": 3607,
+    "path": "/foto/notizie/ef838ba36766faf93e2c.webp"
+   },
+   "catalog_file": null
+  },
+  "how to kill your family": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "francis lawrence": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Francis_Lawrence_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Francis Lawrence",
+    "file": "File:Francis Lawrence by Gage Skidmore.jpg",
+    "width": 2622,
+    "height": 3084,
+    "path": "/foto/notizie/eedf9b1d58bfef952b79.webp"
+   },
+   "catalog_file": null
+  },
+  "santa prassede": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "manuela moreno": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "adam sandler": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "will smith": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:TechCrunch_Disrupt_2019_(48834434641)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "TechCrunch",
+    "subject": "Will Smith",
+    "file": "File:TechCrunch Disrupt 2019 (48834434641) (cropped).jpg",
+    "width": 941,
+    "height": 1397,
+    "path": "/foto/notizie/1c198b7f2c0f199d00b2.webp"
+   },
+   "catalog_file": null
+  },
+  "charlene di monaco": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "elie saab": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Elie_Saab_at_his_Spring_2012_Fashion_Show.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Maison Chaplin",
+    "subject": "Elie Saab",
+    "file": "File:Elie Saab at his Spring 2012 Fashion Show.jpg",
+    "width": 534,
+    "height": 809,
+    "path": "/foto/notizie/40e4494f3e52ac93141b.webp"
+   },
+   "catalog_file": null
+  },
+  "letizia lamartire": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
+  },
+  "brandon sanderson": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Brandon_Sanderson_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Brandon Sanderson",
+    "file": "File:Brandon Sanderson by Gage Skidmore.jpg",
+    "width": 3348,
+    "height": 4159,
+    "path": "/foto/notizie/a4a8d8db1d8df560d904.webp"
+   },
+   "catalog_file": null
+  },
+  "barbara d urso": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Barbara_D%27Urso_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Elena Torre",
+    "subject": "Barbara d'Urso",
+    "file": "File:Barbara D'Urso (cropped).jpg",
+    "width": 666,
+    "height": 671,
+    "path": "/foto/notizie/d13a4d912c4bbad61cf1.webp"
+   },
+   "catalog_file": null
+  },
+  "afterlife with archie": {
+   "retry_after": "2027-01-02T22:38:30.584310+00:00",
+   "catalog_file": null
   }
  },
- "image_archive_cursor": 81
+ "image_archive_cursor": 110
 }
