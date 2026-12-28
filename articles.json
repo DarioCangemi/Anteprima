@@ -1,6 +1,29 @@
 {
  "articles": [
   {
+   "id": "0438b3e291a160e8bb8e0afd8e154732160f89bf",
+   "section": "visioni",
+   "title": "Il suono cambia il film, anche quando l'immagine resta la stessa",
+   "summary": "Una porta, una maniglia, una mano che esita. Bastano pochi secondi e due diverse scelte sonore per capire quanto l'ascolto condizioni il nostro modo di guardare una scena.",
+   "body": "Una mano si avvicina alla maniglia di una porta. Non sappiamo chi ci sia dall'altra parte, né perché il personaggio abbia esitato prima di entrare. È un'immagine povera di informazioni, almeno in apparenza. Immaginiamo però di accompagnarla prima con una musica appena accennata, poi con un suono grave e progressivamente più presente. La stessa azione può suggerire un ritorno atteso oppure un pericolo. Nel primo caso vorremmo che la porta si aprisse; nel secondo, temiamo che accada.\n\nÈ qui che il suono diventa una forma di racconto. Non occorre che descriva ciò che l'immagine mostra: può aggiungere un elemento che l'inquadratura, da sola, non contiene. Il rumore dei passi oltre una parete ci informa di una presenza senza mostrarla. Una pausa prima di una battuta può modificare il senso delle parole che seguiranno. Persino il silenzio, preparato da un ambiente sonoro denso, può assumere una funzione drammatica.\n\nLa questione riguarda anche il rapporto con i personaggi. Se ascoltiamo il mondo come lo ascolta chi vediamo sullo schermo, la scena può portarci dentro la sua esperienza. Se il suono suggerisce invece qualcosa che il personaggio non ha ancora percepito, ci troviamo in una posizione diversa: sappiamo o immaginiamo più di lui. Da questa distanza nasce una parte importante della suspense.\n\nLa musica, naturalmente, non determina da sola il significato di una sequenza. Contano la durata dell'inquadratura, il gesto, il montaggio, la luce e ciò che è accaduto prima. Proprio per questo l'esperimento della porta funziona: separare per un attimo le componenti di una scena permette di osservare quanto ciascuna contribuisca alla sua costruzione.\n\nLa prossima volta che riguardiamo una scena capace di commuoverci o metterci a disagio, proviamo a togliere il sonoro. Poi ascoltiamola senza guardare lo schermo. Nel passaggio tra le due esperienze ritroveremo una parte del lavoro invisibile di chi fa cinema.",
+   "slug": "il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3",
+   "tags": [
+    "Linguaggio cinematografico",
+    "Suono",
+    "Regia"
+   ],
+   "scene": null,
+   "priority": 4,
+   "photo": "visioni-una-porta.webp",
+   "link": null,
+   "linklabel": "Scopri di più",
+   "sponsor": null,
+   "source": "Redazione Anteprima",
+   "own": true,
+   "url": "https://www.anteprimanews.com/notizie/il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3.html",
+   "published": "2026-12-28T21:00:37.169000+01:00"
+  },
+  {
    "id": "c63c59fa1ad6",
    "section": "tv",
    "title": "Don Matteo, Fremantle non proseguirà con Raoul Bova: l'attore lo annuncia",
@@ -1899,7 +1922,16 @@
    "source": "Cinefilos",
    "url": "https://cinefilos.it/cinema-news/2026/heated-rivalry-a-kingfisher-christmas-ha-terminato-le-riprese-scott-e-kip-tornano-nel-film-natalizio-del-2027-736217",
    "published": "2026-12-24T08:37:04+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Arnaud_(39032922585)_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Greg2600",
+    "subject": "François Arnaud",
+    "file": "File:François Arnaud (39032922585) (cropped).jpg",
+    "path": "/foto/notizie/a29874ad8177c4ce5be6.webp"
+   }
   },
   {
    "id": "aff0fb185ed0",
@@ -1917,7 +1949,16 @@
    "source": "Cinefilos",
    "url": "https://cinefilos.it/serie-tv/news/pluribus-2-apple-tv-pubblica-un-primo-sguardo-alla-nuova-stagione-736208",
    "published": "2026-12-24T08:24:33+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Vince_Gilligan_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Vince Gilligan",
+    "file": "File:Vince Gilligan by Gage Skidmore.jpg",
+    "path": "/foto/notizie/0f62e7b3b0f720729f5d.webp"
+   }
   },
   {
    "id": "4d2574ca3fa9",
@@ -1938,7 +1979,16 @@
    "img": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Virginia_Raffaele_Funweek.it_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "img_credit": "Foto: Funweek.it / <a href=\"https://commons.wikimedia.org/wiki/File:Virginia_Raffaele_Funweek.it_2024.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
    "img_alt": "Virginia Raffaele",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Virginia_Raffaele_Funweek.it_2024.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Funweek.it",
+    "subject": "Virginia Raffaele",
+    "file": "File:Virginia Raffaele Funweek.it 2024.png",
+    "path": "/foto/notizie/2b84b4d62e600723a7b2.webp"
+   }
   },
   {
    "id": "4c832ded73ee",
@@ -2117,7 +2167,16 @@
    "img": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Federica_Nargi_%28cropped%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "img_credit": "Foto: BomberTuccio / <a href=\"https://commons.wikimedia.org/wiki/File:Federica_Nargi_(cropped).JPG\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (Public domain)",
    "img_alt": "Federica Nargi",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Federica_Nargi.JPG",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "BomberTuccio",
+    "subject": "Federica Nargi",
+    "file": "File:Federica Nargi.JPG",
+    "path": "/foto/notizie/4aca60da203abbb4b76d.webp"
+   }
   },
   {
    "id": "e959a2ff35f0",
@@ -2135,7 +2194,16 @@
    "source": "justjared.com",
    "url": "https://www.justjared.com/2026/11/22/tracker-marshals-schedule-shakeup-confirmed-for-november-22-why-the-shows-are-delayed-tonight/",
    "published": "2026-11-23T00:00:00+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Justin_Hartley_at_Televerse_2026.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Kevin Paul",
+    "subject": "Justin Hartley",
+    "file": "File:Justin Hartley at Televerse 2026.jpg",
+    "path": "/foto/notizie/3d5670b76a530b478086.webp"
+   }
   },
   {
    "id": "668f04f0b7f4",
@@ -2876,7 +2944,16 @@
    "scene": "tv",
    "source": "davidemaggio.it",
    "url": "https://www.davidemaggio.it/fuori-dal-coro/fuori-dal-coro-uninchiesta-sulla-poligamia-in-italia-al-centro-della-puntata",
-   "published": "2026-11-22T19:02:58+00:00"
+   "published": "2026-11-22T19:02:58+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mario_Giordano_2018.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Photo2021",
+    "subject": "Mario Giordano",
+    "file": "File:Mario Giordano 2018.jpg",
+    "path": "/foto/notizie/d15af83032dd09bf9219.webp"
+   }
   },
   {
    "id": "0adc60876904",
@@ -2919,7 +2996,16 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/3-body-problem-season-2-official-episode-count-netflix/",
-   "published": "2026-11-22T19:00:12+00:00"
+   "published": "2026-11-22T19:00:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Geek_Bar_Tor_authors_event_-_Cixin_Liu_(18397919319).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "opacity from Chicago",
+    "subject": "Liu Cixin",
+    "file": "File:Geek Bar Tor authors event - Cixin Liu (18397919319).jpg",
+    "path": "/foto/notizie/f17d1e91b3c670a49827.webp"
+   }
   },
   {
    "id": "49ebbfaa759f",
@@ -2936,7 +3022,16 @@
    "scene": "premiere",
    "source": "ecranlarge.com",
    "url": "https://www.ecranlarge.com/films/news/le-grinch-2-ron-howard-suite-jim-carrey-une-condition",
-   "published": "2026-11-22T19:00:00+00:00"
+   "published": "2026-11-22T19:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jim_Carrey_2020_cropped.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "SHOWTIME",
+    "subject": "Jim Carrey",
+    "file": "File:Jim Carrey 2020 cropped.jpg",
+    "path": "/foto/notizie/d902499b9a68cced435b.webp"
+   }
   },
   {
    "id": "b0d91fd9ef0b",
@@ -2953,7 +3048,16 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/jensen-ackles-prime-video-action-thriller-countdown/",
-   "published": "2026-11-22T18:58:12+00:00"
+   "published": "2026-11-22T18:58:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jensen_Ackles_at_Creation_Entertainment_in_Orlando_2026-2.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Mandilea16",
+    "subject": "Jensen Ackles",
+    "file": "File:Jensen Ackles at Creation Entertainment in Orlando 2026-2.jpg",
+    "path": "/foto/notizie/d6e2ef55819294077d64.webp"
+   }
   },
   {
    "id": "e74fec242558",
@@ -2970,7 +3074,16 @@
    "scene": "tv",
    "source": "okmagazine.com",
    "url": "https://okmagazine.com/p/jay-leno-skipping-nbc-centennial-tribute-johnny-carson/",
-   "published": "2026-11-22T18:45:00+00:00"
+   "published": "2026-11-22T18:45:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Johnny_Carson_1970.JPG",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "NBC Television",
+    "subject": "Johnny Carson",
+    "file": "File:Johnny Carson 1970.JPG",
+    "path": "/foto/notizie/545c0862a623cd7dd49e.webp"
+   }
   },
   {
    "id": "678dcc0f8565",
@@ -3020,7 +3133,16 @@
    "scene": "pellicola",
    "source": "darkhorizons.com",
    "url": "https://www.darkhorizons.com/robert-eggers-taking-a-break-from-horror/",
-   "published": "2026-11-22T18:36:24+00:00"
+   "published": "2026-11-22T18:36:24+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Eggers_-_The_Witch,Fantastic_Fest_2015-1667_(28894993650)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Anna Hanks from Austin, Texas, USA",
+    "subject": "Robert Eggers",
+    "file": "File:Robert Eggers - The Witch,Fantastic Fest 2015-1667 (28894993650) (cropped).jpg",
+    "path": "/foto/notizie/7f5e75888e2c8d6cc3b8.webp"
+   }
   },
   {
    "id": "d39a23862cf4",
@@ -3102,7 +3224,16 @@
    "scene": "premiere",
    "source": "firstshowing.net",
    "url": "https://www.firstshowing.net/2026/new-trailer-for-85th-anniversary-of-noir-classic-the-maltese-falcon/",
-   "published": "2026-11-22T18:10:36+00:00"
+   "published": "2026-11-22T18:10:36+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:John_Huston_1979.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "Unknown author Unknown author , distributed by: Embassy Pictures",
+    "subject": "John Huston",
+    "file": "File:John Huston 1979.jpg",
+    "path": "/foto/notizie/ea22b7515a261d0b3f1c.webp"
+   }
   },
   {
    "id": "cd0ee40c365b",
@@ -3135,7 +3266,16 @@
    "scene": "tv",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/la-famiglia-panini-trama-e-cast-della-fiction-rai-serena-rossi-federico-cesari-e-tutto-cio-che-devi-sapere",
-   "published": "2026-11-22T18:00:28+00:00"
+   "published": "2026-11-22T18:00:28+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Federico_Cesari_Inside_Out_2_2024.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Letture Metropolitane",
+    "subject": "Federico Cesari",
+    "file": "File:Federico Cesari Inside Out 2 2024.png",
+    "path": "/foto/notizie/789c447b4c2218a2c14e.webp"
+   }
   },
   {
    "id": "b1ce167172d1",
@@ -3152,7 +3292,16 @@
    "scene": "premiere",
    "source": "FilmUpdates",
    "url": "https://filmupdates.net/2026/11/22/interview-beth-de-araujo-gemma-chan-and-channing-tatum-on-josephine/?utm_source=rss&utm_medium=rss&utm_campaign=interview-beth-de-araujo-gemma-chan-and-channing-tatum-on-josephine",
-   "published": "2026-11-22T17:49:13+00:00"
+   "published": "2026-11-22T17:49:13+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Channing_Tatum_(35732523270)_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Peoria, AZ, United States of America",
+    "subject": "Channing Tatum",
+    "file": "File:Channing Tatum (35732523270) (cropped).jpg",
+    "path": "/foto/notizie/7221a4066bd36e4f9f28.webp"
+   }
   },
   {
    "id": "93b2c4a8de66",
@@ -3201,7 +3350,16 @@
    "scene": "microfono",
    "source": "firstshowing.net",
    "url": "https://www.firstshowing.net/2026/official-trailer-for-bernie-taupin-life-music-elton-me-doc-film/",
-   "published": "2026-11-22T17:14:59+00:00"
+   "published": "2026-11-22T17:14:59+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bernie_Taupin_-_Gershwin_Prize_2024_(20240321SM1181)_(cropped).jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Shawn Miller/Library of Congress",
+    "subject": "Bernie Taupin",
+    "file": "File:Bernie Taupin - Gershwin Prize 2024 (20240321SM1181) (cropped).jpg",
+    "path": "/foto/notizie/1d8e513b533c0cde1b6d.webp"
+   }
   },
   {
    "id": "c157bdd53789",
@@ -5358,7 +5516,16 @@
    "scene": "ciak",
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/21/robert-eggers-doesnt-want-to-keep-making-robert-eggers-house-of-horror",
-   "published": "2026-11-21T23:18:48+00:00"
+   "published": "2026-11-21T23:18:48+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Eggers_-_The_Witch,Fantastic_Fest_2015-1667_(28894993650)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Anna Hanks from Austin, Texas, USA",
+    "subject": "Robert Eggers",
+    "file": "File:Robert Eggers - The Witch,Fantastic Fest 2015-1667 (28894993650) (cropped).jpg",
+    "path": "/foto/notizie/7f5e75888e2c8d6cc3b8.webp"
+   }
   },
   {
    "id": "02e2c5a4ab5d",
@@ -9411,38 +9578,9 @@
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/20/sterling-k-brown-to-join-nicolas-cage-in-osgood-perkins-new-longlegs-movie",
    "published": "2026-11-20T20:16:33+00:00"
-  },
-  {
-   "id": "0438b3e291a160e8bb8e0afd8e154732160f89bf",
-   "section": "visioni",
-   "title": "Il suono cambia il film, anche quando l'immagine resta la stessa",
-   "summary": "Una porta, una maniglia, una mano che esita. Bastano pochi secondi e due diverse scelte sonore per capire quanto l'ascolto condizioni il nostro modo di guardare una scena.",
-   "body": "Una mano si avvicina alla maniglia di una porta. Non sappiamo chi ci sia dall'altra parte, né perché il personaggio abbia esitato prima di entrare. È un'immagine povera di informazioni, almeno in apparenza. Immaginiamo però di accompagnarla prima con una musica appena accennata, poi con un suono grave e progressivamente più presente. La stessa azione può suggerire un ritorno atteso oppure un pericolo. Nel primo caso vorremmo che la porta si aprisse; nel secondo, temiamo che accada.\n\nÈ qui che il suono diventa una forma di racconto. Non occorre che descriva ciò che l'immagine mostra: può aggiungere un elemento che l'inquadratura, da sola, non contiene. Il rumore dei passi oltre una parete ci informa di una presenza senza mostrarla. Una pausa prima di una battuta può modificare il senso delle parole che seguiranno. Persino il silenzio, preparato da un ambiente sonoro denso, può assumere una funzione drammatica.\n\nLa questione riguarda anche il rapporto con i personaggi. Se ascoltiamo il mondo come lo ascolta chi vediamo sullo schermo, la scena può portarci dentro la sua esperienza. Se il suono suggerisce invece qualcosa che il personaggio non ha ancora percepito, ci troviamo in una posizione diversa: sappiamo o immaginiamo più di lui. Da questa distanza nasce una parte importante della suspense.\n\nLa musica, naturalmente, non determina da sola il significato di una sequenza. Contano la durata dell'inquadratura, il gesto, il montaggio, la luce e ciò che è accaduto prima. Proprio per questo l'esperimento della porta funziona: separare per un attimo le componenti di una scena permette di osservare quanto ciascuna contribuisca alla sua costruzione.\n\nLa prossima volta che riguardiamo una scena capace di commuoverci o metterci a disagio, proviamo a togliere il sonoro. Poi ascoltiamola senza guardare lo schermo. Nel passaggio tra le due esperienze ritroveremo una parte del lavoro invisibile di chi fa cinema.",
-   "slug": "il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3",
-   "tags": [
-    "Linguaggio cinematografico",
-    "Suono",
-    "Regia"
-   ],
-   "scene": null,
-   "priority": 4,
-   "photo": "visioni-una-porta.webp",
-   "link": null,
-   "linklabel": "Scopri di più",
-   "sponsor": null,
-   "source": "Redazione Anteprima",
-   "own": true,
-   "url": "https://www.anteprimanews.com/notizie/il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3.html",
-   "published": "2026-12-28T21:00:37.169000+01:00"
   }
  ],
  "seen": [
-  "cdac4bb301e8",
-  "1d9ac248b783",
-  "b15faefaea73",
-  "e63bdd2aec42",
-  "c4b2f92192f4",
-  "74c176691f73",
   "59ab972a738a",
   "f9682fe4de1d",
   "7861786ff084",
@@ -13436,7 +13574,13 @@
   "b00c22a985ba",
   "7ff82e878ba9",
   "1e198f80a6e3",
-  "c63c59fa1ad6"
+  "c63c59fa1ad6",
+  "6fa6f80a9eec",
+  "6b523b557068",
+  "92d234f702f8",
+  "a3621713e386",
+  "d373607f4ade",
+  "38922c61c0fc"
  ],
  "version": 4,
  "digests": [
@@ -14929,7 +15073,287 @@
   "nord sud ovest est": {
    "retry_after": "2027-01-02T20:23:12.026477+00:00",
    "catalog_file": null
+  },
+  "francois arnaud": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Arnaud_(39032922585)_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Greg2600",
+    "subject": "François Arnaud",
+    "file": "File:François Arnaud (39032922585) (cropped).jpg",
+    "path": "/foto/notizie/a29874ad8177c4ce5be6.webp"
+   },
+   "catalog_file": null
+  },
+  "apple tv": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "vince gilligan": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Vince_Gilligan_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Vince Gilligan",
+    "file": "File:Vince Gilligan by Gage Skidmore.jpg",
+    "path": "/foto/notizie/0f62e7b3b0f720729f5d.webp"
+   },
+   "catalog_file": null
+  },
+  "antonio albanese": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "virginia raffaele": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Virginia_Raffaele_Funweek.it_2024.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Funweek.it",
+    "subject": "Virginia Raffaele",
+    "file": "File:Virginia Raffaele Funweek.it 2024.png",
+    "path": "/foto/notizie/2b84b4d62e600723a7b2.webp"
+   },
+   "catalog_file": null
+  },
+  "tutto per la mia famiglia": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "italia 1": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "john landis": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "flow un mondo da salvare": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "street fighter": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "federica nargi": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Federica_Nargi.JPG",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "BomberTuccio",
+    "subject": "Federica Nargi",
+    "file": "File:Federica Nargi.JPG",
+    "path": "/foto/notizie/4aca60da203abbb4b76d.webp"
+   },
+   "catalog_file": null
+  },
+  "justin hartley": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Justin_Hartley_at_Televerse_2026.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Kevin Paul",
+    "subject": "Justin Hartley",
+    "file": "File:Justin Hartley at Televerse 2026.jpg",
+    "path": "/foto/notizie/3d5670b76a530b478086.webp"
+   },
+   "catalog_file": null
+  },
+  "fuori dal coro": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "rete 4": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "mario giordano": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mario_Giordano_2018.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Photo2021",
+    "subject": "Mario Giordano",
+    "file": "File:Mario Giordano 2018.jpg",
+    "path": "/foto/notizie/d15af83032dd09bf9219.webp"
+   },
+   "catalog_file": null
+  },
+  "3 body problem": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "liu cixin": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Geek_Bar_Tor_authors_event_-_Cixin_Liu_(18397919319).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "opacity from Chicago",
+    "subject": "Liu Cixin",
+    "file": "File:Geek Bar Tor authors event - Cixin Liu (18397919319).jpg",
+    "path": "/foto/notizie/f17d1e91b3c670a49827.webp"
+   },
+   "catalog_file": null
+  },
+  "jim carrey": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jim_Carrey_2020_cropped.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "SHOWTIME",
+    "subject": "Jim Carrey",
+    "file": "File:Jim Carrey 2020 cropped.jpg",
+    "path": "/foto/notizie/d902499b9a68cced435b.webp"
+   },
+   "catalog_file": null
+  },
+  "jensen ackles": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jensen_Ackles_at_Creation_Entertainment_in_Orlando_2026-2.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Mandilea16",
+    "subject": "Jensen Ackles",
+    "file": "File:Jensen Ackles at Creation Entertainment in Orlando 2026-2.jpg",
+    "path": "/foto/notizie/d6e2ef55819294077d64.webp"
+   },
+   "catalog_file": null
+  },
+  "johnny carson": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Johnny_Carson_1970.JPG",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "NBC Television",
+    "subject": "Johnny Carson",
+    "file": "File:Johnny Carson 1970.JPG",
+    "path": "/foto/notizie/545c0862a623cd7dd49e.webp"
+   },
+   "catalog_file": null
+  },
+  "la promessa": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "orient express": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "robert eggers": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Eggers_-_The_Witch,Fantastic_Fest_2015-1667_(28894993650)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Anna Hanks from Austin, Texas, USA",
+    "subject": "Robert Eggers",
+    "file": "File:Robert Eggers - The Witch,Fantastic Fest 2015-1667 (28894993650) (cropped).jpg",
+    "path": "/foto/notizie/7f5e75888e2c8d6cc3b8.webp"
+   },
+   "catalog_file": null
+  },
+  "north of north": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "clarissa ward": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "guarding stars": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "walker scobel": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "percy jackson e gli dei dell olimpo": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "the maltese falcon": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "john huston": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:John_Huston_1979.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "Unknown author Unknown author , distributed by: Embassy Pictures",
+    "subject": "John Huston",
+    "file": "File:John Huston 1979.jpg",
+    "path": "/foto/notizie/ea22b7515a261d0b3f1c.webp"
+   },
+   "catalog_file": null
+  },
+  "biennale arte": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "federico cesari": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Federico_Cesari_Inside_Out_2_2024.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Letture Metropolitane",
+    "subject": "Federico Cesari",
+    "file": "File:Federico Cesari Inside Out 2 2024.png",
+    "path": "/foto/notizie/789c447b4c2218a2c14e.webp"
+   },
+   "catalog_file": null
+  },
+  "channing tatum": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Channing_Tatum_(35732523270)_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Peoria, AZ, United States of America",
+    "subject": "Channing Tatum",
+    "file": "File:Channing Tatum (35732523270) (cropped).jpg",
+    "path": "/foto/notizie/7221a4066bd36e4f9f28.webp"
+   },
+   "catalog_file": null
+  },
+  "el bulli": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "ferran adria": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "bernie taupin": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bernie_Taupin_-_Gershwin_Prize_2024_(20240321SM1181)_(cropped).jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Shawn Miller/Library of Congress",
+    "subject": "Bernie Taupin",
+    "file": "File:Bernie Taupin - Gershwin Prize 2024 (20240321SM1181) (cropped).jpg",
+    "path": "/foto/notizie/1d8e513b533c0cde1b6d.webp"
+   },
+   "catalog_file": null
+  },
+  "i play rocky": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "alessandro baricco": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "la tempesta silenziosa": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
+  },
+  "charles leclerc": {
+   "retry_after": "2027-01-02T21:21:41.019985+00:00",
+   "catalog_file": null
   }
  },
- "image_archive_cursor": 35
+ "image_archive_cursor": 58
 }
