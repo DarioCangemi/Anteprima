@@ -676,7 +676,16 @@
    "published": "2026-12-26T00:06:00+00:00",
    "deep": true,
    "cited": true,
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Steven_Spielberg_2025.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Raph_PH",
+    "subject": "Steven Spielberg",
+    "file": "File:Steven Spielberg 2025.jpg",
+    "path": "/foto/notizie/cd556d8cba68be035992.webp"
+   }
   },
   {
    "id": "666b10382182",
@@ -739,7 +748,16 @@
    "cited": true,
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/648/1621498.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:J._K._Rowling_2010.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Daniel Ogren",
+    "subject": "J.K. Rowling",
+    "file": "File:J. K. Rowling 2010.jpg",
+    "path": "/foto/notizie/42a5ffb20191ebed295b.webp"
+   }
   },
   {
    "id": "d776a792aa18",
@@ -783,7 +801,16 @@
    "cited": true,
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/607/1518917.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Stephen_Knight_Portrait_by_Taylor_Rooke.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Taylor Rooke",
+    "subject": "Steven Knight",
+    "file": "File:Stephen Knight Portrait by Taylor Rooke.jpg",
+    "path": "/foto/notizie/1e0cbc5670e5081f5c55.webp"
+   }
   },
   {
    "id": "487f11a5204b",
@@ -845,7 +872,16 @@
    "url": "https://www.fotogramas.es/noticias-cine/a69423635/isabel-coixet-turismo-masivo-invasion-barcelona-barrio-reflexion-opinion-sociedad-ciudad/",
    "published": "2026-12-25T11:14:00+00:00",
    "cited": true,
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Premios_Goya_2018_-_Isabel_Coixet_(cropped_2).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Carlos Delgado",
+    "subject": "Isabel Coixet",
+    "file": "File:Premios Goya 2018 - Isabel Coixet (cropped 2).jpg",
+    "path": "/foto/notizie/22ba2985a0654265cd90.webp"
+   }
   },
   {
    "id": "f127a1fb1407",
@@ -989,7 +1025,16 @@
    "cited": true,
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/652/1630937.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lily_Collins_TIFF_3,_2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Tony Shek",
+    "subject": "Lily Collins al Toronto International Film Festival, 2012",
+    "file": "File:Lily Collins TIFF 3, 2012.jpg",
+    "path": "/foto/notizie/cf628ce1d4de02b173e5.webp"
+   }
   },
   {
    "id": "f7ed24e1029a",
@@ -1225,7 +1270,16 @@
    "source": "hollywoodlife.com",
    "url": "https://hollywoodlife.com/feature/once-upon-a-time-in-hollywood-sequel-5432089/",
    "published": "2026-12-24T16:10:02+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:12_Years_a_Slave_02_(9730567179).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "GabboT",
+    "subject": "Brad Pitt al Toronto International Film Festival, 2013",
+    "file": "File:12 Years a Slave 02 (9730567179).jpg",
+    "path": "/foto/notizie/1e9c32e6084af7677d43.webp"
+   }
   },
   {
    "id": "0f1348fd3a26",
@@ -1342,7 +1396,16 @@
    "img": "https://upload.wikimedia.org/wikipedia/commons/0/01/Lucas_Bravo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "img_credit": "Foto: am730 / <a href=\"https://commons.wikimedia.org/wiki/File:Lucas_Bravo.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
    "img_alt": "Lucas Bravo",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lily_Collins_TIFF_3,_2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Tony Shek",
+    "subject": "Lily Collins al Toronto International Film Festival, 2012",
+    "file": "File:Lily Collins TIFF 3, 2012.jpg",
+    "path": "/foto/notizie/cf628ce1d4de02b173e5.webp"
+   }
   },
   {
    "id": "957dfe866cef",
@@ -1607,7 +1670,16 @@
    "source": "BadTaste",
    "url": "https://www.badtaste.it/recensioni/emily-in-paris-6-recensione-stagione-finale-serie-netflix",
    "published": "2026-12-24T09:55:29+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lily_Collins_TIFF_3,_2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Tony Shek",
+    "subject": "Lily Collins al Toronto International Film Festival, 2012",
+    "file": "File:Lily Collins TIFF 3, 2012.jpg",
+    "path": "/foto/notizie/cf628ce1d4de02b173e5.webp"
+   }
   },
   {
    "id": "5df1902a536e",
@@ -1737,7 +1809,16 @@
    "source": "Movieplayer",
    "url": "https://movieplayer.it/articoli/emily-in-paris-6-recensione-stagione-finale_38369/",
    "published": "2026-12-24T08:01:00+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lily_Collins_TIFF_3,_2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Tony Shek",
+    "subject": "Lily Collins al Toronto International Film Festival, 2012",
+    "file": "File:Lily Collins TIFF 3, 2012.jpg",
+    "path": "/foto/notizie/cf628ce1d4de02b173e5.webp"
+   }
   },
   {
    "id": "4b3be7196540",
@@ -1806,7 +1887,16 @@
    "img": "https://upload.wikimedia.org/wikipedia/commons/5/55/Stefano_De_Martino_2024_Funweek.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "img_credit": "Foto: Funweek.it / <a href=\"https://commons.wikimedia.org/wiki/File:Stefano_De_Martino_2024_Funweek.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
    "img_alt": "Stefano De Martino",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Stefano_De_Martino_2024_Funweek.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Funweek.it",
+    "subject": "Stefano De Martino",
+    "file": "File:Stefano De Martino 2024 Funweek.png",
+    "path": "/foto/notizie/0c85c61d067744f3d154.webp"
+   }
   },
   {
    "id": "e9334015e360",
@@ -1986,7 +2076,16 @@
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/22/mahershala-ali-on-his-two-oscars-it-doesnt-translate-to-anything-real",
    "published": "2026-11-22T23:24:51+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mahershala_Ali_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Mahershala Ali al Comic-Con di San Diego, 2019",
+    "file": "File:Mahershala Ali by Gage Skidmore.jpg",
+    "path": "/foto/notizie/866c6d7f7e55c2aa8894.webp"
+   }
   },
   {
    "id": "ad5ead3ca8b7",
@@ -2004,7 +2103,16 @@
    "source": "collider.com",
    "url": "https://collider.com/cat-in-the-hat-removed-from-700-theaters-box-office/",
    "published": "2026-11-22T23:15:12+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ted_Geisel_NYWTS_2_crop.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "Al Ravenna, New York World-Telegram and the Sun staff photographer",
+    "subject": "Dr. Seuss",
+    "file": "File:Ted Geisel NYWTS 2 crop.jpg",
+    "path": "/foto/notizie/9997aab473f8d4054139.webp"
+   }
   },
   {
    "id": "ab1b7a3d8dc3",
@@ -2021,7 +2129,16 @@
    "source": "deadline.com",
    "url": "https://deadline.com/2026/11/mahershala-ali-2-oscars-doesnt-matter-getting-cast-1237231259/",
    "published": "2026-11-22T23:01:58+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mahershala_Ali_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Mahershala Ali al Comic-Con di San Diego, 2019",
+    "file": "File:Mahershala Ali by Gage Skidmore.jpg",
+    "path": "/foto/notizie/866c6d7f7e55c2aa8894.webp"
+   }
   },
   {
    "id": "f4de47556a61",
@@ -2042,7 +2159,16 @@
    "img": "https://upload.wikimedia.org/wikipedia/commons/4/44/Jovanotti_Aracataca.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "img_credit": "Foto: Musica e Tv 2.0 / <a href=\"https://commons.wikimedia.org/wiki/File:Jovanotti_Aracataca.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
    "img_alt": "Jovanotti",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:12_Years_a_Slave_02_(9730567179).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "GabboT",
+    "subject": "Brad Pitt al Toronto International Film Festival, 2013",
+    "file": "File:12 Years a Slave 02 (9730567179).jpg",
+    "path": "/foto/notizie/1e9c32e6084af7677d43.webp"
+   }
   },
   {
    "id": "fc7af9105674",
@@ -2095,7 +2221,16 @@
    "source": "collider.com",
    "url": "https://collider.com/denis-villeneuve-prisoners-streaming-success-apple-tv-november-2026/",
    "published": "2026-11-22T22:30:12+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Denis_Villeneuve_at_the_Dune_Part_Three_fan_event,_Paris-01.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Elyot Boudart",
+    "subject": "Denis Villeneuve all’evento di Dune: Parte Tre a Parigi, 7 dicembre 2026",
+    "file": "File:Denis Villeneuve at the Dune Part Three fan event, Paris-01.jpg",
+    "path": "/foto/notizie/724034e7c392b94dc748.webp"
+   }
   },
   {
    "id": "529d53cf1123",
@@ -2129,7 +2264,16 @@
    "source": "collider.com",
    "url": "https://collider.com/robert-pattinson-the-take-netflix-release-date-january-2027/",
    "published": "2026-11-22T22:15:12+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Pattinson_at_the_2018_Berlin_Film_Festival.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Diana Ringo",
+    "subject": "Robert Pattinson alla Berlinale, 2018",
+    "file": "File:Robert Pattinson at the 2018 Berlin Film Festival.jpg",
+    "path": "/foto/notizie/868c41817780ce682f3e.webp"
+   }
   },
   {
    "id": "6813d44ff886",
@@ -2312,7 +2456,16 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/tom-hardy-crime-thriller-mobland-season-2-minutes-watched-streaming/",
-   "published": "2026-11-22T20:01:12+00:00"
+   "published": "2026-11-22T20:01:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:TomHardyJuly10.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Vanessa Lua",
+    "subject": "Tom Hardy alla première londinese di Inception, 2010",
+    "file": "File:TomHardyJuly10.jpg",
+    "path": "/foto/notizie/f778fc1617e83a664b71.webp"
+   }
   },
   {
    "id": "466030b2c0f0",
@@ -2396,7 +2549,16 @@
    "scene": "premiere",
    "source": "ComingSoon",
    "url": "https://www.comingsoon.it/cinema/news/dopo-odissea-nolan-fara-l-iliade-secondo-spielberg-dovrebbe/n236429/",
-   "published": "2026-11-22T19:30:00+00:00"
+   "published": "2026-11-22T19:30:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:ChrisNolanBFI150224_(2_of_12)_(53532176219).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Raph_PH",
+    "subject": "Christopher Nolan al BFI di Londra, 2024",
+    "file": "File:ChrisNolanBFI150224 (2 of 12) (53532176219).jpg",
+    "path": "/foto/notizie/dd9398223283ad19be16.webp"
+   }
   },
   {
    "id": "5bc7e01e5aaf",
@@ -3363,7 +3525,16 @@
    "scene": "pellicola",
    "source": "ecranlarge.com",
    "url": "https://www.ecranlarge.com/films/dossier/dunkerque-faux-film-guerre-vrai-trip-experimental-nolan",
-   "published": "2026-11-22T13:00:00+00:00"
+   "published": "2026-11-22T13:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:ChrisNolanBFI150224_(2_of_12)_(53532176219).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Raph_PH",
+    "subject": "Christopher Nolan al BFI di Londra, 2024",
+    "file": "File:ChrisNolanBFI150224 (2 of 12) (53532176219).jpg",
+    "path": "/foto/notizie/dd9398223283ad19be16.webp"
+   }
   },
   {
    "id": "f162406b5c7c",
@@ -3809,7 +3980,16 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/sherlock-holmes-game-of-shadows-hbo-max-streaming-november-2026/",
-   "published": "2026-11-22T09:01:12+00:00"
+   "published": "2026-11-22T09:01:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:GuyRitchiebyKathyHutchins.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Kathy Hutchins",
+    "subject": "Guy Ritchie",
+    "file": "File:GuyRitchiebyKathyHutchins.jpg",
+    "path": "/foto/notizie/5d9d58cd91679205d634.webp"
+   }
   },
   {
    "id": "112d7febdb7b",
@@ -4261,7 +4441,16 @@
    "scene": "microfono",
    "source": "fotogramas.es",
    "url": "https://www.fotogramas.es/noticias-cine/a74465253/brad-pitt-actor-reaccion-eleccion-robert-pattinson-james-bond-opinion-villano/",
-   "published": "2026-11-22T06:07:00+00:00"
+   "published": "2026-11-22T06:07:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:12_Years_a_Slave_02_(9730567179).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "GabboT",
+    "subject": "Brad Pitt al Toronto International Film Festival, 2013",
+    "file": "File:12 Years a Slave 02 (9730567179).jpg",
+    "path": "/foto/notizie/1e9c32e6084af7677d43.webp"
+   }
   },
   {
    "id": "3e9ad654f6f1",
@@ -4277,7 +4466,16 @@
    "scene": "tv",
    "source": "moviepilot.de",
    "url": "https://www.moviepilot.de/news/heute-tv-kriegsfilm-meisterwerk-1157595",
-   "published": "2026-11-22T06:00:00+00:00"
+   "published": "2026-11-22T06:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:ChrisNolanBFI150224_(2_of_12)_(53532176219).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Raph_PH",
+    "subject": "Christopher Nolan al BFI di Londra, 2024",
+    "file": "File:ChrisNolanBFI150224 (2 of 12) (53532176219).jpg",
+    "path": "/foto/notizie/dd9398223283ad19be16.webp"
+   }
   },
   {
    "id": "883076c2feeb",
@@ -4557,7 +4755,16 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/tom-hanks-the-polar-express-streaming-hit-100-days-hbo-max-november-2026/",
-   "published": "2026-11-22T02:00:12+00:00"
+   "published": "2026-11-22T02:00:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tom_Hanks_in_Stockholm_2022.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Frankie Fouganthin",
+    "subject": "Tom Hanks alla première di Stoccolma, 2022",
+    "file": "File:Tom Hanks in Stockholm 2022.jpg",
+    "path": "/foto/notizie/78e3441ea21ad9207f07.webp"
+   }
   },
   {
    "id": "9d4a462bf4e0",
@@ -5277,7 +5484,16 @@
    "scene": "ciak",
    "source": "theplaylist.net",
    "url": "https://theplaylist.net/bassam-tariq-blade-marvel-script-creative-control-20261121/",
-   "published": "2026-11-21T20:59:24+00:00"
+   "published": "2026-11-21T20:59:24+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mahershala_Ali_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Mahershala Ali al Comic-Con di San Diego, 2019",
+    "file": "File:Mahershala Ali by Gage Skidmore.jpg",
+    "path": "/foto/notizie/866c6d7f7e55c2aa8894.webp"
+   }
   },
   {
    "id": "44cc8f8bb509",
@@ -5765,7 +5981,16 @@
    "scene": "streaming",
    "source": "Cinefilos",
    "url": "https://cinefilos.it/photogallery/mobland-the-gentlemen-7-differenze-copia-731972",
-   "published": "2026-11-21T18:03:15+00:00"
+   "published": "2026-11-21T18:03:15+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:GuyRitchiebyKathyHutchins.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Kathy Hutchins",
+    "subject": "Guy Ritchie",
+    "file": "File:GuyRitchiebyKathyHutchins.jpg",
+    "path": "/foto/notizie/5d9d58cd91679205d634.webp"
+   }
   },
   {
    "id": "8373084db4d5",
@@ -6179,7 +6404,16 @@
    "scene": "premiere",
    "source": "ANSA Cinema",
    "url": "https://www.ansa.it/sito/notizie/cultura/cinema/2026/11/21/claudio-bisio-nominato-commendatore-da-mattarella-pensavo-fosse-uno-scherzo_c3b97e8b-a42f-406f-989d-a7797963e902.html",
-   "published": "2026-11-21T14:54:35+00:00"
+   "published": "2026-11-21T14:54:35+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Claudio_Bisio-SanremoIMG_6786.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Zdravkopetrov",
+    "subject": "Claudio Bisio a Sanremo, 2019",
+    "file": "File:Claudio Bisio-SanremoIMG 6786.JPG",
+    "path": "/foto/notizie/4844abb2dac1bec2f19f.webp"
+   }
   },
   {
    "id": "e50edc02ddbb",
@@ -6346,7 +6580,16 @@
    "scene": "premiere",
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/11/21/entertainment/robert-pattinson-is-hollywoods-quirkiest-james-bond-yet/",
-   "published": "2026-11-21T14:00:00+00:00"
+   "published": "2026-11-21T14:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Pattinson_at_the_2018_Berlin_Film_Festival.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Diana Ringo",
+    "subject": "Robert Pattinson alla Berlinale, 2018",
+    "file": "File:Robert Pattinson at the 2018 Berlin Film Festival.jpg",
+    "path": "/foto/notizie/868c41817780ce682f3e.webp"
+   }
   },
   {
    "id": "d418fad233ec",
@@ -6480,7 +6723,16 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/mobland-season-2-finale-johnny-flynn-tom-hardy-helen-mirren/",
-   "published": "2026-11-21T13:03:12+00:00"
+   "published": "2026-11-21T13:03:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:TomHardyJuly10.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Vanessa Lua",
+    "subject": "Tom Hardy alla première londinese di Inception, 2010",
+    "file": "File:TomHardyJuly10.jpg",
+    "path": "/foto/notizie/f778fc1617e83a664b71.webp"
+   }
   },
   {
    "id": "c6604fe5efbc",
@@ -6677,7 +6929,16 @@
    "scene": "streaming",
    "source": "fotogramas.es",
    "url": "https://www.fotogramas.es/series-tv-noticias/a74480525/isabel-coixet-directora-serie-domingos-tarde-entrevista-perdonar-amigos/",
-   "published": "2026-11-21T12:13:00+00:00"
+   "published": "2026-11-21T12:13:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Premios_Goya_2018_-_Isabel_Coixet_(cropped_2).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Carlos Delgado",
+    "subject": "Isabel Coixet",
+    "file": "File:Premios Goya 2018 - Isabel Coixet (cropped 2).jpg",
+    "path": "/foto/notizie/22ba2985a0654265cd90.webp"
+   }
   },
   {
    "id": "44dd70cc8b03",
@@ -6710,7 +6971,16 @@
    "scene": "palco",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/rai-la-rivoluzione-musicale-per-il-2027-arrivano-due-serate-evento-con-achille-lauro-e-il-nuovo-sanremo",
-   "published": "2026-11-21T12:02:34+00:00"
+   "published": "2026-11-21T12:02:34+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Stefano_De_Martino_2024_Funweek.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Funweek.it",
+    "subject": "Stefano De Martino",
+    "file": "File:Stefano De Martino 2024 Funweek.png",
+    "path": "/foto/notizie/0c85c61d067744f3d154.webp"
+   }
   },
   {
    "id": "f3218b9be308",
@@ -7293,7 +7563,16 @@
    "scene": "pellicola",
    "source": "collider.com",
    "url": "https://collider.com/inception-ending-christopher-nolan-elliot-page-himesh-patel-the-odyssey/",
-   "published": "2026-11-21T08:30:12+00:00"
+   "published": "2026-11-21T08:30:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:ChrisNolanBFI150224_(2_of_12)_(53532176219).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Raph_PH",
+    "subject": "Christopher Nolan al BFI di Londra, 2024",
+    "file": "File:ChrisNolanBFI150224 (2 of 12) (53532176219).jpg",
+    "path": "/foto/notizie/dd9398223283ad19be16.webp"
+   }
   },
   {
    "id": "82a61a088863",
@@ -7427,7 +7706,16 @@
    "scene": "premiere",
    "source": "fotogramas.es",
    "url": "https://www.fotogramas.es/noticias-cine/a74466942/robert-downey-jr-actor-rodaje-oppenheimer-alojamiento/",
-   "published": "2026-11-21T07:08:00+00:00"
+   "published": "2026-11-21T07:08:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:ChrisNolanBFI150224_(2_of_12)_(53532176219).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Raph_PH",
+    "subject": "Christopher Nolan al BFI di Londra, 2024",
+    "file": "File:ChrisNolanBFI150224 (2 of 12) (53532176219).jpg",
+    "path": "/foto/notizie/dd9398223283ad19be16.webp"
+   }
   },
   {
    "id": "670f61b67afe",
@@ -7613,7 +7901,16 @@
    "scene": "premiere",
    "source": "screendaily.com",
    "url": "https://www.screendaily.com/news/joe-russo-teases-final-avengers-doomsday-trailer-keep-refreshing-your-feed/5222656.article",
-   "published": "2026-11-21T05:13:00+00:00"
+   "published": "2026-11-21T05:13:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Joe_%26_Anthony_Russo_(48385334971).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Peoria, AZ, United States of America",
+    "subject": "Joe e Anthony Russo al Comic-Con, 2019",
+    "file": "File:Joe & Anthony Russo (48385334971).jpg",
+    "path": "/foto/notizie/ba10e4a54f32139f8fcd.webp"
+   }
   },
   {
    "id": "22625719f738",
@@ -7630,7 +7927,16 @@
    "scene": "pellicola",
    "source": "thewrap.com",
    "url": "https://www.thewrap.com/creative-content/movies/bill-maher-reacts-robert-pattinson-james-bond-casting/",
-   "published": "2026-11-21T05:10:10+00:00"
+   "published": "2026-11-21T05:10:10+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Pattinson_at_the_2018_Berlin_Film_Festival.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Diana Ringo",
+    "subject": "Robert Pattinson alla Berlinale, 2018",
+    "file": "File:Robert Pattinson at the 2018 Berlin Film Festival.jpg",
+    "path": "/foto/notizie/868c41817780ce682f3e.webp"
+   }
   },
   {
    "id": "682660b9ce3a",
@@ -7664,7 +7970,16 @@
    "scene": "ciak",
    "source": "thewrap.com",
    "url": "https://www.thewrap.com/creative-content/movies/david-fincher-cliff-booth-ai-criticism/",
-   "published": "2026-11-21T05:04:31+00:00"
+   "published": "2026-11-21T05:04:31+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:12_Years_a_Slave_02_(9730567179).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "GabboT",
+    "subject": "Brad Pitt al Toronto International Film Festival, 2013",
+    "file": "File:12 Years a Slave 02 (9730567179).jpg",
+    "path": "/foto/notizie/1e9c32e6084af7677d43.webp"
+   }
   },
   {
    "id": "37adb55604f4",
@@ -7730,7 +8045,16 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/the-whispers-steven-spielberg-sci-fi-weekend-binge/",
-   "published": "2026-11-21T03:48:12+00:00"
+   "published": "2026-11-21T03:48:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Steven_Spielberg_2025.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Raph_PH",
+    "subject": "Steven Spielberg",
+    "file": "File:Steven Spielberg 2025.jpg",
+    "path": "/foto/notizie/cd556d8cba68be035992.webp"
+   }
   },
   {
    "id": "8a8fbf2fa584",
@@ -8015,7 +8339,16 @@
    "scene": "pellicola",
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/20/james-gray-reveals-what-his-shorter-ad-astra-cut-looks-like-less-narration-more-ruth-negga-and-donald-sutherland-and-a-different-ending",
-   "published": "2026-11-21T01:39:08+00:00"
+   "published": "2026-11-21T01:39:08+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:12_Years_a_Slave_02_(9730567179).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "GabboT",
+    "subject": "Brad Pitt al Toronto International Film Festival, 2013",
+    "file": "File:12 Years a Slave 02 (9730567179).jpg",
+    "path": "/foto/notizie/1e9c32e6084af7677d43.webp"
+   }
   },
   {
    "id": "486a5a976b6c",
@@ -8066,7 +8399,16 @@
    "scene": "pellicola",
    "source": "darkhorizons.com",
    "url": "https://www.darkhorizons.com/ex-blade-director-i-didnt-want-to-make-crap/",
-   "published": "2026-11-21T01:11:55+00:00"
+   "published": "2026-11-21T01:11:55+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mahershala_Ali_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Mahershala Ali al Comic-Con di San Diego, 2019",
+    "file": "File:Mahershala Ali by Gage Skidmore.jpg",
+    "path": "/foto/notizie/866c6d7f7e55c2aa8894.webp"
+   }
   },
   {
    "id": "ce1234693e27",
@@ -8450,7 +8792,16 @@
    "scene": "ciak",
    "source": "deadline.com",
    "url": "https://deadline.com/2026/11/bassam-tariq-marvel-blade-director-1237230728/",
-   "published": "2026-11-20T23:05:11+00:00"
+   "published": "2026-11-20T23:05:11+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mahershala_Ali_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Mahershala Ali al Comic-Con di San Diego, 2019",
+    "file": "File:Mahershala Ali by Gage Skidmore.jpg",
+    "path": "/foto/notizie/866c6d7f7e55c2aa8894.webp"
+   }
   },
   {
    "id": "05ac990e5329",
@@ -8700,7 +9051,16 @@
    "scene": "pellicola",
    "source": "darkhorizons.com",
    "url": "https://www.darkhorizons.com/ex-bond-girl-doesnt-care-about-successor/",
-   "published": "2026-11-20T21:02:30+00:00"
+   "published": "2026-11-20T21:02:30+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Pattinson_at_the_2018_Berlin_Film_Festival.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Diana Ringo",
+    "subject": "Robert Pattinson alla Berlinale, 2018",
+    "file": "File:Robert Pattinson at the 2018 Berlin Film Festival.jpg",
+    "path": "/foto/notizie/868c41817780ce682f3e.webp"
+   }
   },
   {
    "id": "c83fbc319028",
@@ -13349,7 +13709,8 @@
     "subject": "Joe e Anthony Russo al Comic-Con, 2019",
     "file": "File:Joe & Anthony Russo (48385334971).jpg",
     "path": "/foto/notizie/ba10e4a54f32139f8fcd.webp"
-   }
+   },
+   "catalog_file": "Joe & Anthony Russo (48385334971).jpg"
   },
   "adrien brody": {
    "asset": {
@@ -13554,6 +13915,259 @@
   "disclosure day": {
    "retry_after": "2027-01-02T20:04:47.970118+00:00",
    "catalog_file": null
+  },
+  "lily collins": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lily_Collins_TIFF_3,_2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Tony Shek",
+    "subject": "Lily Collins al Toronto International Film Festival, 2012",
+    "file": "File:Lily Collins TIFF 3, 2012.jpg",
+    "path": "/foto/notizie/cf628ce1d4de02b173e5.webp"
+   },
+   "catalog_file": "Lily Collins TIFF 3, 2012.jpg"
+  },
+  "brad pitt": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:12_Years_a_Slave_02_(9730567179).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "GabboT",
+    "subject": "Brad Pitt al Toronto International Film Festival, 2013",
+    "file": "File:12 Years a Slave 02 (9730567179).jpg",
+    "path": "/foto/notizie/1e9c32e6084af7677d43.webp"
+   },
+   "catalog_file": "12 Years a Slave 02 (9730567179).jpg"
+  },
+  "john travolta": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": "John Travolta Cannes 2018 (cropped).jpg"
+  },
+  "mahershala ali": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mahershala_Ali_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Mahershala Ali al Comic-Con di San Diego, 2019",
+    "file": "File:Mahershala Ali by Gage Skidmore.jpg",
+    "path": "/foto/notizie/866c6d7f7e55c2aa8894.webp"
+   },
+   "catalog_file": "Mahershala Ali by Gage Skidmore.jpg"
+  },
+  "cate blanchett": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": "Cate Blanchett Cannes 2018.jpg"
+  },
+  "denis villeneuve": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Denis_Villeneuve_at_the_Dune_Part_Three_fan_event,_Paris-01.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Elyot Boudart",
+    "subject": "Denis Villeneuve all’evento di Dune: Parte Tre a Parigi, 7 dicembre 2026",
+    "file": "File:Denis Villeneuve at the Dune Part Three fan event, Paris-01.jpg",
+    "path": "/foto/notizie/724034e7c392b94dc748.webp"
+   },
+   "catalog_file": "Denis Villeneuve at the Dune Part Three fan event, Paris-01.jpg"
+  },
+  "robert pattinson": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Pattinson_at_the_2018_Berlin_Film_Festival.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Diana Ringo",
+    "subject": "Robert Pattinson alla Berlinale, 2018",
+    "file": "File:Robert Pattinson at the 2018 Berlin Film Festival.jpg",
+    "path": "/foto/notizie/868c41817780ce682f3e.webp"
+   },
+   "catalog_file": "Robert Pattinson at the 2018 Berlin Film Festival.jpg"
+  },
+  "rian johnson": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": "Rian Johnson TIFF 2025.jpg"
+  },
+  "tom hardy": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:TomHardyJuly10.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Vanessa Lua",
+    "subject": "Tom Hardy alla première londinese di Inception, 2010",
+    "file": "File:TomHardyJuly10.jpg",
+    "path": "/foto/notizie/f778fc1617e83a664b71.webp"
+   },
+   "catalog_file": "TomHardyJuly10.jpg"
+  },
+  "christopher nolan": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:ChrisNolanBFI150224_(2_of_12)_(53532176219).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Raph_PH",
+    "subject": "Christopher Nolan al BFI di Londra, 2024",
+    "file": "File:ChrisNolanBFI150224 (2 of 12) (53532176219).jpg",
+    "path": "/foto/notizie/dd9398223283ad19be16.webp"
+   },
+   "catalog_file": "ChrisNolanBFI150224 (2 of 12) (53532176219).jpg"
+  },
+  "steven spielberg": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Steven_Spielberg_2025.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Raph_PH",
+    "subject": "Steven Spielberg",
+    "file": "File:Steven Spielberg 2025.jpg",
+    "path": "/foto/notizie/cd556d8cba68be035992.webp"
+   },
+   "catalog_file": null
+  },
+  "marvel studios": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "angel studios": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "the great divorce": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "alejandro monteverde": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "j k rowling": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:J._K._Rowling_2010.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Daniel Ogren",
+    "subject": "J.K. Rowling",
+    "file": "File:J. K. Rowling 2010.jpg",
+    "path": "/foto/notizie/42a5ffb20191ebed295b.webp"
+   },
+   "catalog_file": null
+  },
+  "rotten tomatoes": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "a thousand blows": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "stephen graham": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "steven knight": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Stephen_Knight_Portrait_by_Taylor_Rooke.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Taylor Rooke",
+    "subject": "Steven Knight",
+    "file": "File:Stephen Knight Portrait by Taylor Rooke.jpg",
+    "path": "/foto/notizie/1e0cbc5670e5081f5c55.webp"
+   },
+   "catalog_file": null
+  },
+  "dune 3": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "house of the dragon": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "ryan condal": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "isabel coixet": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Premios_Goya_2018_-_Isabel_Coixet_(cropped_2).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Carlos Delgado",
+    "subject": "Isabel Coixet",
+    "file": "File:Premios Goya 2018 - Isabel Coixet (cropped 2).jpg",
+    "path": "/foto/notizie/22ba2985a0654265cd90.webp"
+   },
+   "catalog_file": null
+  },
+  "il volo": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "rachel lindsay": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "willie jones": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "the bachelorette": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "november 1963": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "miley cyrus": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "maxx morando": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "the cat in the hat": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "warner bros": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "dr seuss": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ted_Geisel_NYWTS_2_crop.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "Al Ravenna, New York World-Telegram and the Sun staff photographer",
+    "subject": "Dr. Seuss",
+    "file": "File:Ted Geisel NYWTS 2 crop.jpg",
+    "path": "/foto/notizie/9997aab473f8d4054139.webp"
+   },
+   "catalog_file": null
+  },
+  "godzilla minus zero": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "godzilla minus one": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "feu chatterton": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "louis vuitton": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
+  },
+  "sam tutty": {
+   "retry_after": "2027-01-02T20:15:33.091758+00:00",
+   "catalog_file": null
   }
- }
+ },
+ "image_archive_cursor": 11
 }
