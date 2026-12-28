@@ -1,6 +1,26 @@
 {
  "articles": [
   {
+   "id": "3ebd2d428095",
+   "section": "cinema",
+   "title": "Avengers: Doomsday, Joe Russo sulla scena post-credit: per Secret Wars \"high fantasy\" e un \"big swing\"",
+   "summary": "Doomsday ha superato 1,5 miliardi di dollari nel mondo. I Russo parlano anche della variante di Tony Stark e delle sequenze riservate alle sale Infinity Vision, poi ritirate da Disney.",
+   "body": "Dopo l'uscita di Avengers: Doomsday, l'attenzione si sposta su Avengers: Secret Wars. Joe Russo, che dirige il film insieme al fratello Anthony, ha indicato nella scena post-credit di Doomsday un segnale del tono del prossimo capitolo, da lui descritto con le espressioni \"high fantasy\" e \"big swing\", come riporta The Playlist.\n\nDoomsday continua intanto a incassare e ha superato quota 1,5 miliardi di dollari nel mondo. Le ultime inquadrature e le scene a metà e dopo i titoli di coda mostrano, tra l'altro, una variante di Tony Stark: sulla capsula di fuga compare la scritta Stark Solutions. Anche di questo i fratelli Russo avevano già parlato in precedenza.\n\nNelle stesse dichiarazioni i registi sono tornati sulle sequenze brevi che Disney aveva riservato alle proiezioni Infinity Vision, una scelta che aveva suscitato polemiche e che lo studio ha poi ritirato. Nel materiale non sono indicati una data di uscita di Secret Wars né dettagli sul cast.",
+   "slug": "avengers-doomsday-joe-russo-sulla-scena-post-credit-per-secr-3ebd2d",
+   "tags": [
+    "Avengers: Doomsday",
+    "Avengers: Secret Wars",
+    "Joe Russo"
+   ],
+   "scene": "sala",
+   "work": "Avengers: Secret Wars",
+   "source": "The Playlist",
+   "url": "https://theplaylist.net/russos-doomsday-post-credit-scene-avengers-secret-wars-20261228/",
+   "published": "2026-12-28T14:09:40+00:00",
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "637d4bbe0bb3",
    "section": "cinema",
    "title": "Il Pianista di Polanski torna al cinema il 27 gennaio in versione restaurata 4K",
@@ -8588,30 +8608,9 @@
    "source": "deadline.com",
    "url": "https://deadline.com/2026/11/jennifer-lawrence-miss-piggy-movie-update-1237230448/",
    "published": "2026-11-20T20:05:12+00:00"
-  },
-  {
-   "id": "de961b65fac9",
-   "section": "cinema",
-   "title": "Raya Martigny, dalla fotografia alla candidatura ai César",
-   "summary": "La fotografa e attrice Raya Martigny è stata preselezionata nella categoria Révélations dei César 2027, dopo il successo della mostra \"Kwir Nou Éxist\". Il suo percorso attraversa fotografia, modellistica e cinema.",
-   "body": "Raya Martigny, artista che unisce fotografia, mannequinat e cinema, è stata preselezionata nella categoria Révélations dei César 2027. La candidatura arriva dopo il successo della sua esposizione \"Kwir Nou Éxist\", che ha attirato l'attenzione della critica e del pubblico sul suo lavoro.\n\nNel suo percorso, secondo quanto riportato da Paris Match, emerge il legame con la terra d'origine e con l'isola da cui proviene, un tema che l'artista descrive come una mancanza anche quando si costruisce una vita altrove. Il racconto della sua storia, dall'esilio alla ribalta dei premi francesi, mette al centro l'identità e la capacità di trasformare la distanza in espressione creativa.",
-   "slug": "raya-martigny-dalla-fotografia-alla-candidatura-ai-cesar-de961b",
-   "tags": [
-    "Raya Martigny",
-    "César"
-   ],
-   "scene": "premiere",
-   "source": "parismatch.com",
-   "url": "https://www.parismatch.com/tu-peux-te-construire-ailleurs-mais-ton-ile-te-manque-ta-terre-te-manque-raya-martigny-lexil-lumiere-cesar-5eN6OGnuzAVyeC39lzMSCo",
-   "published": "2026-11-20T20:00:13+00:00"
   }
  ],
  "seen": [
-  "b31ba90d06ec",
-  "351cd8697cac",
-  "2a8f5b849662",
-  "f78811fb1e1e",
-  "e919c4c7d51c",
   "ee75238755dd",
   "9354e2cedbb9",
   "5edce0ce1ac5",
@@ -12606,7 +12605,12 @@
   "979b9fd664cd",
   "c47b9484f6a7",
   "7a130b29799f",
-  "637d4bbe0bb3"
+  "637d4bbe0bb3",
+  "b1db9e0af08d",
+  "ad4927fe0991",
+  "fb12ea5c2f28",
+  "2b16ea051b85",
+  "3ebd2d428095"
  ],
  "version": 4,
  "digests": [
@@ -13039,7 +13043,8 @@
   "sanremo-2027": null,
   "il-pianista": null,
   "roman-polanski": null,
-  "adrien-brody": null
+  "adrien-brody": null,
+  "avengers-secret-wars": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -13113,6 +13118,7 @@
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
   },
   "la-bola-negra": null,
-  "the-pianist": null
+  "the-pianist": null,
+  "avengers-secret-wars": null
  }
 }
