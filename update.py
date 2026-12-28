@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 
 import anthropic
 import feedparser
+import image_registry
 
 try:
     from zoneinfo import ZoneInfo
@@ -1253,6 +1254,23 @@ footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
 @media(min-width:861px){.hero .lead .cover{max-height:350px}.grid .cover{aspect-ratio:16/10}}
 @media(max-width:860px){.wrap{padding-inline:19px}.top{min-height:0;padding:18px 0 14px;gap:14px}.logo{font-size:3.3rem}.toplinks{gap:10px}.toplinks .date{display:none}header nav{gap:20px}.hero{grid-template-columns:1fr;padding-top:24px;gap:28px}.lead h1{font-size:clamp(2rem,7.6vw,3.5rem)}.latest{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:20px}.featured .grid{grid-template-columns:1fr 1fr}.post{max-width:100%;padding-top:25px}.post .body p{font-size:1.12rem}.post h1{font-size:clamp(2rem,7.6vw,3rem)}}
 @media(max-width:510px){.vision-head{grid-template-columns:1fr;padding:20px}.wrap{padding-inline:16px}.logo{font-size:2.9rem}.toplinks .ig{display:none}.search input{width:110px}.featured .grid,.grid{grid-template-columns:1fr}.toplinks{margin-left:auto}.hero{gap:20px}.week{padding:17px}.post .chapo{font-size:1.11rem}.post .body p{font-size:1.08rem}.fnote{font-size:.78rem}}
+/* Editorial photography: credit beside every reproduction and a clear no-photo state. */
+.photo-credit{display:block;color:var(--muted);font:400 .66rem/1.35 var(--sans);overflow-wrap:anywhere}
+.lead-credit{margin:-8px 0 12px}
+.article-photo{margin:0 0 22px}
+.article-photo .cover{margin:0 0 7px;aspect-ratio:auto;background:var(--panel)}
+.article-photo .cover img{width:100%;height:auto;max-height:660px;object-fit:contain}
+.article-photo .credit{margin:0}
+.article-photo .credit a{text-decoration:underline}
+.card-text{border-top:1px solid var(--line);padding-top:12px}
+.latest a.latest-item{display:flex;gap:12px;align-items:flex-start}
+.latest-thumb{flex:0 0 110px;min-width:0}
+.latest-thumb .cover{aspect-ratio:4/3}
+.latest-thumb .photo-credit{font-size:.55rem;margin-top:3px}
+.latest-copy{flex:1;min-width:0}
+.vision-head .photo-credit{color:#d9d3c9;margin-top:5px}
+@media(max-width:510px){.latest-thumb{flex-basis:93px}}
+
 """
 
 SECTION_SCENES = {
@@ -1280,37 +1298,48 @@ def typo_cover(a):
             f'<span class="tc-bot">{esc(label)}</span></span>')
 
 
-def cover(a):
-    """Illustrazione generata dal codice (nessuna immagine di terzi)."""
-    if a.get("photo"):
-        return f'<img src="/foto/{esc(a["photo"])}" alt="{esc(a["title"])}" loading="lazy">'
-    if a.get("img") and a.get("img_credit"):
-        return f'<img src="{esc(a["img"])}" alt="{esc(a.get("img_alt") or a["title"])}" loading="lazy" referrerpolicy="no-referrer">'
-    if a.get("yt"):
-        return (f'<img src="https://i.ytimg.com/vi/{esc(a["yt"])}/hqdefault.jpg" alt="{esc(a["title"])}" loading="lazy" referrerpolicy="no-referrer">'
-                '<span class="play" aria-hidden="true"></span>')
-    if a.get("poster") and a.get("section") == "tv":
-        return (f'<span class="pc"><img class="pc-bg" src="{esc(a["poster"])}" alt="" loading="lazy" referrerpolicy="no-referrer">'
-                f'<img class="pc-fg" src="{esc(a["poster"])}" alt="{esc(a["title"])}" loading="lazy" referrerpolicy="no-referrer"></span>')
-    if not USE_SCENES:
-        return typo_cover(a)
-    seed = a["id"]
-    h = int(hashlib.sha1(seed.encode()).hexdigest(), 16)
-    gid = "g" + seed
-    sec = a["section"]
-    scene = a.get("scene")
-    if scene not in SCENES:
-        pool = SECTION_SCENES.get(sec, SECTION_SCENES["cinema"])
-        scene = pool[h % len(pool)]
-    inner = SCENES[scene](h)
-    if scene in FLIPPABLE and (h >> 3) % 2:
-        inner = f'<g transform="translate(640 0) scale(-1 1)">{inner}</g>'
-    circles = "".join(f'<circle cx="{(h >> (7 * i)) % 640}" cy="{(h >> (7 * i + 3)) % 360}" r="{70 + (h >> (5 * i)) % 120}" fill="#e8424f" opacity=".07"/>' for i in range(3))
-    return (f'<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrazione: {esc(scene)}">'
-            f'<defs><linearGradient id="{gid}" gradientTransform="rotate({h % 360} .5 .5)"><stop offset="0" stop-color="#2a1d1d"/><stop offset="1" stop-color="#130f0f"/></linearGradient></defs>'
-            f'<rect width="640" height="360" fill="url(#{gid})"/>{circles}{inner}'
-            '<rect x="0" y="352" width="640" height="8" fill="#e8424f"/></svg>')
+def legacy_photo(a):
+    credit=a.get("img_credit") or ""
+    if (image_registry.safe_host(a.get("img",""),{"upload.wikimedia.org","thumb.wikimedia.org"})
+        and "commons.wikimedia.org/wiki/File:" in credit
+        and re.search(r"\((?:CC BY(?:-SA)? [1-4]\.0|CC0(?: 1\.0)?|Public domain)\)$",clean(credit),re.I)):
+        return a["img"]
+    return None
 
+
+def image_credit(a, linked=False):
+    asset=a.get("news_image")
+    if image_registry.valid(asset):
+        subject=esc(asset["subject"])
+        author=esc(asset["author"])
+        license_name=esc(asset["license"])
+        if linked:
+            return (f"{subject} (foto d’archivio) · {author} / "
+                    f'<a href="{esc(asset["source"])}" target="_blank" rel="noopener">Wikimedia Commons</a> · '
+                    f'<a href="{esc(asset["license_url"])}" target="_blank" rel="noopener">{license_name}</a>'
+                    " · ridimensionata; ritaglio di visualizzazione")
+        return f"{subject} · {author} / Commons · {license_name}"
+    if a.get("photo") and os.path.isfile("foto/"+a["photo"]):
+        return "Illustrazione originale Anteprima News" if a.get("photo")=="visioni-una-porta.webp" else "Immagine: Anteprima News"
+    if legacy_photo(a):
+        if linked:
+            return f'{esc(a.get("img_alt") or "Foto d’archivio")} · foto d’archivio · {a["img_credit"]}'
+        return esc((a.get("img_alt") or "Foto d’archivio")+" · "+clean(a["img_credit"]))
+    return ""
+
+
+def cover(a, eager=False):
+    """Only real, attributed archive photos or authorized original editorial art."""
+    asset=a.get("news_image")
+    url=editorial_image(a)
+    if not url: return ""
+    alt=(asset["subject"]+" (foto d’archivio)") if image_registry.valid(asset) else a.get("img_alt") or a["title"]
+    if a.get("photo")=="visioni-una-porta.webp": alt="Illustrazione originale: una porta verde"
+    # Local files are served from root; SEO uses the absolute equivalent.
+    if url.startswith(SITE+"/"): url=url[len(SITE):]
+    return (f'<img src="{esc(url)}" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}" '
+            f'decoding="async" referrerpolicy="no-referrer"'
+            + (' fetchpriority="high"' if eager else '') + '>')
 
 def fmt_date(iso):
     d = datetime.fromisoformat(iso).astimezone(ROME)
@@ -1407,19 +1436,29 @@ def related_for(a, arts):
 
 
 def editorial_image(a):
-    if a.get("photo"):
-        return SITE + "/foto/" + a["photo"]
-    if a.get("img") and a.get("img_credit"):
-        return a["img"]
-    if a.get("section") == "tv" and a.get("poster") and a.get("poster_credit"):
-        return a["poster"]
-    return None
+    asset=a.get("news_image")
+    if image_registry.valid(asset): return SITE+asset["path"]
+    photo=a.get("photo")
+    if isinstance(photo,str) and re.fullmatch(r"[A-Za-z0-9._-]+",photo) and os.path.isfile("foto/"+photo):
+        return SITE+"/foto/"+photo
+    return legacy_photo(a)
 
 
 def card_html(a, summary=True):
-    return (f'<a class="card" href="{esc(local_url(a))}"{link_attrs(a)}><span class="cover">{cover(a)}</span>'
-            f'<h3>{esc(a["title"])}</h3>' + (f'<p>{esc(a["summary"])}</p>' if summary else '') +
-            f'<span class="meta">{esc(dict(SECTIONS)[a["section"]])} – {fmt_date(a["published"])}</span></a>')
+    visual=cover(a)
+    credit=image_credit(a)
+    return (f'<a class="card{" card-text" if not visual else ""}" href="{esc(local_url(a))}"{link_attrs(a)}>'
+            + (f'<span class="cover">{visual}</span><small class="photo-credit">{credit}</small>' if visual else '')
+            + f'<h3>{esc(a["title"])}</h3>' + (f'<p>{esc(a["summary"])}</p>' if summary else '')
+            + f'<span class="meta">{esc(dict(SECTIONS)[a["section"]])} – {fmt_date(a["published"])}</span></a>')
+
+
+def latest_html_item(a):
+    visual=cover(a)
+    return (f'<a class="latest-item" href="{esc(local_url(a))}"{link_attrs(a)}>'
+            + (f'<span class="latest-thumb"><span class="cover">{visual}</span><small class="photo-credit">{image_credit(a)}</small></span>' if visual else '')
+            + f'<span class="latest-copy"><strong>{esc(a["title"])}</strong>'
+            + f'<span class="meta">{esc(dict(SECTIONS)[a["section"]])} – {fmt_date(a["published"])}</span></span></a>')
 
 
 def render_article_page(a, arts, tag_pages):
@@ -1452,8 +1491,7 @@ def render_article_page(a, arts, tag_pages):
            f'<h1>{esc(a["title"])}</h1>'
            f'<span class="when">{esc(a["source"] if a.get("own") else "Redazione Anteprima")} · '
             f'{"" if a.get("source_published") or a.get("own") else "Data fonte: "}{fmt_date(a["published"])} · {minutes} min di lettura' + (' · Approfondimento' if a.get("deep") else '') + '</span>'
-           + (f'<span class="cover">{cover(a)}</span>' if editorial_image(a) or a.get("yt") else "")
-           + (f'<small class="credit">{a["img_credit"]}</small>' if a.get("img") and a.get("img_credit") else f'<small class="credit">{a["poster_credit"]}</small>' if a.get("poster_credit") and a.get("section") == "tv" else '') +
+           + (f'<figure class="article-photo"><span class="cover">{cover(a, eager=True)}</span><figcaption class="credit">{image_credit(a, linked=True)}</figcaption></figure>' if editorial_image(a) else "") +
            f'<p class="chapo">{esc(a["summary"])}</p>'
            f'<div class="body">{paras}</div>'
            + (f'<div class="trailer"><iframe src="https://www.youtube-nocookie.com/embed/{esc(a["yt"])}" title="Trailer: {esc(a.get("work") or a["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
@@ -1716,23 +1754,12 @@ def render_sitemap(arts, tag_pages, digests):
 def section_block(key, label, items):
     if not items:
         return f'<section id="{key}"><h2>{esc(label)}</h2><p class="empty">Nessuna notizia al momento.</p></section>\n'
-    big = items[0]
+    big = next((a for a in items if editorial_image(a)),items[0])
+    others = [a for a in items if a["id"] != big["id"]]
     mini = "".join(f'<a href="{esc(local_url(a))}"{link_attrs(a)}><strong>{esc(a["title"])}</strong>'
-                   f'<span class="meta">{fmt_date(a["published"])}</span></a>' for a in items[1:])
+                   f'<span class="meta">{fmt_date(a["published"])}</span></a>' for a in others)
     return (f'<section id="{key}"><h2>{esc(label)}</h2><div class="sec"><div class="big">{card_html(big)}</div>'
             f'<div class="mini">{mini}</div></div><a class="more" href="/sezione/{key}.html">Tutte le notizie: {esc(label)} →</a></section>\n')
-
-
-def last_update_label(arts, now):
-    """Data dell'ultima notizia pubblicata (non l'ora in cui e' girato il programma)."""
-    if not arts:
-        return ""
-    d = datetime.fromisoformat(arts[0]["published"]).astimezone(ROME)
-    if d.date() == now.date():
-        txt = f"Aggiornato oggi, ore {d:%H:%M}"
-    else:
-        txt = f"Ultima notizia: {d.day} {MESI[d.month - 1]} {d.year}, ore {d:%H:%M}"
-    return f'<span class="date">{txt}</span>'
 
 
 def editorial_rank(a):
@@ -1746,7 +1773,7 @@ def editorial_rank(a):
             priority += 2
         elif re.search(r"box office|incassi|restaurat|distribuz", title):
             priority += 1
-    return (priority, bool(a.get("own")), bool(a.get("deep")), a["published"])
+    return (priority, bool(editorial_image(a)), bool(a.get("own")), bool(a.get("deep")), a["published"])
 
 
 def render(data):
@@ -1762,7 +1789,7 @@ def render(data):
     digests = render_digests(data, by_id)
     out = [head("Anteprima News – Cinema, serie TV, industria e cultura",
                 "Notizie, approfondimenti, mercato audiovisivo e cultura del cinema.", SITE + "/"),
-           header_html(last_update_label(arts, now)),
+           header_html(),
            '<main class="wrap">\n']
     shown = set()
     if arts:
@@ -1773,15 +1800,13 @@ def render(data):
         remaining = [a for a in arts if a["section"] != "visioni" and a["id"] != lead["id"] and a["id"] not in {x["id"] for x in latest}]
         featured = sorted(remaining[:18], key=editorial_rank, reverse=True)[:3]
         shown = {a["id"] for a in [lead, *latest, *featured]}
-        latest_html = "".join(f'<a href="{esc(local_url(x))}"{link_attrs(x)}><strong>{esc(x["title"])}</strong>'
-                              f'<span class="meta">{esc(dict(SECTIONS)[x["section"]])} – {fmt_date(x["published"])}</span></a>'
-                              for x in latest)
+        latest_html = "".join(latest_html_item(x) for x in latest)
         out.append('<div class="hero"><article class="lead">'
                    f'<span class="tag">{esc(label)} · In apertura</span>'
                     
                    f'<h1><a href="{esc(local_url(lead))}"{link_attrs(lead)}>{esc(lead["title"])}</a></h1>'
                    f'<p>{esc(lead["summary"])}</p>'
-                    + (f'<a class="cover" href="{esc(local_url(lead))}"{link_attrs(lead)}>{cover(lead)}</a>' if editorial_image(lead) else '') +
+                    + (f'<a class="cover" href="{esc(local_url(lead))}"{link_attrs(lead)}>{cover(lead, eager=True)}</a><small class="photo-credit lead-credit">{image_credit(lead)}</small>' if editorial_image(lead) else '') +
                     f'<span class="meta">{esc(label)} – {fmt_date(lead["published"])}</span></article>'
                    f'<aside class="latest"><h2>Ultime notizie</h2>{latest_html}</aside></div>\n')
         visions = [a for a in arts if a["section"] == "visioni" and a.get("own") and a["id"] not in shown]
@@ -1790,7 +1815,7 @@ def render(data):
             out.append('<section class="visions"><h2>Visioni</h2><article class="vision-head">'
                        f'<div><span class="tag">Dentro la scena</span><h3><a href="{esc(local_url(v))}">{esc(v["title"])}</a></h3>'
                        f'<p>{esc(v["summary"])}</p><a class="more" href="{esc(local_url(v))}">Leggi l’approfondimento →</a></div>'
-                       f'<a class="vision-cover cover" href="{esc(local_url(v))}">{cover(v)}</a></article></section>')
+                       + (f'<div><a class="vision-cover cover" href="{esc(local_url(v))}">{cover(v)}</a><small class="photo-credit">{image_credit(v)}</small></div>' if editorial_image(v) else '')+'</article></section>')
             shown.add(v["id"])
         if digests:
             d = digests[0]
@@ -1998,9 +2023,7 @@ def main():
         if article and any(similar(article["title"], a["title"]) for a in data["articles"]):
             log(f"[doppione] {article['title'][:60]}")
         elif article:
-            attach_photo(data, article)
             attach_trailer(data, article)
-            attach_poster(data, article)
             data["articles"].append(article)
             recent.insert(0, article["title"])
             published += 1
@@ -2008,13 +2031,7 @@ def main():
         else:
             log(f"[scartata] {item['title'][:60]} -> {reason}")
 
-    # foto anche per gli articoli gia' pubblicati (poche per volta)
-    todo = [x for x in sorted(data["articles"], key=lambda x: x["published"], reverse=True)[:60]
-            if not x.get("img") and not x.get("photo") and not x.get("own") and x.get("tags")
-            and not x.get("photo_tried")][:10]
-    for x in todo:
-        attach_photo(data, x)
-        x["photo_tried"] = True
+    image_registry.enrich(data, log=log)
 
     maybe_digest(client, data)
     save_data(data)
@@ -2026,12 +2043,17 @@ def main():
 
 
 if __name__ == "__main__":
-    if "--render-only" in sys.argv:
+    if "--render-only" in sys.argv or "--refresh-images" in sys.argv:
         with open(DATA_FILE, encoding="utf-8") as f:
             data = json.load(f)
         if data.get("version") != 4 or not isinstance(data.get("articles"), list):
             raise SystemExit("Archivio non valido: generazione annullata")
         sync_own(data)
+        if "--refresh-images" in sys.argv:
+            image_registry.enrich(data, log=log)
+            # Do not truncate or re-order the historical archive on a visual-only release.
+            with open(DATA_FILE, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, indent=1)
         render(data)
     else:
         main()
