@@ -3475,7 +3475,16 @@
    "scene": "tv",
    "source": "Movieplayer",
    "url": "https://movieplayer.it/news/che-tempo-che-fa-stasera-jovanotti-beppe-grillo_172092/",
-   "published": "2026-11-22T16:19:50+00:00"
+   "published": "2026-11-22T16:19:50+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Beppe_Grillo_a_San_giovanni_in_laterano_23_maggio_2014_2.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Livioandronico2013",
+    "subject": "Beppe Grillo",
+    "file": "File:Beppe Grillo a San giovanni in laterano 23 maggio 2014 2.JPG",
+    "path": "/foto/notizie/a7320843d3ce3d852cd8.webp"
+   }
   },
   {
    "id": "e30cc3006c66",
@@ -3509,7 +3518,16 @@
    "scene": "tv",
    "source": "tvinsider.com",
    "url": "https://www.tvinsider.com/swooon/1314139/alfonso-ribeiro-dancing-with-the-stars-thanksgiving-tradition-wife-angela/",
-   "published": "2026-11-22T16:00:25+00:00"
+   "published": "2026-11-22T16:00:25+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Alfonso_Ribeiro.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Alfonso Ribeiro",
+    "subject": "Alfonso Ribeiro",
+    "file": "File:Alfonso Ribeiro.JPG",
+    "path": "/foto/notizie/da1bf1b48063321ffd5e.webp"
+   }
   },
   {
    "id": "164366141931",
@@ -3541,7 +3559,16 @@
    "scene": "premiere",
    "source": "ANSA Cultura e Spettacoli",
    "url": "https://www.ansa.it/sito/notizie/cultura/musica/2026/11/22/muti-e-i-wiener-a-roma-incantano-con-la-messa-dellincoronazione-di-mozart_6be1fb55-89f5-454b-b9c4-dfad1bed276f.html",
-   "published": "2026-11-22T15:55:16+00:00"
+   "published": "2026-11-22T15:55:16+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Embajador_Wayne_asiste_a_la_clase_magistral_impartida_por_el_Maestro_Riccardo_Muti_(cropped).jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "USEmbassyMEX",
+    "subject": "Riccardo Muti",
+    "file": "File:Embajador Wayne asiste a la clase magistral impartida por el Maestro Riccardo Muti (cropped).jpg",
+    "path": "/foto/notizie/b3b1db3aa97c37b0ca85.webp"
+   }
   },
   {
    "id": "a0ffbf914d0a",
@@ -3591,7 +3618,16 @@
    "scene": "microfono",
    "source": "Movieplayer",
    "url": "https://movieplayer.it/articoli/sylvanian-families-40-anni-di-dolcezza-serie-animata-fenomeno-pop_38237/",
-   "published": "2026-11-22T15:30:00+00:00"
+   "published": "2026-11-22T15:30:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Emanuela_Pacotto.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "MaxAMBITION at Italian Wikipedia",
+    "subject": "Emanuela Pacotto",
+    "file": "File:Emanuela Pacotto.jpg",
+    "path": "/foto/notizie/4d9d37b8ee9cd55c1da9.webp"
+   }
   },
   {
    "id": "d74a18d9cbe8",
@@ -3608,7 +3644,16 @@
    "scene": "tv",
    "source": "hollywoodlife.com",
    "url": "https://hollywoodlife.com/feature/why-did-bowen-yang-leave-snl-5494824/",
-   "published": "2026-11-22T15:10:51+00:00"
+   "published": "2026-11-22T15:10:51+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bowen_Yang_in_2025_by_Andrew_Lipovsky.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Andrew Lipovsky",
+    "subject": "Bowen Yang",
+    "file": "File:Bowen Yang in 2025 by Andrew Lipovsky.jpg",
+    "path": "/foto/notizie/d750ed5d30046cebb228.webp"
+   }
   },
   {
    "id": "678984067ef0",
@@ -3641,7 +3686,16 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/blade-runner-2099-prime-video-release-november-25-ridley-scott/",
-   "published": "2026-11-22T15:00:12+00:00"
+   "published": "2026-11-22T15:00:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Michelle_Yeoh-2268.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Harald Krichel",
+    "subject": "Michelle Yeoh",
+    "file": "File:Michelle Yeoh-2268.jpg",
+    "path": "/foto/notizie/06f189998fc076c037f0.webp"
+   }
   },
   {
    "id": "dbc4500429bb",
@@ -3674,7 +3728,16 @@
    "scene": "proiettore",
    "source": "superguidatv.it",
    "url": "https://www.superguidatv.it/francesco-giorgino-intervista-xxi-secolo/",
-   "published": "2026-11-22T14:58:28+00:00"
+   "published": "2026-11-22T14:58:28+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Francesco_Giorgino_2018.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Cpaolo79",
+    "subject": "Francesco Giorgino",
+    "file": "File:Francesco Giorgino 2018.jpg",
+    "path": "/foto/notizie/b04c570241804348cbb4.webp"
+   }
   },
   {
    "id": "1f2def5df354",
@@ -3691,7 +3754,16 @@
    "scene": "vinile",
    "source": "davidemaggio.it",
    "url": "https://www.davidemaggio.it/musica/classifica-fimi-dal-13-al-19-novembre-2026-alfa-con-eri-solo-da-incontrare-svetta-al-secondo-posto-nei-singoli-e-tallona-kid-yugi",
-   "published": "2026-11-22T14:51:54+00:00"
+   "published": "2026-11-22T14:51:54+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Kid_Yugi.jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Riccardobusato",
+    "subject": "Kid Yugi",
+    "file": "File:Kid Yugi.jpg",
+    "path": "/foto/notizie/7351a0aab33a81b3dcb2.webp"
+   }
   },
   {
    "id": "833f8ed8b176",
@@ -3708,7 +3780,16 @@
    "scene": "streaming",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/dexter-resurrection-dopo-lumen-e-hannah-dexter-ha-finalmente-trovato-la-compagna-perfetta",
-   "published": "2026-11-22T14:30:12+00:00"
+   "published": "2026-11-22T14:30:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Uma_Thurman_2014_(cropped).jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Siebbi",
+    "subject": "Uma Thurman",
+    "file": "File:Uma Thurman 2014 (cropped).jpg",
+    "path": "/foto/notizie/e01c21269ba7d945e6e5.webp"
+   }
   },
   {
    "id": "b25b32a348f3",
@@ -3725,7 +3806,16 @@
    "scene": "ciak",
    "source": "justjared.com",
    "url": "https://www.justjared.com/2026/11/22/jennifer-lopez-jane-fonda-monster-in-law-sequel-discussions/",
-   "published": "2026-11-22T14:08:55+00:00"
+   "published": "2026-11-22T14:08:55+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jane_Fonda_1963.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "Studio",
+    "subject": "Jane Fonda",
+    "file": "File:Jane Fonda 1963.jpg",
+    "path": "/foto/notizie/bad607533dba144e6a23.webp"
+   }
   },
   {
    "id": "2970a26fe463",
@@ -3758,7 +3848,16 @@
    "scene": "tv",
    "source": "joblo.com",
    "url": "https://www.joblo.com/dig-tv-review-amy-poehler-and-hugh-laurie-clash-over-ancient-relics-in-this-entertaining-sitcom/",
-   "published": "2026-11-22T14:06:53+00:00"
+   "published": "2026-11-22T14:06:53+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Amy_Poehler_(53671989427)_cropped.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Surprise, AZ, United States of America",
+    "subject": "Amy Poehler",
+    "file": "File:Amy Poehler (53671989427) cropped.jpg",
+    "path": "/foto/notizie/26dd88e587999895ec0c.webp"
+   }
   },
   {
    "id": "ed8a6db48b8d",
@@ -3775,7 +3874,16 @@
    "scene": "sala",
    "source": "Movieplayer",
    "url": "https://movieplayer.it/articoli/la-notte-delle-fragole-ficarra-e-picone-interivista-film_38234/",
-   "published": "2026-11-22T14:00:00+00:00"
+   "published": "2026-11-22T14:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Alessandro_Genovesi_10_giorni_con_i_suoi_2025.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Funweek.it",
+    "subject": "Alessandro Genovesi",
+    "file": "File:Alessandro Genovesi 10 giorni con i suoi 2025.png",
+    "path": "/foto/notizie/ea4755ace698e8ccd233.webp"
+   }
   },
   {
    "id": "669dc6a8bb4d",
@@ -7624,7 +7732,16 @@
    "scene": "tv",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/belve-francesca-fagnani-spiega-i-no-a-grillo-e-vannacci-perche-le-interviste-sono-saltate",
-   "published": "2026-11-21T10:29:18+00:00"
+   "published": "2026-11-21T10:29:18+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Beppe_Grillo_a_San_giovanni_in_laterano_23_maggio_2014_2.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Livioandronico2013",
+    "subject": "Beppe Grillo",
+    "file": "File:Beppe Grillo a San giovanni in laterano 23 maggio 2014 2.JPG",
+    "path": "/foto/notizie/a7320843d3ce3d852cd8.webp"
+   }
   },
   {
    "id": "432742108c1d",
@@ -9581,12 +9698,6 @@
   }
  ],
  "seen": [
-  "59ab972a738a",
-  "f9682fe4de1d",
-  "7861786ff084",
-  "ec34e003c148",
-  "2fa097505fa3",
-  "6b7dc38b0c68",
   "ba81efb4a4e4",
   "db2ac78ca681",
   "0335803f4006",
@@ -13580,7 +13691,13 @@
   "92d234f702f8",
   "a3621713e386",
   "d373607f4ade",
-  "38922c61c0fc"
+  "38922c61c0fc",
+  "2f0f9c56e5a9",
+  "cb79c8e07f6b",
+  "1bf461753a42",
+  "531abe674bd1",
+  "59ff868ce2b3",
+  "d48ba92cfe0f"
  ],
  "version": 4,
  "digests": [
@@ -15353,7 +15470,263 @@
   "charles leclerc": {
    "retry_after": "2027-01-02T21:21:41.019985+00:00",
    "catalog_file": null
+  },
+  "piedone uno sbirro a napoli 2": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "salvatore esposito": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "silvia d amico": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "andrea bocelli": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "atp finals": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "the wilds": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "amazon prime video": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "che tempo che fa": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "beppe grillo": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Beppe_Grillo_a_San_giovanni_in_laterano_23_maggio_2014_2.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Livioandronico2013",
+    "subject": "Beppe Grillo",
+    "file": "File:Beppe Grillo a San giovanni in laterano 23 maggio 2014 2.JPG",
+    "path": "/foto/notizie/a7320843d3ce3d852cd8.webp"
+   },
+   "catalog_file": null
+  },
+  "the third parent": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "crispin glover": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "bleecker street": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "alfonso ribeiro": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Alfonso_Ribeiro.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Alfonso Ribeiro",
+    "subject": "Alfonso Ribeiro",
+    "file": "File:Alfonso Ribeiro.JPG",
+    "path": "/foto/notizie/da1bf1b48063321ffd5e.webp"
+   },
+   "catalog_file": null
+  },
+  "wer wird millionar": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "riccardo muti": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Embajador_Wayne_asiste_a_la_clase_magistral_impartida_por_el_Maestro_Riccardo_Muti_(cropped).jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "USEmbassyMEX",
+    "subject": "Riccardo Muti",
+    "file": "File:Embajador Wayne asiste a la clase magistral impartida por el Maestro Riccardo Muti (cropped).jpg",
+    "path": "/foto/notizie/b3b1db3aa97c37b0ca85.webp"
+   },
+   "catalog_file": null
+  },
+  "un posto al sole": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "c era una volta": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "the vampire diaries": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "sylvanian families": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "matteo della villa": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "emanuela pacotto": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Emanuela_Pacotto.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "MaxAMBITION at Italian Wikipedia",
+    "subject": "Emanuela Pacotto",
+    "file": "File:Emanuela Pacotto.jpg",
+    "path": "/foto/notizie/4d9d37b8ee9cd55c1da9.webp"
+   },
+   "catalog_file": null
+  },
+  "bowen yang": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Bowen_Yang_in_2025_by_Andrew_Lipovsky.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Andrew Lipovsky",
+    "subject": "Bowen Yang",
+    "file": "File:Bowen Yang in 2025 by Andrew Lipovsky.jpg",
+    "path": "/foto/notizie/d750ed5d30046cebb228.webp"
+   },
+   "catalog_file": null
+  },
+  "james bond": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "blade runner 2099": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "michelle yeoh": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Michelle_Yeoh-2268.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Harald Krichel",
+    "subject": "Michelle Yeoh",
+    "file": "File:Michelle Yeoh-2268.jpg",
+    "path": "/foto/notizie/06f189998fc076c037f0.webp"
+   },
+   "catalog_file": null
+  },
+  "the ballad of songbirds snakes": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "sunrise on the reaping": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "xxi secolo": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "francesco giorgino": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Francesco_Giorgino_2018.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Cpaolo79",
+    "subject": "Francesco Giorgino",
+    "file": "File:Francesco Giorgino 2018.jpg",
+    "path": "/foto/notizie/b04c570241804348cbb4.webp"
+   },
+   "catalog_file": null
+  },
+  "kid yugi": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Kid_Yugi.jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Riccardobusato",
+    "subject": "Kid Yugi",
+    "file": "File:Kid Yugi.jpg",
+    "path": "/foto/notizie/7351a0aab33a81b3dcb2.webp"
+   },
+   "catalog_file": null
+  },
+  "dexter resurrection": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "uma thurman": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Uma_Thurman_2014_(cropped).jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Siebbi",
+    "subject": "Uma Thurman",
+    "file": "File:Uma Thurman 2014 (cropped).jpg",
+    "path": "/foto/notizie/e01c21269ba7d945e6e5.webp"
+   },
+   "catalog_file": null
+  },
+  "jennifer lopez": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "jane fonda": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jane_Fonda_1963.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "Studio",
+    "subject": "Jane Fonda",
+    "file": "File:Jane Fonda 1963.jpg",
+    "path": "/foto/notizie/bad607533dba144e6a23.webp"
+   },
+   "catalog_file": null
+  },
+  "grey s anatomy": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "amy poehler": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Amy_Poehler_(53671989427)_cropped.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Surprise, AZ, United States of America",
+    "subject": "Amy Poehler",
+    "file": "File:Amy Poehler (53671989427) cropped.jpg",
+    "path": "/foto/notizie/26dd88e587999895ec0c.webp"
+   },
+   "catalog_file": null
+  },
+  "la notte delle fragole": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "ficarra e picone": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
+  },
+  "alessandro genovesi": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Alessandro_Genovesi_10_giorni_con_i_suoi_2025.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Funweek.it",
+    "subject": "Alessandro Genovesi",
+    "file": "File:Alessandro Genovesi 10 giorni con i suoi 2025.png",
+    "path": "/foto/notizie/ea4755ace698e8ccd233.webp"
+   },
+   "catalog_file": null
+  },
+  "mariah carey": {
+   "retry_after": "2027-01-02T22:21:42.116659+00:00",
+   "catalog_file": null
   }
  },
- "image_archive_cursor": 58
+ "image_archive_cursor": 81
 }
