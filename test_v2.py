@@ -55,6 +55,30 @@ class EditorialTests(unittest.TestCase):
         self.assertIn("Fonte consultata: Deadline",page)
         self.assertIn('"isBasedOn": "https://deadline.com/example"',page)
         self.assertIn("<p>Il film esce a gennaio.</p>",page)
+    def test_quota_catches_up_without_increasing_daily_cap(self):
+        from datetime import datetime
+        quota=lambda hour, minute=0:update.publication_quota(datetime(2026,12,28,hour,minute,tzinfo=update.ROME))
+        self.assertEqual(quota(6),0)
+        self.assertEqual(quota(7),3)
+        self.assertLess(quota(14),12)
+        self.assertEqual(quota(21),12)
+        self.assertEqual(quota(23,59),12)
+        self.assertEqual(update.PER_RUN_CAP,3)
+    def test_editorial_override_preserves_identity_and_refuses_conflict(self):
+        from unittest.mock import patch, mock_open
+        a={"id":"n","title":"Titolo vecchio","summary":"Sommario vecchio","body":"Testo vecchio","slug":"originale","published":"2026-12-27","source":"ANSA"}
+        changes={"n":{"previous":update.copy_fingerprint(a),"title":"Titolo rivisto","summary":"Sommario rivisto","body":"Testo rivisto"}}
+        with patch("os.path.isfile",return_value=True), patch("builtins.open",mock_open(read_data=json.dumps(changes))):
+            self.assertEqual(update.apply_editorial_overrides({"articles":[a]}),1)
+            self.assertEqual(a["slug"],"originale")
+            self.assertEqual(a["published"],"2026-12-27")
+            self.assertEqual(a["source"],"ANSA")
+            self.assertEqual(update.apply_editorial_overrides({"articles":[a]}),0)
+            a.pop("editorial_revision")
+            self.assertEqual(update.apply_editorial_overrides({"articles":[a]}),0)
+    def test_source_disclosure_is_collapsible(self):
+        self.assertIn("<details",update.source_note({"source":"Deadline"}))
+        self.assertNotIn("<a ",update.source_note({"source":"Deadline"}))
     def test_poster_film_not_selected(self):
         film = {"section":"cinema", "title":"Artificial", "poster":"https://static.tvmaze.com/example.jpg", "poster_credit":"TVmaze", "tags":["Artificial"]}
         self.assertIsNone(update.editorial_image(film))

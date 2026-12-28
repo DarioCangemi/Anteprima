@@ -4,8 +4,10 @@
     "subject": "Joe e Anthony Russo al Comic-Con, 2019"
   },
   "Adrien Brody": {
-    "file": "Adrien Brody-61934.jpg",
-    "subject": "Adrien Brody alla Berlinale, 2023"
+    "file": "Adrien Brody 273.jpg",
+    "subject": "Adrien Brody al Festival di Cannes, 2025",
+    "replace_existing": true,
+    "prefer_landscape": true
   },
   "Javier Ambrossi": {
     "file": "Premios Goya 2020 - Los Javis (cropped).jpg",
@@ -24,9 +26,10 @@
     "subject": "Warwick Davis a Norwich, 2006"
   },
   "Claudio Bisio": {
-    "file": "Claudio Bisio-SanremoIMG 6786.JPG",
-    "subject": "Claudio Bisio a Sanremo, 2019",
-    "replace_existing": true
+    "file": "Claudio Bisio Alessandro Gassmann e Luca Miniero.jpg",
+    "subject": "Claudio Bisio, Alessandro Gassmann e Luca Miniero in conferenza stampa, 2016",
+    "replace_existing": true,
+    "prefer_landscape": true
   },
   "Tom Hanks": {
     "file": "Tom Hanks in Stockholm 2022.jpg",
@@ -83,5 +86,11 @@
   "Robert Pattinson": {
     "file": "Robert Pattinson at the 2018 Berlin Film Festival.jpg",
     "subject": "Robert Pattinson alla Berlinale, 2018"
+  },
+  "Raoul Bova": {
+    "file": "LizSolari016.jpg",
+    "subject": "Raoul Bova e Liz Solari alla presentazione di Sei mai stata sulla Luna?, 2015",
+    "replace_existing": true,
+    "prefer_landscape": true
   }
 }

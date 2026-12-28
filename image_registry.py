@@ -77,7 +77,7 @@ def photo_info(filename, subject):
     if link.startswith("http:"): link="https:"+link[5:]
     if not LICENSE_URL.fullmatch(link): link=license_link(lic)
     return {"source":source,"remote":thumb,"license":lic,"license_url":link,"author":author or "Autore non indicato",
-            "subject":subject,"file":p.get("title","File:"+filename)}
+            "subject":subject,"file":p.get("title","File:"+filename),"width":info["width"],"height":info["height"]}
 
 def exact_portrait(name):
     """Match exact title (ignoring disambiguation suffix), verify human via Wikidata P31=Q5."""
@@ -96,10 +96,14 @@ def exact_portrait(name):
         def values(prop):
             return [x.get("mainsnak",{}).get("datavalue",{}).get("value") for x in claims.get(prop,[]) if x.get("rank")!="deprecated"]
         if not any(isinstance(v,dict) and v.get("id")=="Q5" for v in values("P31")): continue
-        for file in values("P18")[:2]:
+        options=[]
+        for file in values("P18")[:3]:
             if isinstance(file,str):
                 result=photo_info(file,name)
-                if result: return result
+                if result:
+                    options.append(result)
+                    if result["width"]/result["height"]>=1.2: return result
+        if options: return max(options,key=lambda x:x["width"]/x["height"])
     return None
 
 def localize(info):
@@ -171,7 +175,7 @@ def enrich(data, limit=MAX_LOOKUPS, log=print, now=None):
             stats["work"]+=1
             try:
                 info=photo_info(selected["file"],selected["subject"]) if selected else exact_portrait(tag)
-                if info:
+                if info and (not selected or not selected.get("prefer_landscape") or info.get("width",0)>=1.2*info.get("height",1)):
                     asset=localize(info)
                     if valid(asset):
                         cache[k]={"asset":asset,"catalog_file":catalog_file}

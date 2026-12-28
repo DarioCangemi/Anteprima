@@ -9,6 +9,8 @@ import os
 import re
 import sys
 import unicodedata
+from functools import lru_cache
+from PIL import Image
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote, urljoin, urlparse
 from urllib.request import Request, urlopen
@@ -27,11 +29,11 @@ except Exception:  # noqa: BLE001
 MODEL = os.environ.get("ANTEPRIMA_MODEL", "claude-sonnet-5-5")   # scrittura degli articoli (qualita')
 MODEL_CHEAP = "claude-haiku-5-5"                                   # compiti semplici (rubrica settimanale)
 DAILY_CAP = 12           # notizie al giorno (ore 7-23), distribuite nell'arco della giornata
-PER_RUN_CAP = 2          # al massimo per ogni esecuzione
+PER_RUN_CAP = 3          # al massimo per ogni esecuzione
 MAX_DEEP_PER_DAY = 4       # approfondimenti (300-400 parole) al giorno
-MAX_NEW_PER_RUN = 6       # notizie nuove elaborate a ogni esecuzione
+MAX_NEW_PER_RUN = 8       # notizie nuove elaborate a ogni esecuzione
 MAX_FOREIGN_PER_RUN = 7   # di queste, al massimo quante da fonti non italiane
-MAX_PER_SOURCE = 2        # massimo per singola fonte a ogni esecuzione
+MAX_PER_SOURCE = 3        # massimo per singola fonte a ogni esecuzione
 MAX_AGE_HOURS = 48        # ignora notizie piu' vecchie
 MAX_STORED = None         # conserva le notizie storiche; le viste restano limitate
 WORKERS = 12              # richieste in parallelo
@@ -717,7 +719,9 @@ BAD_STYLE = re.compile(r"articolo (originale|completo)|la segnalazione|dal sito\
 RHETORIC = re.compile(r"\b(?:in un panorama in continua evoluzione|destinat[oa] a far discutere|si conferma ancora una volta|solo il tempo dirà|"
                       r"un tassello fondamentale|nel materiale (?:non |fornito)|nella fonte fornita|il testo fornito|"
                       r"ecco tutto quello che sappiamo|il web impazzisce|in conclusione|in definitiva|"
-                      r"non resta che attendere|resta da vedere|un nuovo capitolo imperdibile|la notizia ha già fatto il giro del web)\b",re.I)
+                      r"non resta che attendere|resta da vedere|un nuovo capitolo imperdibile|la notizia ha già fatto il giro del web|"
+                      r"nel materiale a disposizione|dalla fonte emerge|il materiale di partenza|nel testo (?:di partenza|originale)|"
+                      r"non è un caso che|si inserisce in un contesto|tra passato e futuro|tutto quello che c.è da sapere)\b",re.I)
 
 
 def editorial_style_problem(title,summary,body):
@@ -728,10 +732,21 @@ def editorial_style_problem(title,summary,body):
     def tokens(text): return re.findall(r"[\wÀ-ÿ]+",text.casefold())
     st=tokens(summary)
     opening=tokens(body.split("\n\n",1)[0])
-    fragments={tuple(st[i:i+10]) for i in range(len(st)-9)}
-    if any(tuple(opening[i:i+10]) in fragments for i in range(len(opening)-9)):
+    fragments={tuple(st[i:i+8]) for i in range(len(st)-7)}
+    if any(tuple(opening[i:i+8]) in fragments for i in range(len(opening)-7)):
         return "sommario ripetuto nell'attacco"
+    paragraphs=[tokens(p) for p in body.split("\n\n") if p.strip()]
+    if sum(map(len,paragraphs))>100 and len(paragraphs)==1:
+        return "testo senza paragrafi"
+    seen=set()
+    for para in paragraphs:
+        for i in range(len(para)-9):
+            segment=tuple(para[i:i+10])
+            if segment in seen:
+                return "sequenza di testo ripetuta"
+            seen.add(segment)
     return ""
+
 
 
 MAX_RETIRE_PER_RUN = 12   # protezione: se troppi articoli risultano da ritirare, non ne tocca nessuno
@@ -907,8 +922,9 @@ REVIEW_SYSTEM = """Sei il caporedattore di Anteprima News. Il tuo compito è con
 1. Confronta ogni affermazione con le fonti ricevute. Controlla nomi, ruoli, titoli, date, cifre, valute, territorio, attribuzioni, citazioni e traduzioni. Togli ciò che non è documentato. Non inventare particolari per dare colore. Se la notizia è dubbia, vietata o ripetitiva, respingila. Non trattare lutti, salute, indagini, minorenni, vita privata, violenza, contenuti sessuali, politica generica, sport o indiscrezioni non confermate.
 2. Rendi il titolo autonomo e specifico. Il sommario deve dare un dettaglio in più; l'attacco non deve essere una terza ripetizione del titolo. Non interpretare il punto di vista di una fonte come fatto accertato. Elimina i richiami meccanici alla testata di partenza e i link nel testo: la provenienza rimane separata. Mantieni i nomi delle fonti quando sono un fatto della notizia o necessari ad attribuire una dichiarazione, un'intervista, un'esclusiva, una stima o un'informazione d'incerta conferma. Non cancellare le cautele, non simulare verifica sul campo e non attribuire originalità al giornale quando la notizia viene da altri.
 3. Riscrivi come un caporedattore italiano: elimina calchi, frasi estratte dal comunicato, retorica, enfasi, cliché, costruzioni speculari e giri di parole. Leggi ad alta voce mentalmente. Alterna il ritmo in modo naturale: non tre paragrafi identici per abitudine. Ogni frase deve portare informazione o contesto verificato. Non esagerare con incisi e due punti. Niente aggettivi da comunicato, frasi di effetto, chiusure moralistiche, "non solo... ma anche", "un nuovo capitolo", "resta da vedere", "destinato a far discutere", "si conferma ancora una volta", "in un panorama in continua evoluzione", "nel materiale non sono indicati". Inizia da un dettaglio preciso o dal fatto nuovo e chiudi su un fatto. Nessun riferimento al processo di scrittura, nessuna testimonianza simulata.
-4. Mantieni la sostanza, non la quantità: se un testo più breve è più efficace, accorcialo entro i limiti richiesti. Non gonfiare una breve. Non cambiare i fatti né attribuire al giornale un'esclusiva. Titolo massimo 100 caratteri, sommario massimo 280. Usa paragrafi separati da righe vuote e il solo strumento rivedi.
-5. Se rimane un errore, una promessa ingannevole o una prosa meccanica non correggibile con i fatti disponibili, approve=false. Se approvi, restituisci sempre titolo, sommario e corpo integralmente rivisti."""
+4. Il lettore deve poter scorrere il pezzo: primo paragrafo con fatto nuovo e dettaglio concreto, poi contesto e fatti ulteriori; non iniziare ogni paragrafo con un nome ripetuto o "intanto", "sul versante", "il quadro che emerge"; non concludere con un commento, una previsione gratuita o una frase sul materiale ricevuto. Usa frasi di lunghezza diversa. Nelle notizie brevi usa il discorso indiretto quando è sufficiente; al massimo una breve citazione indispensabile, con attribuzione esatta. Se un'attribuzione è necessaria, scrivila una volta, non due o tre. Evita traduzioni letterali dei titoli e inglesismi non indispensabili.
+5. Mantieni la sostanza, non la quantità: se un testo più breve è più efficace, accorcialo entro i limiti richiesti. Non gonfiare una breve. Non cambiare i fatti né attribuire al giornale un'esclusiva. Titolo massimo 100 caratteri, sommario massimo 280. Usa paragrafi separati da righe vuote e il solo strumento rivedi.
+6. Se rimane un errore, una promessa ingannevole o una prosa meccanica non correggibile con i fatti disponibili, approve=false. Se approvi, restituisci sempre titolo, sommario e corpo integralmente rivisti."""
 
 REVIEW_TOOL = {
     "name": "rivedi",
@@ -1013,6 +1029,7 @@ def rewrite(client, item, fulltext="", recent=None, deep=None):
         if rv is None:
             return None, "bocciato dalla revisione editoriale"
         art.update(rv)
+    art["body"]=display_body(art)
     if editorial_style_problem(art["title"],art["summary"],art["body"]):
         return None, "stile non conforme"
     if re.search(r"https?://", art["body"] + art["summary"]):
@@ -1293,9 +1310,31 @@ footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
 .latest-thumb{flex:0 0 110px;min-width:0}
 .latest-thumb .cover{aspect-ratio:4/3}
 
-.cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
+.cover img.editorial-photo,.cover img.editorial-art{object-fit:contain;object-position:center;background:#e8e2d7}
 .latest-thumb .cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
 .lead .cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
+/* Aspect-aware photographs: keep the entire original, never stretch or crop faces. */
+.cover:has(.photo-portrait),.cover:has(.photo-square){background:transparent;display:flex;align-items:center;justify-content:center}
+.cover img.editorial-photo.photo-portrait,.cover img.editorial-photo.photo-square{background:transparent;width:auto;max-width:100%;height:100%;object-fit:contain}
+.lead .cover:has(.photo-portrait),.lead .cover:has(.photo-square){aspect-ratio:auto;height:clamp(210px,30vw,340px);max-height:340px}
+.card .cover:has(.photo-portrait),.card .cover:has(.photo-square){aspect-ratio:16/10}
+.latest-thumb .cover:has(.photo-portrait),.latest-thumb .cover:has(.photo-square){aspect-ratio:4/3}
+.article-photo .cover:has(.photo-portrait),.article-photo .cover:has(.photo-square){height:auto;max-height:none;aspect-ratio:auto;background:transparent}
+.article-photo .cover img.photo-portrait,.article-photo .cover img.photo-square{max-width:min(100%,520px);width:auto;height:auto;max-height:min(65vh,560px);margin:auto}
+.article-photo .cover img.photo-landscape{width:100%;height:auto;max-height:660px}
+.photo-credit-link{position:static;display:inline-block;background:transparent;color:var(--muted)!important;padding:4px 0!important;font-size:.66rem;line-height:1.2}
+.photo-credit-link:hover,.photo-credit-link:focus-visible{color:var(--red)!important;background:transparent}
+.latest-wrap .photo-credit-link{display:block;position:static;padding:0 0 6px!important}
+.source-note summary{cursor:pointer;width:max-content;max-width:100%;font-weight:600}
+.source-note p{margin:8px 0 0}
+@media(min-width:861px){
+  .hero .lead:has(.photo-portrait),.hero .lead:has(.photo-square){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);column-gap:22px;align-content:start}
+  .hero .lead:has(.photo-portrait)>.tag,.hero .lead:has(.photo-square)>.tag{grid-column:1;grid-row:1}
+  .hero .lead:has(.photo-portrait)>h1,.hero .lead:has(.photo-square)>h1{grid-column:1;grid-row:2;font-size:clamp(1.9rem,3vw,3rem)}
+  .hero .lead:has(.photo-portrait)>p,.hero .lead:has(.photo-square)>p{grid-column:1;grid-row:3}
+  .hero .lead:has(.photo-portrait)>.meta,.hero .lead:has(.photo-square)>.meta{grid-column:1;grid-row:4}
+  .hero .lead:has(.photo-portrait)>.photo-frame,.hero .lead:has(.photo-square)>.photo-frame{grid-column:2;grid-row:1/5;margin:0}
+}
 .latest-copy{flex:1;min-width:0}
 
 @media(max-width:510px){.latest-thumb{flex-basis:93px}}
@@ -1357,6 +1396,24 @@ def image_credit(a, linked=False):
     return ""
 
 
+@lru_cache(maxsize=2048)
+def local_photo_dimensions(path):
+    try:
+        with Image.open(path) as im: return im.size
+    except (OSError,ValueError):
+        return None
+
+def photo_shape(a):
+    url=editorial_image(a)
+    if not url: return ""
+    if url.startswith(SITE+"/"):
+        size=local_photo_dimensions(url[len(SITE)+1:])
+        if size:
+            w,h=size
+            return "photo-landscape" if w/h>=1.2 else "photo-portrait" if w/h<0.92 else "photo-square"
+    # Unknown legacy geometry: default to contain, without pretending aspect ratio is known.
+    return ""
+
 def cover(a, eager=False):
     """Only real, attributed archive photos or authorized original editorial art."""
     asset=a.get("news_image")
@@ -1366,7 +1423,7 @@ def cover(a, eager=False):
     if a.get("photo")=="visioni-una-porta.webp": alt="Illustrazione originale: una porta verde"
     # Local files are served from root; SEO uses the absolute equivalent.
     if url.startswith(SITE+"/"): url=url[len(SITE):]
-    return (f'<img class="{"editorial-photo" if a.get("news_image") or legacy_photo(a) else "editorial-art"}" src="{esc(url)}" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}" '
+    return (f'<img class="{"editorial-photo" if a.get("news_image") or legacy_photo(a) else "editorial-art"} {photo_shape(a)}" src="{esc(url)}" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}" '
             f'decoding="async" referrerpolicy="no-referrer"'
             + (' fetchpriority="high"' if eager else '') + '>')
 
@@ -1374,6 +1431,10 @@ def fmt_date(iso):
     d = datetime.fromisoformat(iso).astimezone(ROME)
     return f"{d.day} {MESI[d.month - 1]} {d.year}"
 
+
+def fmt_latest(iso, has_publish_time=True):
+    d=datetime.fromisoformat(iso).astimezone(ROME)
+    return (f"{d:%H:%M} · {fmt_date(iso)}" if has_publish_time and d.date()==datetime.now(ROME).date() else fmt_date(iso))
 
 def local_url(a):
     """Indirizzo della pagina interna; se l'articolo non ha testo proprio, la fonte."""
@@ -1506,7 +1567,7 @@ def latest_html_item(a):
     return ('<div class="latest-wrap">'+f'<a class="latest-item" href="{esc(local_url(a))}"{link_attrs(a)}>'
             + (f'<span class="latest-thumb"><span class="cover">{visual}</span></span>' if visual else '')
             + f'<span class="latest-copy"><strong>{esc(a["title"])}</strong>'
-            + f'<span class="meta">{esc(dict(SECTIONS)[a["section"]])} – {fmt_date(a["published"])}</span>'
+            + f'<span class="meta">{esc(dict(SECTIONS)[a["section"]])} – {fmt_latest(a["published"],bool(a.get("source_published") or a.get("own")))}</span>'
             + '</span></a>' + (credit_link(a) if visual else '') + '</div>')
 
 
@@ -1537,7 +1598,7 @@ def source_note(a):
                 + (f' · Contenuto sponsorizzato da {esc(a["sponsor"])}' if a.get("sponsor") else '') + '</p>')
     name=pretty_source(a.get("source"))
     if not name: return ""
-    return f'<p class="srcline">Fonte consultata: {esc(name)}</p>'
+    return f'<details class="srcline source-note"><summary>Provenienza della notizia</summary><p>Fonte consultata: {esc(name)}</p></details>' 
 
 
 def render_article_page(a, arts, tag_pages):
@@ -1996,9 +2057,37 @@ def sync_own(data):
         log(f"[scrivi] tolti {len(gone)} articoli non piu' presenti nel file")
 
 
+def copy_fingerprint(a):
+    return hashlib.sha256(json.dumps([a.get(k,"") for k in ("title","summary","body")],ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+
+def apply_editorial_overrides(data):
+    path="editorial_overrides.json"
+    if not os.path.isfile(path): return 0
+    with open(path,encoding="utf-8") as file: overrides=json.load(file)
+    changed=0
+    for a in data["articles"]:
+        edit=overrides.get(a["id"])
+        if a.get("own") or not edit or a.get("editorial_revision")==edit["previous"]: continue
+        if copy_fingerprint(a)!=edit["previous"]:
+            log("[revisione archivio] versione diversa, lasciata invariata: "+a["id"])
+            continue
+        a.update({k:edit[k] for k in ("title","summary","body")})
+        a["editorial_revision"]=edit["previous"]
+        a["modified"]=datetime.now(timezone.utc).isoformat()
+        changed+=1
+    log(f"[revisione archivio] {changed} notizie riviste")
+    return changed
+
+def publication_quota(now):
+    if not 7<=now.hour<=23: return 0
+    minutes=(now.hour-7)*60+now.minute
+    # Front-load three slots, reach daily quota by 21:00. Catch up after skipped runs.
+    return min(DAILY_CAP,3+9*minutes//(14*60))
+
 def main():
     data = load_data()
     sync_own(data)
+    apply_editorial_overrides(data)
     # ritiro manuale: elenco nel codice + eventuale file rimuovi.txt
     remove = list(REMOVE_SLUGS)
     if os.path.exists("rimuovi.txt"):
@@ -2014,39 +2103,26 @@ def main():
             log(f"[rimosso] {x['title'][:60]}")
         ids = {x["id"] for x in gone}
         data["articles"] = [x for x in data["articles"] if x["id"] not in ids]
-    # ritira gli articoli vecchi scritti male (rimandi alla fonte, frasi di commento), con un limite di sicurezza
-    bad = [x for x in data["articles"] if not x.get("own") and BAD_STYLE.search(x.get("body", ""))]
-    if bad and len(bad) <= MAX_RETIRE_PER_RUN:
-        for x in bad:
-            try:
-                os.remove(os.path.join(PAGES_DIR, x["slug"] + ".html"))
-            except OSError:
-                pass
-            log(f"[ritirato] {x['title'][:60]}")
-        ids = {x["id"] for x in bad}
-        data["articles"] = [x for x in data["articles"] if x["id"] not in ids]
-    elif bad:
-        log(f"[ritiro] {len(bad)} articoli da rivedere: sono troppi, non ne tocco nessuno")
-    seen = set(data["seen"])
-    sources = collect_sources()
-    candidates = gather_candidates(sources, seen)
+    # Existing URLs remain accessible; flag problematic copy for controlled editorial revision.
+    bad = [x for x in data["articles"] if not x.get("own") and (BAD_STYLE.search(x.get("body", "")) or editorial_style_problem(x.get("title",""),x.get("summary",""),x.get("body","")))]
+    if bad: log(f"[revisione archivio] {len(bad)} notizie segnalate per revisione, nessun ritiro automatico")
+    rome_now = datetime.now(ROME)
+    day = rome_now.date()
+    pub_today = sum(1 for x in data["articles"] if not x.get("own") and datetime.fromisoformat(x["published"]).astimezone(ROME).date() == day)
+    deep_today = sum(1 for x in data["articles"] if x.get("deep") and datetime.fromisoformat(x["published"]).astimezone(ROME).date() == day)
+    allowed=publication_quota(rome_now)
+    # Skip paid rewriting and feed network traffic when quota is filled.
+    seen=set(data["seen"])
+    candidates=gather_candidates(collect_sources(),seen) if pub_today<allowed else []
     log(f"[run] {len(candidates)} notizie nuove da valutare")
-
-    have_key = bool(os.environ.get("ANTHROPIC_API_KEY"))
+    have_key=bool(os.environ.get("ANTHROPIC_API_KEY"))
     if candidates and not have_key:
         log("[errore] manca la chiave ANTHROPIC_API_KEY (Secrets di GitHub)")
         render(data)
         sys.exit(1)
-
-    client = anthropic.Anthropic() if have_key else None
-    published = 0
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    deep_today = sum(1 for a in data["articles"] if a.get("deep") and str(a["published"])[:10] == today)
-    deep_run = 0
-    rome_now = datetime.now(ROME)
-    day = rome_now.date()
-    pub_today = sum(1 for x in data["articles"] if not x.get("own") and datetime.fromisoformat(x["published"]).astimezone(ROME).date() == day)
-    allowed = min(DAILY_CAP, 1 + int(DAILY_CAP * (rome_now.hour - 7) / 16)) if 7 <= rome_now.hour <= 23 else 0
+    client=anthropic.Anthropic() if have_key else None
+    published=0
+    deep_run=0
     log(f"[ritmo] oggi {pub_today} pubblicate, consentite fino a ora {allowed}")
     active_secs = dict(SECTIONS)
     recent = [x["title"] for x in sorted(data["articles"], key=lambda x: x["published"], reverse=True)
@@ -2099,8 +2175,8 @@ def main():
         else:
             log(f"[scartata] {item['title'][:60]} -> {reason}")
 
-    image_registry.enrich(data, log=log)
-
+    if published or rome_now.minute%30<12:
+        image_registry.enrich(data, log=log)
     maybe_digest(client, data)
     save_data(data)
     render(data)
@@ -2117,6 +2193,7 @@ if __name__ == "__main__":
         if data.get("version") != 4 or not isinstance(data.get("articles"), list):
             raise SystemExit("Archivio non valido: generazione annullata")
         sync_own(data)
+        apply_editorial_overrides(data)
         if "--refresh-images" in sys.argv:
             image_registry.enrich(data, log=log)
             # Do not truncate or re-order the historical archive on a visual-only release.

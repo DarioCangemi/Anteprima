@@ -2,7 +2,8 @@ name: Aggiorna Anteprima
 
 on:
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "7,22,37,52 5-22 * * *"
+    - cron: "7,37 0-4,23 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -11,6 +12,7 @@ on:
       - 'update.py'
       - 'image_registry.py'
       - 'image_catalog.json'
+      - 'editorial_overrides.json'
       - 'scrivi.txt'
       - 'foto/visioni-una-porta.webp'
       - 'foto/anteprima-social.jpg'

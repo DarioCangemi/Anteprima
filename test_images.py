@@ -66,6 +66,16 @@ class ImagesTests(TestCase):
         self.assertIn('href="/notizie/una-porta.html#crediti-foto"',card)
         self.assertNotIn("Illustrazione originale Anteprima News",card)
         self.assertIn("Illustrazione originale Anteprima News",update.image_credit(a,True))
+    def test_photo_shapes(self):
+        from PIL import Image
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/"portrait.webp"
+            Image.new("RGB",(500,900)).save(path)
+            self.assertEqual(update.local_photo_dimensions(str(path)),(500,900))
+        with patch.object(update,"editorial_image",return_value=update.SITE+"/foto/test.webp"), patch.object(update,"local_photo_dimensions",return_value=(500,900)):
+            self.assertEqual(update.photo_shape({}),"photo-portrait")
+        with patch.object(update,"editorial_image",return_value=update.SITE+"/foto/test.webp"), patch.object(update,"local_photo_dimensions",return_value=(1000,650)):
+            self.assertEqual(update.photo_shape({}),"photo-landscape")
     def test_share_brand_and_youtube(self):
         h=update.head("Anteprima","Descrizione",update.SITE)
         self.assertIn('property="og:image" content="'+update.BRAND_IMAGE+'"',h)
