@@ -95,6 +95,51 @@ class EditorialTests(unittest.TestCase):
         self.assertIn('max-image-preview:large',h)
         self.assertIn('og:image',h)
         self.assertIn('summary_large_image',h)
+    def test_news_sitemap_and_rss_only_confirmed_dates(self):
+        from datetime import datetime
+        from unittest.mock import patch
+        import xml.etree.ElementTree as ET
+        now=datetime(2026,12,29,12,tzinfo=update.ROME)
+        new={"id":"n","title":"Cinema & cultura","summary":"Una nuova notizia verificata.",
+             "slug":"nuovo","section":"cinema","body":"Testo","published":"2026-12-29T10:00:00+01:00",
+             "source_published":"2026-12-29T08:00:00+01:00"}
+        legacy={**new,"id":"l","slug":"legacy","published":"2026-12-29T09:00:00+01:00"}
+        legacy.pop("source_published")
+        old={**new,"id":"o","slug":"old","published":"2026-12-26T09:00:00+01:00"}
+        own={**new,"id":"v","slug":"visione","section":"visioni","own":True}
+        future={**new,"id":"f","slug":"future","published":"2027-01-01T10:00:00+01:00"}
+        sponsor={**new,"id":"s","slug":"sponsor","sponsor":"Sponsor"}
+        with patch.object(update,"write") as out:
+            update.render_sitemap([new,legacy,old,own,future,sponsor],{},[],now)
+            files={a.args[0]:a.args[1] for a in out.call_args_list}
+        ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9","n":"http://www.google.com/schemas/sitemap-news/0.9"}
+        news=ET.fromstring(files["news-sitemap.xml"])
+        self.assertEqual(len(news),1)
+        self.assertEqual(news.find("s:url/s:loc",ns).text,update.SITE+"/notizie/nuovo.html")
+        self.assertEqual(news.find(".//n:publication_date",ns).text,new["published"])
+        self.assertEqual(news.find(".//n:title",ns).text,new["title"])
+        rss=ET.fromstring(files["rss.xml"])
+        self.assertEqual(len(rss.findall("./channel/item")),4)
+        self.assertNotIn("/legacy.html",files["rss.xml"])
+        self.assertNotIn("/future.html",files["rss.xml"])
+        main=ET.fromstring(files["sitemap.xml"])
+        legacy_elem=next(u for u in main if u.find("s:loc",ns).text.endswith("/legacy.html"))
+        self.assertIsNone(legacy_elem.find("s:lastmod",ns))
+        self.assertIn("Sitemap: "+update.SITE+"/news-sitemap.xml",files["robots.txt"])
+    def test_article_metadata_uses_real_dates_and_not_logo_as_photo(self):
+        from unittest.mock import patch
+        a={"title":"Una notizia reale","summary":"Nuovo dato sul cinema italiano.","slug":"test","section":"cinema",
+           "published":"2026-12-29T06:25:00+00:00","source_published":"2026-12-29T05:30:00+00:00",
+           "body":"Testo verificato.","source":"ANSA","id":"test","url":"https://example.com/news"}
+        with patch.object(update,"write") as out:
+            update.render_article_page(a,[a],{})
+            page=out.call_args.args[1]
+        self.assertIn('article:published_time',page)
+        self.assertIn('<time datetime="2026-12-29T06:25:00+00:00">',page)
+        self.assertNotIn('property="og:image"',page)
+        self.assertIn('type="application/rss+xml"',page)
+        self.assertIn('"datePublished": "2026-12-29T06:25:00+00:00"',page)
+        self.assertIn('og:image',update.head("Anteprima","Notizie",update.SITE+"/"))
     def test_original_article(self):
         items=update.read_own()
         self.assertTrue(any(x["section"]=="visioni" and len(x["body"].split())>250 for x in items))

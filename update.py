@@ -12,6 +12,7 @@ import unicodedata
 from functools import lru_cache
 from PIL import Image
 from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from urllib.parse import quote, urljoin, urlparse
 from urllib.request import Request, urlopen
 
@@ -55,6 +56,8 @@ DATA_FILE = "articles.json"
 FEEDS_FILE = "feeds.json"
 OUT_FILE = "index.html"
 SITEMAP_FILE = "sitemap.xml"
+NEWS_SITEMAP_FILE = "news-sitemap.xml"
+RSS_FILE = "rss.xml"
 
 SECTIONS = [("cinema", "Cinema"), ("tv", "Serie TV e streaming"),
             ("industria", "Industria"), ("visioni", "Visioni"),
@@ -1492,8 +1495,9 @@ _TICKER = []
 _CONSIGLI = []
 
 
-def head(title, desc, canonical, kind="website", image_url=None):
-    image_url = image_url or BRAND_IMAGE
+def head(title, desc, canonical, kind="website", image_url=None, date_published=None, date_modified=None):
+    # Site logo is a useful homepage preview, but is not a representative news photograph.
+    image_url = image_url or (BRAND_IMAGE if kind != "article" else None)
     brand_meta = ('<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                   '<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:alt" content="Anteprima News">\n') if image_url == BRAND_IMAGE else ''
     return ('<!DOCTYPE html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n'
@@ -1504,10 +1508,14 @@ def head(title, desc, canonical, kind="website", image_url=None):
             f'<meta property="og:site_name" content="Anteprima News">\n<meta property="og:type" content="{kind}">\n'
             f'<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{esc(desc)}">\n'
             f'<meta property="og:url" content="{esc(canonical)}">\n<meta name="robots" content="max-image-preview:large">\n'
-            + f'<meta property="og:image" content="{esc(image_url)}">\n<meta property="og:image:secure_url" content="{esc(image_url)}">\n'
-            + brand_meta +
-            f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{esc(image_url)}">\n'
+            + (f'<meta property="og:image" content="{esc(image_url)}">\n<meta property="og:image:secure_url" content="{esc(image_url)}">\n' if image_url else '')
+            + brand_meta
+            + (f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{esc(image_url)}">\n' if image_url else '<meta name="twitter:card" content="summary">\n')
+            + (f'<meta property="article:published_time" content="{esc(date_published)}">\n' if date_published else '')
+            + (f'<meta property="article:modified_time" content="{esc(date_modified)}">\n' if date_modified else '')
+            +
             f'<meta name="twitter:title" content="{esc(title)}">\n<meta name="twitter:description" content="{esc(desc)}">\n'
+            '<link rel="alternate" type="application/rss+xml" title="Anteprima News — ultime notizie" href="/rss.xml">\n'
             '<link rel="icon" type="image/png" href="/foto/anteprima-icon.png">\n'
             '<link rel="apple-touch-icon" href="/foto/anteprima-icon.png">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
@@ -1539,7 +1547,7 @@ def header_html(extra=""):
 FOOTER = ('<footer class="wrap"><div><span class="logo">Anteprima</span>'
           '<p class="fnote">Cinema, serie TV, industria e cultura. I testi possono essere realizzati con il supporto di strumenti di intelligenza artificiale.</p></div>'
           '<nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a>'
-          '<a href="/contatti.html">Contatti</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a>'
+          '<a href="/contatti.html">Contatti</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/rss.xml">RSS</a>'
           f'{social_links()}</nav></footer>\n</body>\n</html>\n' )
 
 
@@ -1656,12 +1664,19 @@ def render_article_page(a, arts, tag_pages):
              f'<a href="https://twitter.com/intent/tweet?text={quote(a["title"])}&url={quote(url)}" target="_blank" rel="noopener">X</a>'
              f'<button type="button" onclick="var b=this;navigator.clipboard.writeText(\'{url}\').then(function(){{b.textContent=\'Copiato\'}})">Copia link</button></div>')
     related = related_for(a, arts)
-    out = [head(f"{a['title']} – Anteprima", a["summary"], url, "article", editorial_image(a)), header_html(),
+    published_at = confirmed_publication(a)
+    modified_at = iso_timestamp(a.get("modified")) if published_at else None
+    modified_at = max(published_at, modified_at) if published_at and modified_at else published_at
+    date_pub = published_at.isoformat() if published_at else None
+    date_mod = modified_at.isoformat() if modified_at else None
+    date_html = (f'<time datetime="{esc(date_pub)}">{fmt_date(date_pub)}, {published_at.astimezone(ROME):%H:%M}</time>'
+                 if date_pub else f'Data fonte: {fmt_date(a["published"])}')
+    out = [head(f"{a['title']} – Anteprima", a["summary"], url, "article", editorial_image(a), date_pub, date_mod), header_html(),
            '<main class="wrap"><article class="post">'
            f'<a class="tag" href="/sezione/{a["section"]}.html">{esc(label)}</a>'
            f'<h1>{esc(a["title"])}</h1>'
            f'<span class="when">{esc(a["source"] if a.get("own") else "Redazione Anteprima")} · '
-            f'{"" if a.get("source_published") or a.get("own") else "Data fonte: "}{fmt_date(a["published"])} · {minutes} min di lettura' + (' · Approfondimento' if a.get("deep") else '') + '</span>'
+            f'{date_html} · {minutes} min di lettura' + (' · Approfondimento' if a.get("deep") else '') + '</span>'
            + (f'<figure class="article-photo"><span class="cover">{cover(a, eager=True)}</span>{credit_link(a, local=True)}</figure>' if editorial_image(a) else "") +
            f'<p class="chapo">{esc(a["summary"])}</p>'
            f'<div class="body">{paras}</div>'
@@ -1675,14 +1690,15 @@ def render_article_page(a, arts, tag_pages):
     if related:
         out.append('<section class="related"><h2>Da leggere anche</h2><div class="grid">' +
                    "".join(card_html(r, False) for r in related) + '</div></section>')
-    ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
+    ld = {"@context": "https://schema.org", "@type": "Article" if a["section"]=="visioni" or a.get("sponsor") else "NewsArticle", "headline": a["title"],
           "description": a["summary"],
-          **({"datePublished": a["published"], "dateModified": a.get("modified", a["published"])} if a.get("source_published") or a.get("own") else {}),
+          **({"datePublished": date_pub, "dateModified": date_mod} if date_pub else {}),
           **({"image": [editorial_image(a)]} if editorial_image(a) else {}),
           "articleSection": label, "inLanguage": "it", **({} if a.get("own") else {"isBasedOn": a["url"]}), "keywords": a.get("tags") or [],
           "mainEntityOfPage": url,
           "author": ({"@type": "Person", "name": a["source"]} if a.get("manual_issue") and a.get("source")!="Redazione Anteprima" else {"@type": "Organization", "name": a.get("source") if a.get("own") else "Redazione Anteprima", "url": SITE + "/chi-siamo.html"}),
-          "publisher": {"@type": "Organization", "name": "Anteprima", "url": SITE}}
+          "publisher": {"@type": "Organization", "name": "Anteprima News", "url": SITE,
+                        "logo": {"@type": "ImageObject", "url": SITE+"/foto/anteprima-icon.png"}}}
     out.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>')
     out.append('</main>\n' + FOOTER)
     write(os.path.join(PAGES_DIR, a["slug"] + ".html"), "".join(out))
@@ -1904,22 +1920,75 @@ def render_search_index(arts):
     write("cerca.json", json.dumps(out, ensure_ascii=False, separators=(",", ":")))
 
 
-def render_sitemap(arts, tag_pages, digests):
-    today = datetime.now(timezone.utc).date().isoformat()
-    urls = [(SITE + "/", today), (f"{SITE}/archivio.html", today), (f"{SITE}/argomenti/", today), (f"{SITE}/settimana/", today)]
-    urls += [(f"{SITE}/sezione/{k}.html", today) for k, _ in SECTIONS]
-    urls += [(f"{SITE}/{k}.html", "2026-11-02") for k in STATIC_PAGES]
+def iso_timestamp(value):
+    """Use a real timestamp only; never infer a historic website publication from a feed date."""
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        dt=datetime.fromisoformat(value)
+        return dt if dt.tzinfo else dt.replace(tzinfo=ROME)
+    except ValueError:
+        return None
+
+
+def confirmed_publication(a):
+    if not (a.get("source_published") or a.get("own")):
+        return None
+    return iso_timestamp(a.get("published"))
+
+
+def article_lastmod(a):
+    published=confirmed_publication(a)
+    modified=iso_timestamp(a.get("modified"))
+    return max(published,modified) if published and modified else (modified or published)
+
+
+def dated_articles(arts,now):
+    rows=[]
+    for a in arts:
+        dt=confirmed_publication(a)
+        if dt and dt<=now and a.get("body") and a.get("slug"):
+            rows.append((dt,a))
+    return sorted(rows,key=lambda x:x[0],reverse=True)
+
+
+def render_sitemap(arts, tag_pages, digests, now=None):
+    now=now or datetime.now(timezone.utc)
+    # Omit lastmod for pages with no reliable modification record.
+    urls = [(SITE + "/", None), (f"{SITE}/archivio.html", None), (f"{SITE}/argomenti/", None), (f"{SITE}/settimana/", None)]
+    urls += [(f"{SITE}/sezione/{k}.html", None) for k, _ in SECTIONS]
+    urls += [(f"{SITE}/{k}.html", None) for k in STATIC_PAGES]
     if _CONSIGLI:
-        urls.append((f"{SITE}/consigli.html", today))
-    urls += [(f"{SITE}/argomenti/{k}.html", max(a["published"] for a in v["arts"])[:10]) for k, v in tag_pages.items()]
-    urls += [(f"{SITE}/settimana/{d['week']}.html", d["published"][:10]) for d in digests]
+        urls.append((f"{SITE}/consigli.html",None))
+    urls += [(f"{SITE}/argomenti/{k}.html", None) for k in tag_pages]
+    urls += [(f"{SITE}/settimana/{d['week']}.html", iso_timestamp(d["published"])) for d in digests]
     for a in arts:
         if a.get("body") and a.get("slug"):
-            urls.append((f"{SITE}/{PAGES_DIR}/{a['slug']}.html", a.get("modified",a["published"])[:10]))
-    body = "".join(f"<url><loc>{esc(u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
+            urls.append((f"{SITE}/{PAGES_DIR}/{a['slug']}.html", article_lastmod(a)))
+    body = "".join(f"<url><loc>{esc(u)}</loc>"+(f"<lastmod>{d.isoformat()}</lastmod>" if d and d<=now else "")+"</url>\n" for u,d in urls)
     write(SITEMAP_FILE, '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n')
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    # Google News accepts only news published during the preceding two days.
+    rows=dated_articles(arts,now)
+    recent=[(dt,a) for dt,a in rows if now-timedelta(days=2)<=dt and a["section"]!="visioni" and not a.get("sponsor")][:1000]
+    newsxml="".join(f'<url><loc>{esc(SITE+local_url(a))}</loc><news:news>'
+                   '<news:publication><news:name>Anteprima News</news:name><news:language>it</news:language></news:publication>'
+                   f'<news:publication_date>{dt.isoformat()}</news:publication_date>'
+                   f'<news:title>{esc(a["title"])}</news:title></news:news></url>\n' for dt,a in recent)
+    write(NEWS_SITEMAP_FILE,'<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+          + newsxml + '</urlset>\n')
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\nSitemap: {SITE}/{NEWS_SITEMAP_FILE}\n")
+    # RSS consumers receive the latest real publication dates, no recycled legacy stories.
+    items="".join(f'<item><title>{esc(a["title"])}</title><link>{esc(SITE+local_url(a))}</link>'
+                  f'<guid isPermaLink="true">{esc(SITE+local_url(a))}</guid><description>{esc(a["summary"])}</description>'
+                  f'<pubDate>{format_datetime(dt.astimezone(timezone.utc),usegmt=True)}</pubDate>'
+                  f'<category>{esc(dict(SECTIONS)[a["section"]])}</category></item>\n' for dt,a in rows[:30])
+    write(RSS_FILE,'<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Anteprima News</title>'
+          f'<link>{SITE}/</link><description>Le ultime notizie di cinema, serie TV, industria e cultura.</description>'
+          f'<language>it</language><atom:link href="{SITE}/{RSS_FILE}" rel="self" type="application/rss+xml"/>'
+          + items + '</channel></rss>\n')
 
 
 def is_home_fresh(a, now, hours=HOME_AGE_HOURS):
