@@ -25,7 +25,7 @@ except Exception:  # noqa: BLE001
 # ----------------------------- IMPOSTAZIONI -----------------------------
 MODEL = os.environ.get("ANTEPRIMA_MODEL", "claude-sonnet-5-5")   # scrittura degli articoli (qualita')
 MODEL_CHEAP = "claude-haiku-5-5"                                   # compiti semplici (rubrica settimanale)
-DAILY_CAP = 10           # notizie al giorno (ore 7-23), distribuite nell'arco della giornata
+DAILY_CAP = 12           # notizie al giorno (ore 7-23), distribuite nell'arco della giornata
 PER_RUN_CAP = 2          # al massimo per ogni esecuzione
 MAX_DEEP_PER_DAY = 4       # approfondimenti (300-400 parole) al giorno
 MAX_NEW_PER_RUN = 6       # notizie nuove elaborate a ogni esecuzione
@@ -48,7 +48,9 @@ FEEDS_FILE = "feeds.json"
 OUT_FILE = "index.html"
 SITEMAP_FILE = "sitemap.xml"
 
-SECTIONS = [("cinema", "Cinema"), ("tv", "Serie TV e streaming")]
+SECTIONS = [("cinema", "Cinema"), ("tv", "Serie TV e streaming"),
+            ("industria", "Industria"), ("visioni", "Visioni"),
+            ("attualita", "Attualità e spettacolo")]
 
 # Feed verificati
 DIRECT_FEEDS = [
@@ -298,7 +300,9 @@ Regole generali:
 - Se il materiale e' una lista, una classifica o un elenco di consigli, non scrivere una recensione dell'elenco: presenta i titoli piu' importanti con i fatti essenziali (anno, cast, di cosa parlano) oppure scarta la notizia (publish=false).
 - Frasi complete, concrete, nessun giro di parole; nomi e ruoli esatti come nel materiale; niente aggettivi vaghi ("ampio", "ambizioso", "interessante") senza un fatto che li sostenga.
 - Tono sobrio e giornalistico, senza clickbait, senza maiuscole urlate, senza emoji.
-- Sezioni: solo cinema (film, sale, festival, registi, box office) e tv (serie, programmi, streaming, palinsesti). Tutto il resto va scartato con publish=false: musica, gossip, vita privata di personaggi, politica, sport, notizie di costume, talk show e monologhi su temi non legati a un film o a una serie, videogiochi, libri.
+- Sezioni: cinema (film, sale, autori, festival); tv (serie e streaming); industria (box office, distribuzione, festival industry, mercato, produzione); attualita (spettacolo, premi, eventi culturali e televisivi di interesse italiano, notizie pubbliche confermate). Scarta politica generica, cronaca, sport, vita privata, gossip non verificato, salute e altri temi vietati. Non usare Visioni per riscritture: e' riservata alla produzione editoriale originale.
+- Misura il valore per il lettore italiano: priority da 1 a 5. L'apertura premi il rilievo, non l'ordine cronologico. Scarta notizie di scarso interesse anche se recenti.
+- Sviluppa un attacco specifico e autonomo; non ripetere il sommario nel primo paragrafo. Per i dati, chiarisci territorio, periodo e valuta. Le date del lancio, dell'evento e della fonte non sono intercambiabili. Titoli d'impatto, ma nessuna promessa non mantenuta. Nessun dettaglio da completare con ipotesi o testo di lavorazione.
 - Dai la precedenza a cio' che serve al lettore: uscite e date (in Italia se indicate), trailer, cast, produzione, incassi, piattaforme, rinnovi e cancellazioni di serie. Scarta curiosita' deboli, classifiche e liste prive di fatti nuovi, interviste vaghe.
 
 Non pubblicare mai (publish=false) notizie su:
@@ -439,7 +443,7 @@ def entry_date(entry):
         t = entry.get(key)
         if t:
             return datetime(*t[:6], tzinfo=timezone.utc)
-    return datetime.now(timezone.utc)
+    return None
 
 
 def load_data():
@@ -507,7 +511,7 @@ def gather_candidates(sources, seen):
             if uid in seen:
                 continue
             when = entry_date(entry)
-            if when < cutoff:
+            if when is None or when < cutoff or when > datetime.now(timezone.utc) + timedelta(minutes=10):
                 continue
             snippet = clean(entry.get("summary") or entry.get("description"))[:900]
             candidates.append({"id": uid, "source": name, "url": link, "title": title,
@@ -698,12 +702,13 @@ DECIDE_TOOL = {
         "type": "object",
         "properties": {
             "publish": {"type": "boolean", "description": "true se la notizia va pubblicata"},
-            "section": {"type": "string", "enum": ["cinema", "tv"]},
+            "section": {"type": "string", "enum": ["cinema", "tv", "industria", "attualita"]},
             "title": {"type": "string", "description": "Titolo nuovo, massimo 100 caratteri"},
             "summary": {"type": "string", "description": "Sintesi di due frasi, massimo 280 caratteri"},
             "body": {"type": "string", "description": "Articolo di circa 150-180 parole in tre paragrafi (300-400 parole in quattro o cinque paragrafi se e' richiesto un approfondimento), separati da una riga vuota"},
             "scene": {"type": "string", "enum": list(SCENES), "description": "Illustrazione piu' adatta"},
             "tags": {"type": "array", "items": {"type": "string"}, "description": "Da 1 a 3 nomi propri (film, serie, persone, programmi, festival)"},
+            "priority": {"type": "integer", "minimum": 1, "maximum": 5, "description": "Valore editoriale: 5 notizia essenziale nazionale/internazionale, 3 utile, 1 marginale"},
             "work": {"type": "string", "description": "Titolo ufficiale (originale) del film, della serie o del programma di cui parla principalmente la notizia; stringa vuota se la notizia non riguarda una singola opera"},
             "reason": {"type": "string", "description": "Se publish e' false: motivo in poche parole"},
         },
@@ -844,7 +849,7 @@ def find_tvmaze(work):
 
 def attach_poster(data, article):
     work = article.get("work")
-    if not work or article.get("img") or article.get("yt") or article.get("poster"):
+    if article.get("section") != "tv" or not work or article.get("img") or article.get("yt") or article.get("poster"):
         return
     cache = data.setdefault("tvmaze", {})
     k = slugify(work)
@@ -921,23 +926,24 @@ def review(client, prompt, art, lo, hi):
     if out.get("approve") is not True:
         log(f"[revisione] bocciato: {clean(out.get('note'))[:90]}")
         return None
-    title = clean(out.get("title")) or art["title"]
-    summary = clean(out.get("summary")) or art["summary"]
+    title = clean(out.get("title"))
+    summary = clean(out.get("summary"))
     paras = [clean(p) for p in re.split(r"\n\s*\n", out.get("body") or "") if clean(p)]
-    body = "\n\n".join(paras) or art["body"]
+    body = "\n\n".join(paras)
     n = len(body.split())
     if (not 10 <= len(title) <= 120 or not 40 <= len(summary) <= 400 or not lo <= n <= hi
+            or (paras and clean(paras[0]).casefold() == summary.casefold())
             or BAD_STYLE.search(body) or BAD_STYLE.search(summary) or BLOCKED.search(title + " " + summary + " " + body)
             or pretty_source(art["source"]).lower() not in body.lower()):
-        log("[revisione] versione rivista non valida, tengo la bozza")
-        return {}
+        log("[revisione] versione rivista non valida: non pubblico")
+        return None
     return {"title": title, "summary": summary, "body": body}
 
 
 def rewrite(client, item, fulltext="", recent=None):
     """Restituisce (articolo, motivo). Se l'articolo e' None, il motivo spiega perche'."""
     prompt = (f"Fonte: {pretty_source(item['source'])}\nTitolo originale: {item['title']}\n"
-              f"Anteprima: {item['snippet'] or '(nessuna)'}")
+              f"Data della fonte: {item['published']}\nAnteprima: {item['snippet'] or '(nessuna)'}")
     if recent:
         prompt += "\n\nNotizie gia' pubblicate di recente:\n- " + "\n- ".join(recent)
     if fulltext:
@@ -992,7 +998,9 @@ def rewrite(client, item, fulltext="", recent=None):
             "body": body, "slug": make_slug(title, item["id"]), "tags": tags[:3],
             "scene": out.get("scene") if out.get("scene") in SCENES else None,
             "work": clean(out.get("work"))[:80],
-            "source": pretty_source(item["source"]), "url": item["url"], "published": item["published"],
+            "source": pretty_source(item["source"]), "url": item["url"],
+            "source_published": item["published"], "published": datetime.now(timezone.utc).isoformat(),
+            "priority": out.get("priority") if type(out.get("priority")) is int and 1 <= out["priority"] <= 5 else 3,
             **({"deep": True} if fulltext else {})}
     art["cited"] = True
     if REVIEW:
@@ -1191,6 +1199,62 @@ footer .logo{font-size:1.4rem}
 @media(max-width:860px){.hero,.sec{grid-template-columns:1fr;gap:26px}.featured .grid{grid-template-columns:1fr}.search input{width:130px}}
 """
 
+CSS += """
+/* Anteprima News 2.0 — editoriale, carta avorio, rosso inchiostro */
+:root{--bg:#f7f5ef;--panel:#efebe2;--line:#d5d0c5;--text:#20201e;--muted:#6b675f;--red:#a4212d;--red-soft:#aa3940;color-scheme:light}
+body{background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:1260px;padding-inline:34px}
+header{background:var(--bg);border-bottom:1px solid var(--text)}
+.top{padding:27px 0 24px;min-height:110px}
+.logo{color:var(--text);font-size:clamp(2.7rem,6.8vw,5.25rem);letter-spacing:-.07em;font-weight:900}
+.logo span{color:var(--red)}
+.date,.toplinks .ig{font-size:.77rem;letter-spacing:.015em}
+.search input{border-radius:0;background:transparent}
+header nav{border-top:1px solid var(--text);padding:11px 0;gap:22px}
+header nav a{padding:2px 0;border-radius:0;border:0;font-size:.88rem;color:var(--text);font-weight:600}
+header nav a:hover{color:var(--red)}
+.ticker{border-top:1px solid var(--line);padding:8px 0 12px}
+.ticker a{color:var(--muted)}
+.hero{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:38px;padding:34px 0}
+.lead h1{font-size:clamp(2.6rem,4.7vw,4.2rem);line-height:1.02;letter-spacing:-.04em;margin:10px 0 16px}
+.lead p{font-size:1.05rem;color:#514e47;max-width:60ch}
+.lead .cover{margin:20px 0 13px;aspect-ratio:16/8}
+.cover{border-radius:0}
+.cover img{object-position:center 34%}
+.latest{border-left:1px solid var(--line);padding-left:28px}
+.latest h2{color:var(--red);font-size:.7rem;letter-spacing:.14em}
+.latest strong,.mini strong{font-size:1.16rem;line-height:1.28}
+.latest a{padding:14px 0}
+.meta{color:var(--muted);font-size:.73rem}
+.vision-head{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:center;background:#24201e;color:#f7f5ef;padding:25px}.vision-head h3{font:700 clamp(1.7rem,3.8vw,2.7rem)/1.1 var(--serif);margin:8px 0 12px}.vision-head p{margin:0;color:#d9d3c9}.vision-head .tag,.vision-head .more{color:#f18a8d}.vision-cover{aspect-ratio:16/9}.week{border-radius:0;background:var(--panel);margin:29px 0 0;padding:20px 24px;border:0;border-left:3px solid var(--red)}
+.week p,.static p,.static li,.card p{color:#514e47}
+section{padding:28px 0 14px;border-bottom:1px solid var(--line)}
+section h2{font-size:1.9rem;border-bottom:0;border-left:4px solid var(--red);padding:0 0 0 13px;line-height:1.1;margin-bottom:20px}
+.featured{padding:28px 0}
+.grid{gap:26px}
+.card{gap:9px}
+.card h3{font-size:1.23rem;letter-spacing:-.02em}
+.sec .big h3{font-size:1.65rem}
+.tc{background:#e8e2d7;color:#232420;border:0;border-top:4px solid var(--red);padding:8%}
+.tc:before,.tc:after{display:none}
+.tc-top{color:var(--red);letter-spacing:.18em}
+.tc-bot{color:#6b675f}
+.post{padding:38px 0 8px;max-width:780px;margin:0 auto}
+.post h1{font-size:clamp(2.25rem,5vw,3.8rem);line-height:1.07;letter-spacing:-.035em}
+.post .when{font-size:.82rem}
+.post .chapo{font-size:1.22rem;color:#49463e;line-height:1.48}
+.post .body p{font-family:Georgia,"Times New Roman",serif;font-size:1.22rem;line-height:1.76;color:#282725;margin:0 0 22px}
+.post .cover{aspect-ratio:16/9}
+.credit{color:#726d64;margin-top:-13px}
+.post .share a,.post .share button,.chip{border-radius:0}
+.srcbox{border-radius:0}
+footer{padding-top:28px;border-top:2px solid var(--text)}
+footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
+@media(min-width:861px){.hero .lead .cover{max-height:350px}.grid .cover{aspect-ratio:16/10}}
+@media(max-width:860px){.wrap{padding-inline:19px}.top{min-height:0;padding:18px 0 14px;gap:14px}.logo{font-size:3.3rem}.toplinks{gap:10px}.toplinks .date{display:none}header nav{gap:20px}.hero{grid-template-columns:1fr;padding-top:24px;gap:28px}.lead h1{font-size:clamp(2rem,7.6vw,3.5rem)}.latest{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:20px}.featured .grid{grid-template-columns:1fr 1fr}.post{max-width:100%;padding-top:25px}.post .body p{font-size:1.12rem}.post h1{font-size:clamp(2rem,7.6vw,3rem)}}
+@media(max-width:510px){.vision-head{grid-template-columns:1fr;padding:20px}.wrap{padding-inline:16px}.logo{font-size:2.9rem}.toplinks .ig{display:none}.search input{width:110px}.featured .grid,.grid{grid-template-columns:1fr}.toplinks{margin-left:auto}.hero{gap:20px}.week{padding:17px}.post .chapo{font-size:1.11rem}.post .body p{font-size:1.08rem}.fnote{font-size:.78rem}}
+"""
+
 SECTION_SCENES = {
     "cinema": ["sala", "pellicola", "ciak", "proiettore", "popcorn", "tappeto", "premiere"],
     "tv": ["tv", "streaming", "ciak", "popcorn", "proiettore"],
@@ -1220,12 +1284,12 @@ def cover(a):
     """Illustrazione generata dal codice (nessuna immagine di terzi)."""
     if a.get("photo"):
         return f'<img src="/foto/{esc(a["photo"])}" alt="{esc(a["title"])}" loading="lazy">'
-    if a.get("img"):
+    if a.get("img") and a.get("img_credit"):
         return f'<img src="{esc(a["img"])}" alt="{esc(a.get("img_alt") or a["title"])}" loading="lazy" referrerpolicy="no-referrer">'
     if a.get("yt"):
         return (f'<img src="https://i.ytimg.com/vi/{esc(a["yt"])}/hqdefault.jpg" alt="{esc(a["title"])}" loading="lazy" referrerpolicy="no-referrer">'
                 '<span class="play" aria-hidden="true"></span>')
-    if a.get("poster"):
+    if a.get("poster") and a.get("section") == "tv":
         return (f'<span class="pc"><img class="pc-bg" src="{esc(a["poster"])}" alt="" loading="lazy" referrerpolicy="no-referrer">'
                 f'<img class="pc-fg" src="{esc(a["poster"])}" alt="{esc(a["title"])}" loading="lazy" referrerpolicy="no-referrer"></span>')
     if not USE_SCENES:
@@ -1268,7 +1332,7 @@ _TICKER = []
 _CONSIGLI = []
 
 
-def head(title, desc, canonical, kind="website"):
+def head(title, desc, canonical, kind="website", image_url=None):
     return ('<!DOCTYPE html>\n<html lang="it">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f'<title>{esc(title)}</title>\n'
@@ -1276,7 +1340,8 @@ def head(title, desc, canonical, kind="website"):
             f'<link rel="canonical" href="{esc(canonical)}">\n'
             f'<meta property="og:site_name" content="Anteprima">\n<meta property="og:type" content="{kind}">\n'
             f'<meta property="og:title" content="{esc(title)}">\n<meta property="og:description" content="{esc(desc)}">\n'
-            f'<meta property="og:url" content="{esc(canonical)}">\n<meta name="twitter:card" content="summary">\n'
+            f'<meta property="og:url" content="{esc(canonical)}">\n<meta name="robots" content="max-image-preview:large">\n'
+            + (f'<meta property="og:image" content="{esc(image_url)}">\n<meta name="twitter:card" content="summary_large_image">\n' if image_url else '<meta name="twitter:card" content="summary">\n') + 
             '<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;🎬&lt;/text&gt;&lt;/svg&gt;">\n'
             '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
             '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">\n'
@@ -1289,7 +1354,7 @@ def header_html(extra=""):
         ticker = ('<div class="ticker"><b>Ultime ore</b><div>' +
                   "".join(f'<a href="{esc(local_url(a))}"{link_attrs(a)}>{esc(a["title"])}</a>' for a in _TICKER) +
                   '</div></div>')
-    return ('<header><div class="wrap"><div class="top"><a class="logo" href="/">Anteprima</a>'
+    return ('<header><div class="wrap"><div class="top"><a class="logo" href="/" aria-label="Anteprima News">Anteprima<span>.</span></a>'
             '<div class="toplinks">' + extra +
             '<form class="search" action="/cerca.html" role="search"><input type="search" name="q" placeholder="Cerca" aria-label="Cerca nel sito"></form>'
             f'<a class="ig" href="{INSTAGRAM}" rel="noopener" target="_blank">Instagram</a></div></div>'
@@ -1301,7 +1366,7 @@ def header_html(extra=""):
 
 
 FOOTER = ('<footer class="wrap"><div><span class="logo">Anteprima</span>'
-          '<p class="fnote">Cinema, serie TV e streaming. Testi redatti con l’ausilio di strumenti di intelligenza artificiale.</p></div>'
+          '<p class="fnote">Cinema, serie TV, industria e cultura. I testi possono essere realizzati con il supporto di strumenti di intelligenza artificiale.</p></div>'
           '<nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a>'
           '<a href="/contatti.html">Contatti</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a>'
           f'<a href="{INSTAGRAM}" rel="noopener" target="_blank">Instagram</a></nav></footer>\n</body>\n</html>\n')
@@ -1341,6 +1406,16 @@ def related_for(a, arts):
     return [r for _, _, r in scored[:3]]
 
 
+def editorial_image(a):
+    if a.get("photo"):
+        return SITE + "/foto/" + a["photo"]
+    if a.get("img") and a.get("img_credit"):
+        return a["img"]
+    if a.get("section") == "tv" and a.get("poster") and a.get("poster_credit"):
+        return a["poster"]
+    return None
+
+
 def card_html(a, summary=True):
     return (f'<a class="card" href="{esc(local_url(a))}"{link_attrs(a)}><span class="cover">{cover(a)}</span>'
             f'<h3>{esc(a["title"])}</h3>' + (f'<p>{esc(a["summary"])}</p>' if summary else '') +
@@ -1371,13 +1446,14 @@ def render_article_page(a, arts, tag_pages):
              f'<a href="https://twitter.com/intent/tweet?text={quote(a["title"])}&url={quote(url)}" target="_blank" rel="noopener">X</a>'
              f'<button type="button" onclick="var b=this;navigator.clipboard.writeText(\'{url}\').then(function(){{b.textContent=\'Copiato\'}})">Copia link</button></div>')
     related = related_for(a, arts)
-    out = [head(f"{a['title']} – Anteprima", a["summary"], url, "article"), header_html(),
+    out = [head(f"{a['title']} – Anteprima", a["summary"], url, "article", editorial_image(a)), header_html(),
            '<main class="wrap"><article class="post">'
            f'<a class="tag" href="/sezione/{a["section"]}.html">{esc(label)}</a>'
            f'<h1>{esc(a["title"])}</h1>'
-           f'<span class="when">{fmt_date(a["published"])} · {minutes} min di lettura' + (' · Approfondimento' if a.get("deep") else '') + '</span>'
-           f'<span class="cover">{cover(a)}</span>'
-           + (f'<small class="credit">{a["img_credit"]}</small>' if a.get("img_credit") else f'<small class="credit">{a["poster_credit"]}</small>' if a.get("poster_credit") else '') +
+           f'<span class="when">{esc(a["source"] if a.get("own") else "Redazione Anteprima")} · '
+            f'{"" if a.get("source_published") or a.get("own") else "Data fonte: "}{fmt_date(a["published"])} · {minutes} min di lettura' + (' · Approfondimento' if a.get("deep") else '') + '</span>'
+           + (f'<span class="cover">{cover(a)}</span>' if editorial_image(a) or a.get("yt") else "")
+           + (f'<small class="credit">{a["img_credit"]}</small>' if a.get("img") and a.get("img_credit") else f'<small class="credit">{a["poster_credit"]}</small>' if a.get("poster_credit") and a.get("section") == "tv" else '') +
            f'<p class="chapo">{esc(a["summary"])}</p>'
            f'<div class="body">{paras}</div>'
            + (f'<div class="trailer"><iframe src="https://www.youtube-nocookie.com/embed/{esc(a["yt"])}" title="Trailer: {esc(a.get("work") or a["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
@@ -1391,10 +1467,12 @@ def render_article_page(a, arts, tag_pages):
         out.append('<section class="related"><h2>Da leggere anche</h2><div class="grid">' +
                    "".join(card_html(r, False) for r in related) + '</div></section>')
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a["title"],
-          "description": a["summary"], "datePublished": a["published"], "dateModified": a["published"],
+          "description": a["summary"],
+          **({"datePublished": a["published"], "dateModified": a.get("modified", a["published"])} if a.get("source_published") or a.get("own") else {}),
+          **({"image": [editorial_image(a)]} if editorial_image(a) else {}),
           "articleSection": label, "inLanguage": "it", **({} if a.get("own") else {"isBasedOn": a["url"]}), "keywords": a.get("tags") or [],
           "mainEntityOfPage": url,
-          "author": {"@type": "Organization", "name": "Anteprima"},
+          "author": {"@type": "Organization", "name": "Redazione Anteprima", "url": SITE + "/chi-siamo.html"},
           "publisher": {"@type": "Organization", "name": "Anteprima", "url": SITE}}
     out.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>')
     out.append('</main>\n' + FOOTER)
@@ -1465,9 +1543,21 @@ def render_static_pages():
           '<div id="res"></div></div></main>\n' + SEARCH_JS + FOOTER)
 
 
+def belongs_to_section(a, key):
+    if a["section"] == key:
+        return True
+    # Legacy article URLs and their primary category stay unchanged.
+    title = a["title"].lower()
+    if key == "industria" and a["section"] == "cinema":
+        return bool(re.search(r"box office|incass[io]|distribuzione|distribuisce|sale cinematografiche|biglietti", title))
+    if key == "attualita" and a["section"] == "tv":
+        return bool(re.search(r"sanremo|premi|festival|palinsest|ascolti", title))
+    return False
+
+
 def render_section_pages(arts):
     for key, label in SECTIONS:
-        items = [a for a in arts if a["section"] == key and a.get("body") and a.get("slug")][:80]
+        items = [a for a in arts if belongs_to_section(a, key) and a.get("body") and a.get("slug")][:80]
         cards = "".join(card_html(a) for a in items)
         write(f"sezione/{key}.html",
               head(f"{label} – Notizie e anteprime | Anteprima", f"Le ultime notizie di {label.lower()} su Anteprima.",
@@ -1645,6 +1735,20 @@ def last_update_label(arts, now):
     return f'<span class="date">{txt}</span>'
 
 
+def editorial_rank(a):
+    priority = a.get("priority", 3)
+    if type(priority) is not int:
+        priority = 3
+    # Legacy entries have no priority: rank from existing headline signals only.
+    if "priority" not in a:
+        title = a["title"].lower()
+        if re.search(r"box office italia|sale italiane|cinema italiani|premi oscar|festival di venezia|festival di cannes", title):
+            priority += 2
+        elif re.search(r"box office|incassi|restaurat|distribuz", title):
+            priority += 1
+    return (priority, bool(a.get("own")), bool(a.get("deep")), a["published"])
+
+
 def render(data):
     global _TICKER, _CONSIGLI
     _CONSIGLI = read_consigli()
@@ -1656,27 +1760,38 @@ def render(data):
     tag_pages = render_tag_pages(tags)
     by_id = {a["id"]: a for a in arts}
     digests = render_digests(data, by_id)
-    out = [head("Anteprima – Cinema, serie TV e streaming",
-                "Le notizie di cinema, serie TV e streaming: uscite, trailer e produzioni, raccontate da Anteprima.", SITE + "/"),
+    out = [head("Anteprima News – Cinema, serie TV, industria e cultura",
+                "Notizie, approfondimenti, mercato audiovisivo e cultura del cinema.", SITE + "/"),
            header_html(last_update_label(arts, now)),
            '<main class="wrap">\n']
     shown = set()
     if arts:
-        lead = arts[0]
+        # Importance first, but restrict lead to a recent window. Chronological items stay separate.
+        lead = max([a for a in arts[:12] if a["section"] != "visioni"] or arts[:12], key=editorial_rank)
         label = dict(SECTIONS)[lead["section"]]
-        latest = arts[1:6]
-        featured = arts[6:9]
-        shown = {a["id"] for a in arts[:9]}
+        latest = [a for a in arts if a["id"] != lead["id"] and a["section"] != "visioni"][:6]
+        remaining = [a for a in arts if a["section"] != "visioni" and a["id"] != lead["id"] and a["id"] not in {x["id"] for x in latest}]
+        featured = sorted(remaining[:18], key=editorial_rank, reverse=True)[:3]
+        shown = {a["id"] for a in [lead, *latest, *featured]}
         latest_html = "".join(f'<a href="{esc(local_url(x))}"{link_attrs(x)}><strong>{esc(x["title"])}</strong>'
                               f'<span class="meta">{esc(dict(SECTIONS)[x["section"]])} – {fmt_date(x["published"])}</span></a>'
                               for x in latest)
         out.append('<div class="hero"><article class="lead">'
-                   f'<a class="cover" href="{esc(local_url(lead))}"{link_attrs(lead)}>{cover(lead)}</a>'
-                   f'<span class="tag">{esc(label)}</span>'
+                   f'<span class="tag">{esc(label)} · In apertura</span>'
+                    
                    f'<h1><a href="{esc(local_url(lead))}"{link_attrs(lead)}>{esc(lead["title"])}</a></h1>'
                    f'<p>{esc(lead["summary"])}</p>'
-                   f'<span class="meta">{esc(label)} – {fmt_date(lead["published"])}</span></article>'
+                    + (f'<a class="cover" href="{esc(local_url(lead))}"{link_attrs(lead)}>{cover(lead)}</a>' if editorial_image(lead) else '') +
+                    f'<span class="meta">{esc(label)} – {fmt_date(lead["published"])}</span></article>'
                    f'<aside class="latest"><h2>Ultime notizie</h2>{latest_html}</aside></div>\n')
+        visions = [a for a in arts if a["section"] == "visioni" and a.get("own") and a["id"] not in shown]
+        if visions:
+            v = visions[0]
+            out.append('<section class="visions"><h2>Visioni</h2><article class="vision-head">'
+                       f'<div><span class="tag">Dentro la scena</span><h3><a href="{esc(local_url(v))}">{esc(v["title"])}</a></h3>'
+                       f'<p>{esc(v["summary"])}</p><a class="more" href="{esc(local_url(v))}">Leggi l’approfondimento →</a></div>'
+                       f'<a class="vision-cover cover" href="{esc(local_url(v))}">{cover(v)}</a></article></section>')
+            shown.add(v["id"])
         if digests:
             d = digests[0]
             out.append(f'<div class="week"><span class="tag">La settimana in breve</span><h2>{esc(d["title"])}</h2>'
@@ -1690,14 +1805,13 @@ def render(data):
                    '<p>Il sito si aggiorna in automatico più volte al giorno.</p></article></div>\n')
 
     for key, label in SECTIONS:
-        sec = [a for a in arts[1:] if a["section"] == key]
+        sec = [a for a in arts if belongs_to_section(a, key)]
         items = [a for a in sec if a["id"] not in shown][:5]
-        if len(items) < 5:
-            items += [a for a in sec if a["id"] in shown][:5 - len(items)]
-        out.append(section_block(key, label, items))
+        if items:
+            out.append(section_block(key, label, items))
+            shown.update(a["id"] for a in items)
 
-    out.append('<p class="note">Anteprima racconta le notizie di cinema, serie TV e streaming con testi riscritti '
-               'con l’aiuto dell’intelligenza artificiale. Ogni articolo cita la testata da cui proviene la notizia.</p>\n</main>\n' + FOOTER)
+    out.append('</main>\n' + FOOTER)
     write(OUT_FILE, "".join(out))
     for a in arts:
         if a.get("body") and a.get("slug"):
@@ -1753,6 +1867,7 @@ def read_own():
         out.append({"id": uid, "section": sec, "title": title, "summary": clean(summary),
                     "body": "\n\n".join(paras), "slug": slug, "tags": tags,
                     "scene": scene if scene in SCENES else None,
+                    "priority": 4 if sec == "visioni" else 3,
                     "photo": re.sub(r"[^A-Za-z0-9._-]", "", meta.get("foto", "")) or None,
                     "link": safe_link(meta.get("link")), "linklabel": clean(meta.get("etichetta")) or "Scopri di più",
                     "sponsor": clean(meta.get("sponsor")) or None,
@@ -1911,4 +2026,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "--render-only" in sys.argv:
+        with open(DATA_FILE, encoding="utf-8") as f:
+            data = json.load(f)
+        if data.get("version") != 4 or not isinstance(data.get("articles"), list):
+            raise SystemExit("Archivio non valido: generazione annullata")
+        sync_own(data)
+        render(data)
+    else:
+        main()
+
