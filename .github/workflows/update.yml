@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/update.yml'
+      - '.github/anteprima-wake.txt'
       - 'update.py'
       - 'image_registry.py'
       - 'image_catalog.json'
@@ -65,23 +66,26 @@ jobs:
         run: python editorial_desk.py
 
       - name: Rigenera dopo una modifica redazionale (senza API di scrittura)
-        if: github.event_name == 'push' || github.event_name == 'issues'
+        if: (github.event_name == 'push' && github.event.head_commit.message != '[anteprima] recupero pubblicazione') || github.event_name == 'issues'
         run: python update.py --refresh-images
 
       - name: Recupera eventuali invii redazionali non elaborati
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == '[anteprima] recupero pubblicazione')
         env:
           GH_TOKEN: ${{ github.token }}
         run: python editorial_desk.py --reconcile
 
       - name: Raccogli e riscrivi le notizie
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        id: news
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == '[anteprima] recupero pubblicazione')
         run: python update.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Salva le modifiche
+        if: success() || (failure() && steps.news.outcome == 'failure')
         run: |
+          if [ '${{ steps.news.outcome }}' = failure ] && [ ! -f .anteprima-render-complete ]; then exit 0; fi
           git config user.name "anteprima-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A -- '*.html' articles.json cerca.json sitemap.xml robots.txt foto/

@@ -2267,6 +2267,7 @@ def main():
     seen=set(data["seen"])
     writing=data.setdefault("daily_writing",{})
     if writing.get("day")!=day.isoformat(): writing.update(day=day.isoformat(),attempts=0,rejected=0)
+    writing["last_checked"]=rome_now.isoformat()
     candidates=gather_candidates(collect_sources(),seen,section_counts) if pub_today<allowed and writing["attempts"]<MAX_DRAFTS_PER_DAY else []
     log(f"[run] {len(candidates)} notizie nuove da valutare")
     have_key=bool(os.environ.get("ANTHROPIC_API_KEY"))
@@ -2340,6 +2341,10 @@ def main():
     maybe_digest(client, data)
     save_data(data)
     render(data)
+    # The workflow may persist a fully saved/rendered archive even after an API error,
+    # retaining the daily attempt count and successful publications.
+    with open(".anteprima-render-complete","w",encoding="utf-8") as marker:
+        marker.write(rome_now.isoformat())
     log(f"[fine] pubblicate {published} notizie")
     if fatal or (candidates and published == 0 and api_errors >= 5):
         log("[ERRORE GRAVE] nessuna notizia pubblicata a causa di errori API: il run viene segnato come fallito")
