@@ -1,6 +1,28 @@
 {
  "articles": [
   {
+   "id": "8cf3216b3699",
+   "section": "tv",
+   "title": "Harry Potter, Warwick Davis è di nuovo il Professor Vitious nella serie HBO",
+   "summary": "L'attore torna nel ruolo di Filius Vitious a 25 anni dal debutto cinematografico nel mondo magico. I primi due episodi sono arrivati a Natale e Davis ha pubblicato un messaggio sui social.",
+   "body": "Warwick Davis veste di nuovo i panni del Professor Filius Vitious nella serie televisiva di HBO dedicata a Harry Potter. Lo riporta Cinefilos: l'attore torna nel personaggio a venticinque anni dal suo esordio cinematografico nel mondo magico.\n\nI primi due episodi della serie sono arrivati il giorno di Natale. Dopo la première, Davis ha condiviso sui social un messaggio dedicato al suo ritorno nel ruolo.\n\nIntanto sono arrivati i primi dati sul debutto: nel Regno Unito la serie HBO ha esordito con 2,7 milioni di visualizzazioni.",
+   "slug": "harry-potter-warwick-davis-e-di-nuovo-il-professor-vitious-n-8cf321",
+   "tags": [
+    "Warwick Davis",
+    "Harry Potter",
+    "HBO"
+   ],
+   "scene": "tv",
+   "work": "Harry Potter",
+   "source": "Cinefilos",
+   "url": "https://cinefilos.it/serie-tv/news/warwick-davis-torna-nei-panni-del-professor-vitious-nella-serie-di-harry-potter-736388",
+   "published": "2026-12-28T05:55:05+00:00",
+   "cited": true,
+   "poster": "https://static.tvmaze.com/uploads/images/original_untouched/648/1621498.jpg",
+   "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
+   "photo_tried": true
+  },
+  {
    "id": "fcc3c5ffcad8",
    "section": "cinema",
    "title": "Avengers: Doomsday arriva a 1,5 miliardi nel mondo, a Natale 274,3 milioni negli Usa",
@@ -8560,30 +8582,9 @@
    "source": "joblo.com",
    "url": "https://www.joblo.com/subscriber-crampton-moseley/",
    "published": "2026-11-20T20:00:00+00:00"
-  },
-  {
-   "id": "6b070c3d8dd1",
-   "section": "cinema",
-   "title": "Il primo film cinese interamente generato con l'IA flop al box office",
-   "summary": "Il primo lungometraggio cinese realizzato interamente con l'intelligenza artificiale, un film di fantascienza su un futuro distopico dominato dalle macchine, ha ottenuto un incasso molto deludente nelle sale del paese. Secondo JoBlo, la pellicola non è riuscita ad attirare il pubblico al botteghino cinese.",
-   "body": "Il primo lungometraggio della Cina interamente creato con l'intelligenza artificiale ha debuttato nelle sale del paese con risultati molto deludenti. Il film è un racconto di fantascienza ambientato in un futuro distopico segnato dall'IA, ironicamente realizzato a sua volta con strumenti di intelligenza artificiale.\n\nSecondo JoBlo, il titolo non è riuscito a conquistare il pubblico al box office cinese. La notizia arriva in un momento in cui l'industria cinematografica sta sperimentando con la produzione automatizzata, senza però che questo esperimento abbia prodotto il successo commerciale sperato.",
-   "slug": "il-primo-film-cinese-interamente-generato-con-l-ia-flop-al-b-6b070c",
-   "tags": [
-    "Cina"
-   ],
-   "scene": "sala",
-   "source": "joblo.com",
-   "url": "https://www.joblo.com/china-ai-generated-feature-film-flops/",
-   "published": "2026-11-20T19:58:14+00:00"
   }
  ],
  "seen": [
-  "9dcb2b593dbd",
-  "0f932231a181",
-  "f300b95e3be2",
-  "a57684436ecc",
-  "4b57eddd404d",
-  "346380d08ee0",
   "a42688621b91",
   "ce75285f3632",
   "fd7414e16175",
@@ -12577,7 +12578,13 @@
   "367a2b687e8a",
   "87024fe9e560",
   "445feba3db74",
-  "a02e59c5ac71"
+  "a02e59c5ac71",
+  "982ab6e86516",
+  "2b768edd2094",
+  "5b29e4947774",
+  "0f7d46bd4fe7",
+  "bfe180f9412f",
+  "8cf3216b3699"
  ],
  "version": 4,
  "digests": [
@@ -12996,7 +13003,8 @@
   "luca-guadagnino": null,
   "artificial": null,
   "the-debut": null,
-  "werwulf": null
+  "werwulf": null,
+  "warwick-davis": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
