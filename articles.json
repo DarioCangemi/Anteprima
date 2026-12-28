@@ -1,6 +1,27 @@
 {
  "articles": [
   {
+   "id": "5eeaf95d15db",
+   "section": "cinema",
+   "title": "La bola negra, il montatore Alberto Gutiérrez: da 100 ore di girato a un film di due ore e mezza",
+   "summary": "Gutiérrez lavora con Javier Ambrossi e Javier Calvo da Paquita Salas. Racconta il metodo a tre in sala di montaggio, le scene tagliate e il trailer che i registi gli hanno chiesto a film finito.",
+   "body": "Alberto Gutiérrez, nato a Barcellona nel 1989 e considerato da molti il \"terzo Javi\", è il montatore di La bola negra, il film di Javier Ambrossi e Javier Calvo entrato nelle shortlist degli Oscar in cinque categorie. In un'intervista a Fotogramas spiega che il lavoro è consistito nel ricavare un film di due ore e mezza da circa 100 ore di girato. Gutiérrez lavora con i due registi da più di dieci anni, da Paquita Salas a Veneno fino a La Mesías.\n\nL'incontro risale al periodo in cui Ambrossi e Calvo preparavano La llamada, inizialmente prevista a Barcellona. Un produttore li mise in contatto, ma i due scelsero di girare prima una webserie per fare pratica: Paquita Salas. Chiamarono Gutiérrez per montare il secondo episodio e da allora, racconta, non si sono più separati. Per lui Paquita Salas è stato il progetto che gli ha dato visibilità, anche per la mole di improvvisazione da riordinare: per una scena di yoga, Betsy Túrnez preparò una lezione intera di quattro o cinque ore.\n\nIl metodo resta lo stesso anche su La bola negra. Gutiérrez comincia dal primo giorno di riprese, così quando i registi arrivano in sala di montaggio c'è già una prima versione, su cui si discute. Nella stanza sono in tre e, spiega, non si va avanti finché non c'è un accordo. Con i Javis si parla più di cosa raccontare e di come farlo che di singole inquadrature. Il montatore dice di essere andato in panico quando gli chiesero di realizzare anche il trailer a film finito, una pratica poco comune.\n\nTra le scene sacrificate ci sono parti della storia di Rafael e Sebastián. Nella sequenza del treno, con Alberto (Carlos González) che legge l'opera di Lorca, Gutiérrez aveva proposto un montaggio più classico. I registi gli suggerirono di essere più libero: da quel punto lo spettatore sa di trovarsi davanti a un testo teatrale, quindi anche il montaggio doveva diventare poesia. Gutiérrez ricorda che Lorca era una presenza fissa nella sua famiglia di insegnanti e definisce il film quello che avrebbe voluto vedere da adolescente.",
+   "slug": "la-bola-negra-il-montatore-alberto-gutierrez-100-ore-di-gira-5eeaf9",
+   "tags": [
+    "La bola negra",
+    "Javier Ambrossi",
+    "Javier Calvo"
+   ],
+   "scene": "ciak",
+   "work": "La bola negra",
+   "source": "Fotogramas",
+   "url": "https://www.fotogramas.es/noticias-cine/a74767986/alberto-gutierrez-montador-los-javis-la-bola-negra-pelicula-entrevista/",
+   "published": "2026-12-28T11:17:00+00:00",
+   "deep": true,
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "2239dfd05396",
    "section": "cinema",
    "title": "Box office Italia, Bentornati al Sud vince il weekend di Natale con 7,7 milioni",
@@ -8571,32 +8592,9 @@
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/altro-che-bridget-jones-la-nuova-serie-netflix-che-fa-locchiolino-a-sarah-jessica-parker-e-renee-zellweger",
    "published": "2026-11-20T20:00:01+00:00"
-  },
-  {
-   "id": "b4cdaad1a51f",
-   "section": "cinema",
-   "title": "Upgraded 2, nel cast Andrea Arcangeli e Alessandro Preziosi",
-   "summary": "Il sequel di Upgraded, diretto da Becca Gleason, ha ampliato il cast con Andrea Arcangeli, Alessandro Preziosi, Tanner Zagarino e Christopher McDonald. Si uniscono a Camila Mendes, Leslie Bibb e Marisa Tomei, già confermate.",
-   "body": "Il cast di Upgraded 2, il seguito diretto da Becca Gleason, si arricchisce di quattro nuovi interpreti. Secondo Deadline, nel progetto entrano Andrea Arcangeli, noto al pubblico italiano per Trust e The Saints, e Alessandro Preziosi, visto in ChiaroScuro. Accanto a loro figurano Tanner Zagarino, protagonista di The Summer I Turned Pretty, e Christopher McDonald, presente in Hacks e in Happy Gilmore 2.\n\nIl film sarà prodotto da Gulfstream Pictures e Honor Role. Camila Mendes, che torna anche come produttrice, affiancherà Leslie Bibb e Marisa Tomei, già annunciate in precedenza. Il materiale disponibile non indica ancora una data di uscita né una piattaforma di distribuzione.",
-   "slug": "upgraded-2-nel-cast-andrea-arcangeli-e-alessandro-preziosi-b4cdaa",
-   "tags": [
-    "Upgraded 2",
-    "Andrea Arcangeli",
-    "Alessandro Preziosi"
-   ],
-   "scene": "ciak",
-   "source": "deadline.com",
-   "url": "https://deadline.com/2026/11/upgraded-2-cast-tanner-zagarino-christopher-mcdonald-1237230367/",
-   "published": "2026-11-20T20:00:00+00:00"
   }
  ],
  "seen": [
-  "3d0f8309b1a5",
-  "3038eee9794a",
-  "6422c5130c6b",
-  "9bcf763931de",
-  "da220e0f190c",
-  "5fb32edfef23",
   "b54783b8762d",
   "a6ba8c873329",
   "b31ba90d06ec",
@@ -12590,7 +12588,13 @@
   "6bfc02026502",
   "08a02f51c4e9",
   "20384e94e72d",
-  "00a3a0ccea07"
+  "00a3a0ccea07",
+  "5eeaf95d15db",
+  "b27625b0e266",
+  "51ef4cfef2ff",
+  "f6b7ce5c054d",
+  "979b9fd664cd",
+  "c47b9484f6a7"
  ],
  "version": 4,
  "digests": [
@@ -13016,7 +13020,10 @@
    "img": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Claudio_Bisio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "img_credit": "Foto: Original: Zdravkopetrov Derivative work: StomboyCarGeek / <a href=\"https://commons.wikimedia.org/wiki/File:Claudio_Bisio.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY-SA 3.0)",
    "img_alt": "Claudio Bisio"
-  }
+  },
+  "la-bola-negra": null,
+  "javier-ambrossi": null,
+  "javier-calvo": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -13088,6 +13095,7 @@
   "artificial": {
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/265/664381.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
-  }
+  },
+  "la-bola-negra": null
  }
 }
