@@ -26,6 +26,35 @@ class EditorialTests(unittest.TestCase):
         art={"title":"Il trailer del film","summary":"Il film di Mario Rossi esce in sala il 31 gennaio.","body":"ANSA riporta la notizia.","source":"ANSA"}
         client.messages.create.return_value.content=[types.SimpleNamespace(type="tool_use",input={"approve":True,"title":art["title"],"summary":art["summary"],"body":"ANSA riporta la notizia. "+"parola "*75+"Resta da vedere."})]
         self.assertIsNone(update.review(client,"materiale",art,60,230))
+    def test_source_is_not_required_in_body_and_remains_recorded(self):
+        client=Mock()
+        body=("Il film arriva in sala il 31 gennaio. La distribuzione ha annunciato una nuova data per le proiezioni. "
+              "Il lungometraggio racconta la vicenda di un insegnante. La presentazione del cast si terrà a Roma. "
+              "Il regista ha lavorato alla sceneggiatura con la produttrice e ha girato le scene a Torino. "
+              "La produzione è iniziata a marzo e le riprese si sono concluse nel mese di settembre.")
+        art={"title":"Il film arriva nelle sale","summary":"Le proiezioni iniziano a gennaio dopo le riprese a Torino.","body":body,"source":"ANSA"}
+        client.messages.create.return_value.content=[types.SimpleNamespace(type="tool_use",input={"approve":True,"title":art["title"],"summary":art["summary"],"body":body})]
+        self.assertIsNotNone(update.review(client,"materiale",art,60,230))
+        self.assertIn("ANSA",update.source_note(art))
+        self.assertNotIn("<a ",update.source_note(art))
+    def test_remove_redundant_credit_preserve_substantive_attribution(self):
+        art={"source":"Deadline","body":"Il film esce a gennaio, come riporta Deadline. Lo riporta Deadline. La distribuzione ha annunciato il cast."}
+        self.assertEqual(update.display_body(art),"Il film esce a gennaio. La distribuzione ha annunciato il cast.")
+        self.assertIn("Deadline",art["body"])
+        art["body"]="Secondo Deadline, il film potrebbe arrivare a gennaio. Lo riporta Deadline."
+        self.assertEqual(update.display_body(art),art["body"])
+        art["body"]='In un’intervista a Deadline, il regista ha raccontato la lavorazione.'
+        self.assertEqual(update.display_body(art),art["body"])
+    def test_article_removes_publisher_backlink(self):
+        from unittest.mock import patch
+        a={"title":"Una notizia di cinema","summary":"Il film torna in sala con una nuova distribuzione.","slug":"test","section":"cinema","published":"2026-12-28T15:00:00+00:00","body":"Il film esce a gennaio, come riporta Deadline.","source":"Deadline","id":"test","url":"https://deadline.com/example"}
+        with patch.object(update,"write") as out:
+            update.render_article_page(a,[a],{})
+            page=out.call_args.args[1]
+        self.assertNotIn('href="https://deadline.com/example"',page)
+        self.assertIn("Fonte consultata: Deadline",page)
+        self.assertIn('"isBasedOn": "https://deadline.com/example"',page)
+        self.assertIn("<p>Il film esce a gennaio.</p>",page)
     def test_poster_film_not_selected(self):
         film = {"section":"cinema", "title":"Artificial", "poster":"https://static.tvmaze.com/example.jpg", "poster_credit":"TVmaze", "tags":["Artificial"]}
         self.assertIsNone(update.editorial_image(film))
