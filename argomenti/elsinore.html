@@ -11,6 +11,7 @@
 <meta property="og:title" content="Elsinore – Notizie | Anteprima">
 <meta property="og:description" content="Tutte le notizie di Anteprima su Elsinore.">
 <meta property="og:url" content="https://www.anteprimanews.com/argomenti/elsinore.html">
+<meta name="robots" content="max-image-preview:large">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;🎬&lt;/text&gt;&lt;/svg&gt;">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,12 +136,83 @@ footer .logo{font-size:1.4rem}
 .flinks{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .flinks a:hover{color:var(--red)}
 @media(max-width:860px){.hero,.sec{grid-template-columns:1fr;gap:26px}.featured .grid{grid-template-columns:1fr}.search input{width:130px}}
+
+/* Anteprima News 2.0 — editoriale, carta avorio, rosso inchiostro */
+:root{--bg:#f7f5ef;--panel:#efebe2;--line:#d5d0c5;--text:#20201e;--muted:#6b675f;--red:#a4212d;--red-soft:#aa3940;color-scheme:light}
+body{background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:1260px;padding-inline:34px}
+header{background:var(--bg);border-bottom:1px solid var(--text)}
+.top{padding:27px 0 24px;min-height:110px}
+.logo{color:var(--text);font-size:clamp(2.7rem,6.8vw,5.25rem);letter-spacing:-.07em;font-weight:900}
+.logo span{color:var(--red)}
+.date,.toplinks .ig{font-size:.77rem;letter-spacing:.015em}
+.search input{border-radius:0;background:transparent}
+header nav{border-top:1px solid var(--text);padding:11px 0;gap:22px}
+header nav a{padding:2px 0;border-radius:0;border:0;font-size:.88rem;color:var(--text);font-weight:600}
+header nav a:hover{color:var(--red)}
+.ticker{border-top:1px solid var(--line);padding:8px 0 12px}
+.ticker a{color:var(--muted)}
+.hero{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:38px;padding:34px 0}
+.lead h1{font-size:clamp(2.6rem,4.7vw,4.2rem);line-height:1.02;letter-spacing:-.04em;margin:10px 0 16px}
+.lead p{font-size:1.05rem;color:#514e47;max-width:60ch}
+.lead .cover{margin:20px 0 13px;aspect-ratio:16/8}
+.cover{border-radius:0}
+.cover img{object-position:center 34%}
+.latest{border-left:1px solid var(--line);padding-left:28px}
+.latest h2{color:var(--red);font-size:.7rem;letter-spacing:.14em}
+.latest strong,.mini strong{font-size:1.16rem;line-height:1.28}
+.latest a{padding:14px 0}
+.meta{color:var(--muted);font-size:.73rem}
+.vision-head{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:center;background:#24201e;color:#f7f5ef;padding:25px}.vision-head h3{font:700 clamp(1.7rem,3.8vw,2.7rem)/1.1 var(--serif);margin:8px 0 12px}.vision-head p{margin:0;color:#d9d3c9}.vision-head .tag,.vision-head .more{color:#f18a8d}.vision-cover{aspect-ratio:16/9}.week{border-radius:0;background:var(--panel);margin:29px 0 0;padding:20px 24px;border:0;border-left:3px solid var(--red)}
+.week p,.static p,.static li,.card p{color:#514e47}
+section{padding:28px 0 14px;border-bottom:1px solid var(--line)}
+section h2{font-size:1.9rem;border-bottom:0;border-left:4px solid var(--red);padding:0 0 0 13px;line-height:1.1;margin-bottom:20px}
+.featured{padding:28px 0}
+.grid{gap:26px}
+.card{gap:9px}
+.card h3{font-size:1.23rem;letter-spacing:-.02em}
+.sec .big h3{font-size:1.65rem}
+.tc{background:#e8e2d7;color:#232420;border:0;border-top:4px solid var(--red);padding:8%}
+.tc:before,.tc:after{display:none}
+.tc-top{color:var(--red);letter-spacing:.18em}
+.tc-bot{color:#6b675f}
+.post{padding:38px 0 8px;max-width:780px;margin:0 auto}
+.post h1{font-size:clamp(2.25rem,5vw,3.8rem);line-height:1.07;letter-spacing:-.035em}
+.post .when{font-size:.82rem}
+.post .chapo{font-size:1.22rem;color:#49463e;line-height:1.48}
+.post .body p{font-family:Georgia,"Times New Roman",serif;font-size:1.22rem;line-height:1.76;color:#282725;margin:0 0 22px}
+.post .cover{aspect-ratio:16/9}
+.credit{color:#726d64;margin-top:-13px}
+.post .share a,.post .share button,.chip{border-radius:0}
+.srcbox{border-radius:0}
+footer{padding-top:28px;border-top:2px solid var(--text)}
+footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
+@media(min-width:861px){.hero .lead .cover{max-height:350px}.grid .cover{aspect-ratio:16/10}}
+@media(max-width:860px){.wrap{padding-inline:19px}.top{min-height:0;padding:18px 0 14px;gap:14px}.logo{font-size:3.3rem}.toplinks{gap:10px}.toplinks .date{display:none}header nav{gap:20px}.hero{grid-template-columns:1fr;padding-top:24px;gap:28px}.lead h1{font-size:clamp(2rem,7.6vw,3.5rem)}.latest{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:20px}.featured .grid{grid-template-columns:1fr 1fr}.post{max-width:100%;padding-top:25px}.post .body p{font-size:1.12rem}.post h1{font-size:clamp(2rem,7.6vw,3rem)}}
+@media(max-width:510px){.vision-head{grid-template-columns:1fr;padding:20px}.wrap{padding-inline:16px}.logo{font-size:2.9rem}.toplinks .ig{display:none}.search input{width:110px}.featured .grid,.grid{grid-template-columns:1fr}.toplinks{margin-left:auto}.hero{gap:20px}.week{padding:17px}.post .chapo{font-size:1.11rem}.post .body p{font-size:1.08rem}.fnote{font-size:.78rem}}
+/* Editorial photography: credit beside every reproduction and a clear no-photo state. */
+.photo-credit{display:block;color:var(--muted);font:400 .66rem/1.35 var(--sans);overflow-wrap:anywhere}
+.lead-credit{margin:-8px 0 12px}
+.article-photo{margin:0 0 22px}
+.article-photo .cover{margin:0 0 7px;aspect-ratio:auto;background:var(--panel)}
+.article-photo .cover img{width:100%;height:auto;max-height:660px;object-fit:contain}
+.article-photo .credit{margin:0}
+.article-photo .credit a{text-decoration:underline}
+.card-text{border-top:1px solid var(--line);padding-top:12px}
+.latest a.latest-item{display:flex;gap:12px;align-items:flex-start}
+.latest-thumb{flex:0 0 110px;min-width:0}
+.latest-thumb .cover{aspect-ratio:4/3}
+.latest-thumb .photo-credit{font-size:.55rem;margin-top:3px}
+.latest-copy{flex:1;min-width:0}
+.vision-head .photo-credit{color:#d9d3c9;margin-top:5px}
+@media(max-width:510px){.latest-thumb{flex-basis:93px}}
+
 </style>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "91901a647320460fa591ae3be1a7f0c4"}'></script>
 </head>
 <body>
-<header><div class="wrap"><div class="top"><a class="logo" href="/">Anteprima</a><div class="toplinks"><form class="search" action="/cerca.html" role="search"><input type="search" name="q" placeholder="Cerca" aria-label="Cerca nel sito"></form><a class="ig" href="https://www.instagram.com/anteprimanews/" rel="noopener" target="_blank">Instagram</a></div></div><nav aria-label="Sezioni"><a href="/sezione/cinema.html">Cinema</a><a href="/sezione/tv.html">Serie TV e streaming</a><a href="/argomenti/">Argomenti</a><a href="/settimana/">La settimana</a><a href="/archivio.html">Archivio</a></nav><div class="ticker"><b>Ultime ore</b><div><a href="/notizie/wolf-cre3k-il-teaser-del-terzo-film-mick-taylor-torna-nell-o-789115.html">Wolf Cre3k, il teaser del terzo film: Mick Taylor torna nell&#x27;outback</a><a href="/notizie/gundam-rg-xarx-zero-nuovo-trailer-tre-voci-si-uniscono-al-ca-8133b2.html">Gundam RG XARX-ZERO, nel nuovo trailer tre voci del cast: Nakamura, Sakura e Ishikawa</a><a href="/notizie/avengers-doomsday-joe-russo-sulla-scena-post-credit-per-secr-3ebd2d.html">Avengers: Doomsday, Joe Russo sulla scena post-credit: per Secret Wars &quot;high fantasy&quot; e un &quot;big swing&quot;</a><a href="/notizie/il-pianista-di-polanski-torna-al-cinema-il-27-gennaio-in-ver-637d4b.html">Il Pianista di Polanski torna al cinema il 27 gennaio in versione restaurata 4K</a><a href="/notizie/sanremo-2027-di-cosa-parlano-le-canzoni-in-gara-amore-crisi-7a130b.html">Sanremo 2027, di cosa parlano le canzoni in gara: amore, crisi del presente e segreti</a><a href="/notizie/la-bola-negra-il-montatore-alberto-gutierrez-100-ore-di-gira-5eeaf9.html">La bola negra, il montatore Alberto Gutiérrez: da 100 ore di girato a un film di due ore e mezza</a></div></div></div></header>
-<main class="wrap"><section><h2>Elsinore</h2><div class="grid"><a class="card" href="/notizie/elsinore-con-andrew-scott-parte-bene-al-box-office-americano-923184.html"><span class="cover"><span class="tc tc-cinema" style="--tint:#3a1519"><span class="tc-top">ANTEPRIMA</span><span class="tc-main lg">Elsinore</span><span class="tc-bot">Cinema</span></span></span><h3>Elsinore con Andrew Scott parte bene al box office americano</h3><p>Il film Elsinore, con Andrew Scott, ha incassato 240mila dollari nel weekend di apertura limitata in sei sale tra New York e Los Angeles. Distribuito da Focus Features, arriverà mercoledì in circa 120 sale nei principali 25 mercati.</p><span class="meta">Cinema – 22 novembre 2026</span></a><a class="card" href="/notizie/elsinore-andrew-scott-e-ian-charleson-nel-film-sull-ultimo-a-5165c5.html"><span class="cover"><span class="tc tc-cinema" style="--tint:#3a1519"><span class="tc-top">ANTEPRIMA</span><span class="tc-main lg">Elsinore</span><span class="tc-bot">Cinema</span></span></span><h3>Elsinore, Andrew Scott è Ian Charleson nel film sull&#x27;ultimo Amleto</h3><p>Il film Elsinore racconta la storia vera dell&#x27;ultima interpretazione di Amleto di Ian Charleson, con Andrew Scott protagonista. Secondo la recensione di JoBlo, la prova di Scott è tra le sue migliori.</p><span class="meta">Cinema – 21 novembre 2026</span></a></div></section></main>
-<footer class="wrap"><div><span class="logo">Anteprima</span><p class="fnote">Cinema, serie TV e streaming. Testi redatti con l’ausilio di strumenti di intelligenza artificiale.</p></div><nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="https://www.instagram.com/anteprimanews/" rel="noopener" target="_blank">Instagram</a></nav></footer>
+<header><div class="wrap"><div class="top"><a class="logo" href="/" aria-label="Anteprima News">Anteprima<span>.</span></a><div class="toplinks"><form class="search" action="/cerca.html" role="search"><input type="search" name="q" placeholder="Cerca" aria-label="Cerca nel sito"></form><a class="ig" href="https://www.instagram.com/anteprimanews/" rel="noopener" target="_blank">Instagram</a></div></div><nav aria-label="Sezioni"><a href="/sezione/cinema.html">Cinema</a><a href="/sezione/tv.html">Serie TV e streaming</a><a href="/sezione/industria.html">Industria</a><a href="/sezione/visioni.html">Visioni</a><a href="/sezione/attualita.html">Attualità e spettacolo</a><a href="/argomenti/">Argomenti</a><a href="/settimana/">La settimana</a><a href="/archivio.html">Archivio</a></nav><div class="ticker"><b>Ultime ore</b><div><a href="/notizie/il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3.html">Il suono cambia il film, anche quando l&#x27;immagine resta la stessa</a><a href="/notizie/wolf-cre3k-il-teaser-del-terzo-film-mick-taylor-torna-nell-o-789115.html">Wolf Cre3k, il teaser del terzo film: Mick Taylor torna nell&#x27;outback</a><a href="/notizie/gundam-rg-xarx-zero-nuovo-trailer-tre-voci-si-uniscono-al-ca-8133b2.html">Gundam RG XARX-ZERO, nel nuovo trailer tre voci del cast: Nakamura, Sakura e Ishikawa</a><a href="/notizie/avengers-doomsday-joe-russo-sulla-scena-post-credit-per-secr-3ebd2d.html">Avengers: Doomsday, Joe Russo sulla scena post-credit: per Secret Wars &quot;high fantasy&quot; e un &quot;big swing&quot;</a><a href="/notizie/il-pianista-di-polanski-torna-al-cinema-il-27-gennaio-in-ver-637d4b.html">Il Pianista di Polanski torna al cinema il 27 gennaio in versione restaurata 4K</a><a href="/notizie/sanremo-2027-di-cosa-parlano-le-canzoni-in-gara-amore-crisi-7a130b.html">Sanremo 2027, di cosa parlano le canzoni in gara: amore, crisi del presente e segreti</a></div></div></div></header>
+<main class="wrap"><section><h2>Elsinore</h2><div class="grid"><a class="card card-text" href="/notizie/elsinore-con-andrew-scott-parte-bene-al-box-office-americano-923184.html"><h3>Elsinore con Andrew Scott parte bene al box office americano</h3><p>Il film Elsinore, con Andrew Scott, ha incassato 240mila dollari nel weekend di apertura limitata in sei sale tra New York e Los Angeles. Distribuito da Focus Features, arriverà mercoledì in circa 120 sale nei principali 25 mercati.</p><span class="meta">Cinema – 22 novembre 2026</span></a><a class="card card-text" href="/notizie/elsinore-andrew-scott-e-ian-charleson-nel-film-sull-ultimo-a-5165c5.html"><h3>Elsinore, Andrew Scott è Ian Charleson nel film sull&#x27;ultimo Amleto</h3><p>Il film Elsinore racconta la storia vera dell&#x27;ultima interpretazione di Amleto di Ian Charleson, con Andrew Scott protagonista. Secondo la recensione di JoBlo, la prova di Scott è tra le sue migliori.</p><span class="meta">Cinema – 21 novembre 2026</span></a></div></section></main>
+<footer class="wrap"><div><span class="logo">Anteprima</span><p class="fnote">Cinema, serie TV, industria e cultura. I testi possono essere realizzati con il supporto di strumenti di intelligenza artificiale.</p></div><nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="https://www.instagram.com/anteprimanews/" rel="noopener" target="_blank">Instagram</a></nav></footer>
 </body>
 </html>
