@@ -13,6 +13,10 @@ on:
       - 'image_catalog.json'
       - 'scrivi.txt'
       - 'foto/visioni-una-porta.webp'
+      - 'foto/anteprima-social.jpg'
+      - 'foto/anteprima-icon.png'
+      - 'test_v2.py'
+      - 'test_images.py'
 
 permissions:
   contents: write

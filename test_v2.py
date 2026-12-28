@@ -17,6 +17,15 @@ class EditorialTests(unittest.TestCase):
         art = {"title":"Notizia di cinema", "summary":"Sommario abbastanza lungo per la verifica editoriale.", "body":"parola "*85, "source":"ANSA"}
         client.messages.create.return_value.content = [types.SimpleNamespace(type="tool_use", input={"approve":True,"title":"", "body":"", "summary":""})]
         self.assertIsNone(update.review(client, "materiale", art, 60, 230))
+    def test_rhetoric_gate(self):
+        self.assertTrue(update.editorial_style_problem("Cinema","Sommario informativo","Nel materiale non sono indicati altri dettagli."))
+        self.assertTrue(update.editorial_style_problem("Film","Il film torna nelle sale italiane il prossimo venerdì con una copia restaurata","Il film torna nelle sale italiane il prossimo venerdì con una copia restaurata."))
+        self.assertFalse(update.editorial_style_problem("Il film torna in sala","Proiezioni da gennaio.","La distribuzione ha fissato l'uscita al 15 gennaio."))
+    def test_review_rejects_boilerplate(self):
+        client=Mock()
+        art={"title":"Il trailer del film","summary":"Il film di Mario Rossi esce in sala il 31 gennaio.","body":"ANSA riporta la notizia.","source":"ANSA"}
+        client.messages.create.return_value.content=[types.SimpleNamespace(type="tool_use",input={"approve":True,"title":art["title"],"summary":art["summary"],"body":"ANSA riporta la notizia. "+"parola "*75+"Resta da vedere."})]
+        self.assertIsNone(update.review(client,"materiale",art,60,230))
     def test_poster_film_not_selected(self):
         film = {"section":"cinema", "title":"Artificial", "poster":"https://static.tvmaze.com/example.jpg", "poster_credit":"TVmaze", "tags":["Artificial"]}
         self.assertIsNone(update.editorial_image(film))

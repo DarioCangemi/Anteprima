@@ -15,7 +15,7 @@ LICENSE_URL = re.compile(r"https?://creativecommons\.org/(?:licenses/by(?:-sa)?/
 CATALOG = Path(__file__).with_name("image_catalog.json")
 MAX_BYTES = 12_000_000
 IMAGE_ROOT = Path("foto") / "notizie"
-MAX_LOOKUPS = 20
+MAX_LOOKUPS = 40
 
 def norm(s):
     return " ".join(re.sub(r"[^a-z0-9]+"," ", unicodedata.normalize("NFKD", str(s)).encode("ascii","ignore").decode().lower()).split())
@@ -133,37 +133,42 @@ def valid(asset):
             and bool(asset.get("subject")) and bool(asset.get("author")))
 
 def enrich(data, limit=MAX_LOOKUPS, log=print, now=None):
-    """Retry negatives with expiry. New articles plus recent archive; capped network time/work."""
+    """Cover the whole archive. Reserve part of each run for older stories.
+    Cached photos apply throughout the archive, even when network budget is exhausted.
+    """
     now=now or datetime.now(timezone.utc)
     catalog={norm(k):v for k,v in json.loads(CATALOG.read_text()).items()}
     cache=data.setdefault("image_registry_v2",{})
-    last=time.monotonic()
-    work=0
-    arts=sorted(data.get("articles",[]),key=lambda a:a.get("published",""),reverse=True)[:90]
-    for a in arts:
-        if time.monotonic()-last>250: break
-        if a.get("own"): continue
-        text=norm(" ".join([a.get("title",""),a.get("summary",""),a.get("body","")]))
-        tags=[t for t in (a.get("tags") or []) if isinstance(t,str) and len(norm(t).split())>=2 and " "+norm(t)+" " in " "+text+" "]
-        # Human portraits named in the headline first, then hand-checked catalogue.
-        tags.sort(key=lambda t:(norm(t) in catalog, " "+norm(t)+" " in " "+norm(a.get("title",""))+" "),reverse=True)
+    arts=sorted(data.get("articles",[]),key=lambda a:a.get("published",""),reverse=True)
+    stats={"work":0}
+    def candidates(a):
+        if a.get("own"): return []
+        title=" "+norm(a.get("title",""))+" "
+        body=" "+norm(" ".join([a.get("title",""),a.get("summary",""),a.get("body","")]))+" "
+        tags=[t for t in (a.get("tags") or []) if isinstance(t,str) and len(norm(t).split())>=2 and " "+norm(t)+" " in body]
+        # Curated names and works can also be found in past headlines without tags.
+        for k, item in catalog.items():
+            if " "+k+" " in title and not any(norm(t)==k for t in tags):
+                tags.append(item.get("tag") or k)
+        tags.sort(key=lambda t:(" "+norm(t)+" " in title,norm(t) in catalog),reverse=True)
         existing=a.get("news_image")
         if valid(existing):
             tags=[t for t in tags if catalog.get(norm(t),{}).get("replace_existing")
                   and norm(existing.get("file",""))!=norm("File:"+catalog[norm(t)]["file"])]
-        for tag in tags:
+        return tags
+    def resolve(a, allow_network, stop, max_work, curated_only=False):
+        for tag in candidates(a):
             k=norm(tag)
             selected=catalog.get(k)
+            if curated_only and not selected: continue
             entry=cache.get(k,{})
-            # A newly hand-checked catalogue entry may replace a stale negative lookup.
             catalog_file=selected["file"] if selected else None
-            if selected and entry.get("catalog_file")!=catalog_file:
-                entry={}
+            if selected and entry.get("catalog_file")!=catalog_file: entry={}
             if valid(entry.get("asset")):
-                a["news_image"]=entry["asset"]; break
+                a["news_image"]=entry["asset"]; return
             if entry.get("retry_after","")>now.isoformat(): continue
-            if work>=limit or time.monotonic()-last>250: break
-            work+=1
+            if not allow_network or stats["work"]>=max_work or time.monotonic()>=stop: continue
+            stats["work"]+=1
             try:
                 info=photo_info(selected["file"],selected["subject"]) if selected else exact_portrait(tag)
                 if info:
@@ -172,10 +177,39 @@ def enrich(data, limit=MAX_LOOKUPS, log=print, now=None):
                         cache[k]={"asset":asset,"catalog_file":catalog_file}
                         a["news_image"]=asset
                         log("[foto] "+tag+" — foto d'archivio verificata")
-                        break
+                        return
                 delay=timedelta(days=5)
             except Exception as e:
                 log("[foto] temporaneamente non disponibile: "+tag+" ("+type(e).__name__+")")
                 delay=timedelta(hours=3)
             cache[k]={"retry_after":(now+delay).isoformat(),"catalog_file":catalog_file}
-    log("[foto] verifiche "+str(work)+"; fotografie locali negli ultimi 90 articoli: "+str(sum(valid(a.get("news_image")) for a in arts)))
+    def scan(group,stop,max_work):
+        for a in group:
+            if stats["work"]>=max_work or time.monotonic()>=stop: break
+            resolve(a,True,stop,max_work)
+    start=time.monotonic()
+    for a in arts: resolve(a,False,0,0)
+    # Prioritize the hand-checked catalogue across historical and current articles,
+    # then reserve independent discovery windows for recent and archival stories.
+    for a in arts:
+        if stats["work"]>=max(1,limit//3) or time.monotonic()>=start+60: break
+        resolve(a,True,start+60,max(1,limit//3) if limit else 0,curated_only=True)
+    for a in arts: resolve(a,False,0,0)
+    # Recent news gets about a third of requests; older pages get the rest.
+    recent=arts[:90]
+    archive=arts[90:]
+    if archive:
+        scan(recent,start+125,max(1,2*limit//3) if limit else 0)
+        # Round-robin window across all older pages, not only the most recent 90.
+        cursor=int(data.get("image_archive_cursor",0))%len(archive)
+        ordered=archive[cursor:]+archive[:cursor]
+        for offset,a in enumerate(ordered):
+            if stats["work"]>=limit or time.monotonic()>=start+230: break
+            resolve(a,True,start+230,limit)
+            data["image_archive_cursor"]=(cursor+offset+1)%len(archive)
+    else:
+        scan(recent,start+230,limit)
+    for a in arts: resolve(a,False,0,0)
+    covered=sum(valid(a.get("news_image")) for a in arts)
+    older=sum(valid(a.get("news_image")) for a in archive)
+    log(f"[foto] verifiche {stats['work']}; fotografie locali {covered}/{len(arts)}; archivio oltre 90: {older}/{len(archive)}")

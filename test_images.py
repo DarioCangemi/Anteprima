@@ -46,6 +46,36 @@ class ImagesTests(TestCase):
         own={"photo":"visioni-una-porta.webp","title":"Una porta","section":"visioni"}
         self.assertIn("Illustrazione originale",update.image_credit(own,True))
         self.assertIn("/foto/visioni-una-porta.webp",update.cover(own))
+    def test_archive_uses_cache_beyond_90(self):
+        older={"title":"Luca Guadagnino al cinema","tags":["Luca Guadagnino"],"published":"2025-01-01","section":"cinema"}
+        data={"articles":[{"title":"Titolo","published":"2026-01-01","tags":[]} for _ in range(100)]+[older]}
+        with patch.object(ir,"photo_info",return_value={"from":"commons"}) as fetch, patch.object(ir,"localize",return_value={"path":"fake","file":"File:portrait.jpg"}), patch.object(ir,"valid",side_effect=lambda x: isinstance(x,dict) and x.get("path")=="fake"):
+            ir.enrich(data,limit=9,now=datetime(2026,12,28,tzinfo=timezone.utc),log=lambda *x:None)
+            self.assertEqual(fetch.call_count,1)
+            self.assertEqual(older["news_image"]["path"],"fake")
+    def test_archive_network_budget(self):
+        arts=[{"title":"Persona "+str(i),"tags":["Persona "+str(i)],"published":f"2026-01-{i%28+1:02d}","section":"cinema"} for i in range(150)]
+        with patch.object(ir,"exact_portrait",return_value=None) as fetch:
+            data={"articles":arts}
+            ir.enrich(data,limit=9,now=datetime(2026,12,28,tzinfo=timezone.utc),log=lambda *x:None)
+            self.assertEqual(fetch.call_count,9)
+            self.assertGreater(data.get("image_archive_cursor",0),0)
+    def test_clickable_credit_not_full_caption(self):
+        a={"title":"Una porta","photo":"visioni-una-porta.webp","published":"2026-12-28T15:00:00+00:00","section":"visioni","slug":"una-porta","id":"p","summary":"Sommario","body":"Testo","source":"Anteprima News","own":True}
+        card=update.card_html(a)
+        self.assertIn('href="/notizie/una-porta.html#crediti-foto"',card)
+        self.assertNotIn("Illustrazione originale Anteprima News",card)
+        self.assertIn("Illustrazione originale Anteprima News",update.image_credit(a,True))
+    def test_share_brand_and_youtube(self):
+        h=update.head("Anteprima","Descrizione",update.SITE)
+        self.assertIn('property="og:image" content="'+update.BRAND_IMAGE+'"',h)
+        self.assertIn('content="1200"',h)
+        self.assertIn('content="630"',h)
+        self.assertIn(update.YOUTUBE,update.header_html())
+        self.assertIn(update.YOUTUBE,update.FOOTER)
+        from PIL import Image
+        with Image.open("foto/anteprima-social.jpg") as im:
+            self.assertEqual(im.size,(1200,630))
     def test_no_last_update_banner(self):
         self.assertFalse(hasattr(update,"last_update_label"))
         self.assertNotIn("Aggiornato oggi",update.header_html())
