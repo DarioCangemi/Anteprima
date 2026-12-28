@@ -1,0 +1,136 @@
+import os
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
+from unittest.mock import patch, Mock
+from datetime import datetime
+import editorial_desk as d
+import sys,types
+sys.modules.setdefault("anthropic",types.ModuleType("anthropic"))
+sys.modules.setdefault("feedparser",types.ModuleType("feedparser"))
+import update
+from PIL import Image
+
+def event(title="Titolo di prova"):
+    return {"action":"opened","issue":{"number":72,"user":{"login":d.OWNER},"title":d.PREFIX+title,
+          "created_at":"2026-12-28T15:15:00Z","updated_at":"2026-12-28T15:15:00Z",
+          "body":"""### Sezione
+
+Cinema
+
+### Sommario
+
+Un sommario del testo scritto dall'autore.
+
+### Firma
+
+Dario Cangemi
+
+### Argomenti
+
+Cinema italiano, Distribuzione
+
+### Foto
+
+_No response_
+
+### Crediti foto
+
+_No response_
+
+### Conferma di pubblicazione
+
+- [x] Confermo di voler pubblicare.
+
+### Testo
+
+Primo paragrafo scritto da me.
+
+### Un titolo nel corpo
+
+Secondo paragrafo: testo autentico e completo."""}}
+
+class DeskTests(unittest.TestCase):
+    def test_owner_publish_and_edit_stable_identity(self):
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/"redazione"
+            e=event()
+            a=d.write_issue(e,d.OWNER,d.REPO,path)
+            self.assertIn("### Un titolo nel corpo",a["body"])
+            self.assertEqual(a["source"],"Dario Cangemi")
+            self.assertEqual(a["date"],"2026-12-28T15:15:00+00:00")
+            self.assertEqual(d.read_articles(path)[0],a)
+            e["action"]="edited";e["issue"]["title"]=d.PREFIX+"Titolo corretto"
+            e["issue"]["updated_at"]="2026-12-29T11:00:00Z"
+            b=d.write_issue(e,d.OWNER,d.REPO,path)
+            self.assertEqual(a["id"],b["id"]);self.assertEqual(a["slug"],b["slug"])
+            self.assertEqual(a["date"],b["date"]);self.assertNotEqual(a["modified"],b["modified"])
+    def test_owner_only_and_confirmation(self):
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/"redazione"
+            with self.assertRaises(PermissionError): d.write_issue(event(),"someone",d.REPO,path)
+            e=event();e["issue"]["user"]["login"]="someone"
+            with self.assertRaises(PermissionError): d.write_issue(e,d.OWNER,d.REPO,path)
+            e=event();e["issue"]["body"]=e["issue"]["body"].replace("- [x]","- [ ]")
+            with self.assertRaises(ValueError):d.write_issue(e,d.OWNER,d.REPO,path)
+            self.assertFalse(path.exists())
+    def test_photo_requires_real_file_and_credit(self):
+        with TemporaryDirectory() as temp:
+            root=Path(temp)/"redazione"; photos=Path(temp)/"foto";photos.mkdir()
+            e=event();e["issue"]["body"]=e["issue"]["body"].replace("### Foto\n\n_No response_", "### Foto\n\nfilm.webp")
+            with self.assertRaises(ValueError):d.write_issue(e,d.OWNER,d.REPO,root,photos)
+            Image.new("RGB",(600,400)).save(photos/"film.webp")
+            with self.assertRaises(ValueError):d.write_issue(e,d.OWNER,d.REPO,root,photos)
+            e["issue"]["body"]=e["issue"]["body"].replace("### Crediti foto\n\n_No response_","### Crediti foto\n\nDario Cangemi, foto propria")
+            self.assertEqual(d.write_issue(e,d.OWNER,d.REPO,root,photos)["photo_credit"],"Dario Cangemi, foto propria")
+    def test_fresh_homepage_repeats_before_old(self):
+        now=datetime(2026,12,28,21,tzinfo=update.ROME)
+        new={"id":"new","section":"industria","title":"Notizia nuova","published":"2026-12-28T19:00:00+01:00"}
+        old={"id":"old","section":"industria","title":"Notizia vecchia","published":"2026-11-21T19:00:00+01:00"}
+        self.assertEqual(update.fresh_section_items([new,old],"industria",{"new"},now),[new])
+    def test_reconcile_owner_only_and_stale_event(self):
+        with TemporaryDirectory() as temp:
+            path=Path(temp)
+            a=event()["issue"]; b=event("Non autorizzato")["issue"]; b["number"]=99;b["user"]={"login":"altro"}
+            self.assertEqual(d.reconcile([a,b],path),1)
+            self.assertEqual(len(d.read_articles(path)),1)
+            e=event("Nuova versione");e["action"]="edited";e["issue"]["updated_at"]="2026-12-29T11:00:00Z"
+            d.write_issue(e,d.OWNER,d.REPO,path)
+            d.reconcile([a],path)
+            self.assertEqual(d.read_articles(path)[0]["title"],"Nuova versione")
+    def test_auto_archive_review_with_source_and_cap(self):
+        a={"id":"flagged","title":"Titolo di cinema","section":"cinema","summary":"Sommario informativo e distinto dalla prima frase.","body":"Nel materiale non sono indicati altri dettagli.","source":"ANSA","url":"https://ansa.it/notizia","published":"2026-12-27T15:00:00+00:00","slug":"intatto"}
+        own={**a,"id":"own","own":True}
+        body=("Il film arriva in sala il 31 gennaio. La distribuzione ha annunciato una nuova data per le proiezioni. "
+              "Il lungometraggio racconta la vicenda di un insegnante. La presentazione del cast si terrà a Roma. "
+              "Il regista ha lavorato alla sceneggiatura con la produttrice e ha girato le scene a Torino. "
+              "La produzione è iniziata a marzo e le riprese si sono concluse nel mese di settembre.")
+        result={"title":"Il film arriva nelle sale","summary":"Le proiezioni iniziano a gennaio dopo le riprese a Torino.","body":body}
+        data={"articles":[a,own]}
+        now=datetime(2026,12,28,21,tzinfo=update.ROME)
+        with patch.object(update,"fetch_fulltext",return_value="Testo della fonte "*60),patch.object(update,"review",return_value=result) as rev:
+            self.assertEqual(update.audit_archive(Mock(),data,now),1)
+            self.assertEqual(a["published"],"2026-12-27T15:00:00+00:00")
+            self.assertEqual(a["slug"],"intatto")
+            self.assertEqual(own["body"],"Nel materiale non sono indicati altri dettagli.")
+            self.assertEqual(update.audit_archive(Mock(),data,now),0)
+            rev.assert_called_once()
+        data["editorial_audit"]["attempts"]=3
+        with patch.object(update,"fetch_fulltext") as fetch:
+            self.assertEqual(update.audit_archive(Mock(),data,now),0);fetch.assert_not_called()
+    def test_archive_unavailable_source_costs_no_model(self):
+        a={"id":"x","title":"Titolo","summary":"Sommario informativo","body":"Nel materiale non sono indicati altri dettagli.","url":"https://example.com","source":"ANSA","published":"2026-12-28T15:00:00+00:00"}
+        with patch.object(update,"fetch_fulltext",return_value=""),patch.object(update,"review") as rev:
+            self.assertEqual(update.audit_archive(Mock(),{"articles":[a]},datetime(2026,12,28,21,tzinfo=update.ROME)),0)
+            rev.assert_not_called()
+    def test_manual_bypasses_rewriter_and_preserves_issue_time(self):
+        with TemporaryDirectory() as temp:
+            a=d.write_issue(event(),d.OWNER,d.REPO,Path(temp))
+            with patch.object(update.editorial_desk,"read_articles",return_value=[a]),patch.object(update,"OWN_FILE","no-file"):
+                data={"articles":[]}
+                update.sync_own(data)
+                self.assertEqual(data["articles"][0]["published"],"2026-12-28T15:15:00+00:00")
+                self.assertIn("Primo paragrafo",data["articles"][0]["body"])
+if __name__=="__main__":
+    unittest.main()

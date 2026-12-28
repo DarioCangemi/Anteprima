@@ -1,0 +1,69 @@
+name: Pubblica un articolo su Anteprima
+description: Modulo redazionale riservato al titolare di Anteprima News.
+title: "[PUBBLICA] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Scrivi il titolo sopra, lasciando il prefisso **[PUBBLICA]**. Il modulo pubblica solo dal profilo GitHub DarioCangemi. Il repository è pubblico: invia soltanto testi pronti per andare online. Per una fotografia, caricala prima nella cartella foto del repository.
+  - type: dropdown
+    id: sezione
+    attributes:
+      label: Sezione
+      options:
+        - Cinema
+        - Serie TV e streaming
+        - Industria
+        - Visioni
+        - Attualità e spettacolo
+    validations:
+      required: true
+  - type: textarea
+    id: sommario
+    attributes:
+      label: Sommario
+      description: Una breve introduzione all'articolo, da 15 a 400 caratteri.
+    validations:
+      required: true
+  - type: input
+    id: firma
+    attributes:
+      label: Firma
+      value: Dario Cangemi
+    validations:
+      required: true
+  - type: input
+    id: argomenti
+    attributes:
+      label: Argomenti
+      description: Nomi di film, persone o temi separati da virgola.
+    validations:
+      required: false
+  - type: input
+    id: foto
+    attributes:
+      label: Foto
+      description: Nome del file già caricato nella cartella foto (esempio immagine.webp). Facoltativo.
+    validations:
+      required: false
+  - type: input
+    id: crediti
+    attributes:
+      label: Crediti foto
+      description: Autore e autorizzazione/licenza; obbligatorio se è indicata una fotografia.
+    validations:
+      required: false
+  - type: checkboxes
+    id: conferma
+    attributes:
+      label: Conferma di pubblicazione
+      options:
+        - label: Confermo di voler pubblicare il testo e di avere i diritti necessari per l'eventuale foto.
+          required: true
+  - type: textarea
+    id: testo
+    attributes:
+      label: Testo
+      description: Incolla l'articolo completo. Separa i paragrafi con una riga vuota. Non verrà riscritto dall'IA.
+    validations:
+      required: true

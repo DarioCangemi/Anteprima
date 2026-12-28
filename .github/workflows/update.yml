@@ -5,6 +5,8 @@ on:
     - cron: "7,22,37,52 5-22 * * *"
     - cron: "7,37 0-4,23 * * *"
   workflow_dispatch:
+  issues:
+    types: [opened, edited]
   push:
     branches: [main]
     paths:
@@ -14,6 +16,14 @@ on:
       - 'image_catalog.json'
       - 'editorial_overrides.json'
       - 'scrivi.txt'
+      - 'editorial_desk.py'
+      - 'test_editorial_desk.py'
+      - 'redazione/**'
+      - '.github/ISSUE_TEMPLATE/articolo.yml'
+      - 'foto/*.jpg'
+      - 'foto/*.jpeg'
+      - 'foto/*.png'
+      - 'foto/*.webp'
       - 'foto/visioni-una-porta.webp'
       - 'foto/anteprima-social.jpg'
       - 'foto/anteprima-icon.png'
@@ -22,6 +32,7 @@ on:
 
 permissions:
   contents: write
+  issues: read
 
 concurrency:
   group: aggiorna-anteprima
@@ -29,6 +40,7 @@ concurrency:
 
 jobs:
   update:
+    if: github.event_name != 'issues' || (github.actor == 'DarioCangemi' && github.event.issue.user.login == 'DarioCangemi' && startsWith(github.event.issue.title, '[PUBBLICA] '))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -46,14 +58,24 @@ jobs:
         run: pip install feedparser anthropic Pillow
 
       - name: Test editoriali e immagini
-        run: python test_v2.py && python test_images.py
+        run: python test_v2.py && python test_images.py && python test_editorial_desk.py
+
+      - name: Acquisisci l'articolo del titolare
+        if: github.event_name == 'issues'
+        run: python editorial_desk.py
 
       - name: Rigenera dopo una modifica redazionale (senza API di scrittura)
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event_name == 'issues'
         run: python update.py --refresh-images
 
+      - name: Recupera eventuali invii redazionali non elaborati
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python editorial_desk.py --reconcile
+
       - name: Raccogli e riscrivi le notizie
-        if: github.event_name != 'push'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python update.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -63,4 +85,5 @@ jobs:
           git config user.name "anteprima-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A -- '*.html' articles.json cerca.json sitemap.xml robots.txt foto/
+          if [ -d redazione ]; then git add -A -- redazione/; fi
           git diff --cached --quiet || (git commit -m "Aggiornamento notizie e fotografie" && git push)

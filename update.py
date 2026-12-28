@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 import anthropic
 import feedparser
 import image_registry
+import editorial_desk
 
 try:
     from zoneinfo import ZoneInfo
@@ -745,8 +746,13 @@ def editorial_style_problem(title,summary,body):
             if segment in seen:
                 return "sequenza di testo ripetuta"
             seen.add(segment)
+    # Avoid a third copy of the headline/summary in the opening.
+    ht=tokens(title)
+    if len(ht)>=7 and len(st)>=7:
+        fragments={tuple(ht[i:i+7]) for i in range(len(ht)-6)}
+        if any(tuple(st[i:i+7]) in fragments for i in range(len(st)-6)):
+            return "titolo ripetuto nel sommario"
     return ""
-
 
 
 MAX_RETIRE_PER_RUN = 12   # protezione: se troppi articoli risultano da ritirare, non ne tocca nessuno
@@ -924,7 +930,8 @@ REVIEW_SYSTEM = """Sei il caporedattore di Anteprima News. Il tuo compito è con
 3. Riscrivi come un caporedattore italiano: elimina calchi, frasi estratte dal comunicato, retorica, enfasi, cliché, costruzioni speculari e giri di parole. Leggi ad alta voce mentalmente. Alterna il ritmo in modo naturale: non tre paragrafi identici per abitudine. Ogni frase deve portare informazione o contesto verificato. Non esagerare con incisi e due punti. Niente aggettivi da comunicato, frasi di effetto, chiusure moralistiche, "non solo... ma anche", "un nuovo capitolo", "resta da vedere", "destinato a far discutere", "si conferma ancora una volta", "in un panorama in continua evoluzione", "nel materiale non sono indicati". Inizia da un dettaglio preciso o dal fatto nuovo e chiudi su un fatto. Nessun riferimento al processo di scrittura, nessuna testimonianza simulata.
 4. Il lettore deve poter scorrere il pezzo: primo paragrafo con fatto nuovo e dettaglio concreto, poi contesto e fatti ulteriori; non iniziare ogni paragrafo con un nome ripetuto o "intanto", "sul versante", "il quadro che emerge"; non concludere con un commento, una previsione gratuita o una frase sul materiale ricevuto. Usa frasi di lunghezza diversa. Nelle notizie brevi usa il discorso indiretto quando è sufficiente; al massimo una breve citazione indispensabile, con attribuzione esatta. Se un'attribuzione è necessaria, scrivila una volta, non due o tre. Evita traduzioni letterali dei titoli e inglesismi non indispensabili.
 5. Mantieni la sostanza, non la quantità: se un testo più breve è più efficace, accorcialo entro i limiti richiesti. Non gonfiare una breve. Non cambiare i fatti né attribuire al giornale un'esclusiva. Titolo massimo 100 caratteri, sommario massimo 280. Usa paragrafi separati da righe vuote e il solo strumento rivedi.
-6. Se rimane un errore, una promessa ingannevole o una prosa meccanica non correggibile con i fatti disponibili, approve=false. Se approvi, restituisci sempre titolo, sommario e corpo integralmente rivisti."""
+6. Valuta prima di tutto la completezza del materiale: le notizie basate su un'unica anticipazione vaga non devono essere pubblicate. Se esiste una citazione, non inventare traduzioni virgolettate; preferisci il discorso indiretto con attribuzione. Il titolo non può anticipare letteralmente il sommario; il sommario non può replicare l'attacco. Elimina parole che descrivono il procedimento di scrittura.
+7. Se rimane un errore, una promessa ingannevole o una prosa meccanica non correggibile con i fatti disponibili, approve=false. Se approvi, restituisci sempre titolo, sommario e corpo integralmente rivisti."""
 
 REVIEW_TOOL = {
     "name": "rivedi",
@@ -1030,6 +1037,9 @@ def rewrite(client, item, fulltext="", recent=None, deep=None):
             return None, "bocciato dalla revisione editoriale"
         art.update(rv)
     art["body"]=display_body(art)
+    art["summary"]=display_body({**art,"body":art["summary"]})
+    if not lo <= len(art["body"].split()) <= hi or not 40 <= len(art["summary"]) <= 280:
+        return None, "testo insufficiente dopo la pulizia"
     if editorial_style_problem(art["title"],art["summary"],art["body"]):
         return None, "stile non conforme"
     if re.search(r"https?://", art["body"] + art["summary"]):
@@ -1388,6 +1398,7 @@ def image_credit(a, linked=False):
                     " · ridimensionata; ritaglio di visualizzazione")
         return f"{subject} · {author} / Commons · {license_name}"
     if a.get("photo") and os.path.isfile("foto/"+a["photo"]):
+        if a.get("photo_credit"): return esc(a["photo_credit"])
         return "Illustrazione originale Anteprima News" if a.get("photo")=="visioni-una-porta.webp" else "Immagine: Anteprima News"
     if legacy_photo(a):
         if linked:
@@ -1547,7 +1558,7 @@ def editorial_image(a):
 
 def credit_link(a, local=False):
     if not editorial_image(a): return ""
-    label="Illustrazione" if a.get("photo") and not a.get("news_image") else "Foto d’archivio"
+    label=("Foto" if a.get("photo_credit") else "Illustrazione") if a.get("photo") and not a.get("news_image") else "Foto d’archivio"
     href=("#crediti-foto" if local else local_url(a)+"#crediti-foto") if a.get("body") and a.get("slug") else ""
     if not href: return ""
     return f'<a class="photo-credit-link" href="{esc(href)}" aria-label="{esc(label)}: autore, fonte e licenza">{esc(label)}</a>'
@@ -1584,9 +1595,9 @@ def display_body(a):
     for p in body.split("\n\n"):
         # Keep evidential context in paragraphs containing quotes, estimates or claims.
         if not re.search(r'["“”«»]|\b(?:intervist[ae]|esclusiv[aoe]|stim[ae]|proiezion[ei]|indiscrezion[ei]|secondo|dichiarazion[ei]|avrebbe|potrebbe)\b',p,re.I):
-            p=re.sub(r",\s+come (?:riporta|riferisce) "+name+r"(?=\.)","",p,flags=re.I)
+            p=re.sub(r",\s+come (?:riporta|riferisce|scrive) "+name+r"(?=\.)","",p,flags=re.I)
             p=re.sub(r"(?:(?<=\.)\s+|^)Lo (?:riporta|riferisce) "+name+r"\.(?:\s+|$)", " ", p, flags=re.I).strip()
-            p=re.sub(r"(?:(?<=\.)\s+|^)La notizia è riportata da "+name+r"\.(?:\s+|$)", " ",p,flags=re.I).strip()
+            p=re.sub(r"(?:(?<=\.)\s+|^)La notizia (?:è riportata da|è stata riportata da|è stata data da) "+name+r"\.(?:\s+|$)", " ",p,flags=re.I).strip()
         if p: parts.append(p)
     return "\n\n".join(parts) or body
 
@@ -1604,7 +1615,7 @@ def source_note(a):
 def render_article_page(a, arts, tag_pages):
     label = dict(SECTIONS)[a["section"]]
     url = f"{SITE}/{PAGES_DIR}/{a['slug']}.html"
-    paras = "".join(f"<p>{esc(p)}</p>" for p in display_body(a).split("\n\n") if p)
+    paras = "".join((f"<h2>{esc(p.lstrip('# '))}</h2>" if a.get("own") and re.fullmatch(r"#{2,3} [^\n]+",p) else f"<p>{esc(p)}</p>") for p in display_body(a).split("\n\n") if p)
     words = len(a["body"].split())
     minutes = max(1, round(words / 200))
     chips = "".join((f'<a class="chip" href="/argomenti/{slugify(t)}.html">{esc(t)}</a>' if slugify(t) in tag_pages
@@ -1640,7 +1651,7 @@ def render_article_page(a, arts, tag_pages):
           **({"image": [editorial_image(a)]} if editorial_image(a) else {}),
           "articleSection": label, "inLanguage": "it", **({} if a.get("own") else {"isBasedOn": a["url"]}), "keywords": a.get("tags") or [],
           "mainEntityOfPage": url,
-          "author": {"@type": "Organization", "name": "Redazione Anteprima", "url": SITE + "/chi-siamo.html"},
+          "author": ({"@type": "Person", "name": a["source"]} if a.get("manual_issue") and a.get("source")!="Redazione Anteprima" else {"@type": "Organization", "name": a.get("source") if a.get("own") else "Redazione Anteprima", "url": SITE + "/chi-siamo.html"}),
           "publisher": {"@type": "Organization", "name": "Anteprima", "url": SITE}}
     out.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>')
     out.append('</main>\n' + FOOTER)
@@ -1874,12 +1885,20 @@ def render_sitemap(arts, tag_pages, digests):
     urls += [(f"{SITE}/settimana/{d['week']}.html", d["published"][:10]) for d in digests]
     for a in arts:
         if a.get("body") and a.get("slug"):
-            urls.append((f"{SITE}/{PAGES_DIR}/{a['slug']}.html", a["published"][:10]))
+            urls.append((f"{SITE}/{PAGES_DIR}/{a['slug']}.html", a.get("modified",a["published"])[:10]))
     body = "".join(f"<url><loc>{esc(u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
     write(SITEMAP_FILE, '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n')
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 
+
+def fresh_section_items(arts,key,shown,now):
+    sec=[a for a in arts if belongs_to_section(a,key)]
+    fresh=[a for a in sec if datetime.fromisoformat(a["published"]).astimezone(ROME)>=now-timedelta(days=7)]
+    if not fresh: return sec[:1]
+    unseen=[a for a in fresh if a["id"] not in shown]
+    repeat=[a for a in fresh if a["id"] in shown]
+    return (unseen+repeat)[:5]
 
 def section_block(key, label, items):
     if not items:
@@ -1960,8 +1979,7 @@ def render(data):
                    '<p>Il sito si aggiorna in automatico più volte al giorno.</p></article></div>\n')
 
     for key, label in SECTIONS:
-        sec = [a for a in arts if belongs_to_section(a, key)]
-        items = [a for a in sec if a["id"] not in shown][:5]
+        items = fresh_section_items(arts,key,shown,now)
         if items:
             out.append(section_block(key, label, items))
             shown.update(a["id"] for a in items)
@@ -1987,10 +2005,10 @@ OWN_AUTHOR = "Redazione Anteprima"
 
 def read_own():
     """Legge scrivi.txt: articoli separati da una riga con ====."""
-    if not os.path.exists(OWN_FILE):
-        return []
-    with open(OWN_FILE, encoding="utf-8") as f:
-        raw = f.read().replace("\r\n", "\n")
+    raw=""
+    if os.path.exists(OWN_FILE):
+        with open(OWN_FILE, encoding="utf-8") as f:
+            raw = f.read().replace("\r\n", "\n")
     out = []
     for chunk in re.split(r"(?m)^\s*={3,}\s*$", raw):
         chunk = "\n".join(l for l in chunk.splitlines() if not l.lstrip().startswith("#")).strip()
@@ -2028,7 +2046,7 @@ def read_own():
                     "sponsor": clean(meta.get("sponsor")) or None,
                     "source": clean(meta.get("firma")) or OWN_AUTHOR, "own": True,
                     "url": f"{SITE}/{PAGES_DIR}/{slug}.html", "date": meta.get("data", "")})
-    return out
+    return out + editorial_desk.read_articles()
 
 
 def sync_own(data):
@@ -2043,7 +2061,8 @@ def sync_own(data):
         a["published"] = prev["published"] if prev else now
         if d:
             try:
-                a["published"] = datetime.fromisoformat(d).replace(tzinfo=ROME).isoformat()
+                parsed=datetime.fromisoformat(d)
+                a["published"] = (parsed if parsed.tzinfo else parsed.replace(tzinfo=ROME)).isoformat()
             except ValueError:
                 pass
         keep.add(a["id"])
@@ -2078,6 +2097,82 @@ def apply_editorial_overrides(data):
     log(f"[revisione archivio] {changed} notizie riviste")
     return changed
 
+ARCHIVE_REVIEWS_PER_DAY=3
+MAX_DRAFTS_PER_DAY=36
+
+def archive_issue(a):
+    if a.get("own"): return ""
+    t,s,b=(a.get(k,"") for k in ("title","summary","body"))
+    problem=editorial_style_problem(t,s,b)
+    if problem: return problem
+    if BAD_STYLE.search(s+" "+b): return "riferimenti redazionali superflui"
+    name=pretty_source(a.get("source",""))
+    if name:
+        boiler=re.compile(r"\b(?:come (?:riporta|riferisce|scrive)|lo (?:riporta|riferisce)|la notizia è riportata da)\s+"+re.escape(name),re.I)
+        if boiler.search(s+" "+b): return "attribuzione da rendere puntuale"
+        if len(re.findall(re.escape(name),s+" "+b,re.I))>=3: return "attribuzione ripetuta"
+    return ""
+
+def normalize_archive(data):
+    """Only deterministic, conservative cleanup; never infer or remove necessary attribution."""
+    changed=0
+    for a in data["articles"]:
+        if a.get("own"): continue
+        body=display_body(a)
+        summary=display_body({**a,"body":a.get("summary","")})
+        if (body!=a.get("body") or summary!=a.get("summary")) and len(body.split())>=45 and len(summary)>=40:
+            a.update(body=body,summary=summary,modified=datetime.now(timezone.utc).isoformat())
+            changed+=1
+    if changed: log(f"[archivio] pulizia automatica di {changed} notizie")
+    return changed
+
+def audit_archive(client,data,now=None):
+    """Review up to three flagged historical entries/day, only with the original source text.
+    No manual articles touched; no retries charged in a tight loop, no false change of publication date.
+    """
+    now=now or datetime.now(ROME)
+    if client is None or not 7<=now.hour<=23: return 0
+    day=now.date().isoformat()
+    state=data.setdefault("editorial_audit",{})
+    if state.get("day")!=day: state.update(day=day,attempts=0,corrected=0)
+    if state["attempts"]>=ARCHIVE_REVIEWS_PER_DAY: return 0
+    candidates=[]
+    for a in sorted(data["articles"],key=lambda x:x["published"],reverse=True):
+        if not a.get("body") or not a.get("url") or a.get("own"): continue
+        reason=archive_issue(a)
+        if not reason: continue
+        if a.get("audit_retry_after","")>now.isoformat(): continue
+        if a.get("editorial_revision") or a.get("archive_reviewed"): continue
+        if urlparse(a["url"]).scheme not in {"https","http"}: continue
+        candidates.append((a,reason))
+    if not candidates: return 0
+    a,reason=candidates[0]
+    state["attempts"]+=1
+    a["audit_retry_after"]=(now+timedelta(days=7)).isoformat()
+    full=fetch_fulltext(a["url"])
+    if len(full)<500:
+        log("[archivio] fonte non accessibile, nessuna riscrittura: "+a["id"])
+        return 0
+    prompt=f"REVISIONE ARCHIVIO (non è una notizia nuova). Problema: {reason}. Fonte: {a.get('source')}. Data originale: {a.get('source_published',a['published'])}. Materiale originale della fonte: \n{full}"
+    try:
+        revised=review(client,prompt,a,60,520 if len(a["body"].split())>230 else 280)
+    except Exception as e:
+        log("[archivio] revisione rinviata: "+type(e).__name__)
+        return 0
+    if not revised: return 0
+    trial={**a,**revised}
+    trial["body"]=display_body(trial)
+    trial["summary"]=display_body({**trial,"body":trial["summary"]})
+    if len(trial["body"].split())<60 or archive_issue(trial):
+        log("[archivio] revisione non supera i controlli: "+a["id"])
+        return 0
+    # Keep identifiers, original publication date, photo and source intact, and no new URL.
+    a.update({k:trial[k] for k in ("title","summary","body")},modified=now.isoformat(),archive_reviewed=now.isoformat())
+    state["corrected"]+=1
+    log("[archivio] articolo revisionato: "+a["id"])
+    return 1
+
+
 def publication_quota(now):
     if not 7<=now.hour<=23: return 0
     minutes=(now.hour-7)*60+now.minute
@@ -2088,6 +2183,7 @@ def main():
     data = load_data()
     sync_own(data)
     apply_editorial_overrides(data)
+    normalize_archive(data)
     # ritiro manuale: elenco nel codice + eventuale file rimuovi.txt
     remove = list(REMOVE_SLUGS)
     if os.path.exists("rimuovi.txt"):
@@ -2113,7 +2209,9 @@ def main():
     allowed=publication_quota(rome_now)
     # Skip paid rewriting and feed network traffic when quota is filled.
     seen=set(data["seen"])
-    candidates=gather_candidates(collect_sources(),seen) if pub_today<allowed else []
+    writing=data.setdefault("daily_writing",{})
+    if writing.get("day")!=day.isoformat(): writing.update(day=day.isoformat(),attempts=0,rejected=0)
+    candidates=gather_candidates(collect_sources(),seen) if pub_today<allowed and writing["attempts"]<MAX_DRAFTS_PER_DAY else []
     log(f"[run] {len(candidates)} notizie nuove da valutare")
     have_key=bool(os.environ.get("ANTHROPIC_API_KEY"))
     if candidates and not have_key:
@@ -2130,7 +2228,7 @@ def main():
     fatal = False
     api_errors = 0
     for item in candidates:
-        if published >= PER_RUN_CAP or pub_today + published >= allowed:
+        if published >= PER_RUN_CAP or pub_today + published >= allowed or writing["attempts"]>=MAX_DRAFTS_PER_DAY:
             break
         if title_blocked(item["title"]):
             log(f"[filtro] scartata: {item['title'][:70]}")
@@ -2141,6 +2239,7 @@ def main():
             is_deep = len(fulltext)>=1500 and deep_today + deep_run < MAX_DEEP_PER_DAY and deep_run < 1
             if not is_deep:
                 fulltext = fulltext[:2800] if len(fulltext)>=300 else ""
+            writing["attempts"]+=1
             article, reason = rewrite(client, item, fulltext, recent, deep=is_deep)
             if article and article.get("deep"):
                 deep_run += 1
@@ -2173,8 +2272,13 @@ def main():
             published += 1
             log(f"[ok] {article['section']}: {article['title']}")
         else:
+            writing["rejected"]+=1
             log(f"[scartata] {item['title'][:60]} -> {reason}")
 
+    if writing["attempts"]>=MAX_DRAFTS_PER_DAY and pub_today+published<DAILY_CAP:
+        log("[ritmo] limite giornaliero bozze raggiunto: nessuna forzatura del numero di articoli")
+    if not fatal:
+        audit_archive(client,data,rome_now)
     if published or rome_now.minute%30<12:
         image_registry.enrich(data, log=log)
     maybe_digest(client, data)
@@ -2194,6 +2298,7 @@ if __name__ == "__main__":
             raise SystemExit("Archivio non valido: generazione annullata")
         sync_own(data)
         apply_editorial_overrides(data)
+        normalize_archive(data)
         if "--refresh-images" in sys.argv:
             image_registry.enrich(data, log=log)
             # Do not truncate or re-order the historical archive on a visual-only release.
