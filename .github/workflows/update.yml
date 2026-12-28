@@ -2,9 +2,17 @@ name: Aggiorna Anteprima
 
 on:
   schedule:
-    - cron: "7 * * * *"
-    - cron: "37 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update.yml'
+      - 'update.py'
+      - 'image_registry.py'
+      - 'image_catalog.json'
+      - 'scrivi.txt'
+      - 'foto/visioni-una-porta.webp'
 
 permissions:
   contents: write
@@ -16,17 +24,30 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Installa le librerie
-        run: pip install feedparser anthropic
+        run: pip install feedparser anthropic Pillow
+
+      - name: Test editoriali e immagini
+        run: python test_v2.py && python test_images.py
+
+      - name: Rigenera dopo una modifica redazionale (senza API di scrittura)
+        if: github.event_name == 'push'
+        run: python update.py --refresh-images
 
       - name: Raccogli e riscrivi le notizie
+        if: github.event_name != 'push'
         run: python update.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -35,5 +56,5 @@ jobs:
         run: |
           git config user.name "anteprima-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet || (git commit -m "Aggiornamento notizie" && git push)
+          git add -A -- '*.html' articles.json cerca.json sitemap.xml robots.txt foto/
+          git diff --cached --quiet || (git commit -m "Aggiornamento notizie e fotografie" && git push)
