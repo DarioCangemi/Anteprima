@@ -1,0 +1,136 @@
+name: Anteprima News | Ellissi 28 dicembre 2026
+"on":
+  push:
+    branches: [ig-20261228-0830-ellissi]
+    paths:
+      - 'social/20261228/0830/uscita.json'
+permissions: {}
+concurrency: anteprimanews-20261228
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Controlla la grafica senza accesso a Instagram
+        shell: python
+        env:
+          CHECK: ${{ github.event.head_commit.message }}
+        run: |
+          import hashlib,urllib.request,time,os
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/ab420cb3071c966bc45f38bf573dd4fbf55389dd/social/20261228/0830/"
+          if os.environ.get("CHECK") != "Pubblica Ellissi 28 dicembre":
+              raise SystemExit("Richiesta sconosciuta")
+          for delay in (0,4,8,16,30):
+              time.sleep(delay)
+              try:
+                  with urllib.request.urlopen(base+"ellissi.jpg",timeout=30) as r:
+                      if hashlib.sha256(r.read(18000000)).hexdigest()!="c0fd3882ece47612627ee0ce2fcca9bbb41018af6b6f4795f2a0c3a2de81a29e":
+                          raise SystemExit("File non conforme")
+                      print("OK grafica",flush=True)
+                      break
+              except OSError:
+                  continue
+          else:
+              raise SystemExit("File non disponibile")
+  pubblica:
+    needs: verifica
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica Ellissi 28 dicembre' && github.ref == 'refs/heads/ig-20261228-0830-ellissi'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verifica profilo e orario, pubblica una volta e controlla su Instagram
+        shell: python
+        env:
+          REQUEST: ${{ github.event.head_commit.message }}
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          
+          user = os.environ["ACCOUNT"].strip()
+          token = os.environ["TOKEN"].strip()
+          def require(test, message):
+              if not test:
+                  raise SystemExit(message)
+          import datetime
+          from zoneinfo import ZoneInfo
+          task = os.environ["REQUEST"]
+          require(task == "Pubblica Ellissi 28 dicembre","Richiesta sconosciuta")
+          path = "social/20261228/0830/uscita.json"
+          def timely():
+              now = datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              start = 8*60+30
+              require(now.date().isoformat()=="2026-12-28" and 0<=now.hour*60+now.minute-start<55, "Fuori orario.")
+          timely()
+          require(re.fullmatch(r"[0-9]{10,25}", user) and token and token.isascii() and not any(c.isspace() for c in token), "Verificare i segreti IG.")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          client = urllib.request.build_opener(Direct)
+          def graph(path, label, post=False, **params):
+              timely()
+              url = "https://graph.facebook.com/v25.0/" + path
+              encoded = urllib.parse.urlencode(params)
+              req = urllib.request.Request(url if post else url+"?"+encoded, data=encoded.encode() if post else None, headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data = {}
+                  try:
+                      data = json.load(ex)["error"]
+                  except Exception:
+                      pass
+                  codes = [str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  msg = str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
+                  msg = re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:220])
+              except Exception:
+                  raise SystemExit(label+" / Risposta non confermata. Controllare il profilo prima di qualsiasi altra azione.")
+          def identifier(row):
+              value = str(row.get("id",""))
+              require(re.fullmatch(r"\d+",value),"ID mancante.")
+              return value
+          marker = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/"+path
+          for delay in (0,4,8,16):
+              time.sleep(delay)
+              try:
+                  with client.open(marker, timeout=20) as r:
+                      require(r.read(32).strip()==b"{}", "File di avvio non valido.")
+                  break
+              except OSError:
+                  continue
+          else:
+              raise SystemExit("File di avvio non disponibile.")
+          account = graph(user,"Profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante.")
+          print("Confermato @anteprimanews",flush=True)
+          caption = "Da una finestra buia alla stessa finestra illuminata. Otto ore scompaiono nel tempo di un taglio.\n\nÈ l’ellissi narrativa: il montaggio può saltare ciò che non è necessario mostrare, lasciando a noi spettatori il compito di ricostruire il tempo trascorso. Non vediamo la notte intera, eppure sappiamo che è passata.\n\nIl cinema non si limita a raccontare il tempo. Lo riscrive.\n\nSeguite @anteprimanews per la prossima puntata di Dentro la scena.\n\n#Cinema #Montaggio #LinguaggioCinematografico #DentroLaScena"
+          def unique(caption):
+              recent = graph(user+"/media","Controllo duplicati",fields="caption",limit=25)["data"]
+              require(not any((m.get("caption") or "").startswith(caption[:55]) for m in recent),"Testo già presente. Invio bloccato.")
+          unique(caption)
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/ab420cb3071c966bc45f38bf573dd4fbf55389dd/social/20261228/0830/"
+          def stage(label, **options):
+              ref = identifier(graph(user+"/media",label, True, **options))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  state = graph(ref,label,fields="status_code").get("status_code")
+                  if state == "FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(state=="IN_PROGRESS",label+" / Preparazione non riuscita.")
+              raise SystemExit("Tempo di preparazione esaurito.")
+          def publish(ref, label, media_type, caption):
+              unique(caption)
+              mid = identifier(graph(user+"/media_publish",label,True,creation_id=ref))
+              print(label+" / Pubblicazione accettata da Meta",flush=True)
+              time.sleep(3)
+              result = graph(mid,label,fields="id,permalink,media_type,username,caption")
+              link = result.get("permalink","")
+              require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?(?:reel|p)/[\w-]+/?",link),"Controllare il link su Instagram.")
+              print(label+" / "+link,flush=True)
+              require(result.get("media_type")==media_type and result.get("caption","")==caption,"Verificare formato e testo.")
+          ref = stage("Foto",image_url=base+"ellissi.jpg",caption=caption)
+          publish(ref,"Foto","IMAGE",caption)
+          print("Verificati profilo, formato e testo integrale.")
