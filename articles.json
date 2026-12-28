@@ -1,6 +1,29 @@
 {
  "articles": [
   {
+   "id": "7a130b29799f",
+   "section": "tv",
+   "title": "Sanremo 2027, di cosa parlano le canzoni in gara: amore, crisi del presente e segreti",
+   "summary": "Il 77° Festival, condotto da Stefano De Martino, si apre a febbraio. Ghali e Bertè guardano alle crisi in corso, i Jalisse tornano a trent'anni da Fiumi di parole, i Tamango tengono segreto il testo.",
+   "body": "Il 77° Festival di Sanremo, condotto da Stefano De Martino, si aprirà a febbraio all'Ariston, ma i temi delle canzoni in gara sono già in parte noti. Il quadro che emerge dalle anticipazioni, riassunte da BadTaste, mescola intimità e disincanto: l'amore resta il centro di molti brani, spesso intrecciato a fragilità, bilanci personali e inquietudini collettive.\n\nAlcuni artisti guardano al presente. Ghali, con Utopia, mette a confronto il bisogno di leggerezza e intrattenimento con le grandi crisi in corso. Loredana Bertè, con Primafila, affronta l'idea della fine di un'epoca e la trasforma in materia scenica. Sul versante dei sentimenti, Gaia con Bonita parla di amor proprio, i The Kolors con Tra di noi evocano un legame dalle molte letture e dal sapore retrò, Paola & Chiara si chiedono Dov'è l'amore? e Primogenito, con Una carezza a mano chiusa, esplora la zona grigia tra affetto e sofferenza.\n\nAltri brani puntano su riscatto e memoria. Diodato con È stato bellissimo celebra una rivoluzione intima, Lumiero con Ridere cerca serenità a Milano, i Santamarea con Chiamami temporale richiamano l'identità e la forza interiore. I Jalisse tornano in gara con Dai e dai, all'insegna della perseveranza, a trent'anni da Fiumi di parole.\n\nAltri titoli restano avvolti nel mistero. Emma, con Sempre sempre, rimanda ogni chiarimento a febbraio, Sarah Toscano con Si vive di notte annuncia passaggi rischiosi e Tananai con Cara killer sceglie l'ironia ed evita anticipazioni. Riserbo stretto anche per il collettivo Tamango, in gara con Canzone per il festival della canzone: il gruppo ha pubblicato su YouTube un video-manifesto in cui rivendica la scelta di arrivare a Sanremo senza smussare la propria identità né cedere a logiche commerciali.\n\nI brani si potranno ascoltare per intero solo durante le serate del Festival, sul palco dell'Ariston e con l'orchestra.",
+   "slug": "sanremo-2027-di-cosa-parlano-le-canzoni-in-gara-amore-crisi-7a130b",
+   "tags": [
+    "Sanremo 2027",
+    "Stefano De Martino",
+    "Ghali"
+   ],
+   "scene": "palco",
+   "work": "Festival di Sanremo 2027",
+   "source": "BadTaste",
+   "url": "https://www.badtaste.it/articoli/sanremo-2027-i-temi-dei-brani-in-gara-tra-amore-crisi-e-misteri-cosa-aspettarsi-dallariston-a-febbraio",
+   "published": "2026-12-28T12:15:28+00:00",
+   "deep": true,
+   "cited": true,
+   "img": "https://upload.wikimedia.org/wikipedia/commons/5/55/Stefano_De_Martino_2024_Funweek.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "img_credit": "Foto: Funweek.it / <a href=\"https://commons.wikimedia.org/wiki/File:Stefano_De_Martino_2024_Funweek.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
+   "img_alt": "Stefano De Martino"
+  },
+  {
    "id": "5eeaf95d15db",
    "section": "cinema",
    "title": "La bola negra, il montatore Alberto Gutiérrez: da 100 ore di girato a un film di due ore e mezza",
@@ -8576,26 +8599,9 @@
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/scusate-se-esisto-spiegazione-del-finale-la-scelta-di-serena-cambia-il-significato-del-film",
    "published": "2026-11-20T20:00:11+00:00"
-  },
-  {
-   "id": "a4bf45f960ea",
-   "section": "tv",
-   "title": "Valentina and the 12 Signs, la commedia romantica brasiliana su Netflix",
-   "summary": "Netflix propone Valentina and the 12 Signs, serie brasiliana di commedia romantica con una protagonista tradita che esce con dodici uomini, uno per ogni segno zodiacale. La serie mescola romance e astrologia.",
-   "body": "Su Netflix arriva Valentina and the 12 Signs, una serie commedia romantica prodotta in Brasile. La protagonista, Valentina, dopo aver scoperto un tradimento, decide di ripartire dagli appuntamenti e incontra dodici uomini, ciascuno corrispondente a uno dei segni dello zodiaco.\n\nSecondo BadTaste, il progetto strizza l'occhio alle commedie romantiche che hanno fatto la fortuna del genere, con un impianto leggero che unisce sentimenti e astrologia. Il gioco narrativo sta nel confronto tra le dodici personalità e nel modo in cui la protagonista cerca di ricostruire la propria vita sentimentale.",
-   "slug": "valentina-and-the-12-signs-la-commedia-romantica-brasiliana-a4bf45",
-   "tags": [
-    "Valentina and the 12 Signs",
-    "Netflix"
-   ],
-   "scene": "streaming",
-   "source": "BadTaste",
-   "url": "https://www.badtaste.it/articoli/altro-che-bridget-jones-la-nuova-serie-netflix-che-fa-locchiolino-a-sarah-jessica-parker-e-renee-zellweger",
-   "published": "2026-11-20T20:00:01+00:00"
   }
  ],
  "seen": [
-  "b54783b8762d",
   "a6ba8c873329",
   "b31ba90d06ec",
   "351cd8697cac",
@@ -12594,7 +12600,8 @@
   "51ef4cfef2ff",
   "f6b7ce5c054d",
   "979b9fd664cd",
-  "c47b9484f6a7"
+  "c47b9484f6a7",
+  "7a130b29799f"
  ],
  "version": 4,
  "digests": [
@@ -13023,7 +13030,8 @@
   },
   "la-bola-negra": null,
   "javier-ambrossi": null,
-  "javier-calvo": null
+  "javier-calvo": null,
+  "sanremo-2027": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
