@@ -1,6 +1,27 @@
 {
  "articles": [
   {
+   "id": "637d4bbe0bb3",
+   "section": "cinema",
+   "title": "Il Pianista di Polanski torna al cinema il 27 gennaio in versione restaurata 4K",
+   "summary": "Per il Giorno della Memoria il film del 2002 con Adrien Brody, Palma d'Oro a Cannes e tre Oscar, torna in sala in una nuova versione 4K. Previste anche proiezioni mattutine per le scuole.",
+   "body": "Il Pianista di Roman Polański torna nelle sale italiane il 27 gennaio, in occasione del Giorno della Memoria, in una nuova versione restaurata in 4K. Lo riporta ComingSoon. Il film, uscito nel 2002, ha come protagonista Adrien Brody ed è considerato una delle opere cinematografiche più importanti sulla Shoah.\n\nLa storia è tratta dal romanzo autobiografico di Władysław Szpilman, pianista e compositore ebreo polacco. Il film segue la sua sopravvivenza all'occupazione nazista di Varsavia e alla distruzione del ghetto. Per Polański è il lavoro più personale della sua carriera. Al centro del racconto ci sono la persecuzione e la forza dell'arte e della musica di Fryderyk Chopin, capaci di resistere anche nei momenti più bui.\n\nIl film ha ottenuto un ampio riconoscimento internazionale: ha vinto la Palma d'Oro al Festival di Cannes e tre Premi Oscar. Le statuette sono andate a Polański per la regia, ad Adrien Brody come miglior attore protagonista e a Ronald Harwood per la sceneggiatura non originale.\n\nIl restauro è stato realizzato da STUDIOCANAL e DI Factory a partire dal negativo originale in 35mm. I lavori si sono svolti nei laboratori polacchi DI Factory e reKino, sotto la supervisione di Paweł Edelman, direttore della fotografia del film.\n\nSulla sua opera Polański ha detto: «Il Pianista è una testimonianza del potere della musica, della volontà di vivere e del coraggio per opporsi al male». Oltre alle normali programmazioni, il film sarà disponibile per attività e proiezioni mattutine dedicate alle scuole, pensate per permettere a studenti e docenti di approfondire la memoria della Shoah.",
+   "slug": "il-pianista-di-polanski-torna-al-cinema-il-27-gennaio-in-ver-637d4b",
+   "tags": [
+    "Il Pianista",
+    "Roman Polański",
+    "Adrien Brody"
+   ],
+   "scene": "sala",
+   "work": "The Pianist",
+   "source": "ComingSoon",
+   "url": "https://www.comingsoon.it/cinema/news/il-pianista-di-polanski-al-cinema-per-il-giorno-della-memoria/n238767/",
+   "published": "2026-12-28T13:16:00+00:00",
+   "deep": true,
+   "cited": true,
+   "photo_tried": true
+  },
+  {
    "id": "7a130b29799f",
    "section": "tv",
    "title": "Sanremo 2027, di cosa parlano le canzoni in gara: amore, crisi del presente e segreti",
@@ -8583,26 +8604,9 @@
    "source": "parismatch.com",
    "url": "https://www.parismatch.com/tu-peux-te-construire-ailleurs-mais-ton-ile-te-manque-ta-terre-te-manque-raya-martigny-lexil-lumiere-cesar-5eN6OGnuzAVyeC39lzMSCo",
    "published": "2026-11-20T20:00:13+00:00"
-  },
-  {
-   "id": "2ca6a4d70b35",
-   "section": "cinema",
-   "title": "Scusate se esisto: il finale e la scelta di Serena",
-   "summary": "Un approfondimento sul finale di Scusate se esisto, il film con Paola Cortellesi, sulla scelta del personaggio di Serena e sul rapporto con Francesco. Il testo si concentra sul messaggio del film riguardo alla discriminazione femminile.",
-   "body": "Il finale di Scusate se esisto, il film diretto e interpretato da Paola Cortellesi, ruota attorno alla decisione presa da Serena, il personaggio che attraversa tutta la storia tra lavoro precario e discriminazioni quotidiane. Secondo l'analisi pubblicata da BadTaste, la scelta della protagonista non è un semplice epilogo sentimentale, ma cambia il senso complessivo del racconto, spostando l'attenzione dal rapporto con Francesco al tema della discriminazione femminile.\n\nNel rileggere le ultime scene, il pezzo sottolinea come il film parli soprattutto di autonomia e di diritto a non essere giudicate per il proprio ruolo o per le proprie scelte. Il rapporto con Francesco viene letto come uno snodo che mette in luce le aspettative sociali che pesano sulle donne. Per chi cerca una chiave di lettura della pellicola, l'approfondimento offre dunque uno spunto utile per interpretarne il messaggio finale.",
-   "slug": "scusate-se-esisto-il-finale-e-la-scelta-di-serena-2ca6a4",
-   "tags": [
-    "Scusate se esisto",
-    "Paola Cortellesi"
-   ],
-   "scene": null,
-   "source": "BadTaste",
-   "url": "https://www.badtaste.it/articoli/scusate-se-esisto-spiegazione-del-finale-la-scelta-di-serena-cambia-il-significato-del-film",
-   "published": "2026-11-20T20:00:11+00:00"
   }
  ],
  "seen": [
-  "a6ba8c873329",
   "b31ba90d06ec",
   "351cd8697cac",
   "2a8f5b849662",
@@ -12601,7 +12605,8 @@
   "f6b7ce5c054d",
   "979b9fd664cd",
   "c47b9484f6a7",
-  "7a130b29799f"
+  "7a130b29799f",
+  "637d4bbe0bb3"
  ],
  "version": 4,
  "digests": [
@@ -13031,7 +13036,10 @@
   "la-bola-negra": null,
   "javier-ambrossi": null,
   "javier-calvo": null,
-  "sanremo-2027": null
+  "sanremo-2027": null,
+  "il-pianista": null,
+  "roman-polanski": null,
+  "adrien-brody": null
  },
  "tvmaze": {
   "avengers-doomsday": null,
@@ -13104,6 +13112,7 @@
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/265/664381.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)"
   },
-  "la-bola-negra": null
+  "la-bola-negra": null,
+  "the-pianist": null
  }
 }
