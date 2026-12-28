@@ -142,26 +142,34 @@ def enrich(data, limit=MAX_LOOKUPS, log=print, now=None):
     arts=sorted(data.get("articles",[]),key=lambda a:a.get("published",""),reverse=True)[:90]
     for a in arts:
         if time.monotonic()-last>250: break
-        if a.get("own") or valid(a.get("news_image")): continue
+        if a.get("own"): continue
         text=norm(" ".join([a.get("title",""),a.get("summary",""),a.get("body","")]))
         tags=[t for t in (a.get("tags") or []) if isinstance(t,str) and len(norm(t).split())>=2 and " "+norm(t)+" " in " "+text+" "]
         # Human portraits named in the headline first, then hand-checked catalogue.
         tags.sort(key=lambda t:(norm(t) in catalog, " "+norm(t)+" " in " "+norm(a.get("title",""))+" "),reverse=True)
+        existing=a.get("news_image")
+        if valid(existing):
+            tags=[t for t in tags if catalog.get(norm(t),{}).get("replace_existing")
+                  and norm(existing.get("file",""))!=norm("File:"+catalog[norm(t)]["file"])]
         for tag in tags:
             k=norm(tag)
+            selected=catalog.get(k)
             entry=cache.get(k,{})
+            # A newly hand-checked catalogue entry may replace a stale negative lookup.
+            catalog_file=selected["file"] if selected else None
+            if selected and entry.get("catalog_file")!=catalog_file:
+                entry={}
             if valid(entry.get("asset")):
                 a["news_image"]=entry["asset"]; break
             if entry.get("retry_after","")>now.isoformat(): continue
             if work>=limit or time.monotonic()-last>250: break
             work+=1
             try:
-                selected=catalog.get(k)
                 info=photo_info(selected["file"],selected["subject"]) if selected else exact_portrait(tag)
                 if info:
                     asset=localize(info)
                     if valid(asset):
-                        cache[k]={"asset":asset}
+                        cache[k]={"asset":asset,"catalog_file":catalog_file}
                         a["news_image"]=asset
                         log("[foto] "+tag+" — foto d'archivio verificata")
                         break
@@ -169,5 +177,5 @@ def enrich(data, limit=MAX_LOOKUPS, log=print, now=None):
             except Exception as e:
                 log("[foto] temporaneamente non disponibile: "+tag+" ("+type(e).__name__+")")
                 delay=timedelta(hours=3)
-            cache[k]={"retry_after":(now+delay).isoformat()}
+            cache[k]={"retry_after":(now+delay).isoformat(),"catalog_file":catalog_file}
     log("[foto] verifiche "+str(work)+"; fotografie locali negli ultimi 90 articoli: "+str(sum(valid(a.get("news_image")) for a in arts)))

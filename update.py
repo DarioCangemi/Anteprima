@@ -1266,7 +1266,10 @@ footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
 .latest a.latest-item{display:flex;gap:12px;align-items:flex-start}
 .latest-thumb{flex:0 0 110px;min-width:0}
 .latest-thumb .cover{aspect-ratio:4/3}
-.latest-thumb .photo-credit{font-size:.55rem;margin-top:3px}
+.latest-copy .photo-credit{font-size:.63rem;margin-top:4px}
+.cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
+.latest-thumb .cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
+.lead .cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
 .latest-copy{flex:1;min-width:0}
 .vision-head .photo-credit{color:#d9d3c9;margin-top:5px}
 @media(max-width:510px){.latest-thumb{flex-basis:93px}}
@@ -1337,7 +1340,7 @@ def cover(a, eager=False):
     if a.get("photo")=="visioni-una-porta.webp": alt="Illustrazione originale: una porta verde"
     # Local files are served from root; SEO uses the absolute equivalent.
     if url.startswith(SITE+"/"): url=url[len(SITE):]
-    return (f'<img src="{esc(url)}" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}" '
+    return (f'<img class="{"editorial-photo" if a.get("news_image") or legacy_photo(a) else "editorial-art"}" src="{esc(url)}" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}" '
             f'decoding="async" referrerpolicy="no-referrer"'
             + (' fetchpriority="high"' if eager else '') + '>')
 
@@ -1456,9 +1459,10 @@ def card_html(a, summary=True):
 def latest_html_item(a):
     visual=cover(a)
     return (f'<a class="latest-item" href="{esc(local_url(a))}"{link_attrs(a)}>'
-            + (f'<span class="latest-thumb"><span class="cover">{visual}</span><small class="photo-credit">{image_credit(a)}</small></span>' if visual else '')
+            + (f'<span class="latest-thumb"><span class="cover">{visual}</span></span>' if visual else '')
             + f'<span class="latest-copy"><strong>{esc(a["title"])}</strong>'
-            + f'<span class="meta">{esc(dict(SECTIONS)[a["section"]])} – {fmt_date(a["published"])}</span></span></a>')
+            + f'<span class="meta">{esc(dict(SECTIONS)[a["section"]])} – {fmt_date(a["published"])}</span>'
+            + (f'<small class="photo-credit">{image_credit(a)}</small>' if visual else '') + '</span></a>')
 
 
 def render_article_page(a, arts, tag_pages):
