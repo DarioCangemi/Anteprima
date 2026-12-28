@@ -58,12 +58,13 @@ class EditorialTests(unittest.TestCase):
     def test_quota_catches_up_without_increasing_daily_cap(self):
         from datetime import datetime
         quota=lambda hour, minute=0:update.publication_quota(datetime(2026,12,28,hour,minute,tzinfo=update.ROME))
-        self.assertEqual(quota(6),0)
-        self.assertEqual(quota(7),3)
-        self.assertLess(quota(14),12)
-        self.assertEqual(quota(21),12)
-        self.assertEqual(quota(23,59),12)
-        self.assertEqual(update.PER_RUN_CAP,3)
+        self.assertEqual(quota(0),2)
+        self.assertEqual(quota(6),4)
+        self.assertEqual(quota(7),5)
+        self.assertLess(quota(14),20)
+        self.assertEqual(quota(20),20)
+        self.assertEqual(quota(23,59),20)
+        self.assertEqual(update.PER_RUN_CAP,5)
     def test_editorial_override_preserves_identity_and_refuses_conflict(self):
         from unittest.mock import patch, mock_open
         a={"id":"n","title":"Titolo vecchio","summary":"Sommario vecchio","body":"Testo vecchio","slug":"originale","published":"2026-12-27","source":"ANSA"}
@@ -85,7 +86,7 @@ class EditorialTests(unittest.TestCase):
         self.assertNotIn("static.tvmaze.com", update.cover(film))
         update.attach_poster({}, {"section":"cinema", "work":"Artificial"})
     def test_priority_and_new_sections(self):
-        self.assertEqual(update.DAILY_CAP,12)
+        self.assertEqual(update.DAILY_CAP,20)
         self.assertIn("attualita",dict(update.SECTIONS))
         self.assertTrue(update.belongs_to_section({"section":"cinema", "title":"Box office Italia"},"industria"))
         self.assertGreater(update.editorial_rank({"title":"Box office Italia","published":"2026-12-27"}),update.editorial_rank({"title":"Teaser","published":"2026-12-28"}))

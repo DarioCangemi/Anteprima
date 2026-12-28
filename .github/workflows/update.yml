@@ -85,5 +85,6 @@ jobs:
           git config user.name "anteprima-bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A -- '*.html' articles.json cerca.json sitemap.xml robots.txt foto/
+          if [ -f feeds.json ]; then git add feeds.json; fi
           if [ -d redazione ]; then git add -A -- redazione/; fi
           git diff --cached --quiet || (git commit -m "Aggiornamento notizie e fotografie" && git push)

@@ -29,13 +29,14 @@ except Exception:  # noqa: BLE001
 # ----------------------------- IMPOSTAZIONI -----------------------------
 MODEL = os.environ.get("ANTEPRIMA_MODEL", "claude-sonnet-5-5")   # scrittura degli articoli (qualita')
 MODEL_CHEAP = "claude-haiku-5-5"                                   # compiti semplici (rubrica settimanale)
-DAILY_CAP = 12           # notizie al giorno (ore 7-23), distribuite nell'arco della giornata
-PER_RUN_CAP = 3          # al massimo per ogni esecuzione
+DAILY_CAP = 20           # obiettivo quotidiano di notizie nuove; mai riempitivi
+PER_RUN_CAP = 5          # recupera il ritardo dopo esecuzioni saltate
 MAX_DEEP_PER_DAY = 4       # approfondimenti (300-400 parole) al giorno
-MAX_NEW_PER_RUN = 8       # notizie nuove elaborate a ogni esecuzione
-MAX_FOREIGN_PER_RUN = 7   # di queste, al massimo quante da fonti non italiane
-MAX_PER_SOURCE = 3        # massimo per singola fonte a ogni esecuzione
-MAX_AGE_HOURS = 48        # ignora notizie piu' vecchie
+MAX_NEW_PER_RUN = 16      # ampia selezione; le bozze sono comunque limitate
+MAX_FOREIGN_PER_RUN = 13  # lascia spazio alle fonti italiane, se disponibili
+MAX_PER_SOURCE = 4        # massimo per singola fonte a ogni esecuzione
+MAX_AGE_HOURS = 36        # nuove notizie: materiale della fonte delle ultime 36 ore
+HOME_AGE_HOURS = 48       # nessun ritorno a notizie obsolete in homepage
 MAX_STORED = None         # conserva le notizie storiche; le viste restano limitate
 WORKERS = 12              # richieste in parallelo
 SITE = "https://www.anteprimanews.com"
@@ -483,7 +484,48 @@ def fetch_feed(name, url):
         return name, url, [], str(e)
 
 
-def gather_candidates(sources, seen):
+def candidate_section(c):
+    # Only a scheduling hint: the editorial review decides the final category.
+    title = c["title"].lower()
+    source = pretty_source(c["source"]).lower()
+    if re.search(r"box office|incass[io]|distribution|distribuz|cinema market|film market|acquisition|acquisizion|finanziament|financing|studio deal|production deal", title) or re.search(r"box office|e-duesse|c21 media|broadcast|mediasalles", source):
+        return "industria"
+    if re.search(r"sanremo|ascolti|palinsest|golden globes|premi|awards|festival|programma televisivo|conduttor|presentator", title) or re.search(r"tvblog|davidemaggio|superguidatv", source):
+        return "attualita"
+    if re.search(r"serie|\bseries\b|\bseason\b|stagion|episod|streaming|netflix|prime video|disney\+", title) or re.search(r"tvline|tv insider|tv guide|tv fan|serialminds|netflix", source):
+        return "tv"
+    return "cinema"
+
+
+def select_candidates(candidates, section_counts=None):
+    counts = section_counts or {}
+    unique, ids, foreign_count = [], set(), 0
+    ordered = sorted(candidates, key=lambda c: c["published"], reverse=True)
+    def take(c):
+        nonlocal foreign_count
+        if c["id"] in ids or title_blocked(c["title"]) or any(similar(c["title"], u["title"]) for u in unique):
+            return False
+        if c["foreign"] and foreign_count >= MAX_FOREIGN_PER_RUN:
+            return False
+        unique.append(c)
+        ids.add(c["id"])
+        foreign_count += int(c["foreign"])
+        return True
+    # Reserve one well-timed opportunity for less represented desks.
+    preferred = {"industria": 3, "attualita": 4, "cinema": 7, "tv": 6}
+    for sec in sorted(preferred, key=lambda k: counts.get(k, 0) / preferred[k]):
+        if counts.get(sec, 0) < preferred[sec]:
+            for c in ordered:
+                if candidate_section(c) == sec and take(c):
+                    break
+    for c in ordered:
+        if len(unique) >= MAX_NEW_PER_RUN:
+            break
+        take(c)
+    return unique
+
+
+def gather_candidates(sources, seen, section_counts=None):
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)
     with cf.ThreadPoolExecutor(WORKERS) as ex:
         results = list(ex.map(lambda s: fetch_feed(*s), sources))
@@ -499,7 +541,7 @@ def gather_candidates(sources, seen):
         for entry in entries:
             link = entry.get("link")
             title = clean(entry.get("title"))
-            if not link or not title:
+            if not link or not title or title_blocked(title):
                 continue
             uid = hashlib.sha1(link.encode()).hexdigest()[:12]
             if uid in seen:
@@ -514,19 +556,7 @@ def gather_candidates(sources, seen):
             if taken >= MAX_PER_SOURCE:
                 break
     log(f"[feed] {alive} feed raggiunti su {len(sources)}")
-    candidates.sort(key=lambda c: c["published"], reverse=True)
-    unique, foreign_count = [], 0
-    for c in candidates:
-        if any(similar(c["title"], u["title"]) for u in unique):
-            continue
-        if c["foreign"]:
-            if foreign_count >= MAX_FOREIGN_PER_RUN:
-                continue
-            foreign_count += 1
-        unique.append(c)
-        if len(unique) >= MAX_NEW_PER_RUN:
-            break
-    return unique
+    return select_candidates(candidates, section_counts)
 
 
 # Scene illustrate (SVG 640x360) disegnate nel codice: nessuna immagine di terzi
@@ -1007,7 +1037,7 @@ def rewrite(client, item, fulltext="", recent=None, deep=None):
         if 2 <= len(t) <= 40 and k and k not in keys and not BLOCKED.search(t):
             tags.append(t)
             keys.add(k)
-    if section not in dict(SECTIONS):
+    if section not in dict(SECTIONS) or section == "visioni":
         return None, f"sezione non valida ({section})"
     if not 10 <= len(title) <= 120:
         return None, f"titolo di {len(title)} caratteri"
@@ -1892,13 +1922,40 @@ def render_sitemap(arts, tag_pages, digests):
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 
 
+def is_home_fresh(a, now, hours=HOME_AGE_HOURS):
+    published = datetime.fromisoformat(a["published"])
+    if published.tzinfo is None:
+        published = published.replace(tzinfo=ROME)
+    if not now-timedelta(hours=hours) <= published <= now+timedelta(minutes=10):
+        return False
+    # Source timestamps must also be recent; do not make a recycled story new.
+    if a.get("source_published") and not a.get("own"):
+        source = datetime.fromisoformat(a["source_published"])
+        if source.tzinfo is None:
+            source = source.replace(tzinfo=ROME)
+        if not now-timedelta(hours=hours) <= source <= now+timedelta(minutes=10):
+            return False
+    return True
+
+
+def home_news(arts, now):
+    return [a for a in arts if a["section"] != "visioni" and is_home_fresh(a, now)]
+
+
+def home_lead(news, now):
+    if not news:
+        return None
+    # Rank by editorial importance only among the very latest news, never old material.
+    return max([a for a in news if is_home_fresh(a, now, 12)] or
+               [a for a in news if is_home_fresh(a, now, 24)] or news[:5], key=editorial_rank)
+
+
 def fresh_section_items(arts,key,shown,now):
-    sec=[a for a in arts if belongs_to_section(a,key)]
-    fresh=[a for a in sec if datetime.fromisoformat(a["published"]).astimezone(ROME)>=now-timedelta(days=7)]
-    if not fresh: return sec[:1]
+    fresh=[a for a in arts if belongs_to_section(a,key) and is_home_fresh(a,now)]
     unseen=[a for a in fresh if a["id"] not in shown]
-    repeat=[a for a in fresh if a["id"] in shown]
-    return (unseen+repeat)[:5]
+    # Do not fill empty homepage sections by recycling the archive.
+    return unseen[:5] or fresh[:1]
+
 
 def section_block(key, label, items):
     if not items:
@@ -1930,8 +1987,9 @@ def render(data):
     _CONSIGLI = read_consigli()
     active = dict(SECTIONS)
     arts = sorted([a for a in data["articles"] if a["section"] in active], key=lambda a: a["published"], reverse=True)
-    _TICKER = arts[:6]
     now = datetime.now(ROME)
+    news = home_news(arts, now)
+    _TICKER = news[:6]
     tags = build_tags(arts)
     tag_pages = render_tag_pages(tags)
     by_id = {a["id"]: a for a in arts}
@@ -1941,12 +1999,11 @@ def render(data):
            header_html(),
            '<main class="wrap">\n']
     shown = set()
-    if arts:
-        # Importance first, but restrict lead to a recent window. Chronological items stay separate.
-        lead = max([a for a in arts[:12] if a["section"] != "visioni"] or arts[:12], key=editorial_rank)
+    if news:
+        lead = home_lead(news, now)
         label = dict(SECTIONS)[lead["section"]]
-        latest = [a for a in arts if a["id"] != lead["id"] and a["section"] != "visioni"][:6]
-        remaining = [a for a in arts if a["section"] != "visioni" and a["id"] != lead["id"] and a["id"] not in {x["id"] for x in latest}]
+        latest = [a for a in news if a["id"] != lead["id"]][:8]
+        remaining = [a for a in news if a["id"] != lead["id"] and a["id"] not in {x["id"] for x in latest}]
         featured = sorted(remaining[:18], key=editorial_rank, reverse=True)[:3]
         shown = {a["id"] for a in [lead, *latest, *featured]}
         latest_html = "".join(latest_html_item(x) for x in latest)
@@ -1958,32 +2015,28 @@ def render(data):
                     + (f'<div class="photo-frame"><a class="cover" href="{esc(local_url(lead))}"{link_attrs(lead)}>{cover(lead, eager=True)}</a>{credit_link(lead)}</div>' if editorial_image(lead) else '') +
                     f'<span class="meta">{esc(label)} – {fmt_date(lead["published"])}</span></article>'
                    f'<aside class="latest"><h2>Ultime notizie</h2>{latest_html}</aside></div>\n')
-        visions = [a for a in arts if a["section"] == "visioni" and a.get("own") and a["id"] not in shown]
-        if visions:
-            v = visions[0]
-            out.append('<section class="visions"><h2>Visioni</h2><article class="vision-head">'
-                       f'<div><span class="tag">Dentro la scena</span><h3><a href="{esc(local_url(v))}">{esc(v["title"])}</a></h3>'
-                       f'<p>{esc(v["summary"])}</p><a class="more" href="{esc(local_url(v))}">Leggi l’approfondimento →</a></div>'
-                       + (f'<div class="photo-frame"><a class="vision-cover cover" href="{esc(local_url(v))}">{cover(v)}</a>{credit_link(v)}</div>' if editorial_image(v) else '')+'</article></section>')
-            shown.add(v["id"])
-        if digests:
-            d = digests[0]
-            out.append(f'<div class="week"><span class="tag">La settimana in breve</span><h2>{esc(d["title"])}</h2>'
-                       f'<p>{esc(d["intro"][:190].rsplit(" ", 1)[0])}…</p>'
-                       f'<a class="more" href="/settimana/{d["week"]}.html">Leggi la rubrica →</a></div>\n')
         if featured:
             out.append('<section class="featured"><h2>In evidenza</h2><div class="grid">' +
                        "".join(card_html(a) for a in featured) + '</div></section>\n')
     else:
-        out.append('<div class="hero"><article class="lead"><h1>Le prime notizie arrivano a breve</h1>'
-                   '<p>Il sito si aggiorna in automatico più volte al giorno.</p></article></div>\n')
+        out.append('<div class="hero"><article class="lead"><h1>Le ultime notizie</h1>'
+                   '<p>Al momento non ci sono nuove notizie. <a href="/archivio.html">Consulta l’archivio</a>.</p></article></div>\n')
 
     for key, label in SECTIONS:
-        items = fresh_section_items(arts,key,shown,now)
+        if key == "visioni":
+            continue
+        items = fresh_section_items(news,key,shown,now)
         if items:
             out.append(section_block(key, label, items))
             shown.update(a["id"] for a in items)
 
+    visions = [a for a in arts if a["section"] == "visioni" and a.get("own") and is_home_fresh(a,now)]
+    if visions:
+        v = visions[0]
+        out.append('<section class="visions"><h2>Visioni · Approfondimenti</h2><article class="vision-head">'
+                   f'<div><span class="tag">Dentro la scena · {fmt_date(v["published"])}</span><h3><a href="{esc(local_url(v))}">{esc(v["title"])}</a></h3>'
+                   f'<p>{esc(v["summary"])}</p><a class="more" href="{esc(local_url(v))}">Leggi l’approfondimento →</a></div>'
+                   + (f'<div class="photo-frame"><a class="vision-cover cover" href="{esc(local_url(v))}">{cover(v)}</a>{credit_link(v)}</div>' if editorial_image(v) else '')+'</article></section>')
     out.append('</main>\n' + FOOTER)
     write(OUT_FILE, "".join(out))
     for a in arts:
@@ -2098,7 +2151,7 @@ def apply_editorial_overrides(data):
     return changed
 
 ARCHIVE_REVIEWS_PER_DAY=3
-MAX_DRAFTS_PER_DAY=36
+MAX_DRAFTS_PER_DAY=60
 
 def archive_issue(a):
     if a.get("own"): return ""
@@ -2174,10 +2227,11 @@ def audit_archive(client,data,now=None):
 
 
 def publication_quota(now):
-    if not 7<=now.hour<=23: return 0
-    minutes=(now.hour-7)*60+now.minute
-    # Front-load three slots, reach daily quota by 21:00. Catch up after skipped runs.
-    return min(DAILY_CAP,3+9*minutes//(14*60))
+    minutes=now.hour*60+now.minute
+    # Two overnight slots, four by 06:00, reach the full quota at 20:00.
+    if minutes < 6*60:
+        return min(DAILY_CAP,2+2*minutes//(6*60))
+    return min(DAILY_CAP,4+(DAILY_CAP-4)*(minutes-6*60)//(14*60))
 
 def main():
     data = load_data()
@@ -2204,14 +2258,16 @@ def main():
     if bad: log(f"[revisione archivio] {len(bad)} notizie segnalate per revisione, nessun ritiro automatico")
     rome_now = datetime.now(ROME)
     day = rome_now.date()
-    pub_today = sum(1 for x in data["articles"] if not x.get("own") and datetime.fromisoformat(x["published"]).astimezone(ROME).date() == day)
+    todays = [x for x in data["articles"] if not x.get("own") and datetime.fromisoformat(x["published"]).astimezone(ROME).date() == day]
+    pub_today = len(todays)
+    section_counts = {k:sum(1 for a in todays if belongs_to_section(a,k)) for k,_ in SECTIONS}
     deep_today = sum(1 for x in data["articles"] if x.get("deep") and datetime.fromisoformat(x["published"]).astimezone(ROME).date() == day)
     allowed=publication_quota(rome_now)
     # Skip paid rewriting and feed network traffic when quota is filled.
     seen=set(data["seen"])
     writing=data.setdefault("daily_writing",{})
     if writing.get("day")!=day.isoformat(): writing.update(day=day.isoformat(),attempts=0,rejected=0)
-    candidates=gather_candidates(collect_sources(),seen) if pub_today<allowed and writing["attempts"]<MAX_DRAFTS_PER_DAY else []
+    candidates=gather_candidates(collect_sources(),seen,section_counts) if pub_today<allowed and writing["attempts"]<MAX_DRAFTS_PER_DAY else []
     log(f"[run] {len(candidates)} notizie nuove da valutare")
     have_key=bool(os.environ.get("ANTHROPIC_API_KEY"))
     if candidates and not have_key:
@@ -2224,7 +2280,7 @@ def main():
     log(f"[ritmo] oggi {pub_today} pubblicate, consentite fino a ora {allowed}")
     active_secs = dict(SECTIONS)
     recent = [x["title"] for x in sorted(data["articles"], key=lambda x: x["published"], reverse=True)
-              if x["section"] in active_secs][:14]
+              if x["section"] in active_secs][:30]
     fatal = False
     api_errors = 0
     for item in candidates:

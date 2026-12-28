@@ -89,6 +89,31 @@ class DeskTests(unittest.TestCase):
         new={"id":"new","section":"industria","title":"Notizia nuova","published":"2026-12-28T19:00:00+01:00"}
         old={"id":"old","section":"industria","title":"Notizia vecchia","published":"2026-11-21T19:00:00+01:00"}
         self.assertEqual(update.fresh_section_items([new,old],"industria",{"new"},now),[new])
+    def test_homepage_never_falls_back_to_old_news_or_repackaged_source(self):
+        now=datetime(2026,12,29,8,tzinfo=update.ROME)
+        new={"id":"new","section":"cinema","title":"Notizia nuova","published":"2026-12-29T07:00:00+01:00","priority":2}
+        yesterday={**new,"id":"yesterday","published":"2026-12-28T07:00:00+01:00","priority":5}
+        stale={**new,"id":"stale","section":"industria","published":"2026-12-26T19:00:00+01:00","priority":5}
+        recycled={**new,"id":"recycled","source_published":"2026-12-25T19:00:00+01:00"}
+        vision={**new,"id":"vision","section":"visioni","own":True}
+        self.assertEqual(update.home_news([new,yesterday,stale,recycled,vision],now),[new,yesterday])
+        self.assertEqual(update.home_lead([new,yesterday],now),new)
+        self.assertEqual(update.fresh_section_items([stale],"industria",set(),now),[])
+        self.assertEqual(update.fresh_section_items([new,yesterday],"cinema",{"new"},now),[yesterday])
+
+    def test_candidate_selection_prefers_missing_desks_and_filters_duplicates(self):
+        def row(i,title,source,foreign=True):
+            return {"id":str(i),"title":title,"source":source,"foreign":foreign,"published":f"2026-12-29T06:{i:02d}:00+00:00"}
+        cinema=[row(i,f"Nuova opera numero {i}","Deadline") for i in range(10,30)]
+        industry=row(1,"Box office Italia: incassi di dicembre","Box Office Biz",False)
+        tv=row(2,"Una serie Netflix debutta in gennaio","TVLine")
+        news=row(3,"Festival di Sanremo: il programma","ANSA Cultura e Spettacoli",False)
+        selected=update.select_candidates(cinema+[industry,tv,news,news],{"cinema":10})
+        ids=[a["id"] for a in selected]
+        self.assertTrue({"1","2","3"}<=set(ids))
+        self.assertEqual(len(ids),len(set(ids)))
+        self.assertLessEqual(len(ids),update.MAX_NEW_PER_RUN)
+
     def test_reconcile_owner_only_and_stale_event(self):
         with TemporaryDirectory() as temp:
             path=Path(temp)
