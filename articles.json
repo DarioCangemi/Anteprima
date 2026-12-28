@@ -1,29 +1,6 @@
 {
  "articles": [
   {
-   "id": "0438b3e291a160e8bb8e0afd8e154732160f89bf",
-   "section": "visioni",
-   "title": "Il suono cambia il film, anche quando l'immagine resta la stessa",
-   "summary": "Una porta, una maniglia, una mano che esita. Bastano pochi secondi e due diverse scelte sonore per capire quanto l'ascolto condizioni il nostro modo di guardare una scena.",
-   "body": "Una mano si avvicina alla maniglia di una porta. Non sappiamo chi ci sia dall'altra parte, né perché il personaggio abbia esitato prima di entrare. È un'immagine povera di informazioni, almeno in apparenza. Immaginiamo però di accompagnarla prima con una musica appena accennata, poi con un suono grave e progressivamente più presente. La stessa azione può suggerire un ritorno atteso oppure un pericolo. Nel primo caso vorremmo che la porta si aprisse; nel secondo, temiamo che accada.\n\nÈ qui che il suono diventa una forma di racconto. Non occorre che descriva ciò che l'immagine mostra: può aggiungere un elemento che l'inquadratura, da sola, non contiene. Il rumore dei passi oltre una parete ci informa di una presenza senza mostrarla. Una pausa prima di una battuta può modificare il senso delle parole che seguiranno. Persino il silenzio, preparato da un ambiente sonoro denso, può assumere una funzione drammatica.\n\nLa questione riguarda anche il rapporto con i personaggi. Se ascoltiamo il mondo come lo ascolta chi vediamo sullo schermo, la scena può portarci dentro la sua esperienza. Se il suono suggerisce invece qualcosa che il personaggio non ha ancora percepito, ci troviamo in una posizione diversa: sappiamo o immaginiamo più di lui. Da questa distanza nasce una parte importante della suspense.\n\nLa musica, naturalmente, non determina da sola il significato di una sequenza. Contano la durata dell'inquadratura, il gesto, il montaggio, la luce e ciò che è accaduto prima. Proprio per questo l'esperimento della porta funziona: separare per un attimo le componenti di una scena permette di osservare quanto ciascuna contribuisca alla sua costruzione.\n\nLa prossima volta che riguardiamo una scena capace di commuoverci o metterci a disagio, proviamo a togliere il sonoro. Poi ascoltiamola senza guardare lo schermo. Nel passaggio tra le due esperienze ritroveremo una parte del lavoro invisibile di chi fa cinema.",
-   "slug": "il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3",
-   "tags": [
-    "Linguaggio cinematografico",
-    "Suono",
-    "Regia"
-   ],
-   "scene": null,
-   "priority": 4,
-   "photo": "visioni-una-porta.webp",
-   "link": null,
-   "linklabel": "Scopri di più",
-   "sponsor": null,
-   "source": "Redazione Anteprima",
-   "own": true,
-   "url": "https://www.anteprimanews.com/notizie/il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3.html",
-   "published": "2026-12-28T21:00:37.169000+01:00"
-  },
-  {
    "id": "c63c59fa1ad6",
    "section": "tv",
    "title": "Don Matteo, Fremantle non proseguirà con Raoul Bova: l'attore lo annuncia",
@@ -1482,7 +1459,16 @@
    "img": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Sir_Michael_Caine%2C_28th_EFA_Awards_2015%2C_Berlin_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "img_credit": "Foto: TonkBerlin / <a href=\"https://commons.wikimedia.org/wiki/File:Sir_Michael_Caine,_28th_EFA_Awards_2015,_Berlin_(cropped).jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY-SA 4.0)",
    "img_alt": "Michael Caine",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Patrick_Stewart_1999_(retouch).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+    "subject": "Patrick Stewart",
+    "file": "File:Patrick Stewart 1999 (retouch).jpg",
+    "path": "/foto/notizie/6113645cd965c8d53102.webp"
+   }
   },
   {
    "id": "21356b6b0546",
@@ -1533,7 +1519,16 @@
    "img": "https://upload.wikimedia.org/wikipedia/commons/2/29/Diego_Abatantuono_Funweek_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "img_credit": "Foto: Funweek.it / <a href=\"https://commons.wikimedia.org/wiki/File:Diego_Abatantuono_Funweek_2024.png\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 3.0)",
    "img_alt": "Diego Abatantuono",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Danny_DeVito_cropped_and_edited_for_brightness.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore [CC BY-SA 3.0 ( https://creativecommons.org/licenses/by-sa/3.0 )], via Wikimedia Commons",
+    "subject": "Danny DeVito",
+    "file": "File:Danny DeVito cropped and edited for brightness.jpg",
+    "path": "/foto/notizie/7231303b920fccb168e8.webp"
+   }
   },
   {
    "id": "a5c8e6db64fe",
@@ -1550,7 +1545,16 @@
    "source": "ecranlarge.com",
    "url": "https://www.ecranlarge.com/films/news/david-fincher-depart-netflix-cliff-booth",
    "published": "2026-12-24T11:00:00+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:TheKillerBFILFF051023_(8_of_22)_(53255176376)_(cropped2).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Raph_PH",
+    "subject": "David Fincher",
+    "file": "File:TheKillerBFILFF051023 (8 of 22) (53255176376) (cropped2).jpg",
+    "path": "/foto/notizie/e7036c0d66801712ed1d.webp"
+   }
   },
   {
    "id": "fe393a127310",
@@ -1568,7 +1572,16 @@
    "source": "Movieplayer",
    "url": "https://movieplayer.it/news/monica-guerritore-alberto-ravagnani-ballando_172625/",
    "published": "2026-12-24T10:50:37+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Foto_Monica_Guerritore_(per_concessione_di_Azzurra_Primavera).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Trig58",
+    "subject": "Monica Guerritore",
+    "file": "File:Foto Monica Guerritore (per concessione di Azzurra Primavera).jpg",
+    "path": "/foto/notizie/e51c649457e8b80f6366.webp"
+   }
   },
   {
    "id": "ae59de0e1aac",
@@ -1630,7 +1643,16 @@
    "source": "ANSA Cultura e Spettacoli",
    "url": "https://www.ansa.it/sito/notizie/cultura/tv/2026/12/24/io-gomitolo-tu-filo-di-pellai-da-albo-illustrato-a-canzone-dello-zecchino-doro_3298fc69-5848-4a84-b4b6-cd5b9ac4bc77.html",
    "published": "2026-12-24T10:28:35+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Alberto_Pellai_Crop.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Amici di Piero Chiara",
+    "subject": "Alberto Pellai",
+    "file": "File:Alberto Pellai Crop.jpg",
+    "path": "/foto/notizie/1347c2fd530bc8088233.webp"
+   }
   },
   {
    "id": "6b3ea1a5c6da",
@@ -1666,7 +1688,16 @@
    "source": "dailymail.co.uk",
    "url": "https://www.dailymail.com/tvshowbiz/article-16391635/Josie-Gibson-baby-Morning-Ben-Shephard-Cat-Deeley.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
    "published": "2026-12-24T10:20:54+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Josie_Gibson_2015.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "See Li",
+    "subject": "Josie Gibson",
+    "file": "File:Josie Gibson 2015.jpg",
+    "path": "/foto/notizie/40250e0031677fd69171.webp"
+   }
   },
   {
    "id": "c67a27d6e80e",
@@ -1822,7 +1853,16 @@
    "source": "deadline.com",
    "url": "https://deadline.com/2026/12/hbo-max-david-gleeson-once-upon-a-time-in-a-cinema-uk-ire-1237258060/",
    "published": "2026-12-24T09:32:42+00:00",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:ColinMorgan_Island_premiere_Glasgow_Sun20Feb2011.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Panpantom",
+    "subject": "Colin Morgan",
+    "file": "File:ColinMorgan Island premiere Glasgow Sun20Feb2011.jpg",
+    "path": "/foto/notizie/dd74b1ccff8542e1218c.webp"
+   }
   },
   {
    "id": "8514478ecf91",
@@ -2633,7 +2673,16 @@
    "scene": "tv",
    "source": "justjared.com",
    "url": "https://www.justjared.com/2026/11/22/double-booked-for-the-holidays-cast-plot-filming-locations-how-to-watch-the-rachael-leigh-cook-holiday-movie/",
-   "published": "2026-11-22T20:00:00+00:00"
+   "published": "2026-11-22T20:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Rachael_Leigh_Cook_Photo_Op_GalaxyCon_San_Jose_2024.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Super Festivals from Ft. Lauderdale, USA",
+    "subject": "Rachael Leigh Cook",
+    "file": "File:Rachael Leigh Cook Photo Op GalaxyCon San Jose 2024.jpg",
+    "path": "/foto/notizie/48d6b04b47ffda97ab4b.webp"
+   }
   },
   {
    "id": "f40d925702a8",
@@ -2650,7 +2699,16 @@
    "scene": "ciak",
    "source": "ecranlarge.com",
    "url": "https://www.ecranlarge.com/films/news/guillaume-canet-blood-ties-tournage-infernal",
-   "published": "2026-11-22T20:00:00+00:00"
+   "published": "2026-11-22T20:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Guillaume_Canet.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Gil Zetbase",
+    "subject": "Guillaume Canet",
+    "file": "File:Guillaume Canet.jpg",
+    "path": "/foto/notizie/ed57b7b8bfae8bfbec7b.webp"
+   }
   },
   {
    "id": "254dbd1ea5a0",
@@ -2742,7 +2800,16 @@
    "scene": "ciak",
    "source": "collider.com",
    "url": "https://collider.com/video/how-to-rob-a-bank-iphone-footage-complicated-the-edit-collider-bts/",
-   "published": "2026-11-22T19:15:12+00:00"
+   "published": "2026-11-22T19:15:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:David_Leitch_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "David Leitch",
+    "file": "File:David Leitch by Gage Skidmore.jpg",
+    "path": "/foto/notizie/6946c13415ab030d7440.webp"
+   }
   },
   {
    "id": "7ed26396aefa",
@@ -2826,7 +2893,16 @@
    "scene": "pellicola",
    "source": "deadline.com",
    "url": "https://deadline.com/2026/11/david-leitch-oceans-14-update-lot-motivation-make-sequel-1237231206/",
-   "published": "2026-11-22T19:01:06+00:00"
+   "published": "2026-11-22T19:01:06+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:David_Leitch_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "David Leitch",
+    "file": "File:David Leitch by Gage Skidmore.jpg",
+    "path": "/foto/notizie/6946c13415ab030d7440.webp"
+   }
   },
   {
    "id": "cfce02e12672",
@@ -3927,7 +4003,16 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/matilda-streaming-hit-hbo-max-november-2026/",
-   "published": "2026-11-22T10:20:12+00:00"
+   "published": "2026-11-22T10:20:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Danny_DeVito_cropped_and_edited_for_brightness.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore [CC BY-SA 3.0 ( https://creativecommons.org/licenses/by-sa/3.0 )], via Wikimedia Commons",
+    "subject": "Danny DeVito",
+    "file": "File:Danny DeVito cropped and edited for brightness.jpg",
+    "path": "/foto/notizie/7231303b920fccb168e8.webp"
+   }
   },
   {
    "id": "858510678ab6",
@@ -5553,7 +5638,16 @@
    "scene": "ciak",
    "source": "theplaylist.net",
    "url": "https://theplaylist.net/cliff-booth-david-fincher-tarantino-script-dialogue-cuts-20261121/",
-   "published": "2026-11-21T21:51:18+00:00"
+   "published": "2026-11-21T21:51:18+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:TheKillerBFILFF051023_(8_of_22)_(53255176376)_(cropped2).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Raph_PH",
+    "subject": "David Fincher",
+    "file": "File:TheKillerBFILFF051023 (8 of 22) (53255176376) (cropped2).jpg",
+    "path": "/foto/notizie/e7036c0d66801712ed1d.webp"
+   }
   },
   {
    "id": "0f13f258f3fe",
@@ -7380,7 +7474,16 @@
    "scene": "tv",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/ballando-con-le-stelle-il-consiglio-di-monica-guerritore-ad-aurora-non-puo-fare-solo-nikita-puo-dare-di-piu",
-   "published": "2026-11-21T10:14:23+00:00"
+   "published": "2026-11-21T10:14:23+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Foto_Monica_Guerritore_(per_concessione_di_Azzurra_Primavera).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Trig58",
+    "subject": "Monica Guerritore",
+    "file": "File:Foto Monica Guerritore (per concessione di Azzurra Primavera).jpg",
+    "path": "/foto/notizie/e51c649457e8b80f6366.webp"
+   }
   },
   {
    "id": "a05c185e01d3",
@@ -8837,7 +8940,16 @@
    "scene": "ciak",
    "source": "deadline.com",
    "url": "https://deadline.com/2026/11/david-fincher-defends-ai-cliff-booth-criticism-1237230711/",
-   "published": "2026-11-20T23:45:30+00:00"
+   "published": "2026-11-20T23:45:30+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:TheKillerBFILFF051023_(8_of_22)_(53255176376)_(cropped2).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Raph_PH",
+    "subject": "David Fincher",
+    "file": "File:TheKillerBFILFF051023 (8 of 22) (53255176376) (cropped2).jpg",
+    "path": "/foto/notizie/e7036c0d66801712ed1d.webp"
+   }
   },
   {
    "id": "c8e98386b78f",
@@ -9299,6 +9411,29 @@
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/20/sterling-k-brown-to-join-nicolas-cage-in-osgood-perkins-new-longlegs-movie",
    "published": "2026-11-20T20:16:33+00:00"
+  },
+  {
+   "id": "0438b3e291a160e8bb8e0afd8e154732160f89bf",
+   "section": "visioni",
+   "title": "Il suono cambia il film, anche quando l'immagine resta la stessa",
+   "summary": "Una porta, una maniglia, una mano che esita. Bastano pochi secondi e due diverse scelte sonore per capire quanto l'ascolto condizioni il nostro modo di guardare una scena.",
+   "body": "Una mano si avvicina alla maniglia di una porta. Non sappiamo chi ci sia dall'altra parte, né perché il personaggio abbia esitato prima di entrare. È un'immagine povera di informazioni, almeno in apparenza. Immaginiamo però di accompagnarla prima con una musica appena accennata, poi con un suono grave e progressivamente più presente. La stessa azione può suggerire un ritorno atteso oppure un pericolo. Nel primo caso vorremmo che la porta si aprisse; nel secondo, temiamo che accada.\n\nÈ qui che il suono diventa una forma di racconto. Non occorre che descriva ciò che l'immagine mostra: può aggiungere un elemento che l'inquadratura, da sola, non contiene. Il rumore dei passi oltre una parete ci informa di una presenza senza mostrarla. Una pausa prima di una battuta può modificare il senso delle parole che seguiranno. Persino il silenzio, preparato da un ambiente sonoro denso, può assumere una funzione drammatica.\n\nLa questione riguarda anche il rapporto con i personaggi. Se ascoltiamo il mondo come lo ascolta chi vediamo sullo schermo, la scena può portarci dentro la sua esperienza. Se il suono suggerisce invece qualcosa che il personaggio non ha ancora percepito, ci troviamo in una posizione diversa: sappiamo o immaginiamo più di lui. Da questa distanza nasce una parte importante della suspense.\n\nLa musica, naturalmente, non determina da sola il significato di una sequenza. Contano la durata dell'inquadratura, il gesto, il montaggio, la luce e ciò che è accaduto prima. Proprio per questo l'esperimento della porta funziona: separare per un attimo le componenti di una scena permette di osservare quanto ciascuna contribuisca alla sua costruzione.\n\nLa prossima volta che riguardiamo una scena capace di commuoverci o metterci a disagio, proviamo a togliere il sonoro. Poi ascoltiamola senza guardare lo schermo. Nel passaggio tra le due esperienze ritroveremo una parte del lavoro invisibile di chi fa cinema.",
+   "slug": "il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3",
+   "tags": [
+    "Linguaggio cinematografico",
+    "Suono",
+    "Regia"
+   ],
+   "scene": null,
+   "priority": 4,
+   "photo": "visioni-una-porta.webp",
+   "link": null,
+   "linklabel": "Scopri di più",
+   "sponsor": null,
+   "source": "Redazione Anteprima",
+   "own": true,
+   "url": "https://www.anteprimanews.com/notizie/il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3.html",
+   "published": "2026-12-28T21:00:37.169000+01:00"
   }
  ],
  "seen": [
@@ -14554,7 +14689,247 @@
   "game of thrones": {
    "retry_after": "2027-01-02T20:21:53.342058+00:00",
    "catalog_file": null
+  },
+  "paul felix": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "animal control": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "bad santa": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "black christmas": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "anna and the apocalypse": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "the pitt": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "patrick stewart": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Patrick_Stewart_1999_(retouch).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+    "subject": "Patrick Stewart",
+    "file": "File:Patrick Stewart 1999 (retouch).jpg",
+    "path": "/foto/notizie/6113645cd965c8d53102.webp"
+   },
+   "catalog_file": null
+  },
+  "danny devito": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Danny_DeVito_cropped_and_edited_for_brightness.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore [CC BY-SA 3.0 ( https://creativecommons.org/licenses/by-sa/3.0 )], via Wikimedia Commons",
+    "subject": "Danny DeVito",
+    "file": "File:Danny DeVito cropped and edited for brightness.jpg",
+    "path": "/foto/notizie/7231303b920fccb168e8.webp"
+   },
+   "catalog_file": null
+  },
+  "david fincher": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:TheKillerBFILFF051023_(8_of_22)_(53255176376)_(cropped2).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Raph_PH",
+    "subject": "David Fincher",
+    "file": "File:TheKillerBFILFF051023 (8 of 22) (53255176376) (cropped2).jpg",
+    "path": "/foto/notizie/e7036c0d66801712ed1d.webp"
+   },
+   "catalog_file": null
+  },
+  "monica guerritore": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Foto_Monica_Guerritore_(per_concessione_di_Azzurra_Primavera).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Trig58",
+    "subject": "Monica Guerritore",
+    "file": "File:Foto Monica Guerritore (per concessione di Azzurra Primavera).jpg",
+    "path": "/foto/notizie/e51c649457e8b80f6366.webp"
+   },
+   "catalog_file": null
+  },
+  "doctor foster": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "io gomitolo tu filo": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "zecchino d oro": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "alberto pellai": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Alberto_Pellai_Crop.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Amici di Piero Chiara",
+    "subject": "Alberto Pellai",
+    "file": "File:Alberto Pellai Crop.jpg",
+    "path": "/foto/notizie/1347c2fd530bc8088233.webp"
+   },
+   "catalog_file": null
+  },
+  "rai 3": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "gints zilbalodis": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "josie gibson": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Josie_Gibson_2015.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "See Li",
+    "subject": "Josie Gibson",
+    "file": "File:Josie Gibson 2015.jpg",
+    "path": "/foto/notizie/40250e0031677fd69171.webp"
+   },
+   "catalog_file": null
+  },
+  "paolo genovese": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "il grinch": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "far away": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "canale 5": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "once upon a time in a cinema": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "hbo max": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "colin morgan": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:ColinMorgan_Island_premiere_Glasgow_Sun20Feb2011.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Panpantom",
+    "subject": "Colin Morgan",
+    "file": "File:ColinMorgan Island premiere Glasgow Sun20Feb2011.jpg",
+    "path": "/foto/notizie/dd74b1ccff8542e1218c.webp"
+   },
+   "catalog_file": null
+  },
+  "meghan markle": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "heated rivalry": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "rachael leigh cook": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Rachael_Leigh_Cook_Photo_Op_GalaxyCon_San_Jose_2024.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Super Festivals from Ft. Lauderdale, USA",
+    "subject": "Rachael Leigh Cook",
+    "file": "File:Rachael Leigh Cook Photo Op GalaxyCon San Jose 2024.jpg",
+    "path": "/foto/notizie/48d6b04b47ffda97ab4b.webp"
+   },
+   "catalog_file": null
+  },
+  "guillaume canet": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Guillaume_Canet.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Gil Zetbase",
+    "subject": "Guillaume Canet",
+    "file": "File:Guillaume Canet.jpg",
+    "path": "/foto/notizie/ed57b7b8bfae8bfbec7b.webp"
+   },
+   "catalog_file": null
+  },
+  "tic festival": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "terni influencer creator festival": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "giovanni grazioso": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "uomini e donne": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "maria de filippi": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "how to rob a bank": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "david leitch": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:David_Leitch_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "David Leitch",
+    "file": "File:David Leitch by Gage Skidmore.jpg",
+    "path": "/foto/notizie/6946c13415ab030d7440.webp"
+   },
+   "catalog_file": null
+  },
+  "strictly come dancing": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "match of the day": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "tallulah willis": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "bruce willis": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
+  },
+  "nord sud ovest est": {
+   "retry_after": "2027-01-02T20:23:12.026477+00:00",
+   "catalog_file": null
   }
  },
- "image_archive_cursor": 25
+ "image_archive_cursor": 35
 }
