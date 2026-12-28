@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://www.anteprimanews.com/sitemap.xml
+Sitemap: https://www.anteprimanews.com/news-sitemap.xml

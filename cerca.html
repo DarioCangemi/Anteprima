@@ -22,6 +22,7 @@
 <meta name="twitter:image" content="https://www.anteprimanews.com/foto/anteprima-social.jpg">
 <meta name="twitter:title" content="Cerca – Anteprima">
 <meta name="twitter:description" content="Cerca tra le notizie di Anteprima.">
+<link rel="alternate" type="application/rss+xml" title="Anteprima News — ultime notizie" href="/rss.xml">
 <link rel="icon" type="image/png" href="/foto/anteprima-icon.png">
 <link rel="apple-touch-icon" href="/foto/anteprima-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -277,6 +278,6 @@ function show(){
 fetch('/cerca.json').then(function(r){return r.json();}).then(function(d){data=d;var p=new URLSearchParams(location.search).get('q')||'';q.value=p;show();});
 q.addEventListener('input',show);
 })();
-</script><footer class="wrap"><div><span class="logo">Anteprima</span><p class="fnote">Cinema, serie TV, industria e cultura. I testi possono essere realizzati con il supporto di strumenti di intelligenza artificiale.</p></div><nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a class="social-link" href="https://www.instagram.com/anteprimanews/" rel="noopener noreferrer" target="_blank">Instagram</a><a class="social-link" href="https://www.youtube.com/channel/UCvOk0hVsEvgKJOgZ8Y46aoA" rel="noopener noreferrer" target="_blank">YouTube</a></nav></footer>
+</script><footer class="wrap"><div><span class="logo">Anteprima</span><p class="fnote">Cinema, serie TV, industria e cultura. I testi possono essere realizzati con il supporto di strumenti di intelligenza artificiale.</p></div><nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/rss.xml">RSS</a><a class="social-link" href="https://www.instagram.com/anteprimanews/" rel="noopener noreferrer" target="_blank">Instagram</a><a class="social-link" href="https://www.youtube.com/channel/UCvOk0hVsEvgKJOgZ8Y46aoA" rel="noopener noreferrer" target="_blank">YouTube</a></nav></footer>
 </body>
 </html>

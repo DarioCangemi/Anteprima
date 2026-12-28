@@ -55,29 +55,6 @@
    "cited": true
   },
   {
-   "id": "0438b3e291a160e8bb8e0afd8e154732160f89bf",
-   "section": "visioni",
-   "title": "Il suono cambia il film, anche quando l'immagine resta la stessa",
-   "summary": "Una porta, una maniglia, una mano che esita. Bastano pochi secondi e due diverse scelte sonore per capire quanto l'ascolto condizioni il nostro modo di guardare una scena.",
-   "body": "Una mano si avvicina alla maniglia di una porta. Non sappiamo chi ci sia dall'altra parte, né perché il personaggio abbia esitato prima di entrare. È un'immagine povera di informazioni, almeno in apparenza. Immaginiamo però di accompagnarla prima con una musica appena accennata, poi con un suono grave e progressivamente più presente. La stessa azione può suggerire un ritorno atteso oppure un pericolo. Nel primo caso vorremmo che la porta si aprisse; nel secondo, temiamo che accada.\n\nÈ qui che il suono diventa una forma di racconto. Non occorre che descriva ciò che l'immagine mostra: può aggiungere un elemento che l'inquadratura, da sola, non contiene. Il rumore dei passi oltre una parete ci informa di una presenza senza mostrarla. Una pausa prima di una battuta può modificare il senso delle parole che seguiranno. Persino il silenzio, preparato da un ambiente sonoro denso, può assumere una funzione drammatica.\n\nLa questione riguarda anche il rapporto con i personaggi. Se ascoltiamo il mondo come lo ascolta chi vediamo sullo schermo, la scena può portarci dentro la sua esperienza. Se il suono suggerisce invece qualcosa che il personaggio non ha ancora percepito, ci troviamo in una posizione diversa: sappiamo o immaginiamo più di lui. Da questa distanza nasce una parte importante della suspense.\n\nLa musica, naturalmente, non determina da sola il significato di una sequenza. Contano la durata dell'inquadratura, il gesto, il montaggio, la luce e ciò che è accaduto prima. Proprio per questo l'esperimento della porta funziona: separare per un attimo le componenti di una scena permette di osservare quanto ciascuna contribuisca alla sua costruzione.\n\nLa prossima volta che riguardiamo una scena capace di commuoverci o metterci a disagio, proviamo a togliere il sonoro. Poi ascoltiamola senza guardare lo schermo. Nel passaggio tra le due esperienze ritroveremo una parte del lavoro invisibile di chi fa cinema.",
-   "slug": "il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3",
-   "tags": [
-    "Linguaggio cinematografico",
-    "Suono",
-    "Regia"
-   ],
-   "scene": null,
-   "priority": 4,
-   "photo": "visioni-una-porta.webp",
-   "link": null,
-   "linklabel": "Scopri di più",
-   "sponsor": null,
-   "source": "Redazione Anteprima",
-   "own": true,
-   "url": "https://www.anteprimanews.com/notizie/il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3.html",
-   "published": "2026-12-28T21:00:37.169000+01:00"
-  },
-  {
    "id": "c63c59fa1ad6",
    "section": "tv",
    "title": "Don Matteo, Raoul Bova annuncia l'addio alla serie",
@@ -7013,7 +6990,18 @@
    "scene": "tv",
    "source": "tvblog.it",
    "url": "https://www.tvblog.it/post/gialappashow-anticipazioni-sesta-puntata-giusy-buscemi-affianchera-il-mago-forest",
-   "published": "2026-11-21T19:00:35+00:00"
+   "published": "2026-11-21T19:00:35+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mago_Forest.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Lorenzo De Leonardis2",
+    "subject": "Mago Forest",
+    "file": "File:Mago Forest.jpg",
+    "width": 625,
+    "height": 928,
+    "path": "/foto/notizie/d7ad1f056f0b073c2c03.webp"
+   }
   },
   {
    "id": "5c63d8529e25",
@@ -7030,7 +7018,18 @@
    "scene": "ciak",
    "source": "collider.com",
    "url": "https://collider.com/sydney-sweeney-the-housemaids-secret-sequel-filming-update/",
-   "published": "2026-11-21T19:00:12+00:00"
+   "published": "2026-11-21T19:00:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Paul_Feig_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Paul Feig",
+    "file": "File:Paul Feig by Gage Skidmore.jpg",
+    "width": 3227,
+    "height": 3883,
+    "path": "/foto/notizie/c6631cfe67dd74b40d79.webp"
+   }
   },
   {
    "id": "42734e92931a",
@@ -7063,7 +7062,18 @@
    "scene": "tv",
    "source": "theblast.com",
    "url": "https://theblast.com/888785/melissa-gorga-claps-back-critics-iconic-moments/",
-   "published": "2026-11-21T19:00:00+00:00"
+   "published": "2026-11-21T19:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Melissa_Gorga_at_New_York_Fashion_Week_2016.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Behind The Velvet Rope TV",
+    "subject": "Melissa Gorga",
+    "file": "File:Melissa Gorga at New York Fashion Week 2016.jpg",
+    "width": 883,
+    "height": 898,
+    "path": "/foto/notizie/0449c4f7ed366aa6c0ca.webp"
+   }
   },
   {
    "id": "56a1ac4c6e62",
@@ -7080,7 +7090,18 @@
    "scene": "tv",
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/11/21/entertainment/jenna-bush-hager-reveals-bizarre-childhood-toilet-habit-that-left-george-w-and-laura-bush-worried/",
-   "published": "2026-11-21T18:50:35+00:00"
+   "published": "2026-11-21T18:50:35+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jenna_Bush_Hager_2017_2.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Sidewalks Entertainment",
+    "subject": "Jenna Bush Hager",
+    "file": "File:Jenna Bush Hager 2017 2.jpg",
+    "width": 641,
+    "height": 897,
+    "path": "/foto/notizie/e27a05e56c88e7558e59.webp"
+   }
   },
   {
    "id": "f524a74623fa",
@@ -7113,7 +7134,18 @@
    "scene": "tv",
    "source": "biccy.it",
    "url": "https://www.biccy.it/milly-carlucci-attacchi-tv-talk-riccardo-bocca/",
-   "published": "2026-11-21T18:32:03+00:00"
+   "published": "2026-11-21T18:32:03+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Milly_Carlucci.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Beatrice",
+    "subject": "Milly Carlucci",
+    "file": "File:Milly Carlucci.jpg",
+    "width": 624,
+    "height": 904,
+    "path": "/foto/notizie/c3a579000440c313609a.webp"
+   }
   },
   {
    "id": "18842fbe6df9",
@@ -7130,7 +7162,18 @@
    "scene": "streaming",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/fede-soldi-e-tv-nel-nuovo-film-netflix-la-vera-storia-dei-predicatori-che-truffarono-milioni-di-fedeli",
-   "published": "2026-11-21T18:30:02+00:00"
+   "published": "2026-11-21T18:30:02+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Rev._Jim_Bakker_of_Charlotte_(1975).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "Unknown author Unknown author",
+    "subject": "Jim Bakker",
+    "file": "File:Rev. Jim Bakker of Charlotte (1975).jpg",
+    "width": 1008,
+    "height": 1387,
+    "path": "/foto/notizie/693e384a4de02d6b7f11.webp"
+   }
   },
   {
    "id": "1cca8e6a3194",
@@ -7147,7 +7190,18 @@
    "scene": "premiere",
    "source": "ecranlarge.com",
    "url": "https://www.ecranlarge.com/films/dossier/1494076-albert-dupontel-meilleurs-pires-films",
-   "published": "2026-11-21T18:30:00+00:00"
+   "published": "2026-11-21T18:30:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Albert_Dupontel_(c)_Chistophe_Brachet.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Christophe Brachet",
+    "subject": "Albert Dupontel",
+    "file": "File:Albert Dupontel (c) Chistophe Brachet.JPG",
+    "width": 4000,
+    "height": 6000,
+    "path": "/foto/notizie/b9446de658b68fec58b1.webp"
+   }
   },
   {
    "id": "664f2cc5e21e",
@@ -7180,7 +7234,18 @@
    "scene": "microfono",
    "source": "dailymail.co.uk",
    "url": "https://www.dailymail.com/tvshowbiz/article-16311089/Frankie-Bridge-outed-boob-job-live-fears-children.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-   "published": "2026-11-21T18:12:43+00:00"
+   "published": "2026-11-21T18:12:43+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Frankie_Sandford_-_The_Saturdays.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "James Hedley",
+    "subject": "Frankie Bridge",
+    "file": "File:Frankie Sandford - The Saturdays.jpg",
+    "width": 2352,
+    "height": 3239,
+    "path": "/foto/notizie/05dae89c279f940e494a.webp"
+   }
   },
   {
    "id": "81fa9d8f96e0",
@@ -7197,7 +7262,18 @@
    "scene": "streaming",
    "source": "slashfilm.com",
    "url": "https://www.slashfilm.com/2324114/nicolas-cage-christian-bale-sports-movie-madden-streaming-prime-video/",
-   "published": "2026-11-21T18:09:03+00:00"
+   "published": "2026-11-21T18:09:03+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Christian_Bale-7837.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Harald Krichel",
+    "subject": "Christian Bale",
+    "file": "File:Christian Bale-7837.jpg",
+    "width": 2615,
+    "height": 3922,
+    "path": "/foto/notizie/96ce814c771f740780d5.webp"
+   }
   },
   {
    "id": "10c6c706d4e6",
@@ -7255,7 +7331,18 @@
    "scene": "premiere",
    "source": "ANSA Cultura e Spettacoli",
    "url": "https://www.ansa.it/sito/notizie/cultura/cinema/2026/11/21/a-pupi-avati-il-premio-humanitas-custode-della-memoria_43558768-9e47-4430-97de-546d03746645.html",
-   "published": "2026-11-21T17:17:34+00:00"
+   "published": "2026-11-21T17:17:34+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Pupi_Avati.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Filippo Caranti aka User:Terrasque",
+    "subject": "Pupi Avati",
+    "file": "File:Pupi Avati.jpg",
+    "width": 2545,
+    "height": 3181,
+    "path": "/foto/notizie/600b48fab6e016142aa9.webp"
+   }
   },
   {
    "id": "f21808baf8af",
@@ -7328,7 +7415,18 @@
    "scene": "pellicola",
    "source": "tvinsider.com",
    "url": "https://www.tvinsider.com/swooon/1313160/focker-in-law-meet-the-parents-recap-greg-pam-relationship-kids/",
-   "published": "2026-11-21T17:00:59+00:00"
+   "published": "2026-11-21T17:00:59+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:ArianaGrande-byPhilipRomano2.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "PhilipRomano",
+    "subject": "Ariana Grande",
+    "file": "File:ArianaGrande-byPhilipRomano2.jpg",
+    "width": 4024,
+    "height": 6048,
+    "path": "/foto/notizie/8524f66f52d3a9aea9a5.webp"
+   }
   },
   {
    "id": "e6e249565a54",
@@ -7362,7 +7460,18 @@
    "scene": "streaming",
    "source": "moviepilot.de",
    "url": "https://www.moviepilot.de/news/reacher-schopfer-lee-child-will-neues-spin-off-nach-neagley-die-figur-war-schon-im-kino-zu-sehen-1165531",
-   "published": "2026-11-21T17:00:00+00:00"
+   "published": "2026-11-21T17:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lee_Child,_Bouchercon_2010.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Mark Coggins",
+    "subject": "Lee Child",
+    "file": "File:Lee Child, Bouchercon 2010.jpg",
+    "width": 2772,
+    "height": 2589,
+    "path": "/foto/notizie/6d70b598b2a2f71e4250.webp"
+   }
   },
   {
    "id": "7d8cd3dd52f8",
@@ -7379,7 +7488,18 @@
    "scene": "microfono",
    "source": "tvinsider.com",
    "url": "https://www.tvinsider.com/1305076/charlie-sheen-rob-lowe-apology-unkind-tweets/",
-   "published": "2026-11-21T16:49:02+00:00"
+   "published": "2026-11-21T16:49:02+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Charlie_Sheen_2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Joella Marano",
+    "subject": "Charlie Sheen",
+    "file": "File:Charlie Sheen 2012.jpg",
+    "width": 1907,
+    "height": 2676,
+    "path": "/foto/notizie/8ea8d8f78a3751d0591a.webp"
+   }
   },
   {
    "id": "20ed0de26c76",
@@ -7444,7 +7564,18 @@
    "scene": "pellicola",
    "source": "dailymail.co.uk",
    "url": "https://www.dailymail.com/tvshowbiz/article-16302733/Bond-girl-Robert-Pattinsons-Sydney-Sweeney-Daisy-Edgar-Jones.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-   "published": "2026-11-21T16:40:17+00:00"
+   "published": "2026-11-21T16:40:17+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hunter_Schafer-64616_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Harald Krichel",
+    "subject": "Hunter Schafer",
+    "file": "File:Hunter Schafer-64616 (cropped).jpg",
+    "width": 2160,
+    "height": 2804,
+    "path": "/foto/notizie/76b2f78ffe6ba0bbfaa2.webp"
+   }
   },
   {
    "id": "6663d02f1eda",
@@ -7461,7 +7592,18 @@
    "scene": "flash",
    "source": "tmz.com",
    "url": "https://www.tmz.com/2026/11/21/josh-duhamel-drops-ring-box-during-fans-engagement/",
-   "published": "2026-11-21T16:34:32+00:00"
+   "published": "2026-11-21T16:34:32+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Josh_Duhamel_SXSW_2017_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Daniel Benavides from Austin, TX",
+    "subject": "Josh Duhamel",
+    "file": "File:Josh Duhamel SXSW 2017 (cropped).jpg",
+    "width": 1128,
+    "height": 1556,
+    "path": "/foto/notizie/afb863c308481a4e8b4c.webp"
+   }
   },
   {
    "id": "720c88f1a8ac",
@@ -7556,7 +7698,18 @@
    "scene": "tv",
    "source": "Movieplayer",
    "url": "https://movieplayer.it/news/io-sono-alice-rai-4-trama-cast-film_172077/",
-   "published": "2026-11-21T15:23:00+00:00"
+   "published": "2026-11-21T15:23:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Keke_Palmer_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Keke Palmer",
+    "file": "File:Keke Palmer by Gage Skidmore.jpg",
+    "width": 1904,
+    "height": 2808,
+    "path": "/foto/notizie/a353e5d70c174533ef08.webp"
+   }
   },
   {
    "id": "098e5b6b3ff3",
@@ -7572,7 +7725,18 @@
    "scene": "microfono",
    "source": "hellomagazine.com",
    "url": "https://www.hellomagazine.com/us/936421/gwen-stefani-is-a-real-life-snow-barbie-in-micro-tutu/",
-   "published": "2026-11-21T15:15:12+00:00"
+   "published": "2026-11-21T15:15:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Gwen_Stefani_Singing_at_the_No_Doubt_Las_Vegas_Residency_-_May_27th,_2026.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "ReelGoodPictures",
+    "subject": "Gwen Stefani",
+    "file": "File:Gwen Stefani Singing at the No Doubt Las Vegas Residency - May 27th, 2026.png",
+    "width": 1020,
+    "height": 1542,
+    "path": "/foto/notizie/0ea7c5b74965d3af2ad4.webp"
+   }
   },
   {
    "id": "5165c52198be",
@@ -7605,7 +7769,18 @@
    "scene": "pellicola",
    "source": "cartoonbrew.com",
    "url": "https://www.cartoonbrew.com/cartoon-study/don-bluth-scenes-that-give-us-nightmares-269675.html",
-   "published": "2026-11-21T15:08:13+00:00"
+   "published": "2026-11-21T15:08:13+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Don_Bluth_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Surprise, AZ, United States of America",
+    "subject": "Don Bluth",
+    "file": "File:Don Bluth by Gage Skidmore.jpg",
+    "width": 2232,
+    "height": 2977,
+    "path": "/foto/notizie/243b02c9c4d7e372cef0.webp"
+   }
   },
   {
    "id": "cc5e628e637a",
@@ -8419,7 +8594,18 @@
    "scene": "tv",
    "source": "davidemaggio.it",
    "url": "https://www.davidemaggio.it/tv-talk/tv-talk-affronta-il-caso-mariotto-durso-con-milly-carlucci",
-   "published": "2026-11-21T11:02:21+00:00"
+   "published": "2026-11-21T11:02:21+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Milly_Carlucci.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Beatrice",
+    "subject": "Milly Carlucci",
+    "file": "File:Milly Carlucci.jpg",
+    "width": 624,
+    "height": 904,
+    "path": "/foto/notizie/c3a579000440c313609a.webp"
+   }
   },
   {
    "id": "980196d5a8f0",
@@ -8698,7 +8884,18 @@
    "scene": "microfono",
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/11/21/celebrity-news/charlie-sheen-stunned-to-learn-rob-lowe-had-been-praying-for-his-addiction-battle/",
-   "published": "2026-11-21T09:24:20+00:00"
+   "published": "2026-11-21T09:24:20+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Charlie_Sheen_2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Joella Marano",
+    "subject": "Charlie Sheen",
+    "file": "File:Charlie Sheen 2012.jpg",
+    "width": 1907,
+    "height": 2676,
+    "path": "/foto/notizie/8ea8d8f78a3751d0591a.webp"
+   }
   },
   {
    "id": "8a651e978b13",
@@ -9146,7 +9343,18 @@
    "scene": "palco",
    "source": "dituttounpop.it",
    "url": "https://www.dituttounpop.it/ballando-con-le-stelle-2026-cast-coppie-giuria-eliminato/",
-   "published": "2026-11-21T06:42:31+00:00"
+   "published": "2026-11-21T06:42:31+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Milly_Carlucci.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Beatrice",
+    "subject": "Milly Carlucci",
+    "file": "File:Milly Carlucci.jpg",
+    "width": 624,
+    "height": 904,
+    "path": "/foto/notizie/c3a579000440c313609a.webp"
+   }
   },
   {
    "id": "ee056d28e167",
@@ -10234,7 +10442,18 @@
    "scene": "pellicola",
    "source": "theplaylist.net",
    "url": "https://theplaylist.net/christian-bale-tom-cruise-american-psycho-patrick-bateman-20261120/",
-   "published": "2026-11-20T22:17:40+00:00"
+   "published": "2026-11-20T22:17:40+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Christian_Bale-7837.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Harald Krichel",
+    "subject": "Christian Bale",
+    "file": "File:Christian Bale-7837.jpg",
+    "width": 2615,
+    "height": 3922,
+    "path": "/foto/notizie/96ce814c771f740780d5.webp"
+   }
   },
   {
    "id": "dc0fd4da2ed4",
@@ -10267,7 +10486,18 @@
    "scene": "tv",
    "source": "okmagazine.com",
    "url": "https://okmagazine.com/p/jenna-bush-hager-worried-george-laura-bathroom-behavior/",
-   "published": "2026-11-20T22:15:32+00:00"
+   "published": "2026-11-20T22:15:32+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jenna_Bush_Hager_2017_2.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Sidewalks Entertainment",
+    "subject": "Jenna Bush Hager",
+    "file": "File:Jenna Bush Hager 2017 2.jpg",
+    "width": 641,
+    "height": 897,
+    "path": "/foto/notizie/e27a05e56c88e7558e59.webp"
+   }
   },
   {
    "id": "4f41d80c8fb2",
@@ -10521,6 +10751,29 @@
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/20/sterling-k-brown-to-join-nicolas-cage-in-osgood-perkins-new-longlegs-movie",
    "published": "2026-11-20T20:16:33+00:00"
+  },
+  {
+   "id": "0438b3e291a160e8bb8e0afd8e154732160f89bf",
+   "section": "visioni",
+   "title": "Il suono cambia il film, anche quando l'immagine resta la stessa",
+   "summary": "Una porta, una maniglia, una mano che esita. Bastano pochi secondi e due diverse scelte sonore per capire quanto l'ascolto condizioni il nostro modo di guardare una scena.",
+   "body": "Una mano si avvicina alla maniglia di una porta. Non sappiamo chi ci sia dall'altra parte, né perché il personaggio abbia esitato prima di entrare. È un'immagine povera di informazioni, almeno in apparenza. Immaginiamo però di accompagnarla prima con una musica appena accennata, poi con un suono grave e progressivamente più presente. La stessa azione può suggerire un ritorno atteso oppure un pericolo. Nel primo caso vorremmo che la porta si aprisse; nel secondo, temiamo che accada.\n\nÈ qui che il suono diventa una forma di racconto. Non occorre che descriva ciò che l'immagine mostra: può aggiungere un elemento che l'inquadratura, da sola, non contiene. Il rumore dei passi oltre una parete ci informa di una presenza senza mostrarla. Una pausa prima di una battuta può modificare il senso delle parole che seguiranno. Persino il silenzio, preparato da un ambiente sonoro denso, può assumere una funzione drammatica.\n\nLa questione riguarda anche il rapporto con i personaggi. Se ascoltiamo il mondo come lo ascolta chi vediamo sullo schermo, la scena può portarci dentro la sua esperienza. Se il suono suggerisce invece qualcosa che il personaggio non ha ancora percepito, ci troviamo in una posizione diversa: sappiamo o immaginiamo più di lui. Da questa distanza nasce una parte importante della suspense.\n\nLa musica, naturalmente, non determina da sola il significato di una sequenza. Contano la durata dell'inquadratura, il gesto, il montaggio, la luce e ciò che è accaduto prima. Proprio per questo l'esperimento della porta funziona: separare per un attimo le componenti di una scena permette di osservare quanto ciascuna contribuisca alla sua costruzione.\n\nLa prossima volta che riguardiamo una scena capace di commuoverci o metterci a disagio, proviamo a togliere il sonoro. Poi ascoltiamola senza guardare lo schermo. Nel passaggio tra le due esperienze ritroveremo una parte del lavoro invisibile di chi fa cinema.",
+   "slug": "il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3",
+   "tags": [
+    "Linguaggio cinematografico",
+    "Suono",
+    "Regia"
+   ],
+   "scene": null,
+   "priority": 4,
+   "photo": "visioni-una-porta.webp",
+   "link": null,
+   "linklabel": "Scopri di più",
+   "sponsor": null,
+   "source": "Redazione Anteprima",
+   "own": true,
+   "url": "https://www.anteprimanews.com/notizie/il-suono-cambia-il-film-anche-quando-l-immagine-resta-la-ste-0438b3.html",
+   "published": "2026-12-28T21:00:37.169000+01:00"
   }
  ],
  "seen": [
@@ -17717,9 +17970,349 @@
   "bryan lourd": {
    "retry_after": "2027-01-02T23:10:23.932909+00:00",
    "catalog_file": null
+  },
+  "cillian murphy": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "giusy buscemi": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "mago forest": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mago_Forest.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Lorenzo De Leonardis2",
+    "subject": "Mago Forest",
+    "file": "File:Mago Forest.jpg",
+    "width": 625,
+    "height": 928,
+    "path": "/foto/notizie/d7ad1f056f0b073c2c03.webp"
+   },
+   "catalog_file": null
+  },
+  "sydney sweeney": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "paul feig": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Paul_Feig_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Paul Feig",
+    "file": "File:Paul Feig by Gage Skidmore.jpg",
+    "width": 3227,
+    "height": 3883,
+    "path": "/foto/notizie/c6631cfe67dd74b40d79.webp"
+   },
+   "catalog_file": null
+  },
+  "erin cahill": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "andrew walker": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "christmas in blue dog valley": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "melissa gorga": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Melissa_Gorga_at_New_York_Fashion_Week_2016.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Behind The Velvet Rope TV",
+    "subject": "Melissa Gorga",
+    "file": "File:Melissa Gorga at New York Fashion Week 2016.jpg",
+    "width": 883,
+    "height": 898,
+    "path": "/foto/notizie/0449c4f7ed366aa6c0ca.webp"
+   },
+   "catalog_file": null
+  },
+  "jenna bush hager": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jenna_Bush_Hager_2017_2.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Sidewalks Entertainment",
+    "subject": "Jenna Bush Hager",
+    "file": "File:Jenna Bush Hager 2017 2.jpg",
+    "width": 641,
+    "height": 897,
+    "path": "/foto/notizie/e27a05e56c88e7558e59.webp"
+   },
+   "catalog_file": null
+  },
+  "milly carlucci": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Milly_Carlucci.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Beatrice",
+    "subject": "Milly Carlucci",
+    "file": "File:Milly Carlucci.jpg",
+    "width": 624,
+    "height": 904,
+    "path": "/foto/notizie/c3a579000440c313609a.webp"
+   },
+   "catalog_file": null
+  },
+  "primetime preachers": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "jim bakker": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Rev._Jim_Bakker_of_Charlotte_(1975).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "Unknown author Unknown author",
+    "subject": "Jim Bakker",
+    "file": "File:Rev. Jim Bakker of Charlotte (1975).jpg",
+    "width": 1008,
+    "height": 1387,
+    "path": "/foto/notizie/693e384a4de02d6b7f11.webp"
+   },
+   "catalog_file": null
+  },
+  "albert dupontel": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Albert_Dupontel_(c)_Chistophe_Brachet.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Christophe Brachet",
+    "subject": "Albert Dupontel",
+    "file": "File:Albert Dupontel (c) Chistophe Brachet.JPG",
+    "width": 4000,
+    "height": 6000,
+    "path": "/foto/notizie/b9446de658b68fec58b1.webp"
+   },
+   "catalog_file": null
+  },
+  "frankie bridge": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Frankie_Sandford_-_The_Saturdays.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "James Hedley",
+    "subject": "Frankie Bridge",
+    "file": "File:Frankie Sandford - The Saturdays.jpg",
+    "width": 2352,
+    "height": 3239,
+    "path": "/foto/notizie/05dae89c279f940e494a.webp"
+   },
+   "catalog_file": null
+  },
+  "nicolas cage": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "christian bale": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Christian_Bale-7837.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Harald Krichel",
+    "subject": "Christian Bale",
+    "file": "File:Christian Bale-7837.jpg",
+    "width": 2615,
+    "height": 3922,
+    "path": "/foto/notizie/96ce814c771f740780d5.webp"
+   },
+   "catalog_file": null
+  },
+  "pupi avati": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Pupi_Avati.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Filippo Caranti aka User:Terrasque",
+    "subject": "Pupi Avati",
+    "file": "File:Pupi Avati.jpg",
+    "width": 2545,
+    "height": 3181,
+    "path": "/foto/notizie/600b48fab6e016142aa9.webp"
+   },
+   "catalog_file": null
+  },
+  "focker in law": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "ben stiller": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "ariana grande": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:ArianaGrande-byPhilipRomano2.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "PhilipRomano",
+    "subject": "Ariana Grande",
+    "file": "File:ArianaGrande-byPhilipRomano2.jpg",
+    "width": 4024,
+    "height": 6048,
+    "path": "/foto/notizie/8524f66f52d3a9aea9a5.webp"
+   },
+   "catalog_file": null
+  },
+  "gta 6": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "fast furious": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "toy story": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "lee child": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lee_Child,_Bouchercon_2010.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Mark Coggins",
+    "subject": "Lee Child",
+    "file": "File:Lee Child, Bouchercon 2010.jpg",
+    "width": 2772,
+    "height": 2589,
+    "path": "/foto/notizie/6d70b598b2a2f71e4250.webp"
+   },
+   "catalog_file": null
+  },
+  "charlie sheen": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Charlie_Sheen_2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Joella Marano",
+    "subject": "Charlie Sheen",
+    "file": "File:Charlie Sheen 2012.jpg",
+    "width": 1907,
+    "height": 2676,
+    "path": "/foto/notizie/8ea8d8f78a3751d0591a.webp"
+   },
+   "catalog_file": null
+  },
+  "bill maher": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "real time with bill maher": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "grand theft auto 6": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "hunter schafer": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Hunter_Schafer-64616_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Harald Krichel",
+    "subject": "Hunter Schafer",
+    "file": "File:Hunter Schafer-64616 (cropped).jpg",
+    "width": 2160,
+    "height": 2804,
+    "path": "/foto/notizie/76b2f78ffe6ba0bbfaa2.webp"
+   },
+   "catalog_file": null
+  },
+  "josh duhamel": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Josh_Duhamel_SXSW_2017_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Daniel Benavides from Austin, TX",
+    "subject": "Josh Duhamel",
+    "file": "File:Josh Duhamel SXSW 2017 (cropped).jpg",
+    "width": 1128,
+    "height": 1556,
+    "path": "/foto/notizie/afb863c308481a4e8b4c.webp"
+   },
+   "catalog_file": null
+  },
+  "stranger things": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "s w a t exiles": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "shemar moore": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "keke palmer": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Keke_Palmer_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Keke Palmer",
+    "file": "File:Keke Palmer by Gage Skidmore.jpg",
+    "width": 1904,
+    "height": 2808,
+    "path": "/foto/notizie/a353e5d70c174533ef08.webp"
+   },
+   "catalog_file": null
+  },
+  "gwen stefani": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Gwen_Stefani_Singing_at_the_No_Doubt_Las_Vegas_Residency_-_May_27th,_2026.png",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "ReelGoodPictures",
+    "subject": "Gwen Stefani",
+    "file": "File:Gwen Stefani Singing at the No Doubt Las Vegas Residency - May 27th, 2026.png",
+    "width": 1020,
+    "height": 1542,
+    "path": "/foto/notizie/0ea7c5b74965d3af2ad4.webp"
+   },
+   "catalog_file": null
+  },
+  "ian charleson": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "un topo di nome fievel": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
+  },
+  "don bluth": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Don_Bluth_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Surprise, AZ, United States of America",
+    "subject": "Don Bluth",
+    "file": "File:Don Bluth by Gage Skidmore.jpg",
+    "width": 2232,
+    "height": 2977,
+    "path": "/foto/notizie/243b02c9c4d7e372cef0.webp"
+   },
+   "catalog_file": null
+  },
+  "nico vascellari": {
+   "retry_after": "2027-01-02T23:28:45.578672+00:00",
+   "catalog_file": null
   }
  },
- "image_archive_cursor": 220,
+ "image_archive_cursor": 256,
  "daily_writing": {
   "day": "2026-12-29",
   "attempts": 7,
