@@ -1,6 +1,37 @@
 {
  "articles": [
   {
+   "id": "bebc556e9b7a",
+   "section": "cinema",
+   "title": "Elizabeth Holmes, gli ultimi 34 giorni prima del carcere nel film di Fielder e Oppenheim",
+   "summary": "In You Can See Everything entra in scena Amanda Seyfried e il documentario lascia spazio alla ricostruzione. Per la critica di Écran Large il film diventa poi thriller psicologico e storia d'amore impossibile. Dura 2 ore e 54.",
+   "body": "Nathan Fielder e Lance Oppenheim hanno messo le telecamere nella casa al mare di Elizabeth Holmes per i 34 giorni che hanno preceduto il suo ingresso in prigione, su invito della stessa Holmes. Ne è nato You Can See Everything, nelle sale dal 30 dicembre 2026 secondo la testata francese Écran Large. Holmes è stata condannata a più di undici anni per aver truffato gli investitori.\n\nFielder è noto per le serie Nathan for You, The Rehearsal e The Curse, in cui finzione e documentario si intrecciano. Oppenheim ha diretto Primetime, uscito nel 2026, e si è fatto conoscere con serie documentarie costruite sul reale. Il film segue la vita quotidiana in famiglia: conversazioni private, serate davanti alla televisione, le visite dei genitori, gli ultimi momenti di libertà. Tra le persone riprese c'è il marito, Billy Evans.\n\nLa recensione di Alexandre Janowiak sostiene che il dispositivo, pur immersivo, non garantisce autenticità. Davanti a una camera, scrive, ognuno modifica il proprio comportamento, e questo vale in modo particolare per Holmes, che ha costruito la carriera su un personaggio. Di qui il dubbio su quanto sia sincera davanti all'obiettivo e su chi manipoli chi.\n\nIl passaggio decisivo arriva dopo circa un'ora, con Amanda Seyfried, che aveva interpretato Holmes nella serie The Dropout. Da quel momento, secondo il critico, il film smette di limitarsi a documentare e ricostruisce ciò che le telecamere non hanno ripreso, rimettendo in scena eventi e ricordi. Janowiak osserva che queste scene poggiano su memorie soggettive, quindi la versione proposta da Fielder, soprattutto sui fatti avvenuti fuori campo, diventa anch'essa oggetto di dubbio.\n\nSempre a giudizio del recensore, l'opera cambia più volte registro: dal documentario a un thriller psicologico di taglio hitchcockiano, con La donna che visse due volte come riferimento, fino a una storia d'amore impossibile. Janowiak giudica eccezionale la colonna sonora di Ari Balouzian, che accentua il clima di paranoia. La durata è di 2 ore e 54 minuti.\n\nIl critico legge un significato anche nell'immagine del titolo, che compare sulla linea dell'orizzonte dell'oceano Pacifico, in parte coperto dal mare. Per lui è il segno che il film non può mostrare tutto: come l'orizzonte limita lo sguardo, l'inquadratura, il montaggio e le ricostruzioni offrono una versione parziale della realtà.",
+   "slug": "elizabeth-holmes-gli-ultimi-34-giorni-prima-del-carcere-nel-bebc55",
+   "tags": [
+    "Nathan Fielder",
+    "Lance Oppenheim",
+    "Elizabeth Holmes"
+   ],
+   "scene": "proiettore",
+   "work": "You Can See Everything",
+   "source": "Écran Large",
+   "url": "https://www.ecranlarge.com/films/critique/you-can-see-everything-critique-fielder-holmes",
+   "source_published": "2026-12-29T07:00:00+00:00",
+   "published": "2026-12-29T07:23:17.007948+00:00",
+   "priority": 3,
+   "deep": true,
+   "cited": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Nathan_Fielder.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Northwest",
+    "subject": "Nathan Fielder",
+    "file": "File:Nathan Fielder.jpg",
+    "path": "/foto/notizie/eefffd8d43a55daacee7.webp"
+   }
+  },
+  {
    "id": "049c858b74ae",
    "section": "cinema",
    "title": "Jack Black indica Inde Navarrette come sua scelta per l'Oscar alla miglior attrice",
@@ -484,7 +515,8 @@
    "cited": true,
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/642/1605098.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
-   "photo_tried": true
+   "photo_tried": true,
+   "audit_retry_after": "2027-01-05T08:20:59.399282+01:00"
   },
   {
    "id": "41d56523063e",
@@ -10134,7 +10166,18 @@
    "scene": "streaming",
    "source": "deadline.com",
    "url": "https://deadline.com/feature/presumed-innocent-season-2-news-updates-1236568924/",
-   "published": "2026-11-21T03:03:06+00:00"
+   "published": "2026-11-21T03:03:06+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jake_Gyllenhaal_2019_by_Glenn_Francis.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Toglenn",
+    "subject": "Jake Gyllenhaal",
+    "file": "File:Jake Gyllenhaal 2019 by Glenn Francis.jpg",
+    "width": 1802,
+    "height": 2703,
+    "path": "/foto/notizie/2f1d49612b275970b4ba.webp"
+   }
   },
   {
    "id": "dc7165469f0a",
@@ -10194,7 +10237,18 @@
    "scene": "tv",
    "source": "justjared.com",
    "url": "https://www.justjared.com/2026/11/20/taylor-cole-explains-how-benjamin-ayres-surprise-cameo-in-hallmarks-our-holiday-playbook-happened-by-accident-exclusive/",
-   "published": "2026-11-21T02:40:00+00:00"
+   "published": "2026-11-21T02:40:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Taylor_Cole.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Hybrid LLC",
+    "subject": "Taylor Cole",
+    "file": "File:Taylor Cole.png",
+    "width": 741,
+    "height": 900,
+    "path": "/foto/notizie/35b8d369da2914b06069.webp"
+   }
   },
   {
    "id": "0b5462d855b1",
@@ -10228,7 +10282,18 @@
    "scene": "microfono",
    "source": "usmagazine.com",
    "url": "https://www.usmagazine.com/celebrity-news/news/sarah-michelle-gellar-and-freddie-prinze-jr-find-past-bond/",
-   "published": "2026-11-21T02:29:59+00:00"
+   "published": "2026-11-21T02:29:59+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sarah_Michelle_Gellar_Comic-Con_2,_2011.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Rach",
+    "subject": "Sarah Michelle Gellar",
+    "file": "File:Sarah Michelle Gellar Comic-Con 2, 2011.jpg",
+    "width": 692,
+    "height": 832,
+    "path": "/foto/notizie/13a545c23865c4fc8ea9.webp"
+   }
   },
   {
    "id": "34d1f1e371eb",
@@ -10262,7 +10327,18 @@
    "scene": "microfono",
    "source": "eonline.com",
    "url": "https://www.eonline.com/news/1438302/nicole-richie-joel-maddens-daughter-kate-does-makeup-modeling?cmpid=rss-syndicate-genericrss-us-top_stories",
-   "published": "2026-11-21T01:55:06+00:00"
+   "published": "2026-11-21T01:55:06+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Nicole_Richie_5,_2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Eva Rinaldi",
+    "subject": "Nicole Richie",
+    "file": "File:Nicole Richie 5, 2012.jpg",
+    "width": 1000,
+    "height": 667,
+    "path": "/foto/notizie/0e5db34a72133530a432.webp"
+   }
   },
   {
    "id": "8e810dfac173",
@@ -10307,7 +10383,18 @@
    "scene": null,
    "source": "deadline.com",
    "url": "https://deadline.com/2026/11/yellowjackets-melanie-lynskey-christina-ricci-misty-plot-1237230788/",
-   "published": "2026-11-21T01:47:22+00:00"
+   "published": "2026-11-21T01:47:22+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Melanie_Lynskey_2025.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Kevin Paul",
+    "subject": "Melanie Lynskey",
+    "file": "File:Melanie Lynskey 2025.jpg",
+    "width": 1600,
+    "height": 2000,
+    "path": "/foto/notizie/45a99e2ac8da4ac72817.webp"
+   }
   },
   {
    "id": "8eb7952a4ca5",
@@ -10342,7 +10429,18 @@
    "source": "collider.com",
    "url": "https://collider.com/emilia-clarke-me-before-you-streaming-success-netflix-november-2026/",
    "published": "2026-11-21T01:45:12+00:00",
-   "modified": "2026-12-28T22:58:36.965379+00:00"
+   "modified": "2026-12-28T22:58:36.965379+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Emilia_Clarke_2026_(cropped1).jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "SanMalaya",
+    "subject": "Emilia Clarke",
+    "file": "File:Emilia Clarke 2026 (cropped1).jpg",
+    "width": 926,
+    "height": 1189,
+    "path": "/foto/notizie/4069be61b4e2bdb40f10.webp"
+   }
   },
   {
    "id": "95d4b402ac78",
@@ -10489,7 +10587,18 @@
    "scene": "tv",
    "source": "joblo.com",
    "url": "https://www.joblo.com/aaron-pierre-dcu-future/",
-   "published": "2026-11-21T01:03:27+00:00"
+   "published": "2026-11-21T01:03:27+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Aaron_Pierre_15-03-2014_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Mattythewhite",
+    "subject": "Aaron Pierre",
+    "file": "File:Aaron Pierre 15-03-2014 1.jpg",
+    "width": 1510,
+    "height": 1853,
+    "path": "/foto/notizie/1a77e80ccbc4c72abaf8.webp"
+   }
   },
   {
    "id": "636e91ed88e1",
@@ -10506,7 +10615,18 @@
    "scene": "tv",
    "source": "collider.com",
    "url": "https://collider.com/fire-country-no-new-episodes-november-2026/",
-   "published": "2026-11-21T01:00:12+00:00"
+   "published": "2026-11-21T01:00:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Max_Thieriot_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Red Carpet Report on Mingle Media TV from Culver City, USA",
+    "subject": "Max Thieriot",
+    "file": "File:Max Thieriot (cropped).jpg",
+    "width": 758,
+    "height": 1166,
+    "path": "/foto/notizie/11a03936f59af1c97eb1.webp"
+   }
   },
   {
    "id": "c88fc4351909",
@@ -10555,7 +10675,18 @@
    "scene": "cuffie",
    "source": "eonline.com",
    "url": "https://www.eonline.com/news/1438298/grand-theft-auto-6-alex-consani-debuts-seatbelt-dress-at-launch-party?cmpid=rss-syndicate-genericrss-us-top_stories",
-   "published": "2026-11-21T00:37:00+00:00"
+   "published": "2026-11-21T00:37:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Guests_at_the_2026_Met_Gala_161.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "SWinxy",
+    "subject": "Alex Consani",
+    "file": "File:Guests at the 2026 Met Gala 161.jpg",
+    "width": 956,
+    "height": 1413,
+    "path": "/foto/notizie/324fe792e58d0092b3b0.webp"
+   }
   },
   {
    "id": "9d02f66015a8",
@@ -10572,7 +10703,18 @@
    "scene": "tv",
    "source": "collider.com",
    "url": "https://collider.com/glee-reboot-jane-lynch-sue-sylvester-return/",
-   "published": "2026-11-21T00:30:12+00:00"
+   "published": "2026-11-21T00:30:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jane_Lynch_at_the_2016_Willfilm_Awards.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Peterb1234",
+    "subject": "Jane Lynch",
+    "file": "File:Jane Lynch at the 2016 Willfilm Awards.jpg",
+    "width": 1301,
+    "height": 1636,
+    "path": "/foto/notizie/fecac2a21a3aa7cda8d2.webp"
+   }
   },
   {
    "id": "08facb77f678",
@@ -10639,7 +10781,18 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/alexander-skarsgard-the-legend-of-tarzan-streaming-success-hbo-max-november-2026/",
-   "published": "2026-11-21T00:00:12+00:00"
+   "published": "2026-11-21T00:00:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Alexander_Skarsg%C3%A5rd_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "FiesolanaNYC",
+    "subject": "Alexander Skarsgård",
+    "file": "File:Alexander Skarsgård 01.jpg",
+    "width": 1284,
+    "height": 1589,
+    "path": "/foto/notizie/179425184d54617df86e.webp"
+   }
   },
   {
    "id": "7f5ff1c52cfa",
@@ -10682,7 +10835,18 @@
    "scene": "ciak",
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/20/rush-hour-4-is-still-happening-120m-budget-2028-release-jackie-chan-signed-chris-tucker-close-to-a-deal",
-   "published": "2026-11-20T23:53:17+00:00"
+   "published": "2026-11-20T23:53:17+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chris_Tucker_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Chris Tucker",
+    "file": "File:Chris Tucker by Gage Skidmore.jpg",
+    "width": 3080,
+    "height": 4320,
+    "path": "/foto/notizie/9158312bb2b03ea5eaae.webp"
+   }
   },
   {
    "id": "5cf90b3350df",
@@ -10715,7 +10879,18 @@
    "scene": "streaming",
    "source": "deadline.com",
    "url": "https://deadline.com/2026/11/aaron-pierre-future-lanterns-safran-gunn-dc-studios-exit-1237230759/",
-   "published": "2026-11-20T23:50:33+00:00"
+   "published": "2026-11-20T23:50:33+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Aaron_Pierre_15-03-2014_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Mattythewhite",
+    "subject": "Aaron Pierre",
+    "file": "File:Aaron Pierre 15-03-2014 1.jpg",
+    "width": 1510,
+    "height": 1853,
+    "path": "/foto/notizie/1a77e80ccbc4c72abaf8.webp"
+   }
   },
   {
    "id": "f79600c8a4e6",
@@ -10774,7 +10949,18 @@
    "scene": "tv",
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/11/20/celebrity-news/brady-bunch-star-eve-plumb-issues-warning-to-young-actors/",
-   "published": "2026-11-20T23:35:49+00:00"
+   "published": "2026-11-20T23:35:49+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:EvePlumb.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Philip Romano",
+    "subject": "Eve Plumb",
+    "file": "File:EvePlumb.jpg",
+    "width": 4000,
+    "height": 6000,
+    "path": "/foto/notizie/7d66ccf99396108d7b5c.webp"
+   }
   },
   {
    "id": "1403f2ec4cf1",
@@ -10807,7 +10993,18 @@
    "scene": "tv",
    "source": "dailymail.co.uk",
    "url": "https://www.dailymail.com/tvshowbiz/article-16309817/Im-Celebritys-Mariella-Frostrup-cookery-row-newcomer-AJ-Odudu-burns-beans-tense-exchange-Joanna-Page.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-   "published": "2026-11-20T23:15:55+00:00"
+   "published": "2026-11-20T23:15:55+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mariella_Frostrup_2016_(cropped).jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Garry Knight from London, England",
+    "subject": "Mariella Frostrup",
+    "file": "File:Mariella Frostrup 2016 (cropped).jpg",
+    "width": 2076,
+    "height": 2512,
+    "path": "/foto/notizie/513c8246fa8fbbbb1a0a.webp"
+   }
   },
   {
    "id": "491b171b77f7",
@@ -10840,7 +11037,18 @@
    "scene": "streaming",
    "source": "tvinsider.com",
    "url": "https://www.tvinsider.com/swooon/1223985/age-of-innocence-netflix-tv-series-cast-premiere-date-news-updates/",
-   "published": "2026-11-20T23:09:04+00:00"
+   "published": "2026-11-20T23:09:04+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Edith_Newbold_Jones_Wharton_(cropped_03).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "E. F. Cooper, Newport, Rhode Island",
+    "subject": "Edith Wharton",
+    "file": "File:Edith Newbold Jones Wharton (cropped 03).jpg",
+    "width": 716,
+    "height": 1047,
+    "path": "/foto/notizie/d8cd56759d2d91dd912c.webp"
+   }
   },
   {
    "id": "946cf55a33a5",
@@ -11240,19 +11448,6 @@
   }
  ],
  "seen": [
-  "973e9903677a",
-  "b17f296b4e3c",
-  "7711289f7dcd",
-  "3b1e5dc09103",
-  "e0cea2711a40",
-  "3cc1c6ff5bfb",
-  "fce425c41ec5",
-  "0ef7e8aebd70",
-  "00c38186bc9c",
-  "b3d6dd2d89e9",
-  "039f244a8da6",
-  "81dbbdfa98c6",
-  "f53d2f58a70d",
   "7ca1d5b3ac05",
   "c96dbb5c8d2f",
   "0254a991ea87",
@@ -15239,7 +15434,20 @@
   "e0c28f93b1f8",
   "b913f81661dd",
   "95f2b7d3a834",
-  "c36fad314db1"
+  "c36fad314db1",
+  "cf85f9c5f697",
+  "ffbb32072350",
+  "97661175de2e",
+  "04af0ec30f59",
+  "89b32d1db05c",
+  "622fef183322",
+  "f476f5eae72f",
+  "969d2a2364c5",
+  "bebc556e9b7a",
+  "35edda4f39a1",
+  "5f7ca2962713",
+  "c175cd7eba24",
+  "ef30c64e1770"
  ],
  "version": 4,
  "digests": [
@@ -19613,18 +19821,328 @@
   "presumed innocent": {
    "retry_after": "2027-01-03T06:23:15.526374+00:00",
    "catalog_file": null
+  },
+  "jake gyllenhaal": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jake_Gyllenhaal_2019_by_Glenn_Francis.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Toglenn",
+    "subject": "Jake Gyllenhaal",
+    "file": "File:Jake Gyllenhaal 2019 by Glenn Francis.jpg",
+    "width": 1802,
+    "height": 2703,
+    "path": "/foto/notizie/2f1d49612b275970b4ba.webp"
+   },
+   "catalog_file": null
+  },
+  "taylor cole": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Taylor_Cole.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Hybrid LLC",
+    "subject": "Taylor Cole",
+    "file": "File:Taylor Cole.png",
+    "width": 741,
+    "height": 900,
+    "path": "/foto/notizie/35b8d369da2914b06069.webp"
+   },
+   "catalog_file": null
+  },
+  "tulsa king": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "frisco king": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "sarah michelle gellar": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sarah_Michelle_Gellar_Comic-Con_2,_2011.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Rach",
+    "subject": "Sarah Michelle Gellar",
+    "file": "File:Sarah Michelle Gellar Comic-Con 2, 2011.jpg",
+    "width": 692,
+    "height": 832,
+    "path": "/foto/notizie/13a545c23865c4fc8ea9.webp"
+   },
+   "catalog_file": null
+  },
+  "nicole richie": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Nicole_Richie_5,_2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Eva Rinaldi",
+    "subject": "Nicole Richie",
+    "file": "File:Nicole Richie 5, 2012.jpg",
+    "width": 1000,
+    "height": 667,
+    "path": "/foto/notizie/0e5db34a72133530a432.webp"
+   },
+   "catalog_file": null
+  },
+  "melanie lynskey": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Melanie_Lynskey_2025.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Kevin Paul",
+    "subject": "Melanie Lynskey",
+    "file": "File:Melanie Lynskey 2025.jpg",
+    "width": 1600,
+    "height": 2000,
+    "path": "/foto/notizie/45a99e2ac8da4ac72817.webp"
+   },
+   "catalog_file": null
+  },
+  "2 broke girls": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "the bear": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "me before you": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "emilia clarke": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Emilia_Clarke_2026_(cropped1).jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "SanMalaya",
+    "subject": "Emilia Clarke",
+    "file": "File:Emilia Clarke 2026 (cropped1).jpg",
+    "width": 926,
+    "height": 1189,
+    "path": "/foto/notizie/4069be61b4e2bdb40f10.webp"
+   },
+   "catalog_file": null
+  },
+  "abbott elementary": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "madame web": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "aaron pierre": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Aaron_Pierre_15-03-2014_1.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Mattythewhite",
+    "subject": "Aaron Pierre",
+    "file": "File:Aaron Pierre 15-03-2014 1.jpg",
+    "width": 1510,
+    "height": 1853,
+    "path": "/foto/notizie/1a77e80ccbc4c72abaf8.webp"
+   },
+   "catalog_file": null
+  },
+  "fire country": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "max thieriot": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Max_Thieriot_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Red Carpet Report on Mingle Media TV from Culver City, USA",
+    "subject": "Max Thieriot",
+    "file": "File:Max Thieriot (cropped).jpg",
+    "width": 758,
+    "height": 1166,
+    "path": "/foto/notizie/11a03936f59af1c97eb1.webp"
+   },
+   "catalog_file": null
+  },
+  "forgotten island": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "alex consani": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Guests_at_the_2026_Met_Gala_161.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "SWinxy",
+    "subject": "Alex Consani",
+    "file": "File:Guests at the 2026 Met Gala 161.jpg",
+    "width": 956,
+    "height": 1413,
+    "path": "/foto/notizie/324fe792e58d0092b3b0.webp"
+   },
+   "catalog_file": null
+  },
+  "jane lynch": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jane_Lynch_at_the_2016_Willfilm_Awards.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Peterb1234",
+    "subject": "Jane Lynch",
+    "file": "File:Jane Lynch at the 2016 Willfilm Awards.jpg",
+    "width": 1301,
+    "height": 1636,
+    "path": "/foto/notizie/fecac2a21a3aa7cda8d2.webp"
+   },
+   "catalog_file": null
+  },
+  "kiss of the spider woman": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "larry david": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "curb your enthusiasm": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "alexander skarsgard": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Alexander_Skarsg%C3%A5rd_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "FiesolanaNYC",
+    "subject": "Alexander Skarsgård",
+    "file": "File:Alexander Skarsgård 01.jpg",
+    "width": 1284,
+    "height": 1589,
+    "path": "/foto/notizie/179425184d54617df86e.webp"
+   },
+   "catalog_file": null
+  },
+  "chris tucker": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chris_Tucker_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Chris Tucker",
+    "file": "File:Chris Tucker by Gage Skidmore.jpg",
+    "width": 3080,
+    "height": 4320,
+    "path": "/foto/notizie/9158312bb2b03ea5eaae.webp"
+   },
+   "catalog_file": null
+  },
+  "the traitors": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "shane beatty": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "the summer i turned pretty": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "camila mendes": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "eve plumb": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:EvePlumb.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Philip Romano",
+    "subject": "Eve Plumb",
+    "file": "File:EvePlumb.jpg",
+    "width": 4000,
+    "height": 6000,
+    "path": "/foto/notizie/7d66ccf99396108d7b5c.webp"
+   },
+   "catalog_file": null
+  },
+  "mariella frostrup": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Mariella_Frostrup_2016_(cropped).jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Garry Knight from London, England",
+    "subject": "Mariella Frostrup",
+    "file": "File:Mariella Frostrup 2016 (cropped).jpg",
+    "width": 2076,
+    "height": 2512,
+    "path": "/foto/notizie/513c8246fa8fbbbb1a0a.webp"
+   },
+   "catalog_file": null
+  },
+  "joanne froggatt": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "the age of innocence": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "edith wharton": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Edith_Newbold_Jones_Wharton_(cropped_03).jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "E. F. Cooper, Newport, Rhode Island",
+    "subject": "Edith Wharton",
+    "file": "File:Edith Newbold Jones Wharton (cropped 03).jpg",
+    "width": 716,
+    "height": 1047,
+    "path": "/foto/notizie/d8cd56759d2d91dd912c.webp"
+   },
+   "catalog_file": null
+  },
+  "the traitors new blood": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "wyatt gillespie": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "abbey benjamin": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "tertio millennio film fest": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "giuseppe tornatore": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "una pura formalita": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
+  },
+  "break clause": {
+   "retry_after": "2027-01-03T07:24:21.379031+00:00",
+   "catalog_file": null
   }
  },
- "image_archive_cursor": 358,
+ "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-29",
-  "attempts": 47,
-  "rejected": 42,
-  "last_checked": "2026-12-29T07:20:58.616483+01:00"
+  "attempts": 60,
+  "rejected": 54,
+  "last_checked": "2026-12-29T08:20:59.399282+01:00"
  },
  "editorial_audit": {
   "day": "2026-12-29",
-  "attempts": 1,
+  "attempts": 2,
   "corrected": 0
  }
 }

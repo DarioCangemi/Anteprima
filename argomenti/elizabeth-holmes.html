@@ -6,13 +6,25 @@
 <title>Elizabeth Holmes – Notizie | Anteprima</title>
 <meta name="description" content="Tutte le notizie di Anteprima su Elizabeth Holmes.">
 <link rel="canonical" href="https://www.anteprimanews.com/argomenti/elizabeth-holmes.html">
-<meta property="og:site_name" content="Anteprima">
+<meta property="og:site_name" content="Anteprima News">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Elizabeth Holmes – Notizie | Anteprima">
 <meta property="og:description" content="Tutte le notizie di Anteprima su Elizabeth Holmes.">
 <meta property="og:url" content="https://www.anteprimanews.com/argomenti/elizabeth-holmes.html">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;🎬&lt;/text&gt;&lt;/svg&gt;">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:image" content="https://www.anteprimanews.com/foto/anteprima-social.jpg">
+<meta property="og:image:secure_url" content="https://www.anteprimanews.com/foto/anteprima-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Anteprima News">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.anteprimanews.com/foto/anteprima-social.jpg">
+<meta name="twitter:title" content="Elizabeth Holmes – Notizie | Anteprima">
+<meta name="twitter:description" content="Tutte le notizie di Anteprima su Elizabeth Holmes.">
+<link rel="alternate" type="application/rss+xml" title="Anteprima News — ultime notizie" href="/rss.xml">
+<link rel="icon" type="image/png" href="/foto/anteprima-icon.png">
+<link rel="apple-touch-icon" href="/foto/anteprima-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -52,7 +64,35 @@ nav a:hover{color:var(--text);border-color:var(--red-soft)}
 .latest strong,.mini strong{display:block;font-family:var(--serif);font-weight:700;font-size:1.08rem;line-height:1.28;margin-bottom:4px}
 .latest a:hover strong,.mini a:hover strong{color:var(--red)}
 .cover{display:block;border-radius:4px;overflow:hidden;aspect-ratio:16/9;background:var(--panel)}
-.cover svg{display:block;width:100%;height:100%}
+.tc{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;box-sizing:border-box;padding:7% 7%;background:radial-gradient(120% 140% at 0% 0%,var(--tint) 0%,#171212 60%,#0f0c0c 100%);border-bottom:3px solid var(--red);color:#f3e9e6}
+.tc:before{content:"";position:absolute;inset:0;background:conic-gradient(from 195deg at 92% -8%,rgba(232,66,79,.30),rgba(232,66,79,0) 30%),radial-gradient(60% 80% at 100% 100%,rgba(255,255,255,.05),transparent 70%)}
+.tc:after{content:"";position:absolute;top:0;bottom:0;right:5%;width:15px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.14) 0 12px,transparent 12px 26px);border-radius:2px;opacity:.9}
+.tc-tv:after{right:0;left:0;width:auto;top:0;bottom:0;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.045) 0 2px,transparent 2px 5px);border-radius:0}
+.tc>span{position:relative;z-index:1}
+.tc-main{max-width:82%}
+.tc-top{font:600 .62rem/1 var(--sans,Inter,sans-serif);letter-spacing:.32em;color:var(--red)}
+.tc-main{font-family:var(--serif,"Playfair Display",serif);font-weight:700;line-height:1.08;letter-spacing:-.01em;overflow-wrap:anywhere}
+.lead .tc-main.lg{font-size:clamp(2.2rem,5.2vw,3.8rem)}.lead .tc-main.md{font-size:clamp(1.8rem,4vw,2.8rem)}.tc-main.lg{font-size:clamp(1.5rem,4.2vw,2.6rem)}.tc-main.md{font-size:clamp(1.2rem,3.2vw,1.9rem)}.tc-main.sm{font-size:clamp(1rem,2.4vw,1.4rem)}
+.tc-bot{font:500 .66rem/1 var(--sans,Inter,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#a89893}
+.cover{position:relative}
+.play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(15,12,12,.72);border:2px solid #f3e9e6}
+.play:after{content:"";position:absolute;left:21px;top:15px;border-left:15px solid #f3e9e6;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.trailer{position:relative;aspect-ratio:16/9;margin:26px 0 8px;border-radius:4px;overflow:hidden;background:#000}
+.trailer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.trailer-cap{display:block;margin:0 0 18px;font-size:.78rem;color:var(--muted)}
+.pc{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#120e0e}
+.cover .pc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.45);transform:scale(1.25)}
+.cover .pc-fg{position:absolute;left:50%;top:50%;height:90%;width:auto;aspect-ratio:auto;transform:translate(-50%,-50%);border-radius:3px;box-shadow:0 6px 28px rgba(0,0,0,.6);object-fit:contain}
+.credit{display:block;margin:-14px 0 18px;font-size:.72rem;color:var(--muted)}.credit a{color:inherit}
+.cover img{object-position:50% 18%}
+.cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}.deal{margin:24px 0;padding:18px;border:1px solid var(--line,#3a2a2a);border-radius:6px;background:var(--panel)}
+.deal small{display:block;margin-top:10px;opacity:.7;font-size:.78rem;line-height:1.4}
+.btn{display:inline-block;padding:10px 18px;background:#e8424f;color:#130f0f;font-weight:600;border-radius:4px;text-decoration:none}
+.disc{opacity:.75;font-size:.9rem}
+.deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:12px 0 28px}
+.dealcard{padding:18px;border:1px solid var(--line,#3a2a2a);border-radius:6px;background:var(--panel)}
+.dealcard h3{margin:0 0 8px}
+.dealcard p{margin:0 0 14px;opacity:.85}
 .week{margin:30px 0 0;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px}
 .week h2{font-family:var(--serif);font-size:1.35rem;margin:6px 0 8px;border:0;padding:0;display:block}
 .week p{margin:0 0 10px;color:#cdbfbb}
@@ -86,6 +126,9 @@ a.chip:hover{border-color:var(--red);color:var(--text)}
 .share a:hover,.share button:hover{border-color:var(--red);color:var(--red)}
 .srcbox{margin:26px 0 0;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;font-size:.92rem;color:var(--muted)}
 .srcbox a{color:var(--red);font-weight:600}
+.srcinline{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+.srcline{margin:22px 0 0;font-size:.8rem;color:var(--muted)}
+.srcline a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .related{max-width:1120px;padding:10px 0 24px}
 .back{display:inline-block;margin-top:22px;color:var(--muted);font-size:.9rem}
 .back:hover{color:var(--red)}
@@ -104,12 +147,123 @@ footer .logo{font-size:1.4rem}
 .flinks{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .flinks a:hover{color:var(--red)}
 @media(max-width:860px){.hero,.sec{grid-template-columns:1fr;gap:26px}.featured .grid{grid-template-columns:1fr}.search input{width:130px}}
-</style>
 
+/* Anteprima News 2.0 — editoriale, carta avorio, rosso inchiostro */
+:root{--bg:#f7f5ef;--panel:#efebe2;--line:#d5d0c5;--text:#20201e;--muted:#6b675f;--red:#a4212d;--red-soft:#aa3940;color-scheme:light}
+body{background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:1260px;padding-inline:34px}
+header{background:var(--bg);border-bottom:1px solid var(--text)}
+.top{padding:27px 0 24px;min-height:110px}
+.logo{color:var(--text);font-size:clamp(2.7rem,6.8vw,5.25rem);letter-spacing:-.07em;font-weight:900}
+.logo span{color:var(--red)}
+.date,.toplinks .ig{font-size:.77rem;letter-spacing:.015em}
+.search input{border-radius:0;background:transparent}
+header nav{border-top:1px solid var(--text);padding:11px 0;gap:22px}
+header nav a{padding:2px 0;border-radius:0;border:0;font-size:.88rem;color:var(--text);font-weight:600}
+header nav a:hover{color:var(--red)}
+.ticker{border-top:1px solid var(--line);padding:8px 0 12px}
+.ticker a{color:var(--muted)}
+.hero{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:38px;padding:34px 0}
+.lead h1{font-size:clamp(2.6rem,4.7vw,4.2rem);line-height:1.02;letter-spacing:-.04em;margin:10px 0 16px}
+.lead p{font-size:1.05rem;color:#514e47;max-width:60ch}
+.lead .cover{margin:20px 0 13px;aspect-ratio:16/8}
+.cover{border-radius:0}
+.cover img{object-position:center 34%}
+.latest{border-left:1px solid var(--line);padding-left:28px}
+.latest h2{color:var(--red);font-size:.7rem;letter-spacing:.14em}
+.latest strong,.mini strong{font-size:1.16rem;line-height:1.28}
+.latest a{padding:14px 0}
+.meta{color:var(--muted);font-size:.73rem}
+.vision-head{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:center;background:#24201e;color:#f7f5ef;padding:25px}.vision-head h3{font:700 clamp(1.7rem,3.8vw,2.7rem)/1.1 var(--serif);margin:8px 0 12px}.vision-head p{margin:0;color:#d9d3c9}.vision-head .tag,.vision-head .more{color:#f18a8d}.vision-cover{aspect-ratio:16/9}.week{border-radius:0;background:var(--panel);margin:29px 0 0;padding:20px 24px;border:0;border-left:3px solid var(--red)}
+.week p,.static p,.static li,.card p{color:#514e47}
+section{padding:28px 0 14px;border-bottom:1px solid var(--line)}
+section h2{font-size:1.9rem;border-bottom:0;border-left:4px solid var(--red);padding:0 0 0 13px;line-height:1.1;margin-bottom:20px}
+.featured{padding:28px 0}
+.grid{gap:26px}
+.card{gap:9px}
+.card h3{font-size:1.23rem;letter-spacing:-.02em}
+.sec .big h3{font-size:1.65rem}
+.tc{background:#e8e2d7;color:#232420;border:0;border-top:4px solid var(--red);padding:8%}
+.tc:before,.tc:after{display:none}
+.tc-top{color:var(--red);letter-spacing:.18em}
+.tc-bot{color:#6b675f}
+.post{padding:38px 0 8px;max-width:780px;margin:0 auto}
+.post h1{font-size:clamp(2.25rem,5vw,3.8rem);line-height:1.07;letter-spacing:-.035em}
+.post .when{font-size:.82rem}
+.post .chapo{font-size:1.22rem;color:#49463e;line-height:1.48}
+.post .body p{font-family:Georgia,"Times New Roman",serif;font-size:1.22rem;line-height:1.76;color:#282725;margin:0 0 22px}
+.post .cover{aspect-ratio:16/9}
+.credit{color:#726d64;margin-top:-13px}
+.post .share a,.post .share button,.chip{border-radius:0}
+.srcbox{border-radius:0}
+footer{padding-top:28px;border-top:2px solid var(--text)}
+footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
+@media(min-width:861px){.hero .lead .cover{max-height:350px}.grid .cover{aspect-ratio:16/10}}
+@media(max-width:860px){.wrap{padding-inline:19px}.top{min-height:0;padding:18px 0 14px;gap:14px}.logo{font-size:3.3rem}.toplinks{gap:10px}.toplinks .date{display:none}header nav{gap:20px}.hero{grid-template-columns:1fr;padding-top:24px;gap:28px}.lead h1{font-size:clamp(2rem,7.6vw,3.5rem)}.latest{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:20px}.featured .grid{grid-template-columns:1fr 1fr}.post{max-width:100%;padding-top:25px}.post .body p{font-size:1.12rem}.post h1{font-size:clamp(2rem,7.6vw,3rem)}}
+@media(max-width:510px){.vision-head{grid-template-columns:1fr;padding:20px}.wrap{padding-inline:16px}.logo{font-size:2.9rem}.toplinks .ig{display:none}.search input{width:110px}.featured .grid,.grid{grid-template-columns:1fr}.toplinks{margin-left:auto}.hero{gap:20px}.week{padding:17px}.post .chapo{font-size:1.11rem}.post .body p{font-size:1.08rem}.fnote{font-size:.78rem}}
+/* Editorial photography: compact, linked credit indicator and full credits in article. */
+.article-photo{margin:0 0 22px;position:relative}
+.article-photo .cover{margin:0;aspect-ratio:auto;background:var(--panel)}
+.article-photo .cover img{width:100%;height:auto;max-height:660px;object-fit:contain}
+.photo-frame,.card-wrap,.latest-wrap{position:relative;min-width:0}
+.photo-credit-link{position:absolute;z-index:2;top:7px;right:7px;background:rgba(32,32,30,.82);color:white!important;font:600 .65rem/1.2 var(--sans);padding:5px 7px!important;text-decoration:none!important;border:0!important;border-radius:2px}
+.photo-credit-link:hover,.photo-credit-link:focus-visible{background:var(--red)}
+.latest-wrap .photo-credit-link{top:17px;left:4px;right:auto;font-size:.57rem;padding:3px 4px!important}
+.photo-credits{border-top:1px solid var(--line);margin:24px 0 9px;padding-top:12px;color:var(--muted);font:400 .8rem/1.6 var(--sans);scroll-margin-top:15px}
+.photo-credits strong{display:block;color:var(--text);font-weight:600;margin-bottom:3px}
+.photo-credits a{text-decoration:underline}
+.photo-credits:target{outline:2px solid var(--red);outline-offset:6px}
+.archive-row .latest-wrap{width:100%}
+.archive-row .latest-item{display:flex;align-items:flex-start;gap:14px;padding:8px 0}
+.archive-row .latest-copy strong{display:block;color:var(--text);font:700 1rem/1.3 var(--serif)}
+.archive-row .latest-wrap .photo-credit-link{top:11px}
+.photo-frame .cover{margin:0}
+.lead .photo-frame{margin:20px 0 13px}
+.social-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.social-link{font:600 .77rem/1.3 var(--sans)}
+.social-link:hover{color:var(--red)}
+@media(max-width:510px){.toplinks{width:100%;justify-content:space-between;margin:0}.social-links{gap:12px}.top .search input{width:115px}}
+.card-text{border-top:1px solid var(--line);padding-top:12px}
+.latest a.latest-item{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line)}
+.latest-wrap:last-child .latest-item{border-bottom:0}
+.latest-thumb{flex:0 0 110px;min-width:0}
+.latest-thumb .cover{aspect-ratio:4/3}
+
+.cover img.editorial-photo,.cover img.editorial-art{object-fit:contain;object-position:center;background:#e8e2d7}
+.latest-thumb .cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
+.lead .cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
+/* Aspect-aware photographs: keep the entire original, never stretch or crop faces. */
+.cover:has(.photo-portrait),.cover:has(.photo-square){background:transparent;display:flex;align-items:center;justify-content:center}
+.cover img.editorial-photo.photo-portrait,.cover img.editorial-photo.photo-square{background:transparent;width:auto;max-width:100%;height:100%;object-fit:contain}
+.lead .cover:has(.photo-portrait),.lead .cover:has(.photo-square){aspect-ratio:auto;height:clamp(210px,30vw,340px);max-height:340px}
+.card .cover:has(.photo-portrait),.card .cover:has(.photo-square){aspect-ratio:16/10}
+.latest-thumb .cover:has(.photo-portrait),.latest-thumb .cover:has(.photo-square){aspect-ratio:4/3}
+.article-photo .cover:has(.photo-portrait),.article-photo .cover:has(.photo-square){height:auto;max-height:none;aspect-ratio:auto;background:transparent}
+.article-photo .cover img.photo-portrait,.article-photo .cover img.photo-square{max-width:min(100%,520px);width:auto;height:auto;max-height:min(65vh,560px);margin:auto}
+.article-photo .cover img.photo-landscape{width:100%;height:auto;max-height:660px}
+.photo-credit-link{position:static;display:inline-block;background:transparent;color:var(--muted)!important;padding:4px 0!important;font-size:.66rem;line-height:1.2}
+.photo-credit-link:hover,.photo-credit-link:focus-visible{color:var(--red)!important;background:transparent}
+.latest-wrap .photo-credit-link{display:block;position:static;padding:0 0 6px!important}
+.source-note summary{cursor:pointer;width:max-content;max-width:100%;font-weight:600}
+.source-note p{margin:8px 0 0}
+@media(min-width:861px){
+  .hero .lead:has(.photo-portrait),.hero .lead:has(.photo-square){display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);column-gap:22px;align-content:start}
+  .hero .lead:has(.photo-portrait)>.tag,.hero .lead:has(.photo-square)>.tag{grid-column:1;grid-row:1}
+  .hero .lead:has(.photo-portrait)>h1,.hero .lead:has(.photo-square)>h1{grid-column:1;grid-row:2;font-size:clamp(1.9rem,3vw,3rem)}
+  .hero .lead:has(.photo-portrait)>p,.hero .lead:has(.photo-square)>p{grid-column:1;grid-row:3}
+  .hero .lead:has(.photo-portrait)>.meta,.hero .lead:has(.photo-square)>.meta{grid-column:1;grid-row:4}
+  .hero .lead:has(.photo-portrait)>.photo-frame,.hero .lead:has(.photo-square)>.photo-frame{grid-column:2;grid-row:1/5;margin:0}
+}
+.latest-copy{flex:1;min-width:0}
+
+@media(max-width:510px){.latest-thumb{flex-basis:93px}}
+
+</style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "91901a647320460fa591ae3be1a7f0c4"}'></script>
 </head>
 <body>
-<header><div class="wrap"><div class="top"><a class="logo" href="/">Anteprima</a><div class="toplinks"><form class="search" action="/cerca.html" role="search"><input type="search" name="q" placeholder="Cerca" aria-label="Cerca nel sito"></form><a class="ig" href="https://www.instagram.com/anteprimanews/" rel="noopener" target="_blank">Instagram</a></div></div><nav aria-label="Sezioni"><a href="/sezione/cinema.html">Cinema</a><a href="/sezione/tv.html">TV e streaming</a><a href="/sezione/musica.html">Musica</a><a href="/sezione/gossip.html">Gossip</a><a href="/argomenti/">Argomenti</a><a href="/settimana/">La settimana</a><a href="/archivio.html">Archivio</a></nav><div class="ticker"><b>Ultime ore</b><div><a href="/notizie/chow-yun-fat-i-dieci-film-d-azione-piu-riusciti-della-sua-ca-9d09f3.html">Chow Yun-Fat, i dieci film d&#x27;azione più riusciti della sua carriera</a><a href="/notizie/godzilla-minus-zero-nuovo-trailer-a-poche-ore-dall-uscita-43c99e.html">Godzilla Minus Zero, nuovo trailer a poche ore dall&#x27;uscita</a><a href="/notizie/michael-douglas-sara-il-primo-ospite-del-podcast-di-charlie-e15b71.html">Michael Douglas sarà il primo ospite del podcast di Charlie Sheen</a><a href="/notizie/juno-arriva-su-disney-il-film-di-jason-reitman-e-diablo-cody-959a7e.html">Juno arriva su Disney+: il film di Jason Reitman e Diablo Cody</a><a href="/notizie/one-piece-gli-episodi-finali-dell-arco-whole-cake-island-arr-9bdf55.html">One Piece, gli episodi finali dell&#x27;arco Whole Cake Island arrivano su Netflix a novembre</a><a href="/notizie/flavia-capitani-pubblica-un-libro-su-marina-abramovic-a0fc3d.html">Flavia Capitani pubblica un libro su Marina Abramović</a></div></div></div></header>
-<main class="wrap"><section><h2>Elizabeth Holmes</h2><div class="grid"><a class="card" href="/notizie/oscar-2027-you-can-see-everything-punta-alla-storia-ma-i-pre-ec7323.html"><span class="cover"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrazione: premiere"><defs><linearGradient id="gec7323d6d25f" gradientTransform="rotate(89 .5 .5)"><stop offset="0" stop-color="#2a1d1d"/><stop offset="1" stop-color="#130f0f"/></linearGradient></defs><rect width="640" height="360" fill="url(#gec7323d6d25f)"/><circle cx="89" cy="11" r="159" fill="#e8424f" opacity=".07"/><circle cx="575" cy="151" r="132" fill="#e8424f" opacity=".07"/><circle cx="234" cy="29" r="101" fill="#e8424f" opacity=".07"/><polygon points="60,360 90,360 360,0 300,0" fill="#f4ece8" opacity=".1"/><polygon points="580,360 550,360 280,0 340,0" fill="#f4ece8" opacity=".1"/><polygon points="230,360 410,360 390,270 250,270" fill="#e8424f"/><rect x="0" y="330" width="640" height="30" fill="#1d1616"/><path transform="translate(320 150) scale(5)" d="M0-14L3-3L14 0L3 3L0 14L-3 3L-14 0L-3-3Z" fill="#e8424f"/><path transform="translate(320 150) scale(5)" d="M0-14L3-3L14 0L3 3L0 14L-3 3L-14 0L-3-3Z" fill="none" stroke="#f4ece8" stroke-width=".8" opacity=".8"/><circle cx="60" cy="338" r="14" fill="#f4ece8"/><circle cx="580" cy="338" r="14" fill="#f4ece8"/><rect x="0" y="352" width="640" height="8" fill="#e8424f"/></svg></span><h3>Oscar 2027: You Can See Everything punta alla storia, ma i precedenti frenano</h3><p>Il documentario su Elizabeth Holmes ha dominato i Critics Choice Documentary Awards e ambisce a un primato agli Oscar. I precedenti, tuttavia, suggeriscono prudenza sulle sue possibilità.</p><span class="meta">Movieplayer – 9 novembre 2026</span></a><a class="card" href="/notizie/you-can-see-everything-vince-tutti-e-cinque-i-premi-nominati-bd59e4.html"><span class="cover"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrazione: premiere"><defs><linearGradient id="gbd59e409e8ab" gradientTransform="rotate(136 .5 .5)"><stop offset="0" stop-color="#2a1d1d"/><stop offset="1" stop-color="#130f0f"/></linearGradient></defs><rect width="640" height="360" fill="url(#gbd59e409e8ab)"/><circle cx="336" cy="242" r="86" fill="#e8424f" opacity=".07"/><circle cx="12" cy="201" r="160" fill="#e8424f" opacity=".07"/><circle cx="495" cy="341" r="151" fill="#e8424f" opacity=".07"/><polygon points="60,360 90,360 360,0 300,0" fill="#f4ece8" opacity=".1"/><polygon points="580,360 550,360 280,0 340,0" fill="#f4ece8" opacity=".1"/><polygon points="230,360 410,360 390,270 250,270" fill="#e8424f"/><rect x="0" y="330" width="640" height="30" fill="#1d1616"/><path transform="translate(320 150) scale(5)" d="M0-14L3-3L14 0L3 3L0 14L-3 3L-14 0L-3-3Z" fill="#e8424f"/><path transform="translate(320 150) scale(5)" d="M0-14L3-3L14 0L3 3L0 14L-3 3L-14 0L-3-3Z" fill="none" stroke="#f4ece8" stroke-width=".8" opacity=".8"/><circle cx="60" cy="338" r="14" fill="#f4ece8"/><circle cx="580" cy="338" r="14" fill="#f4ece8"/><rect x="0" y="352" width="640" height="8" fill="#e8424f"/></svg></span><h3>You Can See Everything vince tutti e cinque i premi nominati ai Critics Choice Documentary Awards</h3><p>Il documentario su Elizabeth Holmes, diretto da Nathan Fielder e Lance Oppenheim, si è aggiudicato tutte e cinque le categorie in cui era candidato ai Critics Choice Documentary Awards. Tra i riconoscimenti figurano il miglior documentario non di finzione e la regia.</p><span class="meta">thewrap.com – 9 novembre 2026</span></a></div></section></main>
-<footer class="wrap"><div><span class="logo">Anteprima</span><p class="fnote">Cinema, TV, musica e spettacolo. Testi redatti con l’ausilio di strumenti di intelligenza artificiale.</p></div><nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a><a href="/privacy.html">Privacy</a><a href="https://www.instagram.com/anteprimanews/" rel="noopener" target="_blank">Instagram</a></nav></footer>
+<header><div class="wrap"><div class="top"><a class="logo" href="/" aria-label="Anteprima News">Anteprima<span>.</span></a><div class="toplinks"><form class="search" action="/cerca.html" role="search"><input type="search" name="q" placeholder="Cerca" aria-label="Cerca nel sito"></form><div class="social-links"><a class="social-link" href="https://www.instagram.com/anteprimanews/" rel="noopener noreferrer" target="_blank">Instagram</a><a class="social-link" href="https://www.youtube.com/channel/UCvOk0hVsEvgKJOgZ8Y46aoA" rel="noopener noreferrer" target="_blank">YouTube</a></div></div></div><nav aria-label="Sezioni"><a href="/sezione/cinema.html">Cinema</a><a href="/sezione/tv.html">Serie TV e streaming</a><a href="/sezione/industria.html">Industria</a><a href="/sezione/visioni.html">Visioni</a><a href="/sezione/attualita.html">Attualità e spettacolo</a><a href="/argomenti/">Argomenti</a><a href="/settimana/">La settimana</a><a href="/archivio.html">Archivio</a></nav><div class="ticker"><b>Ultime ore</b><div><a href="/notizie/elizabeth-holmes-gli-ultimi-34-giorni-prima-del-carcere-nel-bebc55.html">Elizabeth Holmes, gli ultimi 34 giorni prima del carcere nel film di Fielder e Oppenheim</a><a href="/notizie/jack-black-indica-inde-navarrette-come-sua-scelta-per-l-osca-049c85.html">Jack Black indica Inde Navarrette come sua scelta per l&#x27;Oscar alla miglior attrice</a><a href="/notizie/neon-jeff-deutchman-lascia-lo-studio-alla-fine-dell-anno-3cb2d5.html">Neon, Jeff Deutchman lascia lo studio alla fine dell&#x27;anno</a><a href="/notizie/gabriel-garko-in-tonaca-sara-don-giacomo-in-nel-bene-e-nel-m-c0d960.html">Gabriel Garko in tonaca: sarà Don Giacomo in Nel bene e nel male su Canale 5</a><a href="/notizie/harry-potter-46-8-milioni-di-spettatori-in-tre-giorni-e-la-p-d22b51.html">Harry Potter, 46,8 milioni di spettatori in tre giorni: è la première più vista di HBO</a><a href="/notizie/don-matteo-fremantle-non-proseguira-con-raoul-bova-l-attore-c63c59.html">Don Matteo, Raoul Bova annuncia l&#x27;addio alla serie</a></div></div></div></header>
+<main class="wrap"><section><h2>Elizabeth Holmes</h2><div class="grid"><div class="card-wrap"><a class="card" href="/notizie/elizabeth-holmes-gli-ultimi-34-giorni-prima-del-carcere-nel-bebc55.html"><span class="cover"><img class="editorial-photo photo-portrait" src="/foto/notizie/eefffd8d43a55daacee7.webp" alt="Nathan Fielder (foto d’archivio)" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><h3>Elizabeth Holmes, gli ultimi 34 giorni prima del carcere nel film di Fielder e Oppenheim</h3><p>In You Can See Everything entra in scena Amanda Seyfried e il documentario lascia spazio alla ricostruzione. Per la critica di Écran Large il film diventa poi thriller psicologico e storia d&#x27;amore impossibile. Dura 2 ore e 54.</p><span class="meta">Cinema – 29 dicembre 2026</span></a><a class="photo-credit-link" href="/notizie/elizabeth-holmes-gli-ultimi-34-giorni-prima-del-carcere-nel-bebc55.html#crediti-foto" aria-label="Foto d’archivio: autore, fonte e licenza">Foto d’archivio</a></div><div class="card-wrap"><a class="card" href="/notizie/you-can-see-everything-supera-i-100-milioni-di-dollari-al-bo-29c6d1.html"><span class="cover"><img class="editorial-photo photo-portrait" src="/foto/notizie/eefffd8d43a55daacee7.webp" alt="Nathan Fielder (foto d’archivio)" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><h3>You Can See Everything supera i 100 milioni di dollari al box office mondiale</h3><p>Il documentario su Elizabeth Holmes, diretto da Lance Oppenheim e Nathan Fielder per A24, supera la soglia dei 100 milioni di dollari di incasso globale. Secondo Deadline, il film ha già incassato circa 90,9 milioni negli Stati Uniti.</p><span class="meta">Cinema – 20 novembre 2026</span></a><a class="photo-credit-link" href="/notizie/you-can-see-everything-supera-i-100-milioni-di-dollari-al-bo-29c6d1.html#crediti-foto" aria-label="Foto d’archivio: autore, fonte e licenza">Foto d’archivio</a></div></div></section></main>
+<footer class="wrap"><div><span class="logo">Anteprima</span><p class="fnote">Cinema, serie TV, industria e cultura. I testi possono essere realizzati con il supporto di strumenti di intelligenza artificiale.</p></div><nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/rss.xml">RSS</a><a class="social-link" href="https://www.instagram.com/anteprimanews/" rel="noopener noreferrer" target="_blank">Instagram</a><a class="social-link" href="https://www.youtube.com/channel/UCvOk0hVsEvgKJOgZ8Y46aoA" rel="noopener noreferrer" target="_blank">YouTube</a></nav></footer>
 </body>
 </html>
