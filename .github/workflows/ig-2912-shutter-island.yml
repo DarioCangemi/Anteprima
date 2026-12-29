@@ -1,0 +1,100 @@
+name: Anteprima | Frame Cult Shutter Island
+"on":
+  push:
+    branches: [ig-20261229-frame-cult-shutter-island]
+    paths:
+      - 'social/29dic/frame-cult-shutter-island/vai.json'
+permissions: {}
+concurrency: anteprimanews-20261229-shutter-island
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica Frame Cult Shutter Island 29 dicembre'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verifica e pubblica una volta
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import os, re, json, time, hashlib, datetime, urllib.request, urllib.error, urllib.parse
+          from zoneinfo import ZoneInfo
+          def require(test, message):
+              if not test: raise SystemExit(message)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              require(now.date().isoformat()=="2026-12-29" and 15*60+30<=now.hour*60+now.minute<19*60, "Fuori finestra della pubblicazione manuale")
+          timely()
+          token=os.environ["TOKEN"].strip()
+          user=os.environ["ACCOUNT"].strip()
+          require(re.fullmatch(r"[0-9]{10,25}",user) and token and token.isascii() and not any(c.isspace() for c in token),"Verificare segreti IG")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          def graph(path,label,post=False,**params):
+              timely()
+              encoded=urllib.parse.urlencode(params)
+              url="https://graph.facebook.com/v25.0/"+path
+              req=urllib.request.Request(url if post else url+"?"+encoded,data=encoded.encode() if post else None,headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as res: return json.load(res)
+              except urllib.error.HTTPError as ex:
+                  data={}
+                  try: data=json.load(ex)["error"]
+                  except Exception: pass
+                  codes=[str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  msg=str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
+                  msg=re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:220])
+              except Exception:
+                  raise SystemExit(label+" / Esito non confermato, non ripetere l'invio senza verifica.")
+          def identifier(row):
+              x=str(row.get("id",""))
+              require(re.fullmatch(r"\d+",x),"ID mancante")
+              return x
+          caption="Ci sono finali che cambiano il senso di tutto il film. In Shutter Island (2010), Martin Scorsese affida a Teddy Daniels una domanda che continua a dividere gli spettatori.\n\nLa battuta non era nel romanzo di Dennis Lehane. Lo scrittore ha raccontato alla Festa del Cinema di Roma del 2024 che non era d'accordo con quella scelta.\n\nTu come interpreti il finale?\n\nFoto: Leonardo DiCaprio alla première di Shutter Island, Berlinale 2010. Siebbi / Wikimedia Commons, CC BY 3.0, ridimensionata. https://creativecommons.org/licenses/by/3.0/"
+          def unique():
+              recent=graph(user+"/media","Controllo duplicati",fields="caption",limit=50)["data"]
+              require(not any(("shutter island" in (m.get("caption") or "").lower() and ("lehane" in (m.get("caption") or "").lower() or "frame cult" in (m.get("caption") or "").lower() or "mostro" in (m.get("caption") or "").lower())) for m in recent),"Frame Cult già pubblicato, invio bloccato")
+          base="https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/social/29dic/frame-cult-shutter-island/"
+          hashes=["f0f80ecb956e6947d025de322ed73db7be8cfa9802771f1039716f3c9f847e07","873b74ebaf28aab35fff27eb2a70b63668eef89a87ed36180b1b1fc909f096a0","749942e4c1829fd6d32a701eb51799b3d7c86eac2f4f3c45192e82c735b75ce3"]
+          def fetch(name):
+              for delay in (0,3,7,12,20):
+                  time.sleep(delay)
+                  try:
+                      with client.open(base+name,timeout=25) as r: return r.read(10000000)
+                  except OSError: continue
+              raise SystemExit("Asset non raggiungibile: "+name)
+          require(fetch("vai.json").strip()==b"{}","Marker non valido")
+          for i,digest in enumerate(hashes,1):
+              image=fetch(f"{i:02}.jpg")
+              require(image.startswith(b"\xff\xd8") and hashlib.sha256(image).hexdigest()==digest,"Immagine non conforme")
+          print("Verificati 3 JPEG",flush=True)
+          account=graph(user,"Verifica profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante")
+          print("Profilo @anteprimanews verificato",flush=True)
+          unique()
+          def stage(label,**options):
+              ref=identifier(graph(user+"/media",label,True,**options))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  status=graph(ref,label,fields="status_code").get("status_code")
+                  if status=="FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(status=="IN_PROGRESS",label+" / Preparazione non riuscita")
+              raise SystemExit("Tempo di preparazione esaurito")
+          children=[stage("Tavola "+str(i),image_url=base+f"{i:02}.jpg",is_carousel_item="true") for i in range(1,4)]
+          ref=stage("Carosello",media_type="CAROUSEL",children=",".join(children),caption=caption)
+          unique()
+          mid=identifier(graph(user+"/media_publish","Pubblicazione",True,creation_id=ref))
+          print("Pubblicazione accettata da Meta",flush=True)
+          time.sleep(3)
+          result=graph(mid,"Verifica pubblicazione",fields="id,permalink,media_type,username,caption,children{id}")
+          link=result.get("permalink","")
+          require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Link o profilo non verificati")
+          print("LINK VERIFICATO: "+link,flush=True)
+          require(result.get("media_type")=="CAROUSEL_ALBUM" and len(result["children"]["data"])==3 and result.get("caption")==caption,"Formato o testo non verificati")
+          print("CAROSELLO CONFERMATO: 3 tavole, didascalia e profilo corretti.",flush=True)
+          
