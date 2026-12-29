@@ -1,6 +1,72 @@
 {
  "articles": [
   {
+   "id": "751e72d6f732",
+   "section": "tv",
+   "title": "Oswald, il trailer della serie Disney+ di Jon Favreau: tre episodi dal 17 febbraio",
+   "summary": "Nel cast Kathryn Hahn, Al Madrigal e Ravi Cabot-Conyers, già in Abbott Elementary. La serie si ispira al coniglio nato dalla fantasia di Walt Disney.",
+   "body": "Disney+ ha diffuso il trailer ufficiale di Oswald, serie originale in tre episodi che sarà disponibile dal 17 febbraio. Il progetto prende spunto dal personaggio del coniglio Oswald, creato da Walt Disney.\n\nJon Favreau l'ha ideata e scritta. Il cast comprende Ravi Cabot-Conyers, noto per Abbott Elementary, Mykal-Michelle Harris e Ryder Allen, affiancati da Al Madrigal e Kathryn Hahn, che ha lavorato in WandaVision e Agatha All Along.",
+   "slug": "oswald-il-trailer-della-serie-disney-di-jon-favreau-tre-epis-751e72",
+   "tags": [
+    "Jon Favreau",
+    "Kathryn Hahn",
+    "Oswald"
+   ],
+   "scene": "streaming",
+   "work": "Oswald",
+   "source": "ScreenWeek",
+   "url": "https://www.screenweek.it/oswald-il-trailer-ufficiale-della-serie-disney-creata-da-jon-favreau/",
+   "source_published": "2026-12-28T16:42:56+00:00",
+   "published": "2026-12-29T16:14:43.318939+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Oswald: il trailer ufficiale della serie Disney+ creata da Jon Favreau",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jon_Favreau_2016.jpeg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Eva Rinaldi (Uploader: Musa Raza )",
+    "subject": "Jon Favreau",
+    "file": "File:Jon Favreau 2016.jpeg",
+    "width": 1656,
+    "height": 2455,
+    "path": "/foto/notizie/14ae56dd93fbb1ae9ec8.webp"
+   }
+  },
+  {
+   "id": "1d5b5273b28f",
+   "section": "attualita",
+   "title": "Premio Paganini 2027, record di candidati: sono 154 da 24 Paesi",
+   "summary": "L'Asia porta 97 iscritti alla 59ª edizione, in programma a Genova a ottobre 2027. Quindici violinisti hanno già vinto premi in altri concorsi internazionali.",
+   "body": "Il bando per la 59ª edizione del Premio Paganini si è chiuso con 154 candidati, il 40% in più rispetto al 2025 e il 32% in più rispetto al 2023. Arrivano da 24 Paesi e hanno un'età media di 22 anni. Il concorso si terrà a Genova a ottobre 2027.\n\nIl continente più rappresentato è l'Asia, con 97 iscritti. I musicisti con cittadinanza dell'Unione europea sono 43. Tra i Paesi europei guidano l'Italia con otto violinisti e la Germania con sette. Genova e Berlino, sedi di preselezione, hanno raccolto il maggior numero di candidature.\n\nQuindici partecipanti sono già stati premiati nei principali concorsi violinistici internazionali.\n\nL'assessore alla Cultura del Comune di Genova, Giacomo Montanari, ha detto che il record conferma il ruolo della città nella musica internazionale. Ha collegato il risultato al percorso di valorizzazione avviato nel 2026 con Ottobre Paganini e ha aggiunto che il concorso porta Genova nel mondo, unendo tradizione e attenzione ai giovani.",
+   "slug": "premio-paganini-2027-record-di-candidati-sono-154-da-24-paes-1d5b52",
+   "tags": [
+    "Premio Paganini",
+    "Giacomo Montanari"
+   ],
+   "scene": "palco",
+   "work": "",
+   "source": "ANSA Cultura e Spettacoli",
+   "url": "https://www.ansa.it/sito/notizie/cultura/musica/2026/12/29/musica-record-di-candidature-per-il-premio-paganini-2027_a3bd5b19-58c3-49df-a889-a5d5bc9e48a5.html",
+   "source_published": "2026-12-29T15:00:18+00:00",
+   "published": "2026-12-29T16:13:57.956123+00:00",
+   "priority": 2,
+   "cited": true,
+   "original_title": "Musica, record di candidature per il Premio Paganini 2027",
+   "context_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Locarno_Film_Festival.jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Boris Maric",
+    "subject": "Piazza Grande durante il festival cinematografico di Locarno",
+    "file": "File:Locarno Film Festival.jpg",
+    "width": 5312,
+    "height": 2988,
+    "path": "/foto/notizie/4bdeddb98a14e56b3abb.webp",
+    "context": true
+   }
+  },
+  {
    "id": "e89a46996a03",
    "section": "cinema",
    "title": "Lords of War, trailer italiano: Cage torna Yuri Orlov, Skarsgård è il figlio Anton",
@@ -11702,9 +11768,6 @@
   }
  ],
  "seen": [
-  "a3771058cae2",
-  "289a2d6a5e30",
-  "d96086b60bb9",
   "daaf316b8f76",
   "70fdcd94e076",
   "b56eda50f5a8",
@@ -15701,7 +15764,10 @@
   "107ea1b4b5f3",
   "8849304dc43e",
   "03fce240d102",
-  "75b83ec82413"
+  "75b83ec82413",
+  "1d5b5273b28f",
+  "d4cab1a44a57",
+  "751e72d6f732"
  ],
  "version": 4,
  "digests": [
@@ -20599,23 +20665,51 @@
     "path": "/foto/notizie/6b7494aee5ad66024480.webp"
    },
    "catalog_file": null
+  },
+  "jon favreau": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jon_Favreau_2016.jpeg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Eva Rinaldi (Uploader: Musa Raza )",
+    "subject": "Jon Favreau",
+    "file": "File:Jon Favreau 2016.jpeg",
+    "width": 1656,
+    "height": 2455,
+    "path": "/foto/notizie/14ae56dd93fbb1ae9ec8.webp"
+   },
+   "catalog_file": null
+  },
+  "premio paganini": {
+   "retry_after": "2027-01-03T16:14:51.683907+00:00",
+   "catalog_file": null
+  },
+  "giacomo montanari": {
+   "retry_after": "2027-01-03T16:14:51.683907+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-29",
-  "attempts": 88,
-  "rejected": 81,
-  "last_checked": "2026-12-29T16:21:08.923841+01:00",
+  "attempts": 91,
+  "rejected": 82,
+  "last_checked": "2026-12-29T17:13:32.215778+01:00",
   "outcomes": {
    "decisione redattore": 6,
    "revisione: lunghezza sommario": 1,
    "lunghezza bozza": 1,
-   "revisione: rifiuto del caporedattore": 3,
+   "revisione: rifiuto del caporedattore": 4,
    "revisione: lunghezza corpo": 3,
    "parola del filtro nel testo scritto": 1,
-   "accettata": 1
-  }
+   "accettata": 3,
+   "correzione formale supplementare": 1
+  },
+  "feeds_live": 63,
+  "feeds_total": 65,
+  "candidates_available": 271,
+  "candidates_selected": 36,
+  "repairs": 1
  },
  "editorial_audit": {
   "day": "2026-12-29",
@@ -20693,6 +20787,20 @@
     "width": 3264,
     "height": 2448,
     "path": "/foto/notizie/daa29dad5b42aaf0ff4c.webp",
+    "context": true
+   }
+  },
+  "attualita": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Locarno_Film_Festival.jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Boris Maric",
+    "subject": "Piazza Grande durante il festival cinematografico di Locarno",
+    "file": "File:Locarno Film Festival.jpg",
+    "width": 5312,
+    "height": 2988,
+    "path": "/foto/notizie/4bdeddb98a14e56b3abb.webp",
     "context": true
    }
   }

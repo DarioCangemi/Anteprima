@@ -1,19 +1,27 @@
 {
+ "about.netflix.com/it/news": {
+  "checked": "2026-12-29T16:13:32.216952+00:00",
+  "url": null
+ },
  "accessonline.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiKGMZZmZXK-RpbKJGXgH3Q"
  },
  "adorocinema.com": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "allocine.fr": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "animationmagazine.net": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
+ },
+ "apple.com/tv-pr": {
+  "checked": "2026-12-29T16:13:32.216952+00:00",
+  "url": "https://www.apple.com/tv-pr/news-feed.xml"
  },
  "awn.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
@@ -36,11 +44,11 @@
   "url": "https://boxofficebiz.it/feed/"
  },
  "boxofficepro.com": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "broadcastnow.co.uk": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "buzzfeed.com/celebrity": {
@@ -79,12 +87,20 @@
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://cinefilos.it/feed"
  },
+ "cineguru.screenweek.it": {
+  "checked": "2026-12-29T16:13:32.216952+00:00",
+  "url": "https://cineguru.screenweek.it/feed"
+ },
+ "cinemaitaliano.info": {
+  "checked": "2026-12-29T16:13:32.216952+00:00",
+  "url": "https://feeds.feedburner.com/NewsCinemaItaliano"
+ },
  "cinematografo.it": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://www.cinematografo.it/sitemaps/rss"
  },
  "cineuropa.org": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "closerweekly.com": {
@@ -144,7 +160,7 @@
   "url": "https://www.eonline.com/feed"
  },
  "espinof.com": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "etonline.com": {
@@ -160,7 +176,7 @@
   "url": "https://www.fangoria.com/feed/"
  },
  "film.it": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "filmcomment.com": {
@@ -168,7 +184,7 @@
   "url": "https://www.filmcomment.com/feed"
  },
  "filmitalia.org": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "filmmakermagazine.com": {
@@ -176,11 +192,11 @@
   "url": "https://filmmakermagazine.com/feed/"
  },
  "filmneweurope.com": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "filmstarts.de": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "filmupdates.net": {
@@ -188,7 +204,7 @@
   "url": "https://filmupdates.net/feed/"
  },
  "filmweb.pl": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "firstshowing.net": {
@@ -211,6 +227,10 @@
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://hollywoodlife.com/feed"
  },
+ "hollywoodreporter.it": {
+  "checked": "2026-12-29T16:13:32.216952+00:00",
+  "url": null
+ },
  "intouchweekly.com": {
   "checked": "2026-12-22T12:21:13.612669+00:00",
   "url": null
@@ -223,8 +243,12 @@
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://www.justjared.com/feed/"
  },
+ "labiennale.org/it/cinema": {
+  "checked": "2026-12-29T16:13:32.216952+00:00",
+  "url": null
+ },
  "lefilmfrancais.com": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "lifeandstylemag.com": {
@@ -236,7 +260,7 @@
   "url": "https://lwlies.com/feed.rss"
  },
  "mediasalles.it": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "moviemaker.com": {
@@ -248,7 +272,7 @@
   "url": "https://www.moviepilot.de/files/feeds/moviepilot-articles-standard.rss"
  },
  "mymovies.it": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "netflixlife.com": {
@@ -276,15 +300,19 @@
   "url": "https://www.popsugar.com/celebrity/feed"
  },
  "premiere.fr": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "primetimer.com": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "purepeople.com": {
   "checked": "2026-12-22T12:21:13.612669+00:00",
+  "url": null
+ },
+ "raicinema.it": {
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "rbcasting.com": {
@@ -292,11 +320,11 @@
   "url": "https://www.rbcasting.com/feed/"
  },
  "readysetcut.com": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "realscreen.com": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "rogerebert.com": {
@@ -307,12 +335,16 @@
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://www.screendaily.com/45202.rss"
  },
+ "screenweek.it": {
+  "checked": "2026-12-29T16:13:32.216952+00:00",
+  "url": "https://www.screenweek.it/feed/"
+ },
  "sensacine.com": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "sentieriselvaggi.it": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "serialminds.com": {
@@ -340,11 +372,11 @@
   "url": "https://www.superguidatv.it/feed/"
  },
  "taxidrivers.it": {
-  "checked": "2026-11-03T11:43:59.520943+00:00",
-  "url": "https://www.taxidrivers.it/comments/feed"
+  "checked": "2026-12-29T16:13:32.216952+00:00",
+  "url": null
  },
  "tbivision.com": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "telltaletv.com": {
@@ -384,11 +416,11 @@
   "url": "https://www.tvblog.it/feed"
  },
  "tvfanatic.com": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
-  "url": null
+  "checked": "2026-12-29T16:13:32.216952+00:00",
+  "url": "https://www.tvfanatic.com/feed"
  },
  "tvguide.com": {
-  "checked": "2026-12-22T12:21:13.612669+00:00",
+  "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
  "tvinsider.com": {
