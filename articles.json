@@ -20694,7 +20694,7 @@
   "day": "2026-12-29",
   "attempts": 91,
   "rejected": 82,
-  "last_checked": "2026-12-29T17:20:58.802503+01:00",
+  "last_checked": "2026-12-29T17:33:18.652618+01:00",
   "outcomes": {
    "decisione redattore": 6,
    "revisione: lunghezza sommario": 1,
@@ -20705,11 +20705,12 @@
    "accettata": 3,
    "correzione formale supplementare": 1
   },
-  "feeds_live": 63,
-  "feeds_total": 65,
-  "candidates_available": 271,
+  "feeds_live": 72,
+  "feeds_total": 78,
+  "candidates_available": 274,
   "candidates_selected": 36,
-  "repairs": 1
+  "repairs": 1,
+  "sources_pending": 28
  },
  "editorial_audit": {
   "day": "2026-12-29",
