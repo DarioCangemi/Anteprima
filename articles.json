@@ -1,6 +1,28 @@
 {
  "articles": [
   {
+   "id": "3cb2d59f1654",
+   "section": "industria",
+   "title": "Neon, Jeff Deutchman lascia lo studio alla fine dell'anno",
+   "summary": "Era entrato nel 2017 come vicepresidente e dal 2023 guidava acquisizioni, produzione e sviluppo. Il suo team passa sotto la responsabilità del chief content officer Michael Schaefer.",
+   "body": "Jeff Deutchman, presidente di acquisizioni, produzione e sviluppo di Neon, lascerà lo studio alla fine dell'anno. L'addio è stato comunicato lunedì con due dichiarazioni, una dello stesso Deutchman e una del fondatore e amministratore delegato Tom Quinn.\n\nDeutchman ha spiegato di aver deciso di andarsene dopo dieci anni di lavoro, di essere orgoglioso di ciò che è stato costruito insieme ai colleghi e di essere grato a Quinn. Quinn ha parlato di un contributo fondamentale al successo di Neon, ricordando il gusto di Deutchman, la sua conoscenza del settore e la fiducia nel cinema indipendente. Gli ha augurato il meglio per quello che verrà.\n\nDeutchman faceva parte del gruppo di fondatori dello studio, nato nel 2017. Aveva cominciato come vicepresidente per contenuti e distribuzione digitale, poi era stato SVP ed EVP per acquisizioni e produzione. Dal gennaio 2023 aveva il ruolo di presidente. Prima di Neon era stato direttore delle acquisizioni alla Paramount Pictures e a IFC Films.\n\nNel periodo in cui Deutchman è stato in azienda, Neon ha distribuito due film vincitori dell'Oscar come miglior film, Parasite (2019) e Anora (2024). Tra i suoi titoli ci sono anche tre vincitori della Palma d'oro: Titane, Anatomia di una caduta e Fjord. Secondo TheWrap, Deutchman ha avuto un ruolo importante nell'uscita di tutti questi film.\n\nSotto la sua gestione sono stati sviluppati e prodotti anche titoli non ancora usciti, tra cui They Follow, seguito di It Follows diretto da David Robert Mitchell, e Brides di Chloe Okuno, selezionato al Sundance.\n\nIl team di Deutchman passa ora sotto la guida di Michael Schaefer, chief content officer di Neon. Verso il 2027 lo studio sta promuovendo per la stagione dei premi Paper Tiger di James Gray, All of a Sudden di Ryusuke Hamaguchi e Artificial di Luca Guadagnino.",
+   "slug": "neon-jeff-deutchman-lascia-lo-studio-alla-fine-dell-anno-3cb2d5",
+   "tags": [
+    "Jeff Deutchman",
+    "Neon",
+    "Tom Quinn"
+   ],
+   "scene": "premiere",
+   "work": "",
+   "source": "TheWrap",
+   "url": "https://www.thewrap.com/industry-news/business/neon-jeff-deutchman-exit/",
+   "source_published": "2026-12-29T01:57:21+00:00",
+   "published": "2026-12-29T02:46:03.686264+00:00",
+   "priority": 3,
+   "deep": true,
+   "cited": true
+  },
+  {
    "id": "c0d960b11e63",
    "section": "tv",
    "title": "Gabriel Garko in tonaca: sarà Don Giacomo in Nel bene e nel male su Canale 5",
@@ -7852,7 +7874,18 @@
    "scene": "tv",
    "source": "gamesradar.com",
    "url": "https://www.gamesradar.com/entertainment/sci-fi-shows/blade-runner-2099-showrunner-turned-to-ridley-scott-to-answer-canon-questions-i-needed-the-bible-for-our-show-and-that-was-ridley/",
-   "published": "2026-11-21T15:00:00+00:00"
+   "published": "2026-11-21T15:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ridley_Scott_At_BFI_-_BFI_Southbank_-_Saturday_4th_October_2025.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Raph_PH",
+    "subject": "Ridley Scott",
+    "file": "File:Ridley Scott At BFI - BFI Southbank - Saturday 4th October 2025.jpg",
+    "width": 1524,
+    "height": 1742,
+    "path": "/foto/notizie/92116d7aa95a08ed1f29.webp"
+   }
   },
   {
    "id": "c298d079504b",
@@ -7896,7 +7929,18 @@
    "scene": "tv",
    "source": "davidemaggio.it",
    "url": "https://www.davidemaggio.it/ballando-con-le-stelle/ecco-il-profumo-di-mariotto-a-ballando",
-   "published": "2026-11-21T14:36:53+00:00"
+   "published": "2026-11-21T14:36:53+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Guillermo_Mariotto_PizzaGirls_2025.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "ITALIAN MOVIE AWARD",
+    "subject": "Guillermo Mariotto",
+    "file": "File:Guillermo Mariotto PizzaGirls 2025.png",
+    "width": 2040,
+    "height": 2040,
+    "path": "/foto/notizie/6dab2bdc6e226300f55b.webp"
+   }
   },
   {
    "id": "268f2b1c6c18",
@@ -7913,7 +7957,18 @@
    "scene": "pellicola",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/gli-anelli-del-potere-3-nasconde-un-omaggio-segreto-a-peter-jackson-che-forse-non-hai-notato",
-   "published": "2026-11-21T14:30:42+00:00"
+   "published": "2026-11-21T14:30:42+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Peter_Jackson_ONZ_(cropped).jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "New Zealand Government, Office of the Governor-General",
+    "subject": "Peter Jackson",
+    "file": "File:Peter Jackson ONZ (cropped).jpg",
+    "width": 509,
+    "height": 762,
+    "path": "/foto/notizie/69f9dd6e5488d7ea3e01.webp"
+   }
   },
   {
    "id": "54d6fb04112c",
@@ -7947,7 +8002,18 @@
    "scene": "palco",
    "source": "parismatch.com",
    "url": "https://www.parismatch.com/match-unique-dans-vie-pour-jouer-aux-echecs-contre-victor-wembanyama-fan-spurs-debourse-51-000-dollars-R6cYwKByPq7G77BxjMqFW",
-   "published": "2026-11-21T14:13:58+00:00"
+   "published": "2026-11-21T14:13:58+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Victor_Wembanyama_San_Antonio_Spurs_2024.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Frenchieinportland",
+    "subject": "Victor Wembanyama",
+    "file": "File:Victor Wembanyama San Antonio Spurs 2024.jpg",
+    "width": 1536,
+    "height": 2048,
+    "path": "/foto/notizie/b42861a31391e79f6922.webp"
+   }
   },
   {
    "id": "17a1787eba41",
@@ -7964,7 +8030,18 @@
    "scene": "vinile",
    "source": "superguidatv.it",
    "url": "https://www.superguidatv.it/edoardo-vianello-vende-il-suo-catalogo-musicale-su-anote-music/",
-   "published": "2026-11-21T14:11:34+00:00"
+   "published": "2026-11-21T14:11:34+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Edoardo_Vianello.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Fridalula",
+    "subject": "Edoardo Vianello",
+    "file": "File:Edoardo Vianello.jpg",
+    "width": 3287,
+    "height": 2481,
+    "path": "/foto/notizie/79cc2884de33bac94c2e.webp"
+   }
   },
   {
    "id": "0ab27079c909",
@@ -7980,7 +8057,18 @@
    "scene": "tappeto",
    "source": "hellomagazine.com",
    "url": "https://www.hellomagazine.com/us/936416/dua-lipa-displays-show-stopping-figure-in-romantic-lace-dress/",
-   "published": "2026-11-21T14:09:38+00:00"
+   "published": "2026-11-21T14:09:38+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dua_Lipa-69798_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Harald Krichel",
+    "subject": "Dua Lipa",
+    "file": "File:Dua Lipa-69798 (cropped).jpg",
+    "width": 1780,
+    "height": 2737,
+    "path": "/foto/notizie/1526b3c9fdd35bfbd70d.webp"
+   }
   },
   {
    "id": "a538b4a3b466",
@@ -7997,7 +8085,18 @@
    "scene": "tv",
    "source": "davidemaggio.it",
    "url": "https://www.davidemaggio.it/in-altre-parole/in-altre-parole-roberto-vecchioni-e-fabio-volo-tra-gli-ospiti",
-   "published": "2026-11-21T14:06:38+00:00"
+   "published": "2026-11-21T14:06:38+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Roberto_Vecchioni.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Elena Torre from Viareggio, Italia",
+    "subject": "Roberto Vecchioni",
+    "file": "File:Roberto Vecchioni.jpg",
+    "width": 788,
+    "height": 1159,
+    "path": "/foto/notizie/497edb0b58a9bc4d6086.webp"
+   }
   },
   {
    "id": "e430efa1e9ec",
@@ -8029,7 +8128,18 @@
    "scene": "streaming",
    "source": "tvinsider.com",
    "url": "https://www.tvinsider.com/1304976/blade-runner-2099-season-2-casting-premiere-date-episodes-details/",
-   "published": "2026-11-21T14:00:02+00:00"
+   "published": "2026-11-21T14:00:02+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ridley_Scott_At_BFI_-_BFI_Southbank_-_Saturday_4th_October_2025.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Raph_PH",
+    "subject": "Ridley Scott",
+    "file": "File:Ridley Scott At BFI - BFI Southbank - Saturday 4th October 2025.jpg",
+    "width": 1524,
+    "height": 1742,
+    "path": "/foto/notizie/92116d7aa95a08ed1f29.webp"
+   }
   },
   {
    "id": "8310caf04af7",
@@ -8072,7 +8182,18 @@
    "scene": "palco",
    "source": "ANSA Cultura e Spettacoli",
    "url": "https://www.ansa.it/sito/notizie/cultura/teatro/2026/11/21/samuel-peron-sul-palco-sono-un-toyboy-ma-lamore-non-ha-eta_3748e57a-4f2d-4d21-b22e-ceaab6c21bb7.html",
-   "published": "2026-11-21T13:50:28+00:00"
+   "published": "2026-11-21T13:50:28+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Iva_Zanicchi_1972.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "Unknown author Unknown author",
+    "subject": "Iva Zanicchi",
+    "file": "File:Iva Zanicchi 1972.jpg",
+    "width": 944,
+    "height": 864,
+    "path": "/foto/notizie/c24a2dc7fefb81fba313.webp"
+   }
   },
   {
    "id": "6ea4966908db",
@@ -8172,7 +8293,18 @@
    "scene": "tv",
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/11/21/entertainment/julia-stiles-reflects-on-devastating-dancing-with-the-stars-elimination-and-who-she-wants-to-see-win-the-mirrorball-trophy/",
-   "published": "2026-11-21T13:12:00+00:00"
+   "published": "2026-11-21T13:12:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Julia_Stiles_by_David_Shankbone_cropped.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "David Shankbone",
+    "subject": "Julia Stiles",
+    "file": "File:Julia Stiles by David Shankbone cropped.jpg",
+    "width": 890,
+    "height": 1292,
+    "path": "/foto/notizie/c183a4761c40d18d62ff.webp"
+   }
   },
   {
    "id": "71fe530077f3",
@@ -8214,7 +8346,18 @@
    "scene": "tappeto",
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/11/21/celebrity-news/chrissy-metz-shares-future-plans-for-los-angeles-home-after-moving-to-nashville/",
-   "published": "2026-11-21T13:01:00+00:00"
+   "published": "2026-11-21T13:01:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chrissy_Metz_3.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "chris roth",
+    "subject": "Chrissy Metz",
+    "file": "File:Chrissy Metz 3.jpg",
+    "width": 1066,
+    "height": 1435,
+    "path": "/foto/notizie/26427339f8cf27becb38.webp"
+   }
   },
   {
    "id": "be797c4d0664",
@@ -8231,7 +8374,18 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/the-loch-ness-mysteries-melissa-george-britbox/",
-   "published": "2026-11-21T13:00:12+00:00"
+   "published": "2026-11-21T13:00:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:MelissaGeorgeJun09.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Porter Hovey",
+    "subject": "Melissa George",
+    "file": "File:MelissaGeorgeJun09.jpg",
+    "width": 1746,
+    "height": 2582,
+    "path": "/foto/notizie/d78a37e61304e1b38915.webp"
+   }
   },
   {
    "id": "b4f15e0bc25d",
@@ -8308,7 +8462,18 @@
    "scene": "pellicola",
    "source": "moviepilot.de",
    "url": "https://www.moviepilot.de/news/sunrise-on-the-reaping-stars-interview-1165415",
-   "published": "2026-11-21T13:00:00+00:00"
+   "published": "2026-11-21T13:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Joseph_Zada_at_the_world_premiere_of_the_hunger_games_sunrise_on_the_reaping,_New_York_02_(cropped).jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Bookishfanatic",
+    "subject": "Joseph Zada",
+    "file": "File:Joseph Zada at the world premiere of the hunger games sunrise on the reaping, New York 02 (cropped).jpg",
+    "width": 1430,
+    "height": 1430,
+    "path": "/foto/notizie/fe78807b9baee21a17df.webp"
+   }
   },
   {
    "id": "0949cf71d4ee",
@@ -8324,7 +8489,18 @@
    "scene": "premiere",
    "source": "ANSA Cultura e Spettacoli",
    "url": "https://www.ansa.it/sito/notizie/cultura/arte/2026/11/21/omaggio-a-fabrizio-plessi-al-padiglione-venezia-dei-giardini-biennale_d3bb405a-b176-4782-b4ea-16e04d189f47.html",
-   "published": "2026-11-21T12:52:37+00:00"
+   "published": "2026-11-21T12:52:37+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Fabrizio_Plessi.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Franz Johann Morgenbesser from Vienna, Austria",
+    "subject": "Fabrizio Plessi",
+    "file": "File:Fabrizio Plessi.jpg",
+    "width": 1797,
+    "height": 2400,
+    "path": "/foto/notizie/55ccfb9099cbc5ce0115.webp"
+   }
   },
   {
    "id": "a4d968163a4b",
@@ -8357,7 +8533,18 @@
    "scene": "streaming",
    "source": "collider.com",
    "url": "https://collider.com/jon-bernthal-noir-crime-thriller-mob-city-deserved-better/",
-   "published": "2026-11-21T12:47:12+00:00"
+   "published": "2026-11-21T12:47:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:JonBernthal-byPhilipRomano2.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "PhilipRomano",
+    "subject": "Jon Bernthal",
+    "file": "File:JonBernthal-byPhilipRomano2.jpg",
+    "width": 4024,
+    "height": 6048,
+    "path": "/foto/notizie/9a927af87c8942c480f1.webp"
+   }
   },
   {
    "id": "04ec13e84a4c",
@@ -10777,14 +10964,6 @@
   }
  ],
  "seen": [
-  "cd7ad8eec852",
-  "1799cc262b1f",
-  "1abe41d11467",
-  "6bea540b4cc1",
-  "0221a9220bbf",
-  "b726471d8bad",
-  "1512905b1927",
-  "7f2a59757900",
   "c6feb8b0eb6a",
   "48141e582487",
   "6ce207c04b4c",
@@ -14776,7 +14955,15 @@
   "d5f9729f606d",
   "39c07d487924",
   "825a1b262c82",
-  "c0d960b11e63"
+  "c0d960b11e63",
+  "ae789d8546ef",
+  "c63b20f9b98f",
+  "ee9bba5db3ae",
+  "706841155e44",
+  "66a6f66f30f3",
+  "61850c0b2ab3",
+  "9b40d53f7717",
+  "3cb2d59f1654"
  ],
  "version": 4,
  "digests": [
@@ -18310,13 +18497,313 @@
   "nico vascellari": {
    "retry_after": "2027-01-02T23:28:45.578672+00:00",
    "catalog_file": null
+  },
+  "jeff deutchman": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "tom quinn": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "fondazione bevilacqua la masa": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "nicolo michielin": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "la bola negra": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "ridley scott": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ridley_Scott_At_BFI_-_BFI_Southbank_-_Saturday_4th_October_2025.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Raph_PH",
+    "subject": "Ridley Scott",
+    "file": "File:Ridley Scott At BFI - BFI Southbank - Saturday 4th October 2025.jpg",
+    "width": 1524,
+    "height": 1742,
+    "path": "/foto/notizie/92116d7aa95a08ed1f29.webp"
+   },
+   "catalog_file": null
+  },
+  "guillermo mariotto": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Guillermo_Mariotto_PizzaGirls_2025.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "ITALIAN MOVIE AWARD",
+    "subject": "Guillermo Mariotto",
+    "file": "File:Guillermo Mariotto PizzaGirls 2025.png",
+    "width": 2040,
+    "height": 2040,
+    "path": "/foto/notizie/6dab2bdc6e226300f55b.webp"
+   },
+   "catalog_file": null
+  },
+  "la compagnia dell anello": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "peter jackson": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Peter_Jackson_ONZ_(cropped).jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "New Zealand Government, Office of the Governor-General",
+    "subject": "Peter Jackson",
+    "file": "File:Peter Jackson ONZ (cropped).jpg",
+    "width": 509,
+    "height": 762,
+    "path": "/foto/notizie/69f9dd6e5488d7ea3e01.webp"
+   },
+   "catalog_file": null
+  },
+  "peter greenaway": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "giornate professionali di cinema": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "victor wembanyama": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Victor_Wembanyama_San_Antonio_Spurs_2024.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Frenchieinportland",
+    "subject": "Victor Wembanyama",
+    "file": "File:Victor Wembanyama San Antonio Spurs 2024.jpg",
+    "width": 1536,
+    "height": 2048,
+    "path": "/foto/notizie/b42861a31391e79f6922.webp"
+   },
+   "catalog_file": null
+  },
+  "edoardo vianello": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Edoardo_Vianello.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Fridalula",
+    "subject": "Edoardo Vianello",
+    "file": "File:Edoardo Vianello.jpg",
+    "width": 3287,
+    "height": 2481,
+    "path": "/foto/notizie/79cc2884de33bac94c2e.webp"
+   },
+   "catalog_file": null
+  },
+  "dua lipa": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Dua_Lipa-69798_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Harald Krichel",
+    "subject": "Dua Lipa",
+    "file": "File:Dua Lipa-69798 (cropped).jpg",
+    "width": 1780,
+    "height": 2737,
+    "path": "/foto/notizie/1526b3c9fdd35bfbd70d.webp"
+   },
+   "catalog_file": null
+  },
+  "in altre parole": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "massimo gramellini": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "roberto vecchioni": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Roberto_Vecchioni.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Elena Torre from Viareggio, Italia",
+    "subject": "Roberto Vecchioni",
+    "file": "File:Roberto Vecchioni.jpg",
+    "width": 788,
+    "height": 1159,
+    "path": "/foto/notizie/497edb0b58a9bc4d6086.webp"
+   },
+   "catalog_file": null
+  },
+  "samuel peron": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "iva zanicchi": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Iva_Zanicchi_1972.jpg",
+    "license": "Public domain",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "author": "Unknown author Unknown author",
+    "subject": "Iva Zanicchi",
+    "file": "File:Iva Zanicchi 1972.jpg",
+    "width": 944,
+    "height": 864,
+    "path": "/foto/notizie/c24a2dc7fefb81fba313.webp"
+   },
+   "catalog_file": null
+  },
+  "shadow of mordor": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "eva bloo": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "francesco rodrigo": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "matteo ieva": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "inside the session": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "raphael personnaz": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "julia stiles": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Julia_Stiles_by_David_Shankbone_cropped.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "David Shankbone",
+    "subject": "Julia Stiles",
+    "file": "File:Julia Stiles by David Shankbone cropped.jpg",
+    "width": 890,
+    "height": 1292,
+    "path": "/foto/notizie/c183a4761c40d18d62ff.webp"
+   },
+   "catalog_file": null
+  },
+  "chrissy metz": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chrissy_Metz_3.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "chris roth",
+    "subject": "Chrissy Metz",
+    "file": "File:Chrissy Metz 3.jpg",
+    "width": 1066,
+    "height": 1435,
+    "path": "/foto/notizie/26427339f8cf27becb38.webp"
+   },
+   "catalog_file": null
+  },
+  "the loch ness mysteries": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "melissa george": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:MelissaGeorgeJun09.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Porter Hovey",
+    "subject": "Melissa George",
+    "file": "File:MelissaGeorgeJun09.jpg",
+    "width": 1746,
+    "height": 2582,
+    "path": "/foto/notizie/d78a37e61304e1b38915.webp"
+   },
+   "catalog_file": null
+  },
+  "tyroe muhafidin": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "una finestra vista lago": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "hunger games sunrise on the reaping": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "joseph zada": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Joseph_Zada_at_the_world_premiere_of_the_hunger_games_sunrise_on_the_reaping,_New_York_02_(cropped).jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Bookishfanatic",
+    "subject": "Joseph Zada",
+    "file": "File:Joseph Zada at the world premiere of the hunger games sunrise on the reaping, New York 02 (cropped).jpg",
+    "width": 1430,
+    "height": 1430,
+    "path": "/foto/notizie/fe78807b9baee21a17df.webp"
+   },
+   "catalog_file": null
+  },
+  "fabrizio plessi": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Fabrizio_Plessi.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Franz Johann Morgenbesser from Vienna, Austria",
+    "subject": "Fabrizio Plessi",
+    "file": "File:Fabrizio Plessi.jpg",
+    "width": 1797,
+    "height": 2400,
+    "path": "/foto/notizie/55ccfb9099cbc5ce0115.webp"
+   },
+   "catalog_file": null
+  },
+  "amanda sandrelli": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "teatro duse": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "la bisbetica domata": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "mob city": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
+  },
+  "jon bernthal": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:JonBernthal-byPhilipRomano2.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "PhilipRomano",
+    "subject": "Jon Bernthal",
+    "file": "File:JonBernthal-byPhilipRomano2.jpg",
+    "width": 4024,
+    "height": 6048,
+    "path": "/foto/notizie/9a927af87c8942c480f1.webp"
+   },
+   "catalog_file": null
+  },
+  "l estranea": {
+   "retry_after": "2027-01-03T02:46:20.132422+00:00",
+   "catalog_file": null
   }
  },
- "image_archive_cursor": 256,
+ "image_archive_cursor": 288,
  "daily_writing": {
   "day": "2026-12-29",
-  "attempts": 7,
-  "rejected": 5,
-  "last_checked": "2026-12-29T02:21:15.143909+01:00"
+  "attempts": 15,
+  "rejected": 12,
+  "last_checked": "2026-12-29T03:44:37.912635+01:00"
  }
 }
