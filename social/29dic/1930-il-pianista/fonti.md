@@ -5,4 +5,6 @@ Foto: Harald Krichel, Berlinale 18 febbraio 2023, https://commons.wikimedia.org/
 Caption:
 Il pianista torna nelle sale italiane il 27 gennaio 2027, per il Giorno della Memoria. Il restauro in 4K del film di Roman Polański parte dal negativo originale in 35 mm ed è stato supervisionato dal direttore della fotografia Paweł Edelman. Sono previste anche proiezioni per le scuole.
 
+Segnate la data se volete rivederlo in sala.
+
 Foto d’archivio: Adrien Brody, Berlinale 2023, Harald Krichel / Wikimedia Commons, CC BY-SA 3.0; ritaglio e ridimensionamento, copertina con la stessa licenza. https://creativecommons.org/licenses/by-sa/3.0/
