@@ -1,0 +1,29 @@
+name: Anteprima | prepara Lords of War 29 dicembre
+"on":
+  push:
+    branches: [ig-20261229-1530-lords-of-war]
+    paths: ['.github/workflows/ig-2912-1530-render.yml']
+permissions: {}
+concurrency: anteprima-20261229-1530-render
+jobs:
+  render:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Prepara grafiche 29 dicembre 15:30'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20261229-1530-lords-of-war
+      - name: Genera e verifica solo le quattro tavole
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = 'ig-20261229-1530-lords-of-war'
+          python3 -c 'import PIL' || python3 -m pip install --quiet Pillow
+          python3 -m py_compile social/29dic/1530-lords-of-war/render.py
+          python3 social/29dic/1530-lords-of-war/render.py
+          git add social/29dic/1530-lords-of-war/01.jpg social/29dic/1530-lords-of-war/02.jpg social/29dic/1530-lords-of-war/03.jpg social/29dic/1530-lords-of-war/04.jpg
+          git -c user.name='Anteprima redazione' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Quattro tavole Lords of War da verificare'
+          git push origin HEAD:refs/heads/ig-20261229-1530-lords-of-war
