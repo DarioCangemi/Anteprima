@@ -1,0 +1,102 @@
+name: Anteprima | Il pianista 29 dicembre 19:30
+"on":
+  push:
+    branches: [ig-20261229-1930-il-pianista]
+    paths: ['social/29dic/1930-il-pianista/vai.json']
+permissions: {}
+concurrency: anteprima-20261229-1930-publication
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica Il pianista 29 dicembre 19:30'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verifica asset, profilo, duplicati e pubblica una volta
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import datetime, hashlib, json, os, re, time, urllib.error, urllib.parse, urllib.request
+          from zoneinfo import ZoneInfo
+          def require(test, message):
+              if not test:
+                  raise SystemExit(message)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              require(now.date().isoformat()=="2026-12-29" and 19*60+30<=now.hour*60+now.minute<20*60+25,"Fuori finestra: nessun recupero.")
+          timely()
+          token=os.environ["TOKEN"].strip()
+          user=os.environ["ACCOUNT"].strip()
+          require(re.fullmatch(r"[0-9]{10,25}",user) and token and token.isascii() and not any(c.isspace() for c in token),"Verificare segreti IG")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          def graph(path,label,post=False,**params):
+              timely()
+              encoded=urllib.parse.urlencode(params)
+              url="https://graph.facebook.com/v25.0/"+path
+              req=urllib.request.Request(url if post else url+"?"+encoded,data=encoded.encode() if post else None,headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as res: return json.load(res)
+              except urllib.error.HTTPError as ex:
+                  data={}
+                  try: data=json.load(ex)["error"]
+                  except Exception: pass
+                  codes=[str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  msg=str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
+                  msg=re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:220])
+              except Exception:
+                  raise SystemExit(label+" / Esito non confermato, non ripetere l'invio senza verifica.")
+          def identifier(row):
+              x=str(row.get("id",""))
+              require(re.fullmatch(r"\d+",x),"ID mancante")
+              return x
+          caption="Il pianista torna nelle sale italiane il 27 gennaio 2027, per il Giorno della Memoria. Il restauro in 4K del film di Roman Polański parte dal negativo originale in 35 mm ed è stato supervisionato dal direttore della fotografia Paweł Edelman. Sono previste anche proiezioni per le scuole.\n\nSegnate la data se volete rivederlo in sala.\n\nFoto d’archivio: Adrien Brody, Berlinale 2023, Harald Krichel / Wikimedia Commons, CC BY-SA 3.0; ritaglio e ridimensionamento, copertina con la stessa licenza. https://creativecommons.org/licenses/by-sa/3.0/"
+          def unique():
+              recent=graph(user+"/media","Controllo duplicati",fields="caption",limit=50)["data"]
+              for row in recent:
+                  t=(row.get("caption") or "").casefold()
+                  require("il pianista" not in t and "szpilman" not in t,"Notizia già pubblicata, invio bloccato")
+          base="https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/social/29dic/1930-il-pianista/"
+          hashes=["9aef36d4c21129d40bdcd9cde4939330bf5c5355e70e58e722b08d24095cd84e","cb7b280941385555147745cfbc0aaa1622422585003a6f7a30895b3134f58ff5","0211e21ea7e4a0b85921515896c1ded5a648dfb19d1805c3de6c3fdc75242710","641d72f366ba8ab7be871e51b8d6b14f1192806746f73bc7c424f37e78c6b23c"]
+          def fetch(name):
+              for delay in (0,3,7,12,20):
+                  timely()
+                  time.sleep(delay)
+                  try:
+                      with client.open(base+name,timeout=25) as r: return r.read(10000000)
+                  except OSError: continue
+              raise SystemExit("Asset non raggiungibile: "+name)
+          require(fetch("vai.json").strip()==b"{}","Marker non valido")
+          for i,digest in enumerate(hashes,1):
+              image=fetch(f"{i:02}.jpg")
+              require(image.startswith(b"\xff\xd8") and hashlib.sha256(image).hexdigest()==digest,"Immagine non conforme")
+          print("Verificati 4 JPEG e digest SHA256",flush=True)
+          account=graph(user,"Verifica profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante")
+          print("Profilo @anteprimanews verificato",flush=True)
+          unique()
+          def stage(label,**options):
+              ref=identifier(graph(user+"/media",label,True,**options))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  status=graph(ref,label,fields="status_code").get("status_code")
+                  if status=="FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(status=="IN_PROGRESS",label+" / Preparazione non riuscita")
+              raise SystemExit("Tempo di preparazione esaurito")
+          children=[stage("Tavola "+str(i),image_url=base+f"{i:02}.jpg",is_carousel_item="true") for i in range(1,5)]
+          ref=stage("Carosello",media_type="CAROUSEL",children=",".join(children),caption=caption)
+          unique()
+          mid=identifier(graph(user+"/media_publish","Pubblicazione",True,creation_id=ref))
+          print("Pubblicazione accettata da Meta: ID post "+mid,flush=True)
+          time.sleep(3)
+          result=graph(mid,"Verifica pubblicazione",fields="id,permalink,media_type,username,caption,children{id}")
+          link=result.get("permalink","")
+          require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Link o profilo non verificati")
+          require(result.get("media_type")=="CAROUSEL_ALBUM" and result.get("caption","")==caption and len(result.get("children",{}).get("data",[]))==4,"Formato o testo non verificati")
+          print("LINK VERIFICATO: "+link,flush=True)
+          print("Confermati profilo, quattro tavole, didascalia integrale e permalink.",flush=True)
