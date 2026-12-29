@@ -66,18 +66,18 @@ jobs:
         run: python editorial_desk.py
 
       - name: Rigenera dopo una modifica redazionale (senza API di scrittura)
-        if: (github.event_name == 'push' && github.event.head_commit.message != '[anteprima] recupero pubblicazione') || github.event_name == 'issues'
+        if: (github.event_name == 'push' && github.event.head_commit.message != '[anteprima] recupero pubblicazione' && github.event.head_commit.message != '[anteprima] revisione flusso editoriale') || github.event_name == 'issues'
         run: python update.py --refresh-images
 
       - name: Recupera eventuali invii redazionali non elaborati
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == '[anteprima] recupero pubblicazione')
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.event.head_commit.message == '[anteprima] recupero pubblicazione' || github.event.head_commit.message == '[anteprima] revisione flusso editoriale'))
         env:
           GH_TOKEN: ${{ github.token }}
         run: python editorial_desk.py --reconcile
 
       - name: Raccogli e riscrivi le notizie
         id: news
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.head_commit.message == '[anteprima] recupero pubblicazione')
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.event.head_commit.message == '[anteprima] recupero pubblicazione' || github.event.head_commit.message == '[anteprima] revisione flusso editoriale'))
         run: python update.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

@@ -35,7 +35,7 @@ class EditorialTests(unittest.TestCase):
         art={"title":"Il film arriva nelle sale","summary":"Le proiezioni iniziano a gennaio dopo le riprese a Torino.","body":body,"source":"ANSA"}
         client.messages.create.return_value.content=[types.SimpleNamespace(type="tool_use",input={"approve":True,"title":art["title"],"summary":art["summary"],"body":body})]
         self.assertIsNotNone(update.review(client,"materiale",art,60,230))
-        self.assertIn("ANSA",update.source_note(art))
+        self.assertEqual(update.source_note(art),"")
         self.assertNotIn("<a ",update.source_note(art))
     def test_remove_redundant_credit_preserve_substantive_attribution(self):
         art={"source":"Deadline","body":"Il film esce a gennaio, come riporta Deadline. Lo riporta Deadline. La distribuzione ha annunciato il cast."}
@@ -52,19 +52,26 @@ class EditorialTests(unittest.TestCase):
             update.render_article_page(a,[a],{})
             page=out.call_args.args[1]
         self.assertNotIn('href="https://deadline.com/example"',page)
-        self.assertIn("Fonte consultata: Deadline",page)
+        self.assertNotIn("Fonte consultata: Deadline",page)
         self.assertIn('"isBasedOn": "https://deadline.com/example"',page)
         self.assertIn("<p>Il film esce a gennaio.</p>",page)
     def test_quota_catches_up_without_increasing_daily_cap(self):
         from datetime import datetime
         quota=lambda hour, minute=0:update.publication_quota(datetime(2026,12,28,hour,minute,tzinfo=update.ROME))
         self.assertEqual(quota(0),2)
-        self.assertEqual(quota(6),4)
-        self.assertEqual(quota(7),5)
+        self.assertEqual(quota(6),8)
+        self.assertEqual(quota(7),9)
         self.assertLess(quota(14),20)
         self.assertEqual(quota(20),20)
         self.assertEqual(quota(23,59),20)
         self.assertEqual(update.PER_RUN_CAP,5)
+    def test_candidate_priority_and_attempt_reserve(self):
+        from datetime import datetime
+        headline={"title":"Studio confirms release date","source":"Deadline","url":"https://deadline.com/news","foreign":True,"snippet":"x"*200}
+        evergreen={"title":"10 Best Films Ranked","source":"Other","url":"https://example.com","foreign":True,"snippet":"x"*200}
+        self.assertGreater(update.candidate_priority(headline),update.candidate_priority(evergreen))
+        self.assertLess(update.draft_quota(datetime(2026,12,29,5)),update.draft_quota(datetime(2026,12,29,11)))
+        self.assertLess(update.draft_quota(datetime(2026,12,29,11)),update.draft_quota(datetime(2026,12,29,19)))
     def test_editorial_override_preserves_identity_and_refuses_conflict(self):
         from unittest.mock import patch, mock_open
         a={"id":"n","title":"Titolo vecchio","summary":"Sommario vecchio","body":"Testo vecchio","slug":"originale","published":"2026-12-27","source":"ANSA"}
@@ -77,8 +84,8 @@ class EditorialTests(unittest.TestCase):
             self.assertEqual(update.apply_editorial_overrides({"articles":[a]}),0)
             a.pop("editorial_revision")
             self.assertEqual(update.apply_editorial_overrides({"articles":[a]}),0)
-    def test_source_disclosure_is_collapsible(self):
-        self.assertIn("<details",update.source_note({"source":"Deadline"}))
+    def test_source_disclosure_is_not_boilerplate(self):
+        self.assertEqual(update.source_note({"source":"Deadline"}),"")
         self.assertNotIn("<a ",update.source_note({"source":"Deadline"}))
     def test_poster_film_not_selected(self):
         film = {"section":"cinema", "title":"Artificial", "poster":"https://static.tvmaze.com/example.jpg", "poster_credit":"TVmaze", "tags":["Artificial"]}

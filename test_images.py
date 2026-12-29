@@ -45,7 +45,8 @@ class ImagesTests(TestCase):
     def test_credit_and_own_photo(self):
         own={"photo":"visioni-una-porta.webp","title":"Una porta","section":"visioni"}
         self.assertIn("Illustrazione originale",update.image_credit(own,True))
-        self.assertIn("/foto/visioni-una-porta.webp",update.cover(own))
+        self.assertIn("/foto/notizie/cover-",update.cover(own))
+        self.assertIn("photo-landscape",update.cover(own))
     def test_archive_uses_cache_beyond_90(self):
         older={"title":"Luca Guadagnino al cinema","tags":["Luca Guadagnino"],"published":"2025-01-01","section":"cinema"}
         data={"articles":[{"title":"Titolo","published":"2026-01-01","tags":[]} for _ in range(100)]+[older]}
@@ -76,6 +77,24 @@ class ImagesTests(TestCase):
             self.assertEqual(update.photo_shape({}),"photo-portrait")
         with patch.object(update,"editorial_image",return_value=update.SITE+"/foto/test.webp"), patch.object(update,"local_photo_dimensions",return_value=(1000,650)):
             self.assertEqual(update.photo_shape({}),"photo-landscape")
+    def test_horizontal_derivative_preserves_full_portrait(self):
+        from PIL import Image
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/"portrait.webp"
+            Image.new("RGB",(500,900),"red").save(path)
+            cwd=os.getcwd()
+            try:
+                os.chdir(temp)
+                result=update.horizontal_local_photo("portrait.webp")
+                with Image.open(result) as image:
+                    self.assertEqual(image.size,(1280,720))
+                    self.assertTrue(image.getpixel((640,360))[0]>200)
+                    self.assertTrue(image.getpixel((0,0))[0]<70)
+                with Image.open(path) as original:
+                    self.assertEqual(original.size,(500,900))
+            finally:
+                os.chdir(cwd)
+                update.horizontal_local_photo.cache_clear()
     def test_share_brand_and_youtube(self):
         h=update.head("Anteprima","Descrizione",update.SITE)
         self.assertIn('property="og:image" content="'+update.BRAND_IMAGE+'"',h)
