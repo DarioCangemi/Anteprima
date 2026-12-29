@@ -1,0 +1,8 @@
+# 29 dicembre 2026, 15:30 – carosello Lords of War
+Articolo, 29/12/2026 ore 12:03: https://www.anteprimanews.com/notizie/lords-of-war-trailer-italiano-cage-torna-yuri-orlov-skarsgar-e89a46.html
+UTM (solo eventuale percorso cliccabile): https://www.anteprimanews.com/notizie/lords-of-war-trailer-italiano-cage-torna-yuri-orlov-skarsgar-e89a46.html?utm_source=instagram&utm_medium=social&utm_campaign=anteprima_news&utm_content=lords-of-war-trailer-italiano-cage-torna-yuri-orlov-skarsgar-e89a46
+Riscontri trailer italiano 29/12/2026: https://www.comingsoon.it/cinema/news/nicolas-cage-contro-bill-skarsgard-il-trailer-italiano-di-lords-of-war/n238822/ ; https://www.cinematografo.it/film/lords-of-war-apxnvcfx . Uscita in Italia prevista 21/01/2027.
+Foto d'archivio Bill Skarsgård, 19/07/2018, Gage Skidmore / Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Bill_Skarsg%C3%A5rd_(42716999885)_(cropped).jpg , CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/ . Fonte della copia: https://www.anteprimanews.com/foto/notizie/crop-2ca0b81548203258b21e.webp . Foto ritagliata/ridimensionata; copertina distribuita con la medesima licenza. Non è un fotogramma.
+Caption: A più di vent'anni da Lord of War, Nicolas Cage torna a interpretare Yuri Orlov. Nel sequel di Andrew Niccol il suo rivale è il figlio Anton, interpretato da Bill Skarsgård. Il trailer italiano è uscito il 29 dicembre; nelle sale dal 21 gennaio 2027 con Eagle Pictures.
+
+Foto d’archivio: Bill Skarsgård (2018), Gage Skidmore / Wikimedia Commons, CC BY-SA 2.0, ritagliata e ridimensionata; copertina con la stessa licenza. https://creativecommons.org/licenses/by-sa/2.0/
