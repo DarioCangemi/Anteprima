@@ -1,6 +1,39 @@
 {
  "articles": [
   {
+   "id": "3ceebcc6c419",
+   "section": "industria",
+   "title": "Broadway, la settimana di Natale vale 56,3 milioni di dollari: +12% sulla precedente",
+   "summary": "Le presenze sono state 341.618, stabili rispetto ai sette giorni prima. Tra i singoli titoli, Hamilton ha superato i 4 milioni di dollari di incasso settimanale.",
+   "body": "Le 38 produzioni in cartellone a Broadway hanno incassato 56.348.571 dollari nella settimana conclusa il 27 dicembre, il 12% in più rispetto alla precedente. Il risultato supera di circa il 4% quello della settimana di Natale dello scorso anno, secondo quanto riportato da Deadline.\n\nGli spettatori sono stati 341.618, più o meno come nella settimana prima. Hamilton ha superato i 4 milioni di dollari di incasso.",
+   "slug": "broadway-la-settimana-di-natale-vale-56-3-milioni-di-dollari-3ceebc",
+   "tags": [
+    "Hamilton",
+    "Broadway"
+   ],
+   "scene": "palco",
+   "work": "Hamilton",
+   "source": "Deadline",
+   "url": "https://deadline.com/2026/12/broadway-box-office-december-27-2026-1237259724/",
+   "source_published": "2026-12-29T21:02:59+00:00",
+   "published": "2026-12-29T23:21:24.145398+00:00",
+   "priority": 2,
+   "cited": true,
+   "original_title": "Broadway Box Office Has Bountiful Christmas Week; ‘Hamilton’ Tops $4 Million Take",
+   "context_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sala_cine.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Jorge Simonet",
+    "subject": "Interno di una sala cinematografica",
+    "file": "File:Sala cine.jpg",
+    "width": 4128,
+    "height": 2322,
+    "path": "/foto/notizie/7c16581fcb2962047ec9.webp",
+    "context": true
+   }
+  },
+  {
    "id": "89ed12b5b338",
    "section": "attualita",
    "title": "San Carlo, Macciardi: la stagione 2027-28 si apre con Lucia di Lammermoor",
@@ -11802,16 +11835,6 @@
   }
  ],
  "seen": [
-  "2ef5a5529079",
-  "46bfd5270623",
-  "d9dbd7ad9f2c",
-  "e3b7289029a1",
-  "680bfad79932",
-  "dccc845ffca9",
-  "dc403077e700",
-  "25d1b0c70bb8",
-  "be884f94ca05",
-  "5e3b86196015",
   "1608307c29dd",
   "9d60591af3ac",
   "aa8e5ecf1188",
@@ -15801,7 +15824,17 @@
   "0a99636fafd2",
   "890d6e99a134",
   "7efd6664e575",
-  "89ed12b5b338"
+  "89ed12b5b338",
+  "3ceebcc6c419",
+  "e0024cb3dead",
+  "2c784dc89a54",
+  "3dcf935873ea",
+  "3d024155e1eb",
+  "5e7300cd86ed",
+  "ac9a5cd433f3",
+  "092d5482d77c",
+  "747dd939f63f",
+  "2f218abcb4da"
  ],
  "version": 4,
  "digests": [
@@ -20737,26 +20770,23 @@
  },
  "image_archive_cursor": 402,
  "daily_writing": {
-  "day": "2026-12-29",
-  "attempts": 95,
-  "rejected": 85,
-  "last_checked": "2026-12-29T23:21:00.554657+01:00",
-  "outcomes": {
-   "decisione redattore": 9,
-   "revisione: lunghezza sommario": 1,
-   "lunghezza bozza": 1,
-   "revisione: rifiuto del caporedattore": 4,
-   "revisione: lunghezza corpo": 3,
-   "parola del filtro nel testo scritto": 1,
-   "accettata": 4,
-   "correzione formale supplementare": 1
-  },
-  "feeds_live": 74,
+  "day": "2026-12-30",
+  "attempts": 10,
+  "rejected": 9,
+  "last_checked": "2026-12-30T00:20:59.519702+01:00",
+  "sources_pending": 0,
+  "feeds_live": 80,
   "feeds_total": 85,
-  "candidates_available": 274,
+  "candidates_available": 305,
   "candidates_selected": 36,
-  "repairs": 1,
-  "sources_pending": 0
+  "repairs": 2,
+  "outcomes": {
+   "correzione formale supplementare": 2,
+   "accettata": 1,
+   "parola del filtro nel testo scritto": 1,
+   "decisione redattore": 7,
+   "revisione: lunghezza corpo": 1
+  }
  },
  "editorial_audit": {
   "day": "2026-12-29",
@@ -20765,7 +20795,7 @@
  },
  "context_registry": {
   "industria": {
-   "retry_after": "2026-12-29T11:19:09.722498+00:00"
+   "retry_after": "2026-12-30T00:22:37.071071+00:00"
   },
   "cinema": {
    "asset": {
