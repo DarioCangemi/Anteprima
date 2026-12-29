@@ -12,6 +12,47 @@ sys.modules.setdefault("feedparser", types.ModuleType("feedparser"))
 import update
 
 class EditorialTests(unittest.TestCase):
+    def test_expanded_feeds_and_candidate_filter(self):
+        names={n for n,_ in update.EXTRA_DIRECT_FEEDS}
+        self.assertIn("Variety",names)
+        self.assertIn("The Hollywood Reporter",names)
+        self.assertFalse(update.usable_feed_url("https://example.org/comments/feed"))
+        self.assertFalse(update.usable_feed_url("https://www.youtube.com/feeds/videos.xml"))
+        self.assertTrue(update.usable_feed_url("https://example.org/rss"))
+        self.assertTrue(update.low_value_candidate({"title":"Anticipazioni delle puntate di una soap"}))
+        self.assertFalse(update.low_value_candidate({"title":"Rai annuncia una nuova serie da gennaio"}))
+    def test_balanced_attempts_and_budgeted_repair(self):
+        from datetime import datetime
+        limits=[update.draft_quota(datetime(2026,12,30,h)) for h in range(0,24,3)]
+        self.assertEqual(limits,[16,24,40,56,72,84,92,96])
+        w={"attempts":11}
+        self.assertTrue(update.reserve_format_repair(w,12,0))
+        self.assertEqual(update.editorial_units(w),12)
+        self.assertFalse(update.reserve_format_repair(w,12,0))
+        self.assertFalse(update.reserve_format_repair({"attempts":1,"repairs":6},96,0))
+    def test_deep_review_can_become_complete_short_news(self):
+        client=Mock()
+        body=("Il film arriva in sala il 31 gennaio. La distribuzione ha annunciato una nuova data per le proiezioni. "
+              "Il lungometraggio racconta la vicenda di un insegnante. La presentazione del cast si terrà a Roma. "
+              "Il regista ha lavorato alla sceneggiatura con la produttrice e ha girato le scene a Torino. "
+              "La produzione è iniziata a marzo e le riprese si sono concluse nel mese di settembre.")
+        art={"title":"Il film arriva nelle sale","summary":"Le proiezioni iniziano a gennaio dopo le riprese a Torino.","body":body,"source":"ANSA","deep":True}
+        client.messages.create.return_value.content=[types.SimpleNamespace(type="tool_use",input={"approve":True,"title":art["title"],"summary":art["summary"],"body":body})]
+        self.assertIsNone(update.review(client,"materiale",art,230,520))
+        self.assertEqual(update.review(client,"materiale",art,230,520,allow_brief=True)["deep"],False)
+    def test_formal_repair_never_overrides_editorial_rejection(self):
+        from unittest.mock import patch
+        item={"id":"abc","source":"Test","url":"https://example.org/a","title":"Annuncio di un film","snippet":"Materiale","published":"2026-12-29T12:00:00+00:00"}
+        draft={"publish":True,"section":"cinema","title":"Titolo di una nuova pellicola","summary":"Un sommario informativo e sufficientemente dettagliato.","body":"La produzione del film avviene a Roma. "*12}
+        client=Mock()
+        client.messages.create.return_value.content=[types.SimpleNamespace(type="tool_use",input=draft)]
+        reserve=Mock(return_value=True)
+        with patch.object(update,"review",side_effect=lambda *a,**k: a[5].append("rifiuto del caporedattore")) as reviewer:
+            art,reason=update.rewrite(client,item,reserve_repair=reserve)
+        self.assertIsNone(art)
+        self.assertEqual(reason,"revisione: rifiuto del caporedattore")
+        reserve.assert_not_called()
+        self.assertEqual(reviewer.call_count,1)
     def test_preflight_saves_paid_drafts_without_discarding_updates(self):
         article = {"url":"https://www.example.org/a","original_title":"A film opens in Rome this Friday"}
         self.assertTrue(update.preflight_duplicate({"url":"https://example.org/a","title":"Other headline"},[article]))

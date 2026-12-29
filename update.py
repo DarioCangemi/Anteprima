@@ -33,9 +33,9 @@ MODEL_CHEAP = "claude-haiku-5-5"                                   # compiti sem
 DAILY_CAP = 20           # obiettivo quotidiano di notizie nuove; mai riempitivi
 PER_RUN_CAP = 5          # recupera il ritardo dopo esecuzioni saltate
 MAX_DEEP_PER_DAY = 4       # approfondimenti (300-400 parole) al giorno
-MAX_NEW_PER_RUN = 24      # ampia selezione; le bozze sono comunque limitate
-MAX_FOREIGN_PER_RUN = 18  # lascia spazio alle fonti italiane, se disponibili
-MAX_PER_SOURCE = 4        # massimo per singola fonte a ogni esecuzione
+MAX_NEW_PER_RUN = 36      # ampia selezione; le bozze sono comunque limitate
+MAX_FOREIGN_PER_RUN = 24  # lascia spazio alle fonti italiane, se disponibili
+MAX_PER_SOURCE = 7        # massimo per singola fonte a ogni esecuzione
 MAX_AGE_HOURS = 36        # nuove notizie: materiale della fonte delle ultime 36 ore
 HOME_AGE_HOURS = 48       # nessun ritorno a notizie obsolete in homepage
 MAX_STORED = None         # conserva le notizie storiche; le viste restano limitate
@@ -70,6 +70,25 @@ DIRECT_FEEDS = [
     ("Movieplayer", "https://movieplayer.it/rss/homepage.xml"),
     ("ComingSoon", "https://www.comingsoon.it/feedrss/cinema"),
     ("Cineblog", "https://www.cineblog.it/feed"),
+]
+# Additional feeds: confirmed as RSS endpoints in public listings; availability checked at runtime.
+EXTRA_DIRECT_FEEDS = [
+    ("Variety", "https://variety.com/feed/"),
+    ("The Hollywood Reporter", "https://www.hollywoodreporter.com/feed/"),
+    ("IndieWire", "https://www.indiewire.com/feed/rss/"),
+    ("The Guardian Film", "https://www.theguardian.com/uk/film/rss"),
+    ("BBC Entertainment", "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"),
+]
+# These editorial/primary sources are admitted only when discovery finds a valid RSS.
+EXTRA_DISCOVERY_SITES = [
+    ("Cineguru", "https://cineguru.screenweek.it"),
+    ("ScreenWeek", "https://www.screenweek.it"),
+    ("CinemaItaliano.info", "https://www.cinemaitaliano.info"),
+    ("The Hollywood Reporter Roma", "https://www.hollywoodreporter.it"),
+    ("La Biennale di Venezia", "https://www.labiennale.org/it/cinema"),
+    ("Rai Cinema", "https://www.raicinema.it"),
+    ("Netflix Newsroom", "https://about.netflix.com/it/news"),
+    ("Apple TV Press", "https://www.apple.com/tv-pr/"),
 ]
 
 # Siti di cui lo script cerca da solo il feed (con il nome da mostrare)
@@ -188,7 +207,7 @@ https://www.mediasalles.it
 
 # Feed noti che non si trovano nella home
 FEED_HINTS = {"dailymail.co.uk": "https://www.dailymail.co.uk/tvshowbiz/index.rss"}
-ITALIAN_NAMES = {n for n, _ in DIRECT_FEEDS} | {n for n, _ in OLD_SITES}
+ITALIAN_NAMES = {n for n, _ in DIRECT_FEEDS} | {n for n, _ in OLD_SITES} | {n for n, _ in EXTRA_DISCOVERY_SITES if n != 'Apple TV Press'}
 ITALIAN_HOSTS = {"rbcasting.com", "filmupdates.net", "cineuropa.org", "serialminds.com", "cinecitta.com"}
 
 
@@ -248,7 +267,7 @@ GOSSIP_HOSTS = {"tmz.com", "justjared.com", "hollywoodlife.com", "eonline.com", 
 
 def build_sites():
     seen, out = set(), []
-    for name, url in OLD_SITES + [(host_of(u), u) for u in NEW_SITE_URLS]:
+    for name, url in OLD_SITES + EXTRA_DISCOVERY_SITES + [(host_of(u), u) for u in NEW_SITE_URLS]:
         h = host_of(url)
         if h in seen or h in GOSSIP_HOSTS:
             continue
@@ -347,7 +366,17 @@ def esc(s):
 
 
 # ----------------------------- RICERCA DEI FEED --------------------------
+def usable_feed_url(url):
+    p = urlparse(url or "")
+    return p.scheme in ("https", "http") and bool(p.hostname) and not p.username and not (
+        "comments/feed" in p.path.lower() or "/comments/rss" in p.path.lower() or
+        p.hostname.removeprefix("www.") in {"youtube.com","youtu.be"}
+    )
+
+
 def feed_works(url):
+    if not usable_feed_url(url):
+        return False
     try:
         return bool(feedparser.parse(fetch(url, 12)).entries)
     except Exception:  # noqa: BLE001
@@ -406,14 +435,14 @@ def save_feed_cache(cache):
 def collect_sources():
     cache = load_feed_cache()
     now = datetime.now(timezone.utc)
-    sources = list(DIRECT_FEEDS)
+    sources = list(DIRECT_FEEDS) + list(EXTRA_DIRECT_FEEDS)
     todo = []
     for name, url in build_sites():
         key = host_of(url) + urlparse(url).path.rstrip("/")
         entry = cache.get(key)
-        if entry and entry.get("url"):
+        if entry and entry.get("url") and usable_feed_url(entry["url"]):
             sources.append((name, entry["url"]))
-        elif entry and entry.get("checked"):
+        elif entry and entry.get("checked") and not entry.get("url"):
             age = now - datetime.fromisoformat(entry["checked"])
             if age < timedelta(days=7):
                 continue  # senza feed: ricontrollo solo ogni settimana
@@ -432,7 +461,11 @@ def collect_sources():
             else:
                 log(f"[feed] {name}: nessun feed, salto")
         save_feed_cache(cache)
-    return sources
+    unique = {}
+    for name,url in sources:
+        if usable_feed_url(url):
+            unique.setdefault(url.rstrip("/"),(name,url))
+    return list(unique.values())
 
 
 # ------------------------------- DATI -----------------------------------
@@ -483,7 +516,7 @@ def similar(a, b):
 def fetch_feed(name, url):
     try:
         feed = feedparser.parse(fetch(url, 15))
-        return name, url, feed.entries[:20], None
+        return name, url, feed.entries[:40], None
     except Exception as e:  # noqa: BLE001
         return name, url, [], str(e)
 
@@ -501,6 +534,12 @@ def candidate_section(c):
     return "cinema"
 
 
+def low_value_candidate(c):
+    """Exclude obvious listicles and episode recaps, not genuine programming news."""
+    title = c.get("title","").casefold()
+    return bool(re.search(r"\b(?:oroscopo|horoscope|anticipazioni (?:della |delle )?puntat[ae]|episode recap|best .* ranked|i (?:10|15|20|25|50) migliori|film da vedere stasera|guida tv di oggi)\b", title))
+
+
 def candidate_priority(c):
     """Prioritize newsworthy announcements over evergreen lists and foreign TV schedules."""
     title = c["title"].casefold()
@@ -509,8 +548,11 @@ def candidate_priority(c):
     priority = 2 if not c.get("foreign") else 0
     if any(host == d or host.endswith("." + d) for d in (
         "variety.com","deadline.com","hollywoodreporter.com","screendaily.com","cinecitta.com",
-        "cineuropa.org","boxofficepro.com","ansa.it","filmitalia.org","thewrap.com","netflix.com")):
+        "cineuropa.org","boxofficepro.com","ansa.it","filmitalia.org","thewrap.com","netflix.com",
+        "indiewire.com","cineguru.screenweek.it","screenweek.it","raicinema.it","labiennale.org","apple.com")):
         priority += 4
+    if low_value_candidate(c):
+        priority -= 12
     if re.search(r"\b(?:annunc\w*|confirm\w*|renew\w*|rinnov\w*|cast\w*|incass\w*|box office|festival|release date|data di uscita|trailer|acquis\w*|distribuz\w*|production|produzione|premi\w*)\b", title):
         priority += 3
     if re.search(r"\b(?:best|worst|migliori|peggiori|meilleurs|besten|ranked|ranking|classifica|fan theory|teoria dei fan|da vedere|evergreen)\b", title):
@@ -524,13 +566,23 @@ def candidate_priority(c):
 def select_candidates(candidates, section_counts=None):
     counts = section_counts or {}
     unique, ids, foreign_count = [], set(), 0
-    ordered = sorted(candidates, key=lambda c: (candidate_priority(c), c["published"]), reverse=True)
+    by_source = {}
+    now = datetime.now(timezone.utc)
+    def score(c):
+        try: age = max(0,(now-datetime.fromisoformat(c["published"])).total_seconds()/3600)
+        except (ValueError,TypeError): age = MAX_AGE_HOURS
+        return candidate_priority(c) + (2 if age<6 else 1 if age<12 else 0), c["published"]
+    ordered = sorted(candidates, key=score, reverse=True)
     def take(c):
         nonlocal foreign_count
-        if c["id"] in ids or title_blocked(c["title"]) or candidate_priority(c) < -3 or any(similar(c["title"], u["title"]) for u in unique):
+        if c["id"] in ids or title_blocked(c["title"]) or low_value_candidate(c) or candidate_priority(c) < -3 or any(similar(c["title"], u["title"]) for u in unique):
             return False
         if c["foreign"] and foreign_count >= MAX_FOREIGN_PER_RUN:
             return False
+        host = host_of(c.get("url","")) or c.get("source","unknown")
+        if by_source.get(host,0) >= 4:
+            return False
+        by_source[host] = by_source.get(host,0) + 1
         unique.append(c)
         ids.add(c["id"])
         foreign_count += int(c["foreign"])
@@ -549,7 +601,7 @@ def select_candidates(candidates, section_counts=None):
     return unique
 
 
-def gather_candidates(sources, seen, section_counts=None):
+def gather_candidates(sources, seen, section_counts=None, stats=None):
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)
     with cf.ThreadPoolExecutor(WORKERS) as ex:
         results = list(ex.map(lambda s: fetch_feed(*s), sources))
@@ -561,11 +613,11 @@ def gather_candidates(sources, seen, section_counts=None):
             continue
         alive += 1
         foreign = not is_italian(name, url)
-        taken = 0
+        local_candidates = []
         for entry in entries:
             link = entry.get("link")
             title = clean(entry.get("title"))
-            if not link or not title or title_blocked(title):
+            if not link or not usable_feed_url(link) or not title or title_blocked(title):
                 continue
             uid = hashlib.sha1(link.encode()).hexdigest()[:12]
             if uid in seen:
@@ -574,13 +626,16 @@ def gather_candidates(sources, seen, section_counts=None):
             if when is None or when < cutoff or when > datetime.now(timezone.utc) + timedelta(minutes=10):
                 continue
             snippet = clean(entry.get("summary") or entry.get("description"))[:900]
-            candidates.append({"id": uid, "source": name, "url": link, "title": title,
-                               "snippet": snippet, "published": when.isoformat(), "foreign": foreign})
-            taken += 1
-            if taken >= MAX_PER_SOURCE:
-                break
-    log(f"[feed] {alive} feed raggiunti su {len(sources)}")
-    return select_candidates(candidates, section_counts)
+            candidate = {"id": uid, "source": name, "url": link, "title": title,
+                         "snippet": snippet, "published": when.isoformat(), "foreign": foreign}
+            if not low_value_candidate(candidate):
+                local_candidates.append(candidate)
+        candidates.extend(sorted(local_candidates,key=lambda c:(candidate_priority(c),c["published"]),reverse=True)[:MAX_PER_SOURCE])
+    chosen = select_candidates(candidates, section_counts)
+    if stats is not None:
+        stats.update(feeds_live=alive, feeds_total=len(sources), candidates_available=len(candidates), candidates_selected=len(chosen))
+    log(f"[feed] {alive} feed raggiunti su {len(sources)}; {len(candidates)} candidati, {len(chosen)} selezionati")
+    return chosen
 
 
 # Scene illustrate (SVG 640x360) disegnate nel codice: nessuna immagine di terzi
@@ -970,8 +1025,18 @@ def fetch_fulltext(url):
     except Exception:  # noqa: BLE001
         return ""
     raw = re.sub(r"(?is)<(script|style|nav|footer|aside|form|noscript)[^>]*>.*?</\1>", " ", raw)
-    paras = [clean(p) for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", raw)]
-    paras = [p for p in paras if len(p) > 60]
+    def paragraphs(document):
+        result,seen = [],set()
+        for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", document):
+            p = clean(p)
+            if len(p) <= 60 or p.casefold() in seen or re.match(r"(?i)^(?:subscribe to|sign up for|register to|accept cookies|iscriviti alla newsletter|abbonati per|accedi per|continua a leggere con|this article is for subscribers)",p):
+                continue
+            seen.add(p.casefold())
+            result.append(p)
+        return result
+    articles = re.findall(r"(?is)<article(?:\s[^>]*)?>(.*?)</article>",raw)
+    scoped = max((paragraphs(a) for a in articles),key=lambda p:sum(map(len,p)),default=[])
+    paras = scoped if sum(map(len,scoped))>=350 else paragraphs(raw)
     return "\n\n".join(paras)[:7000]
 
 
@@ -998,7 +1063,7 @@ REVIEW_TOOL = {
 }
 
 
-def review(client, prompt, art, lo, hi, diagnostics=None):
+def review(client, prompt, art, lo, hi, diagnostics=None, allow_brief=False, correction=""):
     """Seconda lettura. Restituisce i campi corretti oppure None se la bozza e' bocciata."""
     draft = f"TITOLO: {art['title']}\nSOMMARIO: {art['summary']}\nTESTO:\n{art['body']}"
     def reject(code):
@@ -1006,10 +1071,22 @@ def review(client, prompt, art, lo, hi, diagnostics=None):
             diagnostics.append(code)
         log("[revisione] non pubblico: " + code)
         return None
+    instructions = (
+        f"CONSEGNA: corpo di {lo}-{hi} parole, idealmente {'300-420' if art.get('deep') else '100-170'}, "
+        "titolo 35-95 caratteri, sommario 90-230 caratteri, almeno due paragrafi separati da una riga vuota. "
+        "Nessuna sequenza di 7 parole del titolo nel sommario né 8 del sommario nell'attacco. "
+        "Prima di consegnare conta approssimativamente parole e caratteri. "
+        "Se i fatti sono verificabili, correggi tu il formato invece di bocciare per un difetto correggibile; "
+        "respingi invece le notizie non verificate, prive di novità, vietate o duplicate. Non gonfiare il testo."
+    )
+    if allow_brief and art.get("deep"):
+        instructions += " Se il materiale non regge un approfondimento ma basta per una notizia breve completa, consegna 80-180 parole, minimo 60; non riempire artificialmente."
+    if correction:
+        instructions += " La precedente revisione approvata aveva un difetto formale: " + correction + ". Correggilo mantenendo tutte le verifiche di sostanza; non approvare se permane un dubbio."
     resp = client.messages.create(
         model=MODEL, max_tokens=2600 if art.get("deep") else 1500, system=REVIEW_SYSTEM,
         tools=[REVIEW_TOOL], tool_choice=TOOL_CHOICE_REVIEW,
-        messages=[{"role": "user", "content": f"MATERIALE DI PARTENZA:\n{prompt}\n\nBOZZA DEL REDATTORE:\n{draft}\n\nCONSEGNA: corpo di {lo}-{hi} parole, preferibilmente {'300-420' if art.get('deep') else '100-170'}, titolo 10-100 caratteri, sommario 40-280 caratteri. Usa almeno due paragrafi separati da una riga vuota. Nessuna sequenza di 7 parole del titolo nel sommario né 8 parole del sommario nell'attacco; riformula, conserva i fatti. Se i fatti non bastano, respingi."}])
+        messages=[{"role": "user", "content": f"MATERIALE DI PARTENZA:\n{prompt}\n\nBOZZA DEL REDATTORE:\n{draft}\n\n{instructions}"}])
     out = next((b.input for b in resp.content if getattr(b, "type", "") == "tool_use"), None)
     if not isinstance(out, dict):
         raise Technical("nessuna risposta dalla revisione")
@@ -1023,16 +1100,17 @@ def review(client, prompt, art, lo, hi, diagnostics=None):
     n = len(body.split())
     if not 10 <= len(title) <= 100: return reject("lunghezza titolo")
     if not 40 <= len(summary) <= 280: return reject("lunghezza sommario")
-    if not lo <= n <= hi: return reject("lunghezza corpo")
+    brief = bool(allow_brief and art.get("deep") and 60 <= n < lo and n <= 230)
+    if not (lo <= n <= hi or brief): return reject("lunghezza corpo")
     if paras and clean(paras[0]).casefold() == summary.casefold(): return reject("sommario uguale all'attacco")
     if BAD_STYLE.search(body) or BAD_STYLE.search(summary): return reject("formule vietate")
     if editorial_style_problem(title,summary,body): return reject("stile o ripetizioni")
     if BLOCKED.search(title + " " + summary + " " + body): return reject("filtro contenuti")
     if re.search(r"https?://", body + summary): return reject("link nel testo")
-    return {"title": title, "summary": summary, "body": body}
+    return {"title": title, "summary": summary, "body": body, **({"deep":False} if brief else {})}
 
 
-def rewrite(client, item, fulltext="", recent=None, deep=None):
+def rewrite(client, item, fulltext="", recent=None, deep=None, reserve_repair=None):
     """Restituisce (articolo, motivo). Se l'articolo e' None, il motivo spiega perche'."""
     deep = bool(fulltext) if deep is None else bool(deep and fulltext)
     prompt = (f"Fonte: {pretty_source(item['source'])}\nTitolo originale: {item['title']}\n"
@@ -1070,17 +1148,19 @@ def rewrite(client, item, fulltext="", recent=None, deep=None):
             keys.add(k)
     if section not in dict(SECTIONS) or section == "visioni":
         return None, f"sezione non valida ({section})"
-    if not 10 <= len(title) <= 120:
-        return None, f"titolo di {len(title)} caratteri"
-    if not 40 <= len(summary) <= 400:
-        return None, f"sintesi di {len(summary)} caratteri"
     lo, hi = (230, 520) if deep else (60, 230)
-    if not lo <= words <= hi:
+    # Strict publication gate remains in review; give that pass room to fix format.
+    if not title or len(title)>180:
+        return None, f"titolo di {len(title)} caratteri"
+    if not summary or len(summary)>500:
+        return None, f"sintesi di {len(summary)} caratteri"
+    if not 45 <= words <= 620:
         return None, f"articolo di {words} parole"
+    if deep and words<230:
+        deep=False
+        lo,hi=60,230
     if len(POLITICS.findall(body)) >= 2 or POLITICS.search(summary):
         return None, "argomento politico"
-    if title.lower() == item["title"].lower():
-        return None, "titolo identico alla fonte"
     if BLOCKED.search(title) or BLOCKED.search(summary) or BLOCKED.search(body):
         return None, "parola del filtro nel testo scritto"
     art = {"id": item["id"], "section": section, "title": title, "summary": summary,
@@ -1094,10 +1174,24 @@ def rewrite(client, item, fulltext="", recent=None, deep=None):
     art["cited"] = True  # provenienza registrata nei metadati
     if REVIEW:
         diagnostics = []
-        rv = review(client, prompt, art, lo, hi, diagnostics)
+        rv = review(client, prompt, art, lo, hi, diagnostics, allow_brief=True)
+        repairable = {"lunghezza titolo","lunghezza sommario","lunghezza corpo","sommario uguale all'attacco","stile o ripetizioni","formule vietate"}
+        if rv is None and diagnostics and diagnostics[0] in repairable and reserve_repair and reserve_repair():
+            problem = diagnostics[0]
+            diagnostics.clear()
+            rv = review(client,prompt,art,lo,hi,diagnostics,allow_brief=True,correction=problem)
         if rv is None:
             return None, "revisione: " + (diagnostics[0] if diagnostics else "rifiutata")
         art.update(rv)
+        if not art.get("deep"):
+            art.pop("deep",None)
+            lo,hi=60,230
+    if art["title"].casefold() == item["title"].casefold():
+        return None, "titolo identico alla fonte"
+    if not 10 <= len(art["title"]) <= 100:
+        return None, "lunghezza titolo finale"
+    if len(POLITICS.findall(art["body"])) >= 2 or POLITICS.search(art["summary"]):
+        return None, "argomento politico"
     art["body"]=display_body(art)
     art["summary"]=display_body({**art,"body":art["summary"]})
     if not lo <= len(art["body"].split()) <= hi or not 40 <= len(art["summary"]) <= 280:
@@ -2355,14 +2449,29 @@ def publication_quota(now):
     return min(DAILY_CAP, 14+(DAILY_CAP-14)*(minutes-12*60)//(8*60))
 
 def draft_quota(now):
-    # Reserve some attempts for the afternoon instead of exhausting them overnight.
-    if now.hour < 6:
-        return min(MAX_DRAFTS_PER_DAY, 32)
-    if now.hour < 12:
-        return min(MAX_DRAFTS_PER_DAY, 72)
-    if now.hour < 18:
-        return min(MAX_DRAFTS_PER_DAY, 88)
-    return MAX_DRAFTS_PER_DAY
+    # Each repair consumes one unit of the same cap, so maximum paid news calls
+    # cannot exceed the old 2×96. More capacity is reserved for later shifts.
+    if now.date().isoformat()=="2026-12-29":
+        # Migration day: preserve the old allocations and release remaining units promptly.
+        return min(MAX_DRAFTS_PER_DAY,(32,32,72,72,88,92,96,96)[now.hour//3])
+    return min(MAX_DRAFTS_PER_DAY,(16,24,40,56,72,84,92,96)[now.hour//3])
+
+
+def editorial_units(writing):
+    return writing.get("attempts",0) + writing.get("repairs",0)
+
+
+def reserve_format_repair(writing,limit,start):
+    if writing.get("repairs",0)>=6 or editorial_units(writing)>=limit or editorial_units(writing)-start>=MAX_DRAFTS_PER_RUN:
+        return False
+    writing["repairs"]=writing.get("repairs",0)+1
+    count_editorial(writing,"correzione formale supplementare")
+    return True
+
+
+def deep_candidate(item,fulltext):
+    # Rich evidence and high-impact subjects justify a long piece, not page length alone.
+    return candidate_priority(item)>=7 and len(fulltext)>=4200 and len(fulltext.split())>=500
 
 def preflight_duplicate(item, articles):
     """Only deterministic source URL/title matches; don't discard genuine updates."""
@@ -2440,8 +2549,8 @@ def main():
     data["source_cooldown"] = cooldown
     seen.update(cooldown)
     draft_limit=draft_quota(rome_now)
-    attempts_at_start=writing["attempts"]
-    candidates=gather_candidates(collect_sources(),seen,section_counts) if pub_today<allowed and writing["attempts"]<draft_limit else []
+    attempts_at_start=editorial_units(writing)
+    candidates=gather_candidates(collect_sources(),seen,section_counts,writing) if pub_today<allowed and editorial_units(writing)<draft_limit else []
     log(f"[run] {len(candidates)} notizie nuove da valutare")
     have_key=bool(os.environ.get("ANTHROPIC_API_KEY"))
     if candidates and not have_key:
@@ -2458,7 +2567,7 @@ def main():
     fatal = False
     api_errors = 0
     for item in candidates:
-        if published >= PER_RUN_CAP or pub_today + published >= allowed or writing["attempts"]>=draft_limit or writing["attempts"]-attempts_at_start>=MAX_DRAFTS_PER_RUN:
+        if published >= PER_RUN_CAP or pub_today + published >= allowed or editorial_units(writing)>=draft_limit or editorial_units(writing)-attempts_at_start>=MAX_DRAFTS_PER_RUN:
             break
         if title_blocked(item["title"]):
             log(f"[filtro] scartata: {item['title'][:70]}")
@@ -2474,11 +2583,12 @@ def main():
                 count_editorial(writing, "materiale insufficiente prima della bozza")
                 cooldown[item["id"]] = rome_now.timestamp() + 7200
                 continue
-            is_deep = len(fulltext)>=3200 and deep_today + deep_run < MAX_DEEP_PER_DAY and deep_run < 1
+            is_deep = deep_candidate(item,fulltext) and deep_today + deep_run < MAX_DEEP_PER_DAY and deep_run < 1
             if not is_deep:
                 fulltext = fulltext[:2800] if len(fulltext)>=300 else ""
             writing["attempts"]+=1
-            article, reason = rewrite(client, item, fulltext, recent, deep=is_deep)
+            article, reason = rewrite(client,item,fulltext,recent,deep=is_deep,
+                reserve_repair=lambda:reserve_format_repair(writing,draft_limit,attempts_at_start))
             if article and article.get("deep"):
                 deep_run += 1
         except anthropic.AuthenticationError:
@@ -2521,8 +2631,8 @@ def main():
             count_editorial(writing, rejection_category(reason))
             log(f"[scartata] {item['title'][:60]} -> {reason}")
 
-    if writing["attempts"]>=draft_limit and pub_today+published<allowed:
-        log(f"[ritmo] limite bozze per fascia raggiunto ({writing['attempts']}/{draft_limit}); ripresa nella prossima fascia")
+    if editorial_units(writing)>=draft_limit and pub_today+published<allowed:
+        log(f"[ritmo] limite unità di scrittura per fascia raggiunto ({editorial_units(writing)}/{draft_limit}); ripresa nella prossima fascia")
     if not fatal:
         audit_archive(client,data,rome_now)
     if published or rome_now.minute%30<12:
