@@ -1,6 +1,39 @@
 {
  "articles": [
   {
+   "id": "049c858b74ae",
+   "section": "cinema",
+   "title": "Jack Black indica Inde Navarrette come sua scelta per l'Oscar alla miglior attrice",
+   "summary": "Ospite del podcast di Dana Carvey e David Spade, l'attore ha elogiato la protagonista di \"Obsession\", già candidata ai Golden Globe. Il film di Curry Barker ha incassato 519 milioni di dollari, con un budget sotto il milione.",
+   "body": "Per l'Oscar come miglior attrice Jack Black ha già un nome: Inde Navarrette, protagonista di \"Obsession\". Lo ha detto nel podcast \"Fly on the Wall\", condotto da Dana Carvey e David Spade, durante il giro promozionale di fine anno.\n\nBlack ha spiegato di averla scelta perché è bravissima e perché, a suo dire, regge il film. Senza voler fare spoiler, ha descritto un personaggio pieno di sfumature e fuori di testa. Il momento che lo ha colpito di più è quello in cui si vedono le crepe della figura interpretata e si intravede la persona vera, chiusa nella prigione in cui si trova. Ha concluso definendo l'interpretazione terrificante.\n\nNavarrette recita nel film diretto da Curry Barker nel ruolo di Nikki Freeman, la ragazza che si innamora di Bear per effetto di uno strano giocattolo, il \"One Wish Willow\". Per questa parte ha ottenuto una nomination ai Golden Globe come miglior attrice in un film commedia o musicale. Le altre candidate sono Olivia Colman per \"Wicker\", Hannah Einbinder per \"Teenage Sex and Death at Camp Miasma\", Julianne Moore per \"The Debut\", Olivia Wilde per \"The Invite\" e Zendaya per \"The Drama\". La cerimonia si terrà il 10 gennaio 2027.\n\n\"Obsession\" è andato molto bene al botteghino: 519 milioni di dollari nel mondo, a fronte di un budget inferiore al milione.\n\nBlack ha anche un film proprio da promuovere. \"Jumanji: Open World\", terzo capitolo della saga rilanciata, è uscito in sala il giorno di Natale. Secondo i dati riportati dalla fonte, ha incassato 25,85 milioni di dollari al debutto e 56 milioni nel primo weekend. Il risultato supera i 36 milioni di \"Jumanji: Welcome to the Jungle\", ma resta di poco sotto i 60 milioni di \"Jumanji: The Next Level\". Alla regia c'è ancora Jake Kasdan; nel cast tornano Black, Dwayne Johnson e Kevin Hart. Stavolta il gioco esce dalla console e arriva nel mondo reale.\n\nLe nomination agli Oscar saranno annunciate il 21 gennaio 2027.",
+   "slug": "jack-black-indica-inde-navarrette-come-sua-scelta-per-l-osca-049c85",
+   "tags": [
+    "Inde Navarrette",
+    "Jack Black",
+    "Obsession"
+   ],
+   "scene": "premiere",
+   "work": "Obsession",
+   "source": "BadTaste",
+   "url": "https://www.badtaste.it/articoli/uninterpretazione-terrificante-inde-navarrette-e-la-favorita-di-jack-black-per-la-vittoria-agli-oscar",
+   "source_published": "2026-12-29T06:15:44+00:00",
+   "published": "2026-12-29T06:21:16.782806+00:00",
+   "priority": 3,
+   "deep": true,
+   "cited": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jack_Black_KCA_2025.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "NickRewind",
+    "subject": "Jack Black",
+    "file": "File:Jack Black KCA 2025.png",
+    "width": 808,
+    "height": 939,
+    "path": "/foto/notizie/39cfd592b49372d91dee.webp"
+   }
+  },
+  {
    "id": "3cb2d59f1654",
    "section": "industria",
    "title": "Neon, Jeff Deutchman lascia lo studio alla fine dell'anno",
@@ -428,7 +461,8 @@
    "cited": true,
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/265/664381.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
-   "photo_tried": true
+   "photo_tried": true,
+   "audit_retry_after": "2027-01-05T07:20:58.616483+01:00"
   },
   {
    "id": "774ab59ca5f2",
@@ -9531,7 +9565,18 @@
    "scene": "streaming",
    "source": "parismatch.com",
    "url": "https://www.parismatch.com/daphne-patakia-epatante-dans-quasimodo-lame-paris-je-me-suis-jointe-aux-manifestations-etudiantes-par-solidarite-5OfxEphcZo9RI7AdKOWtpF",
-   "published": "2026-11-21T07:53:07+00:00"
+   "published": "2026-11-21T07:53:07+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Daphn%C3%A9_Patakia.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Les Films Du Losange",
+    "subject": "Daphné Patakia",
+    "file": "File:Daphné Patakia.jpg",
+    "width": 849,
+    "height": 1079,
+    "path": "/foto/notizie/571cfca2d650a6a9a5be.webp"
+   }
   },
   {
    "id": "9d0903aaff3e",
@@ -9667,7 +9712,18 @@
    "scene": "pellicola",
    "source": "moviepilot.de",
    "url": "https://www.moviepilot.de/news/hot-fuzz-im-tv-1165446",
-   "published": "2026-11-21T07:00:00+00:00"
+   "published": "2026-11-21T07:00:00+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Simon_Pegg_(54585791866)_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Surprise, AZ, United States of America",
+    "subject": "Simon Pegg",
+    "file": "File:Simon Pegg (54585791866) (cropped).jpg",
+    "width": 2462,
+    "height": 3276,
+    "path": "/foto/notizie/7f732dcd8fc72a4c65dd.webp"
+   }
   },
   {
    "id": "221fdd4be059",
@@ -9780,7 +9836,18 @@
    "scene": "streaming",
    "source": "telltaletv.com",
    "url": "https://telltaletv.com/2026/11/percy-jackson-and-the-olympians-season-3-episodes-1-2-review-thats-how-you-do-a-book-adaptation/?utm_source=rss&utm_medium=rss&utm_campaign=percy-jackson-and-the-olympians-season-3-episodes-1-2-review-thats-how-you-do-a-book-adaptation",
-   "published": "2026-11-21T05:58:40+00:00"
+   "published": "2026-11-21T05:58:40+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Walker_Scobell_by_Gage_Skidmore_2.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Walker Scobell",
+    "file": "File:Walker Scobell by Gage Skidmore 2.jpg",
+    "width": 2964,
+    "height": 3811,
+    "path": "/foto/notizie/0b418458be921fa41c16.webp"
+   }
   },
   {
    "id": "1f8ff49baae4",
@@ -9925,7 +9992,18 @@
    "scene": "popcorn",
    "source": "collider.com",
    "url": "https://collider.com/the-mummy-best-quote-action-brendan-fraser-rachel-weisz/",
-   "published": "2026-11-21T04:09:12+00:00"
+   "published": "2026-11-21T04:09:12+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Rachel_Weisz_2018.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Montclair Film",
+    "subject": "Rachel Weisz",
+    "file": "File:Rachel Weisz 2018.jpg",
+    "width": 2975,
+    "height": 3724,
+    "path": "/foto/notizie/434dbceea6d3360c1dfa.webp"
+   }
   },
   {
    "id": "162957115fce",
@@ -9942,7 +10020,18 @@
    "scene": "tv",
    "source": "tvinsider.com",
    "url": "https://www.tvinsider.com/1304992/the-rainmaker-season-2-episode-6-interview-pj-byrne-richard-kind-exclusive/",
-   "published": "2026-11-21T04:00:33+00:00"
+   "published": "2026-11-21T04:00:33+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:P._J._Byrne_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "P.J. Byrne",
+    "file": "File:P. J. Byrne by Gage Skidmore.jpg",
+    "width": 2256,
+    "height": 2808,
+    "path": "/foto/notizie/44ddd7c77961bbfe332a.webp"
+   }
   },
   {
    "id": "035ee4af3de8",
@@ -10017,7 +10106,18 @@
    "scene": "tv",
    "source": "eonline.com",
    "url": "https://www.eonline.com/news/1438304/ina-garten-offered-dancing-with-the-stars-turned-it-down-for-fear-reason?cmpid=rss-syndicate-genericrss-us-top_stories",
-   "published": "2026-11-21T03:10:24+00:00"
+   "published": "2026-11-21T03:10:24+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:MFF24_Ina_Garten_Grabowsky_TTL_3492_(54135420705)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Montclair Film",
+    "subject": "Ina Garten",
+    "file": "File:MFF24 Ina Garten Grabowsky TTL 3492 (54135420705) (cropped).jpg",
+    "width": 2565,
+    "height": 3421,
+    "path": "/foto/notizie/951d0c257380b6407cc2.webp"
+   }
   },
   {
    "id": "75bc7f9662a7",
@@ -11140,21 +11240,6 @@
   }
  ],
  "seen": [
-  "93fa7b453cd2",
-  "8883d73ae98e",
-  "468af66834a3",
-  "25a0fd9d881d",
-  "eb2833e0bbe0",
-  "6eef0929d719",
-  "f954fd0f4492",
-  "c1095b03de52",
-  "648798fbb980",
-  "d741afc7c10c",
-  "9d2ecc915d40",
-  "a0aae29b2ece",
-  "be234eb6d416",
-  "ce4b93aa5f96",
-  "d8c41d274b67",
   "973e9903677a",
   "b17f296b4e3c",
   "7711289f7dcd",
@@ -15139,7 +15224,22 @@
   "4bbef8e3b4ae",
   "3c6bfdbad2fc",
   "a30ead94832b",
-  "85d3d18390e2"
+  "85d3d18390e2",
+  "049c858b74ae",
+  "f897f220cd35",
+  "d0108ab97c37",
+  "d678677575c8",
+  "81c2ff710f82",
+  "567ae31f76d7",
+  "aeb752e2c00e",
+  "be601858358f",
+  "380f70b700b1",
+  "2cb9240d99ea",
+  "0667d9650a51",
+  "e0c28f93b1f8",
+  "b913f81661dd",
+  "95f2b7d3a834",
+  "c36fad314db1"
  ],
  "version": 4,
  "digests": [
@@ -19283,13 +19383,248 @@
     "path": "/foto/notizie/93031d0ae584657de599.webp"
    },
    "catalog_file": null
+  },
+  "jack black": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jack_Black_KCA_2025.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "NickRewind",
+    "subject": "Jack Black",
+    "file": "File:Jack Black KCA 2025.png",
+    "width": 808,
+    "height": 939,
+    "path": "/foto/notizie/39cfd592b49372d91dee.webp"
+   },
+   "catalog_file": null
+  },
+  "sal da vinci meravigliosamente": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "sleepless in seattle": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "nora ephron": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "meg ryan": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "suzannah london": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "sophie duchessa di edimburgo": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "daphne patakia": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Daphn%C3%A9_Patakia.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Les Films Du Losange",
+    "subject": "Daphné Patakia",
+    "file": "File:Daphné Patakia.jpg",
+    "width": 849,
+    "height": 1079,
+    "path": "/foto/notizie/571cfca2d650a6a9a5be.webp"
+   },
+   "catalog_file": null
+  },
+  "unipol dome": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "matt bellamy": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "doc nelle tue mani": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "luca argentero": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "olivier minne": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "il meilleur patissier": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "bad boys": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "gangster story": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "simon pegg": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Simon_Pegg_(54585791866)_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Surprise, AZ, United States of America",
+    "subject": "Simon Pegg",
+    "file": "File:Simon Pegg (54585791866) (cropped).jpg",
+    "width": 2462,
+    "height": 3276,
+    "path": "/foto/notizie/7f732dcd8fc72a4c65dd.webp"
+   },
+   "catalog_file": null
+  },
+  "office of": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "yale breslin": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "nitto atp finals": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "swat exilies": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "shermar moore": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "accordi e disaccordi": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "luca sommi": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "walker scobell": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Walker_Scobell_by_Gage_Skidmore_2.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "Walker Scobell",
+    "file": "File:Walker Scobell by Gage Skidmore 2.jpg",
+    "width": 2964,
+    "height": 3811,
+    "path": "/foto/notizie/0b418458be921fa41c16.webp"
+   },
+   "catalog_file": null
+  },
+  "megan ria": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "silvia toffanin": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "guillermo rodriguez": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "dancing with the stars": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "la mummia": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "rachel weisz": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Rachel_Weisz_2018.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Montclair Film",
+    "subject": "Rachel Weisz",
+    "file": "File:Rachel Weisz 2018.jpg",
+    "width": 2975,
+    "height": 3724,
+    "path": "/foto/notizie/434dbceea6d3360c1dfa.webp"
+   },
+   "catalog_file": null
+  },
+  "the rainmaker": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "p j byrne": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:P._J._Byrne_by_Gage_Skidmore.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gage Skidmore",
+    "subject": "P.J. Byrne",
+    "file": "File:P. J. Byrne by Gage Skidmore.jpg",
+    "width": 2256,
+    "height": 2808,
+    "path": "/foto/notizie/44ddd7c77961bbfe332a.webp"
+   },
+   "catalog_file": null
+  },
+  "grand theft auto vi": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "rockstar games": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "pierce brosnan": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "keely shaye smith": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "vanity fair": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
+  },
+  "ina garten": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:MFF24_Ina_Garten_Grabowsky_TTL_3492_(54135420705)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Montclair Film",
+    "subject": "Ina Garten",
+    "file": "File:MFF24 Ina Garten Grabowsky TTL 3492 (54135420705) (cropped).jpg",
+    "width": 2565,
+    "height": 3421,
+    "path": "/foto/notizie/951d0c257380b6407cc2.webp"
+   },
+   "catalog_file": null
+  },
+  "presumed innocent": {
+   "retry_after": "2027-01-03T06:23:15.526374+00:00",
+   "catalog_file": null
   }
  },
- "image_archive_cursor": 326,
+ "image_archive_cursor": 358,
  "daily_writing": {
   "day": "2026-12-29",
-  "attempts": 31,
-  "rejected": 28,
-  "last_checked": "2026-12-29T06:21:01.152459+01:00"
+  "attempts": 47,
+  "rejected": 42,
+  "last_checked": "2026-12-29T07:20:58.616483+01:00"
+ },
+ "editorial_audit": {
+  "day": "2026-12-29",
+  "attempts": 1,
+  "corrected": 0
  }
 }
