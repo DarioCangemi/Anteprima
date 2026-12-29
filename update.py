@@ -9,6 +9,7 @@ import os
 import re
 import sys
 import unicodedata
+import xml.etree.ElementTree as ET
 from functools import lru_cache
 from PIL import Image, ImageOps
 from datetime import datetime, timedelta, timezone
@@ -78,6 +79,13 @@ EXTRA_DIRECT_FEEDS = [
     ("IndieWire", "https://www.indiewire.com/feed/rss/"),
     ("The Guardian Film", "https://www.theguardian.com/uk/film/rss"),
     ("BBC Entertainment", "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"),
+    ("Repubblica Spettacoli", "https://www.repubblica.it/rss/spettacoli_e_cultura/rss2.0.xml"),
+    ("The Film Stage", "https://feeds.feedburner.com/thefilmstage"),
+    ("Gold Derby", "https://www.goldderby.com/feed/"),
+    ("France 24 Culture", "https://www.france24.com/en/culture/rss"),
+    ("NPR Movies", "https://www.npr.org/rss/rss.php?id=1045"),
+    ("The Independent Film", "https://www.independent.co.uk/arts-entertainment/films/rss"),
+    ("Euronews Culture", "https://www.euronews.com/rss?level=vertical&name=culture"),
 ]
 # These editorial/primary sources are admitted only when discovery finds a valid RSS.
 EXTRA_DISCOVERY_SITES = [
@@ -90,6 +98,63 @@ EXTRA_DISCOVERY_SITES = [
     ("Netflix Newsroom", "https://about.netflix.com/it/news"),
     ("Apple TV Press", "https://www.apple.com/tv-pr/"),
 ]
+
+# Named, curated editorial sources and original institutional announcements.
+# Discovery never treats an arbitrary website as an active feed.
+AUTH_EDITORIAL_SITES = [
+    ("Sky TG24 Cinema","https://tg24.sky.it/spettacolo/cinema"),
+    ("Rai Cultura Cinema","https://www.raicultura.it/cinema/"),
+    ("Corriere Spettacoli","https://www.corriere.it/spettacoli/"),
+    ("Il Post Cultura","https://www.ilpost.it/cultura/"),
+    ("Film TV","https://www.filmtv.it/"),
+    ("Associated Press Entertainment","https://apnews.com/entertainment"),
+    ("Reuters Entertainment","https://www.reuters.com/lifestyle/"),
+    ("Sight and Sound","https://www.bfi.org.uk/sight-and-sound"),
+    ("The New York Times Movies","https://www.nytimes.com/section/movies"),
+    ("Los Angeles Times Entertainment","https://www.latimes.com/entertainment-arts"),
+    ("Le Monde Cinéma","https://www.lemonde.fr/cinema/"),
+    ("El País Cine","https://elpais.com/noticias/cine/"),
+]
+PRIMARY_NEWSROOMS = [
+    ("ANICA","https://www.anica.it/"),
+    ("ANEC","https://www.anec.it/"),
+    ("Direzione generale Cinema e audiovisivo","https://cinema.cultura.gov.it/"),
+    ("Cinetel","https://www.cinetel.it/"),
+    ("David di Donatello","https://www.daviddidonatello.it/"),
+    ("Italian Film Commissions","https://www.italianfilmcommissions.it/"),
+    ("Festa del Cinema di Roma","https://www.romacinemafest.it/"),
+    ("Torino Film Festival","https://www.torinofilmfest.org/"),
+    ("Museo Nazionale del Cinema","https://www.museocinema.it/"),
+    ("Festival de Cannes","https://www.festival-cannes.com/en/press/"),
+    ("Berlinale","https://www.berlinale.de/en/home.html"),
+    ("Sundance Institute","https://www.sundance.org/"),
+    ("Locarno Film Festival","https://www.locarnofestival.ch/"),
+    ("TIFF","https://tiff.net/"),
+    ("IDFA","https://www.idfa.nl/en/"),
+    ("Annecy Festival","https://www.annecyfestival.com/en"),
+    ("Academy of Motion Picture Arts and Sciences","https://www.oscars.org/news"),
+    ("BAFTA","https://www.bafta.org/"),
+    ("European Film Academy","https://www.europeanfilmacademy.org/"),
+    ("Golden Globes","https://goldenglobes.com/"),
+    ("Television Academy","https://www.televisionacademy.com/"),
+    ("Screen Actors Guild Awards","https://www.sagawards.org/"),
+    ("BFI","https://www.bfi.org.uk/"),
+    ("Disney+ Press","https://press.disneyplus.com/news"),
+    ("Amazon MGM Studios Press","https://press.amazonmgmstudios.com/"),
+    ("Warner Bros. Discovery Press","https://press.wbd.com/"),
+    ("Paramount Press Express","https://www.paramountpressexpress.com/"),
+    ("Hulu Press","https://press.hulu.com/"),
+    ("Netflix Tudum","https://www.netflix.com/tudum"),
+]
+# Existing official sources may also use a news sitemap, rather than RSS.
+PRIMARY_NAMES = {n for n,_ in PRIMARY_NEWSROOMS} | {"La Biennale di Venezia","Rai Cinema","Netflix Newsroom","Apple TV Press"}
+ITALIAN_EXTRA_NAMES = {"Repubblica Spettacoli","Sky TG24 Cinema","Rai Cultura Cinema","Corriere Spettacoli","Il Post Cultura","Film TV",
+    "ANICA","ANEC","Direzione generale Cinema e audiovisivo","Cinetel","David di Donatello","Italian Film Commissions",
+    "Festa del Cinema di Roma","Torino Film Festival","Museo Nazionale del Cinema"}
+BROAD_SOURCE_NAMES = {"Repubblica Spettacoli","France 24 Culture","Euronews Culture","BBC Entertainment",
+    "Sky TG24 Cinema","Corriere Spettacoli","Il Post Cultura","Associated Press Entertainment","Reuters Entertainment",
+    "Los Angeles Times Entertainment","Warner Bros. Discovery Press","Paramount Press Express"}
+DISCOVERY_BATCH = 16
 
 # Siti di cui lo script cerca da solo il feed (con il nome da mostrare)
 OLD_SITES = [
@@ -207,7 +272,7 @@ https://www.mediasalles.it
 
 # Feed noti che non si trovano nella home
 FEED_HINTS = {"dailymail.co.uk": "https://www.dailymail.co.uk/tvshowbiz/index.rss"}
-ITALIAN_NAMES = {n for n, _ in DIRECT_FEEDS} | {n for n, _ in OLD_SITES} | {n for n, _ in EXTRA_DISCOVERY_SITES if n != 'Apple TV Press'}
+ITALIAN_NAMES = {n for n, _ in DIRECT_FEEDS} | {n for n, _ in OLD_SITES} | {n for n, _ in EXTRA_DISCOVERY_SITES if n != 'Apple TV Press'} | ITALIAN_EXTRA_NAMES
 ITALIAN_HOSTS = {"rbcasting.com", "filmupdates.net", "cineuropa.org", "serialminds.com", "cinecitta.com"}
 
 
@@ -267,11 +332,13 @@ GOSSIP_HOSTS = {"tmz.com", "justjared.com", "hollywoodlife.com", "eonline.com", 
 
 def build_sites():
     seen, out = set(), []
-    for name, url in OLD_SITES + EXTRA_DISCOVERY_SITES + [(host_of(u), u) for u in NEW_SITE_URLS]:
+    for name, url in EXTRA_DISCOVERY_SITES + PRIMARY_NEWSROOMS + AUTH_EDITORIAL_SITES + OLD_SITES + [(host_of(u), u) for u in NEW_SITE_URLS]:
         h = host_of(url)
-        if h in seen or h in GOSSIP_HOSTS:
+        # Different explicitly curated sections on one institutional host are legitimate.
+        key = h + urlparse(url).path.rstrip("/") if name in PRIMARY_NAMES or name in dict(AUTH_EDITORIAL_SITES) else h
+        if key in seen or h in GOSSIP_HOSTS:
             continue
-        seen.add(h)
+        seen.add(key)
         out.append((name, url))
     return out
 
@@ -383,8 +450,63 @@ def feed_works(url):
         return False
 
 
-def find_feed(url):
-    """Cerca un feed RSS/Atom funzionante per il sito."""
+def news_sitemap_entries(raw, sitemap_url):
+    """Read only explicitly dated news metadata, not arbitrary sitemap URLs."""
+    if len(raw)>5_000_000 or b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
+        return []
+    try:
+        root=ET.fromstring(raw)
+    except (ET.ParseError,ValueError):
+        return []
+    ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9","n":"http://www.google.com/schemas/sitemap-news/0.9"}
+    if root.tag != "{http://www.sitemaps.org/schemas/sitemap/0.9}urlset":
+        return []
+    entries=[]
+    origin=host_of(sitemap_url)
+    for row in root.findall("s:url",ns):
+        link=(row.findtext("s:loc",default="",namespaces=ns) or "").strip()
+        title=(row.findtext("n:news/n:title",default="",namespaces=ns) or "").strip()
+        date=(row.findtext("n:news/n:publication_date",default="",namespaces=ns) or "").strip()
+        if not title or not link or not usable_feed_url(link) or host_of(link)!=origin or "T" not in date:
+            continue
+        try:
+            dt=datetime.fromisoformat(date.replace("Z","+00:00"))
+            if dt.tzinfo is None:
+                continue
+        except ValueError:
+            continue
+        entries.append({"link":link,"title":title,"published_parsed":dt.astimezone(timezone.utc).utctimetuple(),"summary":""})
+    return sorted(entries,key=lambda r:r["published_parsed"],reverse=True)[:40]
+
+
+def find_news_sitemap(url):
+    """Use only same-origin news sitemaps explicitly advertised in public robots.txt."""
+    p=urlparse(url)
+    base=f"{p.scheme}://{p.netloc}"
+    try:
+        robots=fetch(base+"/robots.txt",8).decode("utf-8","ignore")[:100000]
+    except Exception:
+        return None
+    checked=set()
+    for line in robots.splitlines():
+        if not line.lower().startswith("sitemap:"):
+            continue
+        candidate=line.split(":",1)[1].strip()
+        if candidate in checked or not usable_feed_url(candidate) or host_of(candidate)!=host_of(url) or not re.search(r"news|notizie|actualit",urlparse(candidate).path,re.I):
+            continue
+        checked.add(candidate)
+        if len(checked)>3:
+            break
+        try:
+            if news_sitemap_entries(fetch(candidate,10),candidate):
+                return candidate
+        except Exception:
+            continue
+    return None
+
+
+def find_feed(url, allow_sitemap=False):
+    """Cerca un feed RSS/Atom funzionante; fonti primarie possono usare news sitemap."""
     cands = []
     hint = FEED_HINTS.get(host_of(url))
     if hint:
@@ -414,7 +536,7 @@ def find_feed(url):
             break
         if feed_works(c):
             return c
-    return None
+    return find_news_sitemap(url) if allow_sitemap else None
 
 
 def load_feed_cache():
@@ -432,7 +554,7 @@ def save_feed_cache(cache):
         json.dump(cache, f, ensure_ascii=False, indent=1, sort_keys=True)
 
 
-def collect_sources():
+def collect_sources(stats=None):
     cache = load_feed_cache()
     now = datetime.now(timezone.utc)
     sources = list(DIRECT_FEEDS) + list(EXTRA_DIRECT_FEEDS)
@@ -444,17 +566,23 @@ def collect_sources():
             sources.append((name, entry["url"]))
         elif entry and entry.get("checked") and not entry.get("url"):
             age = now - datetime.fromisoformat(entry["checked"])
-            if age < timedelta(days=7):
-                continue  # senza feed: ricontrollo solo ogni settimana
+            if age < timedelta(days=7) and not (name in PRIMARY_NAMES and not entry.get("sitemap_checked")):
+                continue
             todo.append((name, url, key))
         else:
             todo.append((name, url, key))
-    if todo:
-        log(f"[feed] cerco il feed di {len(todo)} siti")
+    # Discover bounded batches so expanding the catalogue cannot stall the publishing run.
+    # Prioritize the newly curated sources which have never been checked.
+    todo.sort(key=lambda t:(t[2] in cache, t[0] not in PRIMARY_NAMES))
+    batch=todo[:DISCOVERY_BATCH]
+    if stats is not None:
+        stats["sources_pending"]=max(0,len(todo)-len(batch))
+    if batch:
+        log(f"[feed] cerco {len(batch)} fonti ({max(0,len(todo)-len(batch))} ancora da esplorare)")
         with cf.ThreadPoolExecutor(WORKERS) as ex:
-            results = list(ex.map(lambda t: find_feed(t[1]), todo))
-        for (name, url, key), feed in zip(todo, results):
-            cache[key] = {"url": feed, "checked": now.isoformat()}
+            results = list(ex.map(lambda t: find_feed(t[1],allow_sitemap=t[0] in PRIMARY_NAMES), batch))
+        for (name, url, key), feed in zip(batch, results):
+            cache[key] = {"url": feed, "checked": now.isoformat(),"sitemap_checked":name in PRIMARY_NAMES}
             if feed:
                 sources.append((name, feed))
                 log(f"[feed] {name}: trovato {feed}")
@@ -466,6 +594,11 @@ def collect_sources():
         if usable_feed_url(url):
             unique.setdefault(url.rstrip("/"),(name,url))
     return list(unique.values())
+
+
+def needs_source_refresh():
+    cache=load_feed_cache()
+    return any(host_of(url)+urlparse(url).path.rstrip('/') not in cache for _,url in AUTH_EDITORIAL_SITES+PRIMARY_NEWSROOMS)
 
 
 # ------------------------------- DATI -----------------------------------
@@ -515,8 +648,12 @@ def similar(a, b):
 
 def fetch_feed(name, url):
     try:
-        feed = feedparser.parse(fetch(url, 15))
-        return name, url, feed.entries[:40], None
+        raw=fetch(url,15)
+        feed=feedparser.parse(raw)
+        entries=feed.entries[:40] or news_sitemap_entries(raw,url)
+        if not entries:
+            return name,url,[],"feed vuoto o non valido"
+        return name,url,entries,None
     except Exception as e:  # noqa: BLE001
         return name, url, [], str(e)
 
@@ -551,6 +688,10 @@ def candidate_priority(c):
         "cineuropa.org","boxofficepro.com","ansa.it","filmitalia.org","thewrap.com","netflix.com",
         "indiewire.com","cineguru.screenweek.it","screenweek.it","raicinema.it","labiennale.org","apple.com")):
         priority += 4
+    if c.get('source') in PRIMARY_NAMES:
+        priority += 4
+    elif c.get('source') in dict(AUTH_EDITORIAL_SITES):
+        priority += 1
     if low_value_candidate(c):
         priority -= 12
     if re.search(r"\b(?:annunc\w*|confirm\w*|renew\w*|rinnov\w*|cast\w*|incass\w*|box office|festival|release date|data di uscita|trailer|acquis\w*|distribuz\w*|production|produzione|premi\w*)\b", title):
@@ -626,8 +767,10 @@ def gather_candidates(sources, seen, section_counts=None, stats=None):
             if when is None or when < cutoff or when > datetime.now(timezone.utc) + timedelta(minutes=10):
                 continue
             snippet = clean(entry.get("summary") or entry.get("description"))[:900]
+            if name in BROAD_SOURCE_NAMES and not re.search(r"\b(?:film\w*|cinem\w*|movie\w*|serie\w*|televis\w*|streaming|netflix|disney|hbo|box office|trailer|regista|regia|attor\w*|attric\w*|sceneggi\w*|oscar|emmy|golden globe|palinsest\w*)\b", title+" "+snippet,re.I):
+                continue
             candidate = {"id": uid, "source": name, "url": link, "title": title,
-                         "snippet": snippet, "published": when.isoformat(), "foreign": foreign}
+                         "snippet": snippet, "published": when.isoformat(), "foreign": foreign, "primary":name in PRIMARY_NAMES}
             if not low_value_candidate(candidate):
                 local_candidates.append(candidate)
         candidates.extend(sorted(local_candidates,key=lambda c:(candidate_priority(c),c["published"]),reverse=True)[:MAX_PER_SOURCE])
@@ -1115,6 +1258,8 @@ def rewrite(client, item, fulltext="", recent=None, deep=None, reserve_repair=No
     deep = bool(fulltext) if deep is None else bool(deep and fulltext)
     prompt = (f"Fonte: {pretty_source(item['source'])}\nTitolo originale: {item['title']}\n"
               f"Data della fonte: {item['published']}\nAnteprima: {item['snippet'] or '(nessuna)'}")
+    if item.get("primary"):
+        prompt += "\nFonte primaria: comunicato o annuncio dell’organizzazione. Attribuisci le affermazioni e le stime alla rispettiva organizzazione, non presentarle come verifica indipendente; elimina formule promozionali." 
     if recent:
         prompt += "\n\nNotizie gia' pubblicate di recente:\n- " + "\n- ".join(recent)
     if fulltext:
@@ -2550,7 +2695,14 @@ def main():
     seen.update(cooldown)
     draft_limit=draft_quota(rome_now)
     attempts_at_start=editorial_units(writing)
-    candidates=gather_candidates(collect_sources(),seen,section_counts,writing) if pub_today<allowed and editorial_units(writing)<draft_limit else []
+    can_write=pub_today<allowed and editorial_units(writing)<draft_limit
+    if can_write or needs_source_refresh():
+        selected=gather_candidates(collect_sources(writing),seen,section_counts,writing)
+        candidates=selected if can_write else []
+        if not can_write:
+            log("[feed] solo verifica fonti: nessuna chiamata di scrittura")
+    else:
+        candidates=[]
     log(f"[run] {len(candidates)} notizie nuove da valutare")
     have_key=bool(os.environ.get("ANTHROPIC_API_KEY"))
     if candidates and not have_key:

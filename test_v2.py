@@ -12,6 +12,34 @@ sys.modules.setdefault("feedparser", types.ModuleType("feedparser"))
 import update
 
 class EditorialTests(unittest.TestCase):
+    def test_curated_source_expansion_and_primary_hosts(self):
+        names={n for n,_ in update.PRIMARY_NEWSROOMS}
+        self.assertIn("ANICA",names)
+        self.assertIn("Festival de Cannes",names)
+        self.assertIn("Disney+ Press",names)
+        self.assertIn("Repubblica Spettacoli",update.ITALIAN_NAMES)
+        self.assertEqual(len(update.PRIMARY_NEWSROOMS),29)
+        self.assertEqual(len(update.AUTH_EDITORIAL_SITES),12)
+        self.assertEqual(len({n for n,_ in update.EXTRA_DIRECT_FEEDS}),len(update.EXTRA_DIRECT_FEEDS))
+    def test_news_sitemap_requires_news_date_same_origin(self):
+        raw=b'''<?xml version="1.0"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+<url><loc>https://www.example.org/press1</loc><news:news><news:title>Film festival announces selection</news:title><news:publication_date>2026-12-29T15:00:00+01:00</news:publication_date></news:news></url>
+<url><loc>https://other.org/press</loc><news:news><news:title>External</news:title><news:publication_date>2026-12-29T15:00:00Z</news:publication_date></news:news></url>
+<url><loc>https://example.org/old</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://example.org/date-only</loc><news:news><news:title>Unknown time</news:title><news:publication_date>2026-12-29</news:publication_date></news:news></url>
+</urlset>'''
+        entries=update.news_sitemap_entries(raw,"https://www.example.org/news-sitemap.xml")
+        self.assertEqual(len(entries),1)
+        self.assertEqual(entries[0]["link"],"https://www.example.org/press1")
+        self.assertEqual(entries[0]["published_parsed"][:5],(2026,12,29,14,0))
+        self.assertEqual(update.news_sitemap_entries(b'<!DOCTYPE urlset [<!ENTITY x "x">]><urlset/>',"https://example.org/news.xml"),[])
+    def test_discovery_only_advertised_same_origin_sitemaps(self):
+        from unittest.mock import patch
+        robots=b"Sitemap: https://unrelated.org/news.xml\nSitemap: https://example.org/regular.xml\nSitemap: https://example.org/news.xml"
+        with patch.object(update,"fetch",side_effect=[robots,b"<xml/>"]) as f, patch.object(update,"news_sitemap_entries",return_value=[{"title":"news"}]):
+            self.assertEqual(update.find_news_sitemap("https://example.org/press"),"https://example.org/news.xml")
+            self.assertEqual(f.call_count,2)
     def test_expanded_feeds_and_candidate_filter(self):
         names={n for n,_ in update.EXTRA_DIRECT_FEEDS}
         self.assertIn("Variety",names)
