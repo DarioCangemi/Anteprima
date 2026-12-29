@@ -450,15 +450,14 @@ def load_data():
         try:
             with open(DATA_FILE, encoding="utf-8") as f:
                 data = json.load(f)
-            if data.get("version") != 4:
-                log("[dati] nuova versione, riparto da zero")
-                return empty
+            if data.get("version") != 4 or not isinstance(data.get("articles"), list):
+                raise ValueError("versione o archivio non valido")
             data.setdefault("articles", [])
             data.setdefault("seen", [])
             data.setdefault("digests", [])
             return data
         except Exception as e:  # noqa: BLE001
-            log(f"[dati] file danneggiato, riparto da zero ({e})")
+            raise RuntimeError(f"Archivio illeggibile: aggiornamento annullato ({e})") from e
     return empty
 
 
@@ -466,8 +465,10 @@ def save_data(data):
     data["articles"] = sorted(data["articles"], key=lambda a: a["published"], reverse=True)
     data["seen"] = data["seen"][-4000:]
     data["version"] = 4
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
+    tmp = DATA_FILE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, DATA_FILE)
 
 
 # ---------------------------- RACCOLTA E RISCRITTURA ---------------------
@@ -997,30 +998,37 @@ REVIEW_TOOL = {
 }
 
 
-def review(client, prompt, art, lo, hi):
+def review(client, prompt, art, lo, hi, diagnostics=None):
     """Seconda lettura. Restituisce i campi corretti oppure None se la bozza e' bocciata."""
     draft = f"TITOLO: {art['title']}\nSOMMARIO: {art['summary']}\nTESTO:\n{art['body']}"
+    def reject(code):
+        if diagnostics is not None:
+            diagnostics.append(code)
+        log("[revisione] non pubblico: " + code)
+        return None
     resp = client.messages.create(
         model=MODEL, max_tokens=2600 if art.get("deep") else 1500, system=REVIEW_SYSTEM,
         tools=[REVIEW_TOOL], tool_choice=TOOL_CHOICE_REVIEW,
-        messages=[{"role": "user", "content": f"MATERIALE DI PARTENZA:\n{prompt}\n\nBOZZA DEL REDATTORE:\n{draft}"}])
+        messages=[{"role": "user", "content": f"MATERIALE DI PARTENZA:\n{prompt}\n\nBOZZA DEL REDATTORE:\n{draft}\n\nCONSEGNA: corpo di {lo}-{hi} parole, preferibilmente {'300-420' if art.get('deep') else '100-170'}, titolo 10-100 caratteri, sommario 40-280 caratteri. Usa almeno due paragrafi separati da una riga vuota. Nessuna sequenza di 7 parole del titolo nel sommario né 8 parole del sommario nell'attacco; riformula, conserva i fatti. Se i fatti non bastano, respingi."}])
     out = next((b.input for b in resp.content if getattr(b, "type", "") == "tool_use"), None)
     if not isinstance(out, dict):
         raise Technical("nessuna risposta dalla revisione")
     if out.get("approve") is not True:
         log(f"[revisione] bocciato: {clean(out.get('note'))[:90]}")
-        return None
+        return reject("rifiuto del caporedattore")
     title = clean(out.get("title"))
     summary = clean(out.get("summary"))
     paras = [clean(p) for p in re.split(r"\n\s*\n", out.get("body") or "") if clean(p)]
     body = "\n\n".join(paras)
     n = len(body.split())
-    if (not 10 <= len(title) <= 100 or not 40 <= len(summary) <= 280 or not lo <= n <= hi
-            or (paras and clean(paras[0]).casefold() == summary.casefold())
-            or BAD_STYLE.search(body) or BAD_STYLE.search(summary) or editorial_style_problem(title,summary,body) or BLOCKED.search(title + " " + summary + " " + body)
-            or re.search(r"https?://", body + summary)):
-        log("[revisione] versione rivista non valida: non pubblico")
-        return None
+    if not 10 <= len(title) <= 100: return reject("lunghezza titolo")
+    if not 40 <= len(summary) <= 280: return reject("lunghezza sommario")
+    if not lo <= n <= hi: return reject("lunghezza corpo")
+    if paras and clean(paras[0]).casefold() == summary.casefold(): return reject("sommario uguale all'attacco")
+    if BAD_STYLE.search(body) or BAD_STYLE.search(summary): return reject("formule vietate")
+    if editorial_style_problem(title,summary,body): return reject("stile o ripetizioni")
+    if BLOCKED.search(title + " " + summary + " " + body): return reject("filtro contenuti")
+    if re.search(r"https?://", body + summary): return reject("link nel testo")
     return {"title": title, "summary": summary, "body": body}
 
 
@@ -1085,9 +1093,10 @@ def rewrite(client, item, fulltext="", recent=None, deep=None):
             **({"deep": True} if deep else {})}
     art["cited"] = True  # provenienza registrata nei metadati
     if REVIEW:
-        rv = review(client, prompt, art, lo, hi)
+        diagnostics = []
+        rv = review(client, prompt, art, lo, hi, diagnostics)
         if rv is None:
-            return None, "bocciato dalla revisione editoriale"
+            return None, "revisione: " + (diagnostics[0] if diagnostics else "rifiutata")
         art.update(rv)
     art["body"]=display_body(art)
     art["summary"]=display_body({**art,"body":art["summary"]})
@@ -2355,6 +2364,40 @@ def draft_quota(now):
         return min(MAX_DRAFTS_PER_DAY, 88)
     return MAX_DRAFTS_PER_DAY
 
+def preflight_duplicate(item, articles):
+    """Only deterministic source URL/title matches; don't discard genuine updates."""
+    def key(value):
+        return " ".join(re.findall(r"\w+", (value or "").casefold()))
+    def urlkey(value):
+        u = urlparse(value or "")
+        return (u.netloc.lower().removeprefix("www."), u.path.rstrip("/"), u.query)
+    title = key(item.get("title"))
+    url = urlkey(item.get("url"))
+    return any((url[0] and url == urlkey(a.get("url"))) or
+               (len(title.split()) >= 5 and title == key(a.get("original_title") or a.get("title")))
+               for a in articles)
+
+
+def sufficient_evidence(item, fulltext):
+    # A thin feed teaser is not a publishable source on its own.
+    snippet = item.get("snippet") or ""
+    return len(re.findall(r"\w+", snippet+" "+fulltext)) >= 55
+
+
+def count_editorial(writing, category):
+    reasons = writing.setdefault("outcomes", {})
+    reasons[category] = reasons.get(category, 0) + 1
+
+
+def rejection_category(reason):
+    # Stable bounded counters; don't store arbitrary generated notes.
+    if reason.startswith("Claude:"): return "decisione redattore"
+    if reason.startswith("revisione:"): return reason
+    if reason.startswith(("titolo di", "sintesi di", "articolo di")): return "lunghezza bozza"
+    if reason.startswith("sezione non valida"): return "sezione non valida"
+    return reason if reason in {"argomento politico", "titolo identico alla fonte", "parola del filtro nel testo scritto", "testo insufficiente dopo la pulizia", "stile non conforme", "link nel testo", "frasi di commento"} else "altro scarto"
+
+
 def main():
     data = load_data()
     sync_own(data)
@@ -2388,8 +2431,14 @@ def main():
     # Skip paid rewriting and feed network traffic when quota is filled.
     seen=set(data["seen"])
     writing=data.setdefault("daily_writing",{})
-    if writing.get("day")!=day.isoformat(): writing.update(day=day.isoformat(),attempts=0,rejected=0)
+    if writing.get("day")!=day.isoformat():
+        writing.clear()
+        writing.update(day=day.isoformat(),attempts=0,rejected=0)
     writing["last_checked"]=rome_now.isoformat()
+    # Temporary lack of source evidence: retry later, never permanently retire it.
+    cooldown = {k:v for k,v in data.get("source_cooldown",{}).items() if v > rome_now.timestamp()}
+    data["source_cooldown"] = cooldown
+    seen.update(cooldown)
     draft_limit=draft_quota(rome_now)
     attempts_at_start=writing["attempts"]
     candidates=gather_candidates(collect_sources(),seen,section_counts) if pub_today<allowed and writing["attempts"]<draft_limit else []
@@ -2415,8 +2464,16 @@ def main():
             log(f"[filtro] scartata: {item['title'][:70]}")
             data["seen"].append(item["id"])
             continue
+        if preflight_duplicate(item, data["articles"]):
+            count_editorial(writing, "doppione prima della bozza")
+            data["seen"].append(item["id"])
+            continue
         try:
             fulltext = fetch_fulltext(item["url"])
+            if not sufficient_evidence(item, fulltext):
+                count_editorial(writing, "materiale insufficiente prima della bozza")
+                cooldown[item["id"]] = rome_now.timestamp() + 7200
+                continue
             is_deep = len(fulltext)>=3200 and deep_today + deep_run < MAX_DEEP_PER_DAY and deep_run < 1
             if not is_deep:
                 fulltext = fulltext[:2800] if len(fulltext)>=300 else ""
@@ -2425,13 +2482,16 @@ def main():
             if article and article.get("deep"):
                 deep_run += 1
         except anthropic.AuthenticationError:
+            count_editorial(writing, "errore autenticazione")
             log("[ERRORE GRAVE] chiave API non valida")
             fatal = True
             break
         except Technical as e:
+            count_editorial(writing, "errore tecnico")
             log(f"[tecnico] {item['title'][:50]} -> {e}; riprovo alla prossima esecuzione")
             continue
         except anthropic.APIStatusError as e:
+            count_editorial(writing, "errore API")
             msg = str(e).lower()
             if "credit" in msg or e.status_code in (400, 401, 402, 403):
                 log(f"[ERRORE GRAVE] API {e.status_code}: probabili crediti esauriti o chiave non valida ({str(e)[:120]})")
@@ -2441,12 +2501,16 @@ def main():
             log(f"[errore] API: {e.status_code}; riprovo alla prossima esecuzione")
             continue
         except Exception as e:  # noqa: BLE001
+            count_editorial(writing, "errore inatteso")
             log(f"[errore] {item['title'][:50]} ({e})")
             continue
         data["seen"].append(item["id"])
         if article and any(similar(article["title"], a["title"]) for a in data["articles"]):
+            count_editorial(writing, "doppione dopo la bozza")
             log(f"[doppione] {article['title'][:60]}")
         elif article:
+            article["original_title"] = item["title"]
+            count_editorial(writing, "accettata")
             attach_trailer(data, article)
             data["articles"].append(article)
             recent.insert(0, article["title"])
@@ -2454,6 +2518,7 @@ def main():
             log(f"[ok] {article['section']}: {article['title']}")
         else:
             writing["rejected"]+=1
+            count_editorial(writing, rejection_category(reason))
             log(f"[scartata] {item['title'][:60]} -> {reason}")
 
     if writing["attempts"]>=draft_limit and pub_today+published<allowed:

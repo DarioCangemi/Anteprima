@@ -12,6 +12,28 @@ sys.modules.setdefault("feedparser", types.ModuleType("feedparser"))
 import update
 
 class EditorialTests(unittest.TestCase):
+    def test_preflight_saves_paid_drafts_without_discarding_updates(self):
+        article = {"url":"https://www.example.org/a","original_title":"A film opens in Rome this Friday"}
+        self.assertTrue(update.preflight_duplicate({"url":"https://example.org/a","title":"Other headline"},[article]))
+        self.assertTrue(update.preflight_duplicate({"url":"https://example.org/b","title":"A film opens in Rome this Friday"},[article]))
+        self.assertFalse(update.preflight_duplicate({"url":"https://example.org/b","title":"A film opens in Rome next Friday"},[article]))
+        self.assertFalse(update.sufficient_evidence({"snippet":"Short teaser"}, ""))
+        self.assertTrue(update.sufficient_evidence({"snippet":""}, "word "*60))
+    def test_archive_invalid_fails_closed(self):
+        from unittest.mock import patch, mock_open
+        with patch("os.path.exists",return_value=True), patch("builtins.open",mock_open(read_data='{"version":4,"articles":null}')):
+            with self.assertRaises(RuntimeError):
+                update.load_data()
+    def test_review_diagnostic_and_stats(self):
+        client=Mock()
+        art={"title":"Titolo precedente","summary":"Sommario abbastanza lungo per la verifica editoriale.","body":"parola "*85}
+        client.messages.create.return_value.content=[types.SimpleNamespace(type="tool_use",input={"approve":True,"title":"","summary":"","body":""})]
+        reasons=[]
+        self.assertIsNone(update.review(client,"materiale",art,60,230,reasons))
+        self.assertEqual(reasons,["lunghezza titolo"])
+        w={}
+        update.count_editorial(w,update.rejection_category("revisione: lunghezza titolo"))
+        self.assertEqual(w["outcomes"],{"revisione: lunghezza titolo":1})
     def test_quality_gate_fails_closed(self):
         client = Mock()
         art = {"title":"Notizia di cinema", "summary":"Sommario abbastanza lungo per la verifica editoriale.", "body":"parola "*85, "source":"ANSA"}
