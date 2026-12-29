@@ -1368,7 +1368,7 @@ footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
 .social-link:hover{color:var(--red)}
 @media(max-width:510px){.toplinks{width:100%;justify-content:space-between;margin:0}.social-links{gap:12px}.top .search input{width:115px}}
 .card-text{border-top:1px solid var(--line);padding-top:12px}
-.latest a.latest-item{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line)}
+.latest a.latest-item,.mini a.latest-item{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line)}
 .latest-wrap:last-child .latest-item{border-bottom:0}
 .latest-thumb{flex:0 0 110px;min-width:0}
 .latest-thumb .cover{aspect-ratio:4/3}
@@ -1376,9 +1376,9 @@ footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
 .cover img.editorial-photo,.cover img.editorial-art{object-fit:contain;object-position:center;background:#e8e2d7}
 .latest-thumb .cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
 .lead .cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
-/* Horizontal editorial frame for all visual formats, preserving the original image. */
+/* Full-bleed editorial photography: no letterboxing or pillarboxing. */
 .cover,.article-photo .cover,.lead .cover,.cover:has(.photo-portrait),.cover:has(.photo-square){aspect-ratio:16/9;height:auto;max-height:none;background:#24201e;display:block}
-.cover img.editorial-photo,.cover img.editorial-art,.article-photo .cover img,.cover img.editorial-photo.photo-portrait,.cover img.editorial-photo.photo-square,.lead .cover img.editorial-photo,.latest-thumb .cover img.editorial-photo{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;background:#24201e}
+.cover img.editorial-photo,.cover img.editorial-art,.article-photo .cover img,.cover img.editorial-photo.photo-portrait,.cover img.editorial-photo.photo-square,.lead .cover img.editorial-photo,.latest-thumb .cover img.editorial-photo{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;background:transparent}
 .latest-thumb .cover{aspect-ratio:16/9}
 .grid .cover{aspect-ratio:16/9}
 .photo-credit-link{position:static;display:inline-block;background:transparent;color:var(--muted)!important;padding:4px 0!important;font-size:.66rem;line-height:1.2}
@@ -1425,16 +1425,17 @@ def legacy_photo(a):
 
 
 def image_credit(a, linked=False):
-    asset=a.get("news_image")
+    asset=selected_image_asset(a)
     if image_registry.valid(asset):
         subject=esc(asset["subject"])
+        kind="immagine di contesto" if asset.get("context") else "foto d’archivio"
         author=esc(asset["author"])
         license_name=esc(asset["license"])
         if linked:
-            return (f"{subject} (foto d’archivio) · {author} / "
+            return (f"{subject} ({kind}) · {author} / "
                     f'<a href="{esc(asset["source"])}" target="_blank" rel="noopener">Wikimedia Commons</a> · '
                     f'<a href="{esc(asset["license_url"])}" target="_blank" rel="noopener">{license_name}</a>'
-                    " · ridimensionata o adattata al formato orizzontale, senza deformazioni")
+                    " · ridimensionata e/o ritagliata per la visualizzazione orizzontale")
         return f"{subject} · {author} / Commons · {license_name}"
     if a.get("photo") and os.path.isfile("foto/"+a["photo"]):
         if a.get("photo_credit"): return esc(a["photo_credit"])
@@ -1466,14 +1467,14 @@ def photo_shape(a):
 
 def cover(a, eager=False):
     """Only real, attributed archive photos or authorized original editorial art."""
-    asset=a.get("news_image")
+    asset=selected_image_asset(a)
     url=editorial_image(a)
     if not url: return ""
-    alt=(asset["subject"]+" (foto d’archivio)") if image_registry.valid(asset) else a.get("img_alt") or a["title"]
+    alt=(asset["subject"]+(" (immagine di contesto)" if asset.get("context") else " (foto d’archivio)")) if asset else a.get("img_alt") or a["title"]
     if a.get("photo")=="visioni-una-porta.webp": alt="Illustrazione originale: una porta verde"
     # Local files are served from root; SEO uses the absolute equivalent.
     if url.startswith(SITE+"/"): url=url[len(SITE):]
-    return (f'<img class="{"editorial-photo" if a.get("news_image") or legacy_photo(a) else "editorial-art"} {photo_shape(a)}" src="{esc(url)}" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}" '
+    return (f'<img class="{"editorial-photo" if asset or legacy_photo(a) else "editorial-art"} {photo_shape(a)}" src="{esc(url)}" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}" '
             f'decoding="async" referrerpolicy="no-referrer"'
             + (' fetchpriority="high"' if eager else '') + '>')
 
@@ -1593,7 +1594,7 @@ def related_for(a, arts):
 
 @lru_cache(maxsize=2048)
 def horizontal_local_photo(path):
-    """Create a landscape derivative of portrait/square local photos without cropping or stretching."""
+    """Create a full-bleed landscape crop, preserving the original file and proportions."""
     try:
         with Image.open(path) as original:
             im=ImageOps.exif_transpose(original)
@@ -1601,22 +1602,31 @@ def horizontal_local_photo(path):
                 return path
             with open(path,"rb") as f:
                 digest=hashlib.sha256(f.read()).hexdigest()[:20]
-            target="foto/notizie/cover-"+digest+".webp"
+            target="foto/notizie/crop-"+digest+".webp"
             if not os.path.isfile(target):
                 os.makedirs(os.path.dirname(target),exist_ok=True)
-                canvas=Image.new("RGB",(1280,720),"#24201e")
-                photo=ImageOps.contain(im.convert("RGB"),canvas.size,Image.Resampling.LANCZOS)
-                canvas.paste(photo,((1280-photo.width)//2,(720-photo.height)//2))
+                # A higher focal point protects the upper part of portrait photographs.
+                photo=ImageOps.fit(im.convert("RGB"),(1280,720),Image.Resampling.LANCZOS,centering=(0.5,0.2))
                 temp=target+".tmp"
-                canvas.save(temp,format="WEBP",quality=86)
+                photo.save(temp,format="WEBP",quality=86)
                 os.replace(temp,target)
             return target
     except (OSError,ValueError):
         return path
 
-def editorial_image(a):
+def selected_image_asset(a):
     asset=a.get("news_image")
-    if image_registry.valid(asset): return SITE+"/"+horizontal_local_photo(asset["path"][1:])
+    if image_registry.valid(asset): return asset
+    photo=a.get("photo")
+    if isinstance(photo,str) and re.fullmatch(r"[A-Za-z0-9._-]+",photo) and os.path.isfile("foto/"+photo): return None
+    if legacy_photo(a): return None
+    asset=a.get("context_image")
+    return asset if image_registry.valid(asset) else None
+
+
+def editorial_image(a):
+    asset=selected_image_asset(a)
+    if asset: return SITE+"/"+horizontal_local_photo(asset["path"][1:])
     photo=a.get("photo")
     if isinstance(photo,str) and re.fullmatch(r"[A-Za-z0-9._-]+",photo) and os.path.isfile("foto/"+photo):
         return SITE+"/"+horizontal_local_photo("foto/"+photo)
@@ -1625,7 +1635,8 @@ def editorial_image(a):
 
 def credit_link(a, local=False):
     if not editorial_image(a): return ""
-    label=("Foto" if a.get("photo_credit") else "Illustrazione") if a.get("photo") and not a.get("news_image") else "Foto d’archivio"
+    asset=selected_image_asset(a)
+    label=("Immagine di contesto" if asset and asset.get("context") else "Foto d’archivio") if asset or not a.get("photo") else ("Foto" if a.get("photo_credit") else "Illustrazione")
     href=("#crediti-foto" if local else local_url(a)+"#crediti-foto") if a.get("body") and a.get("slug") else ""
     if not href: return ""
     return f'<a class="photo-credit-link" href="{esc(href)}" aria-label="{esc(label)}: autore, fonte e licenza">{esc(label)}</a>'
@@ -2061,8 +2072,7 @@ def section_block(key, label, items):
         return f'<section id="{key}"><h2>{esc(label)}</h2><p class="empty">Nessuna notizia al momento.</p></section>\n'
     big = next((a for a in items if editorial_image(a)),items[0])
     others = [a for a in items if a["id"] != big["id"]]
-    mini = "".join(f'<a href="{esc(local_url(a))}"{link_attrs(a)}><strong>{esc(a["title"])}</strong>'
-                   f'<span class="meta">{fmt_date(a["published"])}</span></a>' for a in others)
+    mini = "".join(latest_html_item(a) for a in others)
     return (f'<section id="{key}"><h2>{esc(label)}</h2><div class="sec"><div class="big">{card_html(big)}</div>'
             f'<div class="mini">{mini}</div></div><a class="more" href="/sezione/{key}.html">Tutte le notizie: {esc(label)} →</a></section>\n')
 
@@ -2452,6 +2462,7 @@ def main():
         audit_archive(client,data,rome_now)
     if published or rome_now.minute%30<12:
         image_registry.enrich(data, log=log)
+    image_registry.fill_context(data, log=log)
     maybe_digest(client, data)
     save_data(data)
     render(data)
@@ -2476,6 +2487,7 @@ if __name__ == "__main__":
         normalize_archive(data)
         if "--refresh-images" in sys.argv:
             image_registry.enrich(data, log=log)
+            image_registry.fill_context(data, log=log)
             # Do not truncate or re-order the historical archive on a visual-only release.
             with open(DATA_FILE, "w", encoding="utf-8") as f:
                 json.dump(data, f, ensure_ascii=False, indent=1)

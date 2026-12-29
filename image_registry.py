@@ -217,3 +217,66 @@ def enrich(data, limit=MAX_LOOKUPS, log=print, now=None):
     covered=sum(valid(a.get("news_image")) for a in arts)
     older=sum(valid(a.get("news_image")) for a in archive)
     log(f"[foto] verifiche {stats['work']}; fotografie locali {covered}/{len(arts)}; archivio oltre 90: {older}/{len(archive)}")
+
+
+# Real, independently licensed context photographs. These never claim to depict
+# the event or the new show, and are replaced as soon as a subject photo is found.
+CONTEXT_FILES = {
+    "potter": ("Warner Bros Studio Tour London.jpg","Warner Bros. Studio Tour dedicato a Harry Potter, Londra, 2023"),
+    "boxoffice": ("Paris arthouse cinema seats.jpg","Poltrone di una sala cinematografica a Parigi"),
+    "cinema": ("Sala cine.jpg","Interno di una sala cinematografica"),
+    "industria": ("Distribution cinema 1.jpg","Spettatori in coda per acquistare biglietti al cinema"),
+    "tv": ("Television studio HTV.jpg","Telecamera in uno studio televisivo"),
+    "attualita": ("Locarno Film Festival.jpg","Piazza Grande durante il festival cinematografico di Locarno"),
+    "gundam": ("GUNDAM FACTORY YOKOHAMA 2023.jpg","Ingresso del Gundam Factory Yokohama, 2023"),
+}
+
+def context_keys(a):
+    title=norm(a.get("title",""))
+    if "harry potter" in title: yield "potter"
+    if re.search(r"\b(?:box office|incassi|incasso|botteghino)\b",title): yield "boxoffice"
+    # Studio/palinsesto context is explicitly labeled, not presented as a frame.
+    if re.search(r"\bgundam\b",title): yield "gundam"
+    yield a.get("section","cinema")
+    yield "cinema"
+
+def fill_context(data, log=print, now=None):
+    """Provide licensed landscape context only where current stories lack a subject image."""
+    now=now or datetime.now(timezone.utc)
+    bank=data.setdefault("context_registry",{})
+    def get(key):
+        if key not in CONTEXT_FILES: return None
+        file,subject=CONTEXT_FILES[key]
+        entry=bank.get(key,{})
+        if valid(entry.get("asset")): return entry["asset"]
+        if entry.get("retry_after","")>now.isoformat(): return None
+        try:
+            info=photo_info(file,subject)
+            if info and info["width"]>=1.2*info["height"]:
+                asset=localize(info)
+                if valid(asset):
+                    asset={**asset,"context":True}
+                    bank[key]={"asset":asset}
+                    log("[foto contesto] "+subject)
+                    return asset
+        except Exception as e:
+            log("[foto contesto] non disponibile "+key+" ("+type(e).__name__+")")
+        bank[key]={"retry_after":(now+timedelta(hours=1)).isoformat()}
+        return None
+    recent=[]
+    for a in data.get("articles",[]):
+        if a.get("own") or valid(a.get("news_image")): continue
+        if a.get("photo") and Path("foto",a["photo"]).is_file(): continue
+        try: stamp=datetime.fromisoformat(a["published"])
+        except (ValueError,TypeError,KeyError): continue
+        if stamp.tzinfo is None: stamp=stamp.replace(tzinfo=timezone.utc)
+        if now-timedelta(hours=48)<=stamp<=now+timedelta(minutes=10):
+            recent.append(a)
+    for a in recent:
+        if valid(a.get("context_image")): continue
+        for key in context_keys(a):
+            asset=get(key)
+            if asset:
+                a["context_image"]=asset
+                break
+    log(f"[foto contesto] coperte {sum(valid(a.get('context_image')) for a in recent)}/{len(recent)} notizie recenti senza foto specifica")

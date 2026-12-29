@@ -45,7 +45,7 @@ class ImagesTests(TestCase):
     def test_credit_and_own_photo(self):
         own={"photo":"visioni-una-porta.webp","title":"Una porta","section":"visioni"}
         self.assertIn("Illustrazione originale",update.image_credit(own,True))
-        self.assertIn("/foto/notizie/cover-",update.cover(own))
+        self.assertIn("/foto/notizie/crop-",update.cover(own))
         self.assertIn("photo-landscape",update.cover(own))
     def test_archive_uses_cache_beyond_90(self):
         older={"title":"Luca Guadagnino al cinema","tags":["Luca Guadagnino"],"published":"2025-01-01","section":"cinema"}
@@ -77,7 +77,7 @@ class ImagesTests(TestCase):
             self.assertEqual(update.photo_shape({}),"photo-portrait")
         with patch.object(update,"editorial_image",return_value=update.SITE+"/foto/test.webp"), patch.object(update,"local_photo_dimensions",return_value=(1000,650)):
             self.assertEqual(update.photo_shape({}),"photo-landscape")
-    def test_horizontal_derivative_preserves_full_portrait(self):
+    def test_horizontal_derivative_has_no_bars_and_preserves_original(self):
         from PIL import Image
         with TemporaryDirectory() as temp:
             path=Path(temp)/"portrait.webp"
@@ -89,12 +89,22 @@ class ImagesTests(TestCase):
                 with Image.open(result) as image:
                     self.assertEqual(image.size,(1280,720))
                     self.assertTrue(image.getpixel((640,360))[0]>200)
-                    self.assertTrue(image.getpixel((0,0))[0]<70)
+                    self.assertTrue(image.getpixel((0,0))[0]>200)
                 with Image.open(path) as original:
                     self.assertEqual(original.size,(500,900))
             finally:
                 os.chdir(cwd)
                 update.horizontal_local_photo.cache_clear()
+    def test_context_is_explicit_and_never_replaces_subject_photo(self):
+        a={"title":"Harry Potter premiere","section":"tv","summary":"Sommario","published":"2026-12-29T08:00:00+00:00","slug":"potter","id":"p","body":"Testo","source":"Anteprima"}
+        asset={"path":"/foto/notizie/"+"a"*20+".webp","subject":"Studio Tour","context":True,"author":"Autore","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","source":"https://commons.wikimedia.org/wiki/File:Example.jpg"}
+        a["context_image"]=asset
+        with patch.object(ir,"valid",side_effect=lambda x: isinstance(x,dict) and bool(x.get("path"))),patch.object(update,"horizontal_local_photo",side_effect=lambda p:p):
+            self.assertIn("Immagine di contesto",update.latest_html_item(a))
+            self.assertIn("immagine di contesto",update.image_credit(a,True))
+            a["news_image"]={**asset,"context":False,"subject":"Foto specifica"}
+            self.assertIn("Foto specifica",update.image_credit(a,True))
+            self.assertNotIn("Immagine di contesto",update.latest_html_item(a))
     def test_share_brand_and_youtube(self):
         h=update.head("Anteprima","Descrizione",update.SITE)
         self.assertIn('property="og:image" content="'+update.BRAND_IMAGE+'"',h)

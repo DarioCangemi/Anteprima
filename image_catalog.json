@@ -92,5 +92,17 @@
     "subject": "Raoul Bova e Liz Solari alla presentazione di Sei mai stata sulla Luna?, 2015",
     "replace_existing": true,
     "prefer_landscape": true
+  },
+  "Fielder e Oppenheim": {
+    "file": "Amanda Seyfried-2 Up in the Air TIFF09.jpg",
+    "subject": "Amanda Seyfried alla première di Up in the Air, Toronto, 2009",
+    "replace_existing": true,
+    "prefer_landscape": true
+  },
+  "Gabriel Garko": {
+    "file": "Eva Grimaldi and Gabriel Garko.jpg",
+    "subject": "Eva Grimaldi e Gabriel Garko, 2009",
+    "replace_existing": true,
+    "prefer_landscape": true
   }
 }
