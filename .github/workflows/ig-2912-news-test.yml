@@ -45,13 +45,13 @@ jobs:
                   except Exception: pass
                   codes=[str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
                   msg=str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
-                  msg=re.sub(r"\\S{23,}|https?://\\S+|\\d{9,}","…",msg)
+                  msg=re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
                   raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:220])
               except Exception:
                   raise SystemExit(label+" / Esito non confermato, non ripetere l'invio senza verifica.")
           def identifier(row):
               x=str(row.get("id",""))
-              require(re.fullmatch(r"\\d+",x),"ID mancante")
+              require(re.fullmatch(r"\d+",x),"ID mancante")
               return x
           caption="Harry Potter ha già battuto il record di HBO: 46,8 milioni di spettatori nel mondo per il primo episodio, in soli tre giorni. Il secondo ne ha raccolti 43,1 milioni. Il successo ha riportato il pubblico anche verso i film della saga.\n\nLa serie riuscirà a mantenere questi numeri nelle prossime settimane?\n\nL’articolo completo è su anteprimanews.com.\n\nFoto di contesto: Warner Bros. Studio Tour London (2023), Marmat564 / Wikimedia Commons, CC BY-SA 4.0, ridimensionata; copertina distribuita con la stessa licenza. https://creativecommons.org/licenses/by-sa/4.0"
           def unique():
@@ -69,7 +69,7 @@ jobs:
           require(fetch("vai.json").strip()==b"{}","Marker non valido")
           for i,digest in enumerate(hashes,1):
               image=fetch(f"{i:02}.jpg")
-              require(image.startswith(b"\\xff\\xd8") and hashlib.sha256(image).hexdigest()==digest,"Immagine non conforme")
+              require(image.startswith(b"\xff\xd8") and hashlib.sha256(image).hexdigest()==digest,"Immagine non conforme")
           print("Verificati 4 JPEG",flush=True)
           account=graph(user,"Verifica profilo",fields="id,username")
           require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante")
@@ -93,7 +93,7 @@ jobs:
           time.sleep(3)
           result=graph(mid,"Verifica pubblicazione",fields="id,permalink,media_type,username,caption,children{id}")
           link=result.get("permalink","")
-          require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\\.)?instagram\\.com/(?:anteprimanews/)?p/[\\w-]+/?",link),"Link o profilo non verificati")
+          require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Link o profilo non verificati")
           print("LINK VERIFICATO: "+link,flush=True)
           require(result.get("media_type")=="CAROUSEL_ALBUM" and len(result["children"]["data"])==4 and result.get("caption")==caption,"Formato o testo non verificati")
           print("CAROSELLO CONFERMATO: 4 tavole, didascalia e profilo corretti.",flush=True)
