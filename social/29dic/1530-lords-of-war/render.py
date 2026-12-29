@@ -27,6 +27,9 @@ if not pathlib.Path(serif).exists():
     bold="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 def draw(d,x,y,s,size=42,face=sans,color=black):
     f=ImageFont.truetype(face,size)
+    while max(d.textlength(line,font=f) for line in s.split("\n"))>1015-x and size>26:
+        size-=1
+        f=ImageFont.truetype(face,size)
     for line in s.split("\n"):
         box=d.textbbox((x,y),line,font=f,anchor="lt")
         if box[2]>1017 or box[3]>1220:
