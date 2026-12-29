@@ -9,3 +9,6 @@ A cinquant'anni dal film di Martin Scorsese, quale altra scena riconoscereste da
 
 Foto d'archivio: Bryan Berlin / WikiPortraits, Tribeca 2026, Wikimedia Commons, CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0/). Ritaglio e impaginazione; card CC BY-SA 4.0.
 #TaxiDriver #MartinScorsese #FrameCult
+
+SHA256 foto sorgente: e4e0b5559284af064a2e27aa43b5145c11d196077542ea2035b71f44ec6a143b
+SHA256 card: ffc57cc6a8e09d41c04909e7ab49b9a5f9306d751d03ce6f810eab5cbbbf4d6c
