@@ -46,10 +46,20 @@
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://www.badtaste.it/feed"
  },
+ "bafta.org": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": null
+ },
  "berlinale.de/en/home.html": {
   "checked": "2026-12-29T16:33:18.653523+00:00",
   "sitemap_checked": true,
   "url": null
+ },
+ "bfi.org.uk": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": "https://www.bfi.org.uk/rss-feed"
  },
  "biccy.it": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
@@ -141,6 +151,11 @@
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://collider.com/feed"
  },
+ "corriere.it/spettacoli": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": false,
+  "url": null
+ },
  "dailymail.co.uk/tvshowbiz": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://www.dailymail.co.uk/tvshowbiz/index.rss"
@@ -202,6 +217,11 @@
   "checked": "2026-12-22T12:21:13.612669+00:00",
   "url": null
  },
+ "europeanfilmacademy.org": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": "https://www.europeanfilmacademy.org/feed/"
+ },
  "extratv.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://extratv.com/rss"
@@ -258,6 +278,11 @@
  "gamesradar.com/total-film": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://www.gamesradar.com/feeds.xml"
+ },
+ "goldenglobes.com": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": "https://goldenglobes.com/feed/"
  },
  "hellomagazine.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
@@ -335,6 +360,11 @@
   "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
+ "netflix.com/tudum": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": null
+ },
  "netflixlife.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://netflixlife.com/feed"
@@ -343,9 +373,19 @@
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://okmagazine.com/feed"
  },
+ "oscars.org/news": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": "https://www.oscars.org/rss.xml"
+ },
  "pagesix.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://pagesix.com/feed/"
+ },
+ "paramountpressexpress.com": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": null
  },
  "parismatch.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
@@ -363,6 +403,26 @@
   "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
+ "press.amazonmgmstudios.com": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": null
+ },
+ "press.disneyplus.com/news": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": null
+ },
+ "press.hulu.com": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": null
+ },
+ "press.wbd.com": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": null
+ },
  "primetimer.com": {
   "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
@@ -373,6 +433,11 @@
  },
  "raicinema.it": {
   "checked": "2026-12-29T16:13:32.216952+00:00",
+  "url": null
+ },
+ "raicultura.it/cinema": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": false,
   "url": null
  },
  "rbcasting.com": {
@@ -395,6 +460,11 @@
   "checked": "2026-12-29T16:33:18.653523+00:00",
   "sitemap_checked": true,
   "url": "https://www.romacinemafest.it/it/feed/"
+ },
+ "sagawards.org": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": "https://www.sagawards.org/rss.xml"
  },
  "screendaily.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
@@ -449,9 +519,19 @@
   "checked": "2026-12-29T16:13:32.216952+00:00",
   "url": null
  },
+ "televisionacademy.com": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": true,
+  "url": null
+ },
  "telltaletv.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://telltaletv.com/feed/"
+ },
+ "tg24.sky.it/spettacolo/cinema": {
+  "checked": "2026-12-29T17:21:04.601321+00:00",
+  "sitemap_checked": false,
+  "url": null
  },
  "theblast.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",

@@ -1,6 +1,40 @@
 {
  "articles": [
   {
+   "id": "89ed12b5b338",
+   "section": "attualita",
+   "title": "San Carlo, Macciardi: la stagione 2027-28 si apre con Lucia di Lammermoor",
+   "summary": "Il sovrintendente fa al Mattino il bilancio dell'anno: Schiaccianoci esaurito per tredici repliche, abbonati della lirica stabili, sinfonica in lieve crescita. A luglio Tosca all'Arena Flegrea.",
+   "body": "Sarà Lucia di Lammermoor ad aprire la stagione 2027/28 del Teatro di San Carlo di Napoli. Lo ha detto il sovrintendente e direttore artistico Fulvio Macciardi in un'intervista al Mattino, ricordando che Donizetti scrisse l'opera per il San Carlo e che è un autore che, parole sue, «ha tanto dato a Napoli».\n\nMacciardi definisce «confortanti» i dati di fine anno. Gli abbonati della lirica tengono, quelli della sinfonica sono in lieve aumento, forse anche perché la programmazione è tornata a puntare su solisti e grandi appuntamenti sinfonici e non solo su recital di canto. La stagione è partita con la Nona di Beethoven e la Seconda di Mahler, con la sala piena.\n\nTutte esaurite le tredici repliche dello Schiaccianoci. Secondo il sovrintendente c'è un pubblico nuovo, con molti giovani che vanno a vedere il balletto in abito elegante.\n\nIl teatro sta valutando di rinforzare l'organico per aumentare la produttività. Per la biglietteria sono previste altre iniziative, tra cui eventi pensati per gli abbonati, che potrebbero coinvolgere nuovi sponsor. A luglio andrà in scena Tosca all'Arena Flegrea.",
+   "slug": "san-carlo-macciardi-la-stagione-2027-28-si-apre-con-lucia-di-89ed12",
+   "tags": [
+    "Fulvio Macciardi",
+    "Teatro di San Carlo",
+    "Lucia di Lammermoor"
+   ],
+   "scene": "palco",
+   "work": "Lucia di Lammermoor",
+   "source": "ANSA Cultura e Spettacoli",
+   "url": "https://www.ansa.it/sito/notizie/cultura/teatro/2026/12/29/macciardi-al-san-carlo-pubblico-nuovo-stagione-2027-28-apre-con-lucia_815989ce-aa4a-4431-8a9d-954909f96d85.html",
+   "source_published": "2026-12-29T16:36:19+00:00",
+   "published": "2026-12-29T17:21:50.387355+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Macciardi, al San Carlo pubblico nuovo, stagione 2027-28 apre con Lucia di Lammermoor",
+   "context_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Locarno_Film_Festival.jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Boris Maric",
+    "subject": "Piazza Grande durante il festival cinematografico di Locarno",
+    "file": "File:Locarno Film Festival.jpg",
+    "width": 5312,
+    "height": 2988,
+    "path": "/foto/notizie/4bdeddb98a14e56b3abb.webp",
+    "context": true
+   }
+  },
+  {
    "id": "751e72d6f732",
    "section": "tv",
    "title": "Oswald, il trailer della serie Disney+ di Jon Favreau: tre episodi dal 17 febbraio",
@@ -11768,10 +11802,6 @@
   }
  ],
  "seen": [
-  "daaf316b8f76",
-  "70fdcd94e076",
-  "b56eda50f5a8",
-  "b30c9ae9c60e",
   "2ef5a5529079",
   "46bfd5270623",
   "d9dbd7ad9f2c",
@@ -15767,7 +15797,11 @@
   "75b83ec82413",
   "1d5b5273b28f",
   "d4cab1a44a57",
-  "751e72d6f732"
+  "751e72d6f732",
+  "0a99636fafd2",
+  "890d6e99a134",
+  "7efd6664e575",
+  "89ed12b5b338"
  ],
  "version": 4,
  "digests": [
@@ -20687,30 +20721,42 @@
   "giacomo montanari": {
    "retry_after": "2027-01-03T16:14:51.683907+00:00",
    "catalog_file": null
+  },
+  "lucia di lammermoor": {
+   "retry_after": "2027-01-03T17:22:00.199696+00:00",
+   "catalog_file": null
+  },
+  "fulvio macciardi": {
+   "retry_after": "2027-01-03T17:22:00.199696+00:00",
+   "catalog_file": null
+  },
+  "teatro di san carlo": {
+   "retry_after": "2027-01-03T17:22:00.199696+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-29",
-  "attempts": 91,
-  "rejected": 82,
-  "last_checked": "2026-12-29T17:33:18.652618+01:00",
+  "attempts": 95,
+  "rejected": 85,
+  "last_checked": "2026-12-29T18:21:04.599992+01:00",
   "outcomes": {
-   "decisione redattore": 6,
+   "decisione redattore": 9,
    "revisione: lunghezza sommario": 1,
    "lunghezza bozza": 1,
    "revisione: rifiuto del caporedattore": 4,
    "revisione: lunghezza corpo": 3,
    "parola del filtro nel testo scritto": 1,
-   "accettata": 3,
+   "accettata": 4,
    "correzione formale supplementare": 1
   },
-  "feeds_live": 72,
-  "feeds_total": 78,
-  "candidates_available": 274,
+  "feeds_live": 79,
+  "feeds_total": 83,
+  "candidates_available": 287,
   "candidates_selected": 36,
   "repairs": 1,
-  "sources_pending": 28
+  "sources_pending": 12
  },
  "editorial_audit": {
   "day": "2026-12-29",
