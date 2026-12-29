@@ -2403,7 +2403,18 @@
    "img": "https://upload.wikimedia.org/wikipedia/commons/8/86/William_Shatner_Photo_Op_GalaxyCon_Richmond_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "img_credit": "Foto: Super Festivals from Ft. Lauderdale, USA / <a href=\"https://commons.wikimedia.org/wiki/File:William_Shatner_Photo_Op_GalaxyCon_Richmond_2026.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 4.0)",
    "img_alt": "William Shatner",
-   "photo_tried": true
+   "photo_tried": true,
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:William_Shatner_Photo_Op_GalaxyCon_Richmond_2026.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Super Festivals from Ft. Lauderdale, USA",
+    "subject": "William Shatner",
+    "file": "File:William Shatner Photo Op GalaxyCon Richmond 2026.jpg",
+    "width": 896,
+    "height": 1195,
+    "path": "/foto/notizie/abe08369d0c24bb6e201.webp"
+   }
   },
   {
    "id": "94d82d19a221",
@@ -3109,7 +3120,18 @@
    "scene": "tv",
    "source": "BadTaste",
    "url": "https://www.badtaste.it/articoli/nord-sud-ovest-est-perche-la-storia-degli-883-e-una-leggenda-la-serie-e-nata-da-un-mistero-di-30-anni",
-   "published": "2026-11-22T19:06:25+00:00"
+   "published": "2026-11-22T19:06:25+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Sibilia_Lega_Nerd_2017.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Lega Nerd",
+    "subject": "Sydney Sibilia",
+    "file": "File:Sydney Sibilia Lega Nerd 2017.png",
+    "width": 600,
+    "height": 600,
+    "path": "/foto/notizie/53b0a3baa632821de047.webp"
+   }
   },
   {
    "id": "ea2c4525ebf2",
@@ -3590,7 +3612,18 @@
    "scene": "premiere",
    "source": "parismatch.com",
    "url": "https://www.parismatch.com/leclerc-hamilton-vasseur-trois-decisions-prendre-pour-que-ferrari-retrouve-sommets-formule-1-en-2027-5osJmuAocBlpkx7qxah8vG",
-   "published": "2026-11-22T17:02:44+00:00"
+   "published": "2026-11-22T17:02:44+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lewis_Hamilton_2022_S%C3%A3o_Paulo_Grand_Prix_(52498120773)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Foto: Beto Issa/F1 GP São Paulo",
+    "subject": "Lewis Hamilton",
+    "file": "File:Lewis Hamilton 2022 São Paulo Grand Prix (52498120773) (cropped).jpg",
+    "width": 656,
+    "height": 875,
+    "path": "/foto/notizie/93bef742d5c5859638bc.webp"
+   }
   },
   {
    "id": "5982cd6583d9",
@@ -11197,7 +11230,18 @@
    "scene": "vinile",
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/11/20/entertainment/jaw-dropping-salaries-of-music-industrys-highest-paid-execs-revealed/",
-   "published": "2026-11-20T22:15:27+00:00"
+   "published": "2026-11-20T22:15:27+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lucian_Grainge_at_State_of_the_Entertainment_Industry_2018.jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Luke Harold",
+    "subject": "Lucian Grainge",
+    "file": "File:Lucian Grainge at State of the Entertainment Industry 2018.jpg",
+    "width": 1007,
+    "height": 1835,
+    "path": "/foto/notizie/22003592b15b17cb5340.webp"
+   }
   },
   {
    "id": "226c919b07b0",
@@ -11214,7 +11258,18 @@
    "source": "collider.com",
    "url": "https://collider.com/roald-dahl-matilda-streaming-success-hbo-max-november-2026/",
    "published": "2026-11-20T22:15:12+00:00",
-   "modified": "2026-12-28T22:58:36.966572+00:00"
+   "modified": "2026-12-28T22:58:36.966572+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Roald_Dahl_(1982).jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Hans van Dijk for Anefo",
+    "subject": "Roald Dahl",
+    "file": "File:Roald Dahl (1982).jpg",
+    "width": 1043,
+    "height": 1391,
+    "path": "/foto/notizie/fec89d27cfd09edb6dd3.webp"
+   }
   },
   {
    "id": "d0bd5b4317d7",
@@ -11229,7 +11284,18 @@
    "scene": "ciak",
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/20/jordan-peeles-next-movie-finally-set-to-start-shooting-in-early-2027",
-   "published": "2026-11-20T22:09:16+00:00"
+   "published": "2026-11-20T22:09:16+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jordan_Peele_2012.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Kevin Edwards from Palo Alto",
+    "subject": "Jordan Peele",
+    "file": "File:Jordan Peele 2012.jpg",
+    "width": 2550,
+    "height": 2850,
+    "path": "/foto/notizie/dbb5dde065d56565b075.webp"
+   }
   },
   {
    "id": "29c6d17a640c",
@@ -11272,7 +11338,18 @@
    "scene": "tv",
    "source": "okmagazine.com",
    "url": "https://okmagazine.com/p/chris-pratt-reveals-arnold-schwarzenegger-gifts-grandkids-giant-portrait-himself-santa-christmas/",
-   "published": "2026-11-20T21:24:17+00:00"
+   "published": "2026-11-20T21:24:17+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chris_Pratt_(43004432134)_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Peoria, AZ, United States of America",
+    "subject": "Chris Pratt",
+    "file": "File:Chris Pratt (43004432134) (cropped).jpg",
+    "width": 1761,
+    "height": 2348,
+    "path": "/foto/notizie/7697f33f32022ceea862.webp"
+   }
   },
   {
    "id": "910df58f0e46",
@@ -11394,7 +11471,18 @@
    "scene": "microfono",
    "source": "pagesix.com",
    "url": "https://pagesix.com/2026/11/20/style/lana-del-rey-pays-homage-to-gta-6-with-blinged-out-birkin-after-video-game-album-release/",
-   "published": "2026-11-20T21:00:47+00:00"
+   "published": "2026-11-20T21:00:47+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lana_Del_Rey_at_the_Echo_Awards_2013.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Avda",
+    "subject": "Lana Del Rey",
+    "file": "File:Lana Del Rey at the Echo Awards 2013.jpg",
+    "width": 1541,
+    "height": 2048,
+    "path": "/foto/notizie/6e1ebe83e7e599830e36.webp"
+   }
   },
   {
    "id": "f2fafd9bbfeb",
@@ -11428,7 +11516,18 @@
    "scene": "streaming",
    "source": "Cinefilos",
    "url": "https://cinefilos.it/serie-tv/approfondimento/percy-jackson-3-thalia-grace-profezia-731957",
-   "published": "2026-11-20T20:45:50+00:00"
+   "published": "2026-11-20T20:45:50+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tamara_smart_2019_2.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "NickRewind",
+    "subject": "Tamara Smart",
+    "file": "File:Tamara smart 2019 2.jpg",
+    "width": 638,
+    "height": 860,
+    "path": "/foto/notizie/3c16238f2b691082d639.webp"
+   }
   },
   {
    "id": "1a25dcc21a8d",
@@ -11445,22 +11544,21 @@
    "scene": "ciak",
    "source": "worldofreel.com",
    "url": "https://www.worldofreel.com/blog/2026/11/20/sterling-k-brown-to-join-nicolas-cage-in-osgood-perkins-new-longlegs-movie",
-   "published": "2026-11-20T20:16:33+00:00"
+   "published": "2026-11-20T20:16:33+00:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sterling_K_Brown_-_Paradise.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Kevin Paul",
+    "subject": "Sterling K. Brown",
+    "file": "File:Sterling K Brown - Paradise.jpg",
+    "width": 1600,
+    "height": 2000,
+    "path": "/foto/notizie/64acc915505e2135e792.webp"
+   }
   }
  ],
  "seen": [
-  "7ca1d5b3ac05",
-  "c96dbb5c8d2f",
-  "0254a991ea87",
-  "a2759a2526e0",
-  "c8b31e89a184",
-  "2a09c46ac8b6",
-  "3b809d10c5c7",
-  "d0fd526cf1e4",
-  "a66b8ac798d0",
-  "152e0f32f8a4",
-  "410554f3357c",
-  "4160e6f124d7",
   "b66a078ddb60",
   "ee6c3c224e49",
   "ac37dbc4b647",
@@ -15448,7 +15546,19 @@
   "35edda4f39a1",
   "5f7ca2962713",
   "c175cd7eba24",
-  "ef30c64e1770"
+  "ef30c64e1770",
+  "43e2531b1837",
+  "fb5390f52cad",
+  "6508522c510e",
+  "07d299a3c008",
+  "933ffa6d102b",
+  "20532d4f6be9",
+  "589e41cd943c",
+  "071fb35378af",
+  "40a18c0dce81",
+  "7194861a57ba",
+  "52c995a790c2",
+  "10e9cfca2a83"
  ],
  "version": 4,
  "digests": [
@@ -20132,14 +20242,190 @@
   "break clause": {
    "retry_after": "2027-01-03T07:24:21.379031+00:00",
    "catalog_file": null
+  },
+  "universal music group": {
+   "retry_after": "2027-01-03T10:06:27.789333+00:00",
+   "catalog_file": null
+  },
+  "lucian grainge": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lucian_Grainge_at_State_of_the_Entertainment_Industry_2018.jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Luke Harold",
+    "subject": "Lucian Grainge",
+    "file": "File:Lucian Grainge at State of the Entertainment Industry 2018.jpg",
+    "width": 1007,
+    "height": 1835,
+    "path": "/foto/notizie/22003592b15b17cb5340.webp"
+   },
+   "catalog_file": null
+  },
+  "roald dahl": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Roald_Dahl_(1982).jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Hans van Dijk for Anefo",
+    "subject": "Roald Dahl",
+    "file": "File:Roald Dahl (1982).jpg",
+    "width": 1043,
+    "height": 1391,
+    "path": "/foto/notizie/fec89d27cfd09edb6dd3.webp"
+   },
+   "catalog_file": null
+  },
+  "jordan peele": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jordan_Peele_2012.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Kevin Edwards from Palo Alto",
+    "subject": "Jordan Peele",
+    "file": "File:Jordan Peele 2012.jpg",
+    "width": 2550,
+    "height": 2850,
+    "path": "/foto/notizie/dbb5dde065d56565b075.webp"
+   },
+   "catalog_file": null
+  },
+  "chris pratt": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chris_Pratt_(43004432134)_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Peoria, AZ, United States of America",
+    "subject": "Chris Pratt",
+    "file": "File:Chris Pratt (43004432134) (cropped).jpg",
+    "width": 1761,
+    "height": 2348,
+    "path": "/foto/notizie/7697f33f32022ceea862.webp"
+   },
+   "catalog_file": null
+  },
+  "peter farrelly": {
+   "retry_after": "2027-01-03T10:06:27.789333+00:00",
+   "catalog_file": null
+  },
+  "hayden christensen": {
+   "retry_after": "2027-01-03T10:06:27.789333+00:00",
+   "catalog_file": null
+  },
+  "lana del rey": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lana_Del_Rey_at_the_Echo_Awards_2013.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Avda",
+    "subject": "Lana Del Rey",
+    "file": "File:Lana Del Rey at the Echo Awards 2013.jpg",
+    "width": 1541,
+    "height": 2048,
+    "path": "/foto/notizie/6e1ebe83e7e599830e36.webp"
+   },
+   "catalog_file": null
+  },
+  "levi chrisopulos": {
+   "retry_after": "2027-01-03T10:06:27.789333+00:00",
+   "catalog_file": null
+  },
+  "olive abercrombie": {
+   "retry_after": "2027-01-03T10:06:27.789333+00:00",
+   "catalog_file": null
+  },
+  "tamara smart": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tamara_smart_2019_2.jpg",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "NickRewind",
+    "subject": "Tamara Smart",
+    "file": "File:Tamara smart 2019 2.jpg",
+    "width": 638,
+    "height": 860,
+    "path": "/foto/notizie/3c16238f2b691082d639.webp"
+   },
+   "catalog_file": null
+  },
+  "sterling k brown": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sterling_K_Brown_-_Paradise.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Kevin Paul",
+    "subject": "Sterling K. Brown",
+    "file": "File:Sterling K Brown - Paradise.jpg",
+    "width": 1600,
+    "height": 2000,
+    "path": "/foto/notizie/64acc915505e2135e792.webp"
+   },
+   "catalog_file": null
+  },
+  "william shatner": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:William_Shatner_Photo_Op_GalaxyCon_Richmond_2026.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Super Festivals from Ft. Lauderdale, USA",
+    "subject": "William Shatner",
+    "file": "File:William Shatner Photo Op GalaxyCon Richmond 2026.jpg",
+    "width": 896,
+    "height": 1195,
+    "path": "/foto/notizie/abe08369d0c24bb6e201.webp"
+   },
+   "catalog_file": null
+  },
+  "sydney sibilia": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney_Sibilia_Lega_Nerd_2017.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Lega Nerd",
+    "subject": "Sydney Sibilia",
+    "file": "File:Sydney Sibilia Lega Nerd 2017.png",
+    "width": 600,
+    "height": 600,
+    "path": "/foto/notizie/53b0a3baa632821de047.webp"
+   },
+   "catalog_file": null
+  },
+  "lewis hamilton": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lewis_Hamilton_2022_S%C3%A3o_Paulo_Grand_Prix_(52498120773)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Foto: Beto Issa/F1 GP São Paulo",
+    "subject": "Lewis Hamilton",
+    "file": "File:Lewis Hamilton 2022 São Paulo Grand Prix (52498120773) (cropped).jpg",
+    "width": 656,
+    "height": 875,
+    "path": "/foto/notizie/93bef742d5c5859638bc.webp"
+   },
+   "catalog_file": null
+  },
+  "le nuove avventure di sabrina": {
+   "retry_after": "2027-01-03T10:06:27.789333+00:00",
+   "catalog_file": null
+  },
+  "daniele piervincenzi": {
+   "retry_after": "2027-01-03T10:06:27.789333+00:00",
+   "catalog_file": null
+  },
+  "no fakes act": {
+   "retry_after": "2027-01-03T10:06:27.789333+00:00",
+   "catalog_file": null
+  },
+  "roberto strippoli": {
+   "retry_after": "2027-01-03T10:06:27.789333+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-29",
-  "attempts": 60,
-  "rejected": 54,
-  "last_checked": "2026-12-29T10:21:01.904947+01:00"
+  "attempts": 72,
+  "rejected": 66,
+  "last_checked": "2026-12-29T11:04:38.862231+01:00"
  },
  "editorial_audit": {
   "day": "2026-12-29",
