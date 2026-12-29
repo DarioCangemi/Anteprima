@@ -27,3 +27,5 @@ jobs:
           git add social/29dic/1530-lords-of-war/01.jpg social/29dic/1530-lords-of-war/02.jpg social/29dic/1530-lords-of-war/03.jpg social/29dic/1530-lords-of-war/04.jpg
           git -c user.name='Anteprima redazione' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Quattro tavole Lords of War da verificare'
           git push origin HEAD:refs/heads/ig-20261229-1530-lords-of-war
+
+# Seconda prova di sola grafica: adattamento tipografico corretto.
