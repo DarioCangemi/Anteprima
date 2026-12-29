@@ -721,7 +721,8 @@
    "cited": true,
    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/545/1362616.jpg",
    "poster_credit": "Immagine: <a href=\"https://www.tvmaze.com\" target=\"_blank\" rel=\"noopener noreferrer\">TVmaze</a> (CC BY-SA)",
-   "photo_tried": true
+   "photo_tried": true,
+   "audit_retry_after": "2027-01-05T09:21:07.055365+01:00"
   },
   {
    "id": "a3545f7a0ddb",
@@ -20138,11 +20139,11 @@
   "day": "2026-12-29",
   "attempts": 60,
   "rejected": 54,
-  "last_checked": "2026-12-29T08:20:59.399282+01:00"
+  "last_checked": "2026-12-29T09:21:07.055365+01:00"
  },
  "editorial_audit": {
   "day": "2026-12-29",
-  "attempts": 2,
+  "attempts": 3,
   "corrected": 0
  }
 }
