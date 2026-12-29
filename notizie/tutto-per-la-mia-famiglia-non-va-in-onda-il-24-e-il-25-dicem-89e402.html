@@ -217,7 +217,7 @@ footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
 .social-link:hover{color:var(--red)}
 @media(max-width:510px){.toplinks{width:100%;justify-content:space-between;margin:0}.social-links{gap:12px}.top .search input{width:115px}}
 .card-text{border-top:1px solid var(--line);padding-top:12px}
-.latest a.latest-item{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line)}
+.latest a.latest-item,.mini a.latest-item{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line)}
 .latest-wrap:last-child .latest-item{border-bottom:0}
 .latest-thumb{flex:0 0 110px;min-width:0}
 .latest-thumb .cover{aspect-ratio:4/3}
@@ -225,9 +225,9 @@ footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
 .cover img.editorial-photo,.cover img.editorial-art{object-fit:contain;object-position:center;background:#e8e2d7}
 .latest-thumb .cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
 .lead .cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
-/* Horizontal editorial frame for all visual formats, preserving the original image. */
+/* Full-bleed editorial photography: no letterboxing or pillarboxing. */
 .cover,.article-photo .cover,.lead .cover,.cover:has(.photo-portrait),.cover:has(.photo-square){aspect-ratio:16/9;height:auto;max-height:none;background:#24201e;display:block}
-.cover img.editorial-photo,.cover img.editorial-art,.article-photo .cover img,.cover img.editorial-photo.photo-portrait,.cover img.editorial-photo.photo-square,.lead .cover img.editorial-photo,.latest-thumb .cover img.editorial-photo{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;background:#24201e}
+.cover img.editorial-photo,.cover img.editorial-art,.article-photo .cover img,.cover img.editorial-photo.photo-portrait,.cover img.editorial-photo.photo-square,.lead .cover img.editorial-photo,.latest-thumb .cover img.editorial-photo{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;background:transparent}
 .latest-thumb .cover{aspect-ratio:16/9}
 .grid .cover{aspect-ratio:16/9}
 .photo-credit-link{position:static;display:inline-block;background:transparent;color:var(--muted)!important;padding:4px 0!important;font-size:.66rem;line-height:1.2}
