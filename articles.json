@@ -22,13 +22,15 @@
    "deep": true,
    "cited": true,
    "news_image": {
-    "source": "https://commons.wikimedia.org/wiki/File:Nathan_Fielder.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Northwest",
-    "subject": "Nathan Fielder",
-    "file": "File:Nathan Fielder.jpg",
-    "path": "/foto/notizie/eefffd8d43a55daacee7.webp"
+    "source": "https://commons.wikimedia.org/wiki/File:Amanda_Seyfried_from_While_We%27re_Young_(15167243142).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Harvey K from Toronto, Canada",
+    "subject": "Amanda Seyfried a Toronto per While We're Young, 2014",
+    "file": "File:Amanda Seyfried from While We're Young (15167243142).jpg",
+    "width": 1024,
+    "height": 682,
+    "path": "/foto/notizie/9f3e65ae25ba4bb38626.webp"
    }
   },
   {
@@ -20514,8 +20516,18 @@
    "catalog_file": null
   },
   "fielder e oppenheim": {
-   "retry_after": "2027-01-03T10:19:08.932513+00:00",
-   "catalog_file": "Amanda Seyfried-2 Up in the Air TIFF09.jpg"
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Amanda_Seyfried_from_While_We%27re_Young_(15167243142).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Harvey K from Toronto, Canada",
+    "subject": "Amanda Seyfried a Toronto per While We're Young, 2014",
+    "file": "File:Amanda Seyfried from While We're Young (15167243142).jpg",
+    "width": 1024,
+    "height": 682,
+    "path": "/foto/notizie/9f3e65ae25ba4bb38626.webp"
+   },
+   "catalog_file": "Amanda Seyfried from While We're Young (15167243142).jpg"
   }
  },
  "image_archive_cursor": 402,
