@@ -1,0 +1,68 @@
+name: Anteprima News | Prepara Frame Cult Taxi Driver
+"on":
+  push:
+    branches: [ig-20261229-0830-taxi-driver]
+    paths: ['.github/workflows/ig-2912-0830-prepara.yml']
+permissions:
+  contents: write
+concurrency: ig-20261229-0830-prepara
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.ref == 'refs/heads/ig-20261229-0830-taxi-driver' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20261229-0830-taxi-driver
+      - name: Prepara la card senza credenziali Meta
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet Pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageOps, ImageFont, ImageDraw
+          import urllib.request, io, hashlib
+          from pathlib import Path
+          req=urllib.request.Request('https://upload.wikimedia.org/wikipedia/commons/7/7a/Robert_De_Niro_Taxi_Driver_Tribeca_Festival_2026-13.jpg', headers={'User-Agent':'AnteprimaNews/1.0 editorial research (https://anteprimanews.com)'})
+          with urllib.request.urlopen(req,timeout=30) as r:
+              raw=r.read(8000001)
+              assert r.headers.get_content_type()=='image/jpeg' and len(raw)<8000001
+          src=Image.open(io.BytesIO(raw))
+          assert src.size==(3333,5000) and src.format=='JPEG'
+          src=ImageOps.exif_transpose(src).convert('RGB')
+          canvas=Image.new('RGB',(1080,1350),'#101010')
+          d=ImageDraw.Draw(canvas)
+          ivory='#F3EEE3'; red='#E64237'; grey='#C7C1B5'
+          def f(face,size):
+              return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+face+'.ttf',size)
+          sans='DejaVuSans'; bold='DejaVuSans-Bold'; serif='DejaVuSerif'
+          d.text((64,45),'FRAME CULT',font=f(bold,30),fill=ivory)
+          d.rectangle((64,92,155,99),fill=red)
+          d.text((1016,46),'ANTEPRIMA',font=f(bold,25),fill=ivory,anchor='ra')
+          photo=ImageOps.fit(src,(952,740),Image.Resampling.LANCZOS,centering=(.5,.20))
+          canvas.paste(photo,(64,125))
+          d.text((64,880),"FOTO D'ARCHIVIO • TRIBECA 2026",font=f(sans,20),fill=grey)
+          d.text((64,907),"Bryan Berlin / WikiPortraits • CC BY-SA 4.0",font=f(sans,18),fill=grey)
+          d.text((64,962),"«You talkin’",font=f(serif,90),fill=ivory)
+          d.text((64,1063),"to me?»",font=f(serif,90),fill=ivory)
+          d.text((1016,1150),"TRAVIS BICKLE",font=f(bold,24),fill=red,anchor='ra')
+          d.line((64,1210,1016,1210),fill='#585550',width=2)
+          d.text((64,1240),'TAXI DRIVER',font=f(bold,32),fill=ivory)
+          d.text((64,1285),'1976  /  Martin Scorsese',font=f(sans,24),fill=grey)
+          d.text((1016,1290),'CC BY-SA 4.0',font=f(sans,18),fill=grey,anchor='ra')
+          path=Path('social/29dic/0830/card.jpg')
+          canvas.save(path,quality=94,subsampling=0,optimize=True)
+          with Image.open(path) as check:
+              assert check.size==(1080,1350) and check.format=='JPEG'
+              check.verify()
+          digest=hashlib.sha256(path.read_bytes()).hexdigest()
+          with open('social/29dic/0830/fonti.md','a') as notes:
+              notes.write('\nSHA256 foto sorgente: '+hashlib.sha256(raw).hexdigest()+'\nSHA256 card: '+digest+'\n')
+          print('Card JPEG 1080x1350, SHA256:',digest)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add social/29dic/0830/card.jpg social/29dic/0830/fonti.md
+          git commit -m 'Salva card e fonti Frame Cult Taxi Driver'
+          git push origin HEAD:refs/heads/ig-20261229-0830-taxi-driver
