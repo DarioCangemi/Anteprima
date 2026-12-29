@@ -11702,10 +11702,6 @@
   }
  ],
  "seen": [
-  "11983283c86b",
-  "42644790ff18",
-  "4b9c7081aedb",
-  "e09bc6047abb",
   "a3771058cae2",
   "289a2d6a5e30",
   "d96086b60bb9",
@@ -15701,7 +15697,11 @@
   "fa94644244c7",
   "36a8c85c53c1",
   "3b1c5969a1a9",
-  "e89a46996a03"
+  "e89a46996a03",
+  "107ea1b4b5f3",
+  "8849304dc43e",
+  "03fce240d102",
+  "75b83ec82413"
  ],
  "version": 4,
  "digests": [
@@ -20604,15 +20604,15 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-29",
-  "attempts": 84,
-  "rejected": 77,
-  "last_checked": "2026-12-29T12:01:01.141767+01:00",
+  "attempts": 88,
+  "rejected": 81,
+  "last_checked": "2026-12-29T12:21:01.395996+01:00",
   "outcomes": {
-   "decisione redattore": 4,
+   "decisione redattore": 6,
    "revisione: lunghezza sommario": 1,
    "lunghezza bozza": 1,
-   "revisione: rifiuto del caporedattore": 2,
-   "revisione: lunghezza corpo": 2,
+   "revisione: rifiuto del caporedattore": 3,
+   "revisione: lunghezza corpo": 3,
    "parola del filtro nel testo scritto": 1,
    "accettata": 1
   }
