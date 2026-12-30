@@ -104,5 +104,15 @@
     "subject": "Eva Grimaldi e Gabriel Garko, 2009",
     "replace_existing": true,
     "prefer_landscape": true
+  },
+  "Federico Fellini": {
+    "file": "Federico Fellini NYWTS.jpg",
+    "subject": "Federico Fellini, 1965, fotografia di Walter Albertin",
+    "prefer_landscape": true
+  },
+  "Piazza Politeama": {
+    "file": "Palermo, Teatro Politeama.jpg",
+    "subject": "Il Teatro Politeama Garibaldi a Palermo, 2008 (foto d’archivio)",
+    "prefer_landscape": true
   }
 }
