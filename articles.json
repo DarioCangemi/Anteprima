@@ -12469,6 +12469,40 @@
    }
   },
   {
+   "id": "76802dba04b6e455d885f19f6c7dbbe2d7c31899",
+   "section": "industria",
+   "title": "Centro Sperimentale, Pupi Avati lascia il cda. Il Fatto: attesi controlli del ministero",
+   "summary": "Le dimissioni sono confermate da una nota diffusa all’ANSA. Secondo Il Fatto Quotidiano, il ministero della Cultura intende avviare verifiche, non ancora formalizzate.",
+   "body": "Si chiude l’esperienza di Pupi Avati nel consiglio di amministrazione della Fondazione Centro Sperimentale di Cinematografia. Il regista, in carica dall’ottobre 2023, ha comunicato le proprie dimissioni in una nota diffusa dall’ANSA nella serata del 30 dicembre, motivando la scelta con ragioni personali. Ha inoltre ringraziato la presidenza e i consiglieri per l’esperienza condivisa.\n\nIn un articolo aggiornato nella stessa serata, Il Fatto Quotidiano riferisce che il ministro della Cultura Alessandro Giuli intenderebbe disporre controlli sulla Fondazione. Secondo la testata, gli ispettori dovrebbero intervenire dopo le festività, ma al momento della pubblicazione non risultava ancora adottato un provvedimento formale.\n\nL’uscita del regista e la prospettiva dei controlli sono due sviluppi distinti: non è stato comunicato alcun collegamento ufficiale fra le dimissioni e l’iniziativa ministeriale. Per il Centro Sperimentale, punto di riferimento della formazione cinematografica italiana, si apre intanto la questione della composizione del consiglio. Resta da attendere l’eventuale comunicazione formale del ministero, che consentirà di conoscere tempi e perimetro delle verifiche.",
+   "slug": "centro-sperimentale-pupi-avati-lascia-il-cda-il-fatto-attesi-76802d",
+   "tags": [
+    "Pupi Avati",
+    "Centro Sperimentale di Cinematografia",
+    "Cinema italiano"
+   ],
+   "scene": null,
+   "priority": 3,
+   "photo": null,
+   "link": null,
+   "linklabel": "Scopri di più",
+   "sponsor": null,
+   "source": "Redazione Anteprima News",
+   "own": true,
+   "url": "https://www.anteprimanews.com/notizie/centro-sperimentale-pupi-avati-lascia-il-cda-il-fatto-attesi-76802d.html",
+   "published": "2026-12-30T23:50:46.645582+01:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:2010-Pupi_Avati2.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Sampinz at Italian Wikipedia",
+    "subject": "Pupi Avati alla presentazione di Una sconfinata giovinezza, 2010",
+    "file": "File:2010-Pupi Avati2.JPG",
+    "width": 1000,
+    "height": 667,
+    "path": "/foto/notizie/ae31f739d9535af6cafd.webp"
+   }
+  },
+  {
    "id": "c9853c6fd29a8431f100c57f1cee266b5de8c5ff",
    "title": "Il caso De Gennaro e la memoria privata dello Stato",
    "section": "attualita",
@@ -19922,17 +19956,17 @@
   },
   "pupi avati": {
    "asset": {
-    "source": "https://commons.wikimedia.org/wiki/File:Pupi_Avati.jpg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "author": "Filippo Caranti aka User:Terrasque",
-    "subject": "Pupi Avati",
-    "file": "File:Pupi Avati.jpg",
-    "width": 2545,
-    "height": 3181,
-    "path": "/foto/notizie/600b48fab6e016142aa9.webp"
+    "source": "https://commons.wikimedia.org/wiki/File:2010-Pupi_Avati2.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Sampinz at Italian Wikipedia",
+    "subject": "Pupi Avati alla presentazione di Una sconfinata giovinezza, 2010",
+    "file": "File:2010-Pupi Avati2.JPG",
+    "width": 1000,
+    "height": 667,
+    "path": "/foto/notizie/ae31f739d9535af6cafd.webp"
    },
-   "catalog_file": null
+   "catalog_file": "2010-Pupi Avati2.JPG"
   },
   "focker in law": {
    "retry_after": "2027-01-02T23:28:45.578672+00:00",
@@ -21826,13 +21860,13 @@
  "source_cooldown": {},
  "publication_queue": [],
  "image_health": {
-  "specific": 287,
+  "specific": 288,
   "context": 24,
   "manual": 2,
   "legacy": 2,
   "missing": 213,
-  "total": 528,
+  "total": 529,
   "queue": 0,
-  "checked": "2026-12-30T23:49:19.962153+01:00"
+  "checked": "2026-12-30T23:50:47.540885+01:00"
  }
 }
