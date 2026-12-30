@@ -1,6 +1,38 @@
 {
  "articles": [
   {
+   "id": "34dd50a6e7ed",
+   "section": "tv",
+   "title": "Loredana Bertè torna coach a The Voice Kids, al via il 9 gennaio su Rai1",
+   "summary": "L'annuncio in una storia su Instagram, con i colleghi Clementino, Rocco Hunt, Nek e Arisa. La cantante è anche in gara al Festival di Sanremo con il brano Primafila.",
+   "body": "Loredana Bertè tornerà sulle poltrone rosse di The Voice Kids. L'ha annunciato lei stessa in una storia su Instagram: «Ciao sono Loredana e torno come coach a The Voice Kids».\n\nIl video, pubblicato inizialmente dalla pagina ufficiale italiana di The Voice, è introdotto dai colleghi coach Clementino, Rocco Hunt, Nek e Arisa, che dice: «Siamo tutti pazzi di lei!».\n\nIl talent è condotto da Antonella Clerici e la nuova edizione parte il 9 gennaio in prima serata su Rai1. Bertè non era tra i coach dell'ultima edizione di The Voice Senior, dove al suo posto c'era Fiorella Mannoia. L'impegno televisivo si somma alla partecipazione in gara al Festival di Sanremo con il brano Primafila.",
+   "slug": "loredana-berte-torna-coach-a-the-voice-kids-al-via-il-9-genn-34dd50",
+   "tags": [
+    "Loredana Bertè",
+    "Antonella Clerici"
+   ],
+   "scene": null,
+   "work": "The Voice Kids",
+   "source": "ANSA Cultura e Spettacoli",
+   "url": "https://www.ansa.it/sito/notizie/cultura/tv/2026/12/29/loredana-berte-torno-come-coach-a-the-voice-kids_a241ca77-61ec-4974-88fc-6bac09f32534.html",
+   "source_published": "2026-12-29T18:24:02+00:00",
+   "published": "2026-12-30T05:22:52.114942+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Loredana Bertè, 'torno come coach a The Voice Kids'",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Loredana_Bert%C3%A8_Sanremo_2019.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Radio Bruno",
+    "subject": "Loredana Bertè",
+    "file": "File:Loredana Bertè Sanremo 2019.png",
+    "width": 619,
+    "height": 744,
+    "path": "/foto/notizie/7e60cb48de52f5d3fcf7.webp"
+   }
+  },
+  {
    "id": "3ceebcc6c419",
    "section": "industria",
    "title": "Broadway, la settimana di Natale vale 56,3 milioni di dollari: +12% sulla precedente",
@@ -11835,14 +11867,6 @@
   }
  ],
  "seen": [
-  "5efec32008b5",
-  "2dc9f99fdde5",
-  "5e1ebcb89bec",
-  "7e54b925845d",
-  "477e79b90243",
-  "66aba0ea0778",
-  "35e2ce0c9f1e",
-  "f33909e75204",
   "dcea45b7e607",
   "4e3edc1a3e89",
   "64dd543385dc",
@@ -15834,7 +15858,15 @@
   "ebe0b999144b",
   "39bf7324a4e2",
   "f185d532368a",
-  "8b4cd0068d81"
+  "8b4cd0068d81",
+  "5d94bc59e3e6",
+  "a27f8d12f746",
+  "efe5c8ceb77a",
+  "634a7fdaa929",
+  "0b44b7e568b8",
+  "34dd50a6e7ed",
+  "ee10746a1314",
+  "aca67fbf49cd"
  ],
  "version": 4,
  "digests": [
@@ -20766,27 +20798,45 @@
   "teatro di san carlo": {
    "retry_after": "2027-01-03T17:22:00.199696+00:00",
    "catalog_file": null
+  },
+  "loredana berte": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Loredana_Bert%C3%A8_Sanremo_2019.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Radio Bruno",
+    "subject": "Loredana Bertè",
+    "file": "File:Loredana Bertè Sanremo 2019.png",
+    "width": 619,
+    "height": 744,
+    "path": "/foto/notizie/7e60cb48de52f5d3fcf7.webp"
+   },
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-30",
-  "attempts": 21,
-  "rejected": 20,
-  "last_checked": "2026-12-30T05:21:00.388728+01:00",
+  "attempts": 31,
+  "rejected": 27,
+  "last_checked": "2026-12-30T06:21:02.743725+01:00",
   "sources_pending": 0,
   "feeds_live": 81,
   "feeds_total": 85,
-  "candidates_available": 284,
+  "candidates_available": 270,
   "candidates_selected": 36,
-  "repairs": 3,
+  "repairs": 5,
   "outcomes": {
-   "correzione formale supplementare": 3,
-   "accettata": 1,
+   "correzione formale supplementare": 5,
+   "accettata": 2,
    "parola del filtro nel testo scritto": 1,
-   "decisione redattore": 16,
+   "decisione redattore": 21,
    "revisione: lunghezza corpo": 2,
-   "argomento politico": 1
+   "argomento politico": 1,
+   "errore tecnico": 2,
+   "revisione: rifiuto del caporedattore": 1,
+   "materiale insufficiente prima della bozza": 1,
+   "revisione: lunghezza titolo": 1
   }
  },
  "editorial_audit": {
@@ -20883,5 +20933,7 @@
    }
   }
  },
- "source_cooldown": {}
+ "source_cooldown": {
+  "dfb830f9db45": 1798615262.743725
+ }
 }
