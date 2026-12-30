@@ -21,6 +21,7 @@ import anthropic
 import feedparser
 import image_registry
 import editorial_desk
+import social_desk
 
 try:
     from zoneinfo import ZoneInfo
@@ -2630,6 +2631,7 @@ def render(data):
     render_static_pages()
     render_search_index(arts)
     render_sitemap(arts, tag_pages, digests)
+    write(social_desk.PAGE, social_desk.render(dated_articles(arts,now), now, active, local_url, editorial_image, SITE))
 
 
 # --------------------------------- MAIN ---------------------------------
