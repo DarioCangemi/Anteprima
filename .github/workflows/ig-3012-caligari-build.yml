@@ -1,0 +1,81 @@
+name: Anteprima | Frame Cult Caligari - preparazione
+"on":
+  push:
+    branches: [ig-20261230-0830-caligari]
+    paths: ['.github/workflows/ig-3012-caligari-build.yml']
+permissions:
+  contents: write
+concurrency: ig-20261230-0830-caligari-build
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.ref == 'refs/heads/ig-20261230-0830-caligari' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20261230-0830-caligari
+      - name: Componi una card da fotogramma verificato
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          import hashlib, io, pathlib, urllib.request
+          from PIL import Image, ImageDraw, ImageFont
+          p=pathlib.Path("social/30dic/0830-caligari")
+          p.mkdir(parents=True,exist_ok=True)
+          assert not (p/"card.jpg").exists()
+          url="https://upload.wikimedia.org/wikipedia/commons/3/30/The_Cabinet_of_Dr_Caligari_Conrad_Veidt.jpg"
+          req=urllib.request.Request(url,headers={"User-Agent":"AnteprimaNews/1.0 (editorial; https://anteprimanews.com)"})
+          with urllib.request.urlopen(req,timeout=30) as r:
+              data=r.read(2000000)
+          assert len(data)==1070667 and hashlib.sha1(data).hexdigest()=="6619f8a6457f3d5b9dc5b8eeb5e4848201ede124"
+          source=Image.open(io.BytesIO(data)).convert("RGB")
+          assert source.size==(2367,1889)
+          card=Image.new("RGB",(1080,1350),"#141211")
+          frame=source.resize((1080,round(1080*1889/2367)),Image.Resampling.LANCZOS)
+          card.paste(frame,(0,0))
+          d=ImageDraw.Draw(card)
+          sans="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+          bold="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+          serif="/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
+          ivory="#F4EDE1"
+          red="#DC433B"
+          d.rectangle((64,900,108,906),fill=red)
+          d.text((126,890),"FRAME CULT",font=ImageFont.truetype(bold,23),fill=ivory)
+          font=ImageFont.truetype(serif,76)
+          for y,line in [(944,"«Bis zum"),(1030,"Morgengrauen!»")]:
+              assert d.textbbox((64,y),line,font=font)[2]<1016
+              d.text((64,y),line,font=font,fill=ivory)
+          d.line((64,1169,1016,1169),fill="#615B55",width=1)
+          d.text((64,1190),"IL GABINETTO DEL DOTTOR CALIGARI",font=ImageFont.truetype(bold,24),fill=ivory)
+          d.text((64,1230),"1920  /  ROBERT WIENE",font=ImageFont.truetype(sans,23),fill="#C1B8AC")
+          d.text((1016,1291),"anteprima.",font=ImageFont.truetype(bold,31),fill=ivory,anchor="rs")
+          card.save(p/"card.jpg",quality=95,subsampling=0,optimize=True)
+          with Image.open(p/"card.jpg") as check:
+              assert check.size==(1080,1350) and check.format=="JPEG"
+              check.verify()
+          digest=hashlib.sha256((p/"card.jpg").read_bytes()).hexdigest()
+          (p/"card.sha256").write_text(digest+"\n")
+          (p/"fonti.md").write_text("""# Frame Cult | 30 dicembre 2026, 08:30
+          Film: Il gabinetto del dottor Caligari (Das Cabinet des Dr. Caligari, 1920), regia Robert Wiene.
+          Cesare, interpretato da Conrad Veidt, risponde ad Alan durante lo spettacolo al luna park: «Bis zum Morgengrauen!».
+          Testo originale e crediti verificati: https://genrekino.goethe-on-demand.de/movies/das-cabinet-des-dr-caligari
+          Contesto: https://www.deutschlandfunk.de/kinopremiere-der-unheimliche-dr-caligari-100.html
+          Fotogramma autentico del risveglio di Cesare, stessa sequenza dello spettacolo (non il preciso istante della battuta):
+          https://commons.wikimedia.org/wiki/File:The_Cabinet_of_Dr_Caligari_Conrad_Veidt.jpg
+          Fonte immagine: Robert Wiene, fotogramma del 1920, Wikimedia Commons, Public Domain Mark 1.0 (paese di origine, vita+70 e USA). Nessuna colonna sonora riprodotta.
+          https://creativecommons.org/publicdomain/mark/1.0/
+          Fonte file: https://upload.wikimedia.org/wikipedia/commons/3/30/The_Cabinet_of_Dr_Caligari_Conrad_Veidt.jpg
+          SHA-1 originale: 6619f8a6457f3d5b9dc5b8eeb5e4848201ede124
+          Fonte musica di accompagnamento successiva alla prima: https://www.2eleven.de/das-cabinet-des-dr-caligari-d-1920.html
+          Fotogramma ridimensionato proporzionalmente, senza ritocco dei volti.
+          SHA-256 card: """+digest+"\n",encoding="utf-8")
+          print("CARD_SHA256",digest,flush=True)
+          PY
+          git config user.name "Anteprima News"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/30dic/0830-caligari/card.jpg social/30dic/0830-caligari/card.sha256 social/30dic/0830-caligari/fonti.md
+          git commit -m "Prepara Frame Cult Caligari 30 dicembre"
+          git push origin HEAD:refs/heads/ig-20261230-0830-caligari
