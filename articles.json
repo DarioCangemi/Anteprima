@@ -11835,13 +11835,6 @@
   }
  ],
  "seen": [
-  "75cf11d7ddab",
-  "afeff71b8d31",
-  "f7464e311568",
-  "726ad4ed71d5",
-  "b1a35dcabb8e",
-  "452352a0d90a",
-  "c376e1b2f9e5",
   "5efec32008b5",
   "2dc9f99fdde5",
   "5e1ebcb89bec",
@@ -15834,7 +15827,14 @@
   "7696fc38019c",
   "bb6960966ee5",
   "b7c829108ff1",
-  "c144d4081a64"
+  "c144d4081a64",
+  "068e19341f89",
+  "84082e07d7d9",
+  "ae77a7f22126",
+  "ebe0b999144b",
+  "39bf7324a4e2",
+  "f185d532368a",
+  "8b4cd0068d81"
  ],
  "version": 4,
  "digests": [
@@ -20771,21 +20771,21 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-30",
-  "attempts": 14,
-  "rejected": 13,
-  "last_checked": "2026-12-30T02:50:11.970368+01:00",
+  "attempts": 21,
+  "rejected": 20,
+  "last_checked": "2026-12-30T03:20:55.001648+01:00",
   "sources_pending": 0,
   "feeds_live": 81,
   "feeds_total": 85,
-  "candidates_available": 297,
+  "candidates_available": 284,
   "candidates_selected": 36,
-  "repairs": 2,
+  "repairs": 3,
   "outcomes": {
-   "correzione formale supplementare": 2,
+   "correzione formale supplementare": 3,
    "accettata": 1,
    "parola del filtro nel testo scritto": 1,
-   "decisione redattore": 10,
-   "revisione: lunghezza corpo": 1,
+   "decisione redattore": 16,
+   "revisione: lunghezza corpo": 2,
    "argomento politico": 1
   }
  },
