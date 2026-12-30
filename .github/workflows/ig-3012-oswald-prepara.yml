@@ -78,7 +78,7 @@ jobs:
           d.line((64,620,1016,620),fill=fg,width=2)
           t(64,690,'3 episodi su Disney+',serif,56)
           l(64,820,['A un secolo dal suo debutto,','uno dei primi personaggi Disney','incontra una nuova generazione.'],sans,39,60)
-          t(64,1130,'La notizia su anteprimanews.com',bold,29,a)
+          t(64,1130,'Il trailer è già disponibile.',bold,29,a)
           save(im,4)
           dig={f'{i:02}.jpg':hashlib.sha256((p/f'{i:02}.jpg').read_bytes()).hexdigest() for i in range(1,5)}
           (p/'sha256.json').write_text(json.dumps(dig,sort_keys=True))
@@ -90,5 +90,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add social/30dic/1230-oswald/0{1,2,3,4}.jpg social/30dic/1230-oswald/sha256.json
-          git commit -m "Asset Oswald 30 dicembre 1230"
+          git commit -m "Asset Oswald 30 dicembre 1230 senza rimando bio"
           git push origin HEAD:refs/heads/ig-20261230-1230-oswald
