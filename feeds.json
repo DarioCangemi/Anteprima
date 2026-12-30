@@ -124,6 +124,11 @@
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://cinecitta.com/feed/"
  },
+ "cinecittanews.it": {
+  "checked": "2026-12-30T19:35:39.127250+00:00",
+  "sitemap_checked": false,
+  "url": "https://cinecittanews.it/feed"
+ },
  "cinefilos.it": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://cinefilos.it/feed"
@@ -144,6 +149,11 @@
  "cinematografo.it": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://www.cinematografo.it/sitemaps/rss"
+ },
+ "cinetecadibologna.it": {
+  "checked": "2026-12-30T19:35:39.127250+00:00",
+  "sitemap_checked": true,
+  "url": null
  },
  "cinetel.it": {
   "checked": "2026-12-29T16:33:18.653523+00:00",
@@ -207,6 +217,11 @@
  "e-duesse.it": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://www.e-duesse.it/feed/"
+ },
+ "eaglepictures.com": {
+  "checked": "2026-12-30T19:35:39.127250+00:00",
+  "sitemap_checked": true,
+  "url": null
  },
  "ecranlarge.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
@@ -336,6 +351,11 @@
   "sitemap_checked": true,
   "url": null
  },
+ "iwonderpictures.com": {
+  "checked": "2026-12-30T19:35:39.127250+00:00",
+  "sitemap_checked": true,
+  "url": "https://iwonderpictures.com/feed/"
+ },
  "joblo.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
   "url": "https://www.joblo.com/feed/"
@@ -371,6 +391,11 @@
   "checked": "2026-12-29T16:33:18.653523+00:00",
   "sitemap_checked": true,
   "url": null
+ },
+ "luckyred.it": {
+  "checked": "2026-12-30T19:35:39.127250+00:00",
+  "sitemap_checked": true,
+  "url": "https://www.luckyred.it/feed"
  },
  "lwlies.com": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
@@ -618,6 +643,11 @@
   "checked": "2026-12-29T16:33:18.653523+00:00",
   "sitemap_checked": true,
   "url": "https://www.torinofilmfest.org/it/feed/"
+ },
+ "triestefilmfestival.it": {
+  "checked": "2026-12-30T19:35:39.127250+00:00",
+  "sitemap_checked": true,
+  "url": "https://triestefilmfestival.it/feed/"
  },
  "tvblog.it": {
   "checked": "2026-11-03T11:43:59.520943+00:00",
