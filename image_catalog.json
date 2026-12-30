@@ -123,5 +123,18 @@
     "file": "Look Back press conference during the 31st Busan International Film Festival 03.png",
     "subject": "Conferenza stampa di Look Back al Festival di Busan, ottobre 2026",
     "prefer_landscape": true
+  },
+  "Cinema britannico": {
+    "file": "Odeon Leicester Square.jpg",
+    "subject": "Odeon Leicester Square, Londra, fotografia d’archivio del 2007",
+    "prefer_landscape": true
+  },
+  "Edoardo Leo": {
+    "file": "Edoardo Leo.jpg",
+    "subject": "Edoardo Leo, fotografia d’archivio"
+  },
+  "Lilo & Scratch": {
+    "file": "Disney Plus logo.svg",
+    "subject": "Logo della piattaforma Disney+, dal 2023"
   }
 }
