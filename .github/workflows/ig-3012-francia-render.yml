@@ -20,3 +20,5 @@ jobs:
           git add social/30dic/1530-francia/0*.jpg social/30dic/1530-francia/sha256.txt
           git commit -m "Asset verificati Francia 30 dicembre"
           git push origin HEAD:refs/heads/ig-20261230-1530-francia
+
+# Revisione numerica 2025 e data del bilancio.
