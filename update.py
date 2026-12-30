@@ -1726,6 +1726,16 @@ CSS += """
 .front-section-grid .front-card .cover{aspect-ratio:16/9}
 .front-period{font:500 .7rem/1.4 var(--sans);color:var(--muted);margin:0 0 12px}
 .front-visions .front-section-grid .cover{aspect-ratio:16/9}
+.front-guide{margin:24px 0 0;padding:24px;background:#eeeae0;border-top:3px solid var(--red);border-bottom:1px solid var(--line)}
+.front-guide .front-section-head h2{border-left:0;padding-left:0;font-size:2rem}
+.front-guide .front-section-head{margin-bottom:18px}
+.front-guide .front-card .photo-frame{margin-bottom:10px}
+.front-guide .front-card h3{font-size:clamp(1.15rem,1.8vw,1.55rem)}
+.guide-intro{font:400 1rem/1.5 var(--sans);color:var(--muted);max-width:680px;margin:6px 0 22px}
+.guide-archive{margin:24px 0;padding:18px 0;border-top:1px solid var(--line)}
+.guide-archive li{padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:680px){.front-guide{padding:16px;margin-top:18px}.front-guide .front-section-head h2{font-size:1.55rem}.front-guide .front-section-grid.count-2{grid-template-columns:1fr}.front-guide .front-card+.front-card{padding-top:16px;border-top:1px solid var(--line)}.front-guide .front-section-grid .front-card:nth-child(n+3) .photo-frame{float:none;max-width:none}.front-guide .front-card p{display:block}}
+
 .front-no-news{padding:24px 0;border-bottom:2px solid var(--text)}
 .front-no-news h1{font:900 2.4rem/1.1 var(--serif);margin:0 0 8px}
 .front-no-news p{color:var(--muted);margin:0}
@@ -1890,7 +1900,7 @@ def header_html(extra="", show_ticker=True):
             f'<div class="social-links">{social_links()}</div></div></div>' 
             '<nav aria-label="Sezioni">' +
             "".join(f'<a href="/sezione/{k}.html">{esc(v)}</a>' for k, v in SECTIONS) +
-            '<a href="/argomenti/">Argomenti</a><a href="/settimana/">La settimana</a><a href="/archivio.html">Archivio</a>'
+            '<a href="/da-vedere.html">Da vedere</a><a href="/argomenti/">Argomenti</a><a href="/settimana/">La settimana</a><a href="/archivio.html">Archivio</a>'
             + ('<a href="/consigli.html">Consigli</a>' if _CONSIGLI else '') +
             '</nav>' + ticker + '</div></header>\n')
 
@@ -2342,6 +2352,7 @@ def render_sitemap(arts, tag_pages, digests, now=None):
     # Omit lastmod for pages with no reliable modification record.
     urls = [(SITE + "/", None), (f"{SITE}/archivio.html", None), (f"{SITE}/argomenti/", None), (f"{SITE}/settimana/", None)]
     urls += [(f"{SITE}/sezione/{k}.html", None) for k, _ in SECTIONS]
+    urls.append((f"{SITE}/da-vedere.html", None))
     urls += [(f"{SITE}/{k}.html", None) for k in STATIC_PAGES]
     if _CONSIGLI:
         urls.append((f"{SITE}/consigli.html",None))
@@ -2392,8 +2403,35 @@ def is_home_fresh(a, now, hours=HOME_AGE_HOURS):
     return True
 
 
+def is_guide(a):
+    return bool(a.get("own") and not a.get("sponsor") and a.get("body") and
+                "da-vedere" in {slugify(t) for t in a.get("tags") or []})
+
+
+def guide_active(a, now):
+    if not is_guide(a):
+        return False
+    pub=confirmed_publication(a)
+    if not pub or pub>now:
+        return False
+    # Explicit day-end in Rome; otherwise never present a guide older than a week as current.
+    expiry=a.get("guide_until")
+    if expiry:
+        try:
+            end=datetime.fromisoformat(expiry).date()
+            return now.astimezone(ROME).date()<=end and now-pub<=timedelta(days=35)
+        except (ValueError,TypeError):
+            return False
+    return now-pub<=timedelta(days=7)
+
+
+def guide_articles(arts,now):
+    return [a for _,a in dated_articles(arts,now) if guide_active(a,now)]
+
+
 def home_news(arts, now):
-    return [a for a in arts if a["section"] != "visioni" and is_home_fresh(a, now)]
+    return [a for a in arts if a["section"] != "visioni" and is_home_fresh(a, now)
+            and (not is_guide(a) or guide_active(a,now))]
 
 
 def home_lead(news, now):
@@ -2438,6 +2476,9 @@ def editorial_rank(a):
 def front_page_plan(arts, now):
     """Only original dates; no repeated story across front-page modules."""
     eligible=[a for _,a in dated_articles(arts,now) if not a.get("sponsor")]
+    # Current guides have their own shelf; never duplicate them in the opening.
+    guide_ids={a["id"] for a in guide_articles(arts,now)[:3]}
+    eligible=[a for a in eligible if a["id"] not in guide_ids and (not is_guide(a) or guide_active(a,now))]
     fresh=home_news(eligible,now)
     lead=home_lead(fresh,now)
     used={lead["id"]} if lead else set()
@@ -2500,6 +2541,12 @@ def render_frontpage(arts,now):
         out.append('</div>')
     else:
         out.append('<div class="front-no-news"><h1>Le ultime notizie</h1><p>Non ci sono nuove notizie nelle ultime 48 ore. <a class="more" href="/archivio.html">Consulta l’archivio →</a></p></div>')
+    guides=guide_articles(arts,now)[:3]
+    if guides:
+        out.append('<section class="front-guide" id="da-vedere" aria-labelledby="guide-title">'
+                   '<div class="front-section-head"><h2 id="guide-title">Da vedere</h2>'
+                   '<a class="more" href="/da-vedere.html">Tutte le guide →</a></div>'
+                   f'<div class="front-section-grid count-{len(guides)}">'+''.join(front_card(a) for a in guides)+'</div></section>')
     def shelf(key,label,items,vision=False):
         period='<p class="front-period">Dagli ultimi sette giorni</p>' if not vision and any(not is_home_fresh(a,now) for a in items) else ''
         return (f'<section class="front-section{" front-visions" if vision else ""}" id="{key}"><div class="front-section-head"><h2>{esc(label)}</h2><a class="more" href="/sezione/{key}.html">{"Tutti gli approfondimenti" if vision else "Tutte le notizie"} →</a></div>{period}<div class="front-section-grid count-{len(items)}">'+''.join(front_card(a) for a in items)+'</div></section>')
@@ -2517,6 +2564,24 @@ def render_frontpage(arts,now):
     return "".join(out)
 
 
+def render_guides(arts,now):
+    current=guide_articles(arts,now)
+    previous=[a for _,a in dated_articles(arts,now) if is_guide(a) and not guide_active(a,now)][:30]
+    page=[head("Da vedere – Cinema, TV e streaming | Anteprima",
+               "Guide della redazione: film al cinema, programmi TV e uscite in streaming, con date e piattaforme.",SITE+"/da-vedere.html"),
+          header_html(show_ticker=False),'<main class="wrap"><div class="static"><h1>Da vedere</h1>'
+          '<p class="guide-intro">Cinema, TV e streaming: guide della redazione con date e piattaforme.</p></div>']
+    if current:
+        page.append('<section class="front-guide"><div class="front-section-head"><h2>Guide attuali</h2></div><div class="grid">'+
+                    ''.join(card_html(a) for a in current)+'</div></section>')
+    else:
+        page.append('<p>Non ci sono guide attuali. Le prossime saranno pubblicate dopo verifica.</p>')
+    if previous:
+        page.append('<section class="guide-archive"><h2>Guide precedenti</h2><p class="guide-intro">Archivio: le date e la disponibilità possono essere cambiate.</p><ul class="list">'+
+                    ''.join(f'<li>{latest_html_item(a)}</li>' for a in previous)+'</ul></section>')
+    write("da-vedere.html",''.join(page)+'</main>'+FOOTER)
+
+
 def render(data):
     global _TICKER, _CONSIGLI
     _CONSIGLI = read_consigli()
@@ -2530,6 +2595,7 @@ def render(data):
     by_id = {a["id"]: a for a in arts}
     digests = render_digests(data, by_id)
     write(OUT_FILE,render_frontpage(arts,now))
+    render_guides(arts,now)
     for a in arts:
         if a.get("body") and a.get("slug"):
             render_article_page(a, arts, tag_pages)
@@ -2590,6 +2656,8 @@ def read_own():
                     "sponsor": clean(meta.get("sponsor")) or None,
                     "source": clean(meta.get("firma")) or OWN_AUTHOR, "own": True,
                     "url": f"{SITE}/{PAGES_DIR}/{slug}.html", "date": meta.get("data", "")})
+        if meta.get("guida fino a"):
+            out[-1]["guide_until"]=meta["guida fino a"]
     return out + editorial_desk.read_articles()
 
 
