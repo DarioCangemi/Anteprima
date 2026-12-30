@@ -1,0 +1,22 @@
+name: Anteprima | prepara carosello Francia
+"on":
+  push:
+    branches: [ig-20261230-1530-francia]
+    paths: ['.github/workflows/ig-3012-francia-render.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - run: |
+          python social/30dic/1530-francia/render.py
+          git config user.name "Anteprima editorial"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/30dic/1530-francia/0*.jpg social/30dic/1530-francia/sha256.txt
+          git commit -m "Asset verificati Francia 30 dicembre"
+          git push origin HEAD:refs/heads/ig-20261230-1530-francia
