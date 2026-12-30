@@ -302,6 +302,7 @@ footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
 .front-section-grid .front-card .cover{aspect-ratio:16/9}
 .front-period{font:500 .7rem/1.4 var(--sans);color:var(--muted);margin:0 0 12px}
 .front-visions .front-section-grid .cover{aspect-ratio:16/9}
+.support-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:32px 0 16px;padding:22px 24px;border:1px solid var(--line);border-left:3px solid var(--red);background:#eeeae0}.support-panel h2{font:700 1.55rem/1.2 var(--serif);margin:0 0 8px}.support-panel p{margin:0;max-width:620px}.support-cta{display:inline-block;background:var(--red);color:#fff!important;padding:11px 16px;text-decoration:none;font:600 .85rem/1.4 var(--sans);border-radius:2px}.support-cta:hover{text-decoration:underline}.support-cta:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .front-guide{margin:24px 0 0;padding:24px;background:#eeeae0;border-top:3px solid var(--red);border-bottom:1px solid var(--line)}
 .front-guide .front-section-head h2{border-left:0;padding-left:0;font-size:2rem}
 .front-guide .front-section-head{margin-bottom:18px}
@@ -338,6 +339,6 @@ function show(){
 fetch('/cerca.json').then(function(r){return r.json();}).then(function(d){data=d;var p=new URLSearchParams(location.search).get('q')||'';q.value=p;show();});
 q.addEventListener('input',show);
 })();
-</script><footer class="wrap"><div><span class="logo">Anteprima</span><p class="fnote">Cinema, serie TV, industria e cultura. I testi possono essere realizzati con il supporto di strumenti di intelligenza artificiale.</p></div><nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/rss.xml">RSS</a><a class="social-link" href="https://www.instagram.com/anteprimanews/" rel="noopener noreferrer" target="_blank">Instagram</a><a class="social-link" href="https://www.youtube.com/channel/UCvOk0hVsEvgKJOgZ8Y46aoA" rel="noopener noreferrer" target="_blank">YouTube</a></nav></footer>
+</script><footer class="wrap"><div><span class="logo">Anteprima</span><p class="fnote">Cinema, serie TV, industria e cultura. I testi possono essere realizzati con il supporto di strumenti di intelligenza artificiale.</p></div><nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a><a href="/sostieni.html">Sostienici</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/rss.xml">RSS</a><a class="social-link" href="https://www.instagram.com/anteprimanews/" rel="noopener noreferrer" target="_blank">Instagram</a><a class="social-link" href="https://www.youtube.com/channel/UCvOk0hVsEvgKJOgZ8Y46aoA" rel="noopener noreferrer" target="_blank">YouTube</a></nav></footer>
 </body>
 </html>
