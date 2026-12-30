@@ -1,0 +1,99 @@
+name: Anteprima | This Must Be the Place 6
+"on":
+  push:
+    branches: [ig-20261230-this-must-be-the-place-6]
+    paths:
+      - 'social/30dic/this-must-be-the-place-6/vai.txt'
+permissions: {}
+concurrency: anteprima-this-must-be-the-place-6
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica This Must Be the Place 6'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Verifica e pubblica il carosello approvato
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          def require(test, message):
+              if not test:
+                  raise SystemExit(message)
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/" + os.environ["GITHUB_SHA"] + "/social/30dic/this-must-be-the-place-6/"
+          hashes = ["1cdfe97082455df36b0cd0f4d1910d43f715d6d5a28586073b61d8b00d149cbe","b1d3d19fb35a997cedda1af27135dd29450b55c9be83096121bc5f965692bfad","4b1e6209ecac2b32780c9e323b7bd4d0545107ac8772e08d250b36e1a2891cac","fbfd19d023da229e0c91d4f352e3ad7623eb2e259ac90c75fa4b45fc2af1e4fc","a3959fc0262ce335b3b4412d9fc0ded658be8edc6685f6713eac9f28db980948","0e369e1b5c97e0f39a8318d45a67858626bbc229fda26c908095a6bd61014004"]
+          caption = "«Il dolore non è la destinazione finale.»\n\nMary chiama Cheyenne. Gli parla di Desmond, di sua madre, delle persone che se ne sono andate. E a un certo punto, tra una domanda e l'altra, arriva una frase che resta.\n\nThis Must Be the Place (2011), di Paolo Sorrentino.\n\n#ThisMustBeThePlace #PaoloSorrentino #SeanPenn #FrameCult #AnteprimaNews"
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          client = urllib.request.build_opener(Direct)
+          for i, digest in enumerate(hashes,1):
+              for delay in (0,3,7,15,30):
+                  time.sleep(delay)
+                  try:
+                      with client.open(base+f"{i:02}.jpg",timeout=30) as r:
+                          require(r.headers.get_content_type()=="image/jpeg", "Formato non conforme")
+                          require(hashlib.sha256(r.read(3000000)).hexdigest()==digest,"Digest non conforme")
+                      print(f"Immagine {i} verificata",flush=True)
+                      break
+                  except OSError:
+                      continue
+              else:
+                  raise SystemExit("Immagine non disponibile")
+          user = os.environ["ACCOUNT"].strip()
+          token = os.environ["TOKEN"].strip()
+          require(re.fullmatch(r"[0-9]{10,25}",user) and token and token.isascii() and not any(c.isspace() for c in token),"Segreti IG non disponibili")
+          def graph(path,label,post=False,**params):
+              url="https://graph.facebook.com/v25.0/"+path
+              encoded=urllib.parse.urlencode(params)
+              req=urllib.request.Request(url if post else url+"?"+encoded,data=encoded.encode() if post else None,headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data={}
+                  try:
+                      data=json.load(ex)["error"]
+                  except Exception:
+                      pass
+                  codes=[str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  msg=str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
+                  msg=re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:220])
+              except Exception:
+                  raise SystemExit(label+" / Risposta non confermata: non ritentare senza verifica.")
+          def identifier(row):
+              value=str(row.get("id",""))
+              require(re.fullmatch(r"\d+",value),"ID mancante")
+              return value
+          account=graph(user,"Profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante")
+          print("Confermato @anteprimanews",flush=True)
+          def unique():
+              recent=graph(user+"/media","Controllo duplicati",fields="caption,permalink",limit=50)["data"]
+              require(not any("il dolore non è la destinazione finale" in (m.get("caption") or "").lower() for m in recent),"Carosello già presente: invio bloccato")
+          unique()
+          def stage(label,**options):
+              ref=identifier(graph(user+"/media",label,True,**options))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  state=graph(ref,label,fields="status_code").get("status_code")
+                  if state=="FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(state=="IN_PROGRESS",label+" / Preparazione non riuscita")
+              raise SystemExit("Tempo di preparazione esaurito")
+          children=[stage("Tavola "+str(i),image_url=base+f"{i:02}.jpg",is_carousel_item="true") for i in range(1,7)]
+          ref=stage("Carosello",media_type="CAROUSEL",children=",".join(children),caption=caption)
+          unique()
+          mid=identifier(graph(user+"/media_publish","Pubblicazione",True,creation_id=ref))
+          print("Pubblicazione accettata da Meta",flush=True)
+          time.sleep(3)
+          result=graph(mid,"Verifica",fields="id,permalink,media_type,username,caption,children{id}")
+          link=result.get("permalink","")
+          require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Controllare il link Instagram")
+          print("Link verificato: "+link,flush=True)
+          require(result.get("media_type")=="CAROUSEL_ALBUM" and result.get("caption")==caption and len(result["children"]["data"])==6,"Verificare testo, formato e sei tavole")
+          print("Confermati account, caption integrale, sei immagini e permalink.",flush=True)
