@@ -49,6 +49,37 @@ class EditorialTests(unittest.TestCase):
         page=update.render_frontpage([art],now)
         self.assertIn("Non ci sono nuove notizie nelle ultime 48 ore",page)
         self.assertIn("Dagli ultimi sette giorni",page)
+    def test_da_vedere_current_once_and_expired_hidden(self):
+        from datetime import datetime, timedelta
+        from unittest.mock import patch
+        now=datetime(2026,12,30,22,tzinfo=update.ROME)
+        def row(i,h,guide=False,expiry=None):
+            t=(now-timedelta(hours=h)).isoformat()
+            a=dict(id=i,section="tv",title="Titolo "+i,summary="Sintesi",body="Testo",slug=i,published=t,url=f"https://example.org/{i}",own=True,tags=["Da vedere"] if guide else [])
+            if expiry: a["guide_until"]=expiry
+            return a
+        live=row("guida-serata",1,True,"2026-12-31")
+        month=row("guida-mese",2,True,"2027-01-31")
+        old=row("guida-scaduta",3,True,"2026-12-29")
+        regular=row("notizia",4)
+        arts=[live,month,old,regular]
+        with patch.object(update,"editorial_image",return_value=None):
+            self.assertEqual(update.guide_articles(arts,now),[live,month])
+            home=update.render_frontpage(arts,now)
+            self.assertIn('id="da-vedere"',home)
+            self.assertEqual(home.count("Titolo guida-serata"),1)
+            self.assertEqual(home.count("Titolo guida-mese"),1)
+            self.assertNotIn("Titolo guida-scaduta",home)
+            self.assertIn("Titolo notizia",home)
+        with patch.object(update,"write") as writer:
+            update.render_guides(arts,now)
+            page=writer.call_args.args[1]
+            self.assertIn("Guide attuali",page)
+            self.assertIn("Guide precedenti",page)
+            self.assertIn("Titolo guida-scaduta",page)
+        self.assertFalse(update.guide_active(live,now+timedelta(days=2)))
+        self.assertTrue(update.guide_active(month,now+timedelta(days=2)))
+
     def test_curated_source_expansion_and_primary_hosts(self):
         names={n for n,_ in update.PRIMARY_NEWSROOMS}
         self.assertIn("ANICA",names)
