@@ -1071,7 +1071,8 @@
    "url": "https://www.badtaste.it/articoli/leredita-barbara-conquista-il-titolo-di-campionessa-a-natale-e-si-gioca-50mila-euro-con-cinque-indizi",
    "published": "2026-12-26T08:00:45+00:00",
    "cited": true,
-   "photo_tried": true
+   "photo_tried": true,
+   "audit_retry_after": "2027-01-06T07:21:04.506352+01:00"
   },
   {
    "id": "acdd3967fb2e",
@@ -11867,9 +11868,6 @@
   }
  ],
  "seen": [
-  "dcea45b7e607",
-  "4e3edc1a3e89",
-  "64dd543385dc",
   "f978172185cb",
   "1288fb74b578",
   "c983389c176e",
@@ -15866,7 +15864,10 @@
   "0b44b7e568b8",
   "34dd50a6e7ed",
   "ee10746a1314",
-  "aca67fbf49cd"
+  "aca67fbf49cd",
+  "46e9bcbdd8e7",
+  "d079126f549d",
+  "67866da53999"
  ],
  "version": 4,
  "digests": [
@@ -20817,21 +20818,21 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-30",
-  "attempts": 31,
-  "rejected": 27,
-  "last_checked": "2026-12-30T06:21:02.743725+01:00",
+  "attempts": 34,
+  "rejected": 30,
+  "last_checked": "2026-12-30T07:21:04.506352+01:00",
   "sources_pending": 0,
   "feeds_live": 81,
   "feeds_total": 85,
-  "candidates_available": 270,
+  "candidates_available": 259,
   "candidates_selected": 36,
-  "repairs": 5,
+  "repairs": 6,
   "outcomes": {
-   "correzione formale supplementare": 5,
+   "correzione formale supplementare": 6,
    "accettata": 2,
    "parola del filtro nel testo scritto": 1,
-   "decisione redattore": 21,
-   "revisione: lunghezza corpo": 2,
+   "decisione redattore": 23,
+   "revisione: lunghezza corpo": 3,
    "argomento politico": 1,
    "errore tecnico": 2,
    "revisione: rifiuto del caporedattore": 1,
@@ -20840,8 +20841,8 @@
   }
  },
  "editorial_audit": {
-  "day": "2026-12-29",
-  "attempts": 3,
+  "day": "2026-12-30",
+  "attempts": 1,
   "corrected": 0
  },
  "context_registry": {
