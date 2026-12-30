@@ -46,7 +46,7 @@ SITE = "https://www.anteprimanews.com"
 INSTAGRAM = "https://www.instagram.com/anteprimanews/"
 YOUTUBE = "https://www.youtube.com/channel/UCvOk0hVsEvgKJOgZ8Y46aoA"
 # Verified, public checkout URL supplied by the publisher. Empty until confirmed.
-SUPPORT_PAYMENT_URL = ""
+SUPPORT_PAYMENT_URL = "https://paypal.me/anteprimanews"
 BRAND_IMAGE = SITE + "/foto/anteprima-social.jpg"
 SOCIAL_LINKS = (("Instagram", INSTAGRAM), ("YouTube", YOUTUBE))
 PAGES_DIR = "notizie"
@@ -2110,7 +2110,7 @@ def support_body():
              "Ogni contributo è volontario: nessun abbonamento obbligatorio e nessun contenuto riservato.</p>")
     if SUPPORT_PAYMENT_URL:
         return intro + (f'<p><a class="support-cta" href="{esc(SUPPORT_PAYMENT_URL)}" rel="noopener noreferrer">Contribuisci con PayPal</a></p>'
-                        '<p class="note">Il pagamento avviene su PayPal, secondo le condizioni e l’informativa del servizio.</p>')
+                        '<p class="note">Scegli liberamente l’importo. Il contributo viene versato tramite PayPal al titolare del progetto, Dario Cangemi, secondo le condizioni e l’informativa del servizio.</p>')
     return intro + ('<p>Stiamo predisponendo il sistema per ricevere i contributi. Per informazioni, '
                     '<a href="/contatti.html">contatta la redazione</a>.</p>')
 
@@ -2119,7 +2119,7 @@ def support_panel():
     return ('<section class="support-panel" aria-labelledby="support-title"><div>'
             '<h2 id="support-title">Sostieni il nostro giornale</h2>'
             '<p>Anteprima resta gratuita. Se credi nel nostro lavoro, scopri come sostenerlo.</p></div>'
-            '<a class="support-cta" href="/sostieni.html">Scopri di più →</a></section>')
+            '<a class="support-cta" href="/sostieni.html">Sostienici →</a></section>')
 
 
 STATIC_PAGES = {
