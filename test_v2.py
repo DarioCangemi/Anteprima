@@ -18,8 +18,8 @@ class EditorialTests(unittest.TestCase):
         self.assertIn("Festival de Cannes",names)
         self.assertIn("Disney+ Press",names)
         self.assertIn("Repubblica Spettacoli",update.ITALIAN_NAMES)
-        self.assertEqual(len(update.PRIMARY_NEWSROOMS),29)
-        self.assertEqual(len(update.AUTH_EDITORIAL_SITES),12)
+        self.assertEqual(len(update.PRIMARY_NEWSROOMS),34)
+        self.assertEqual(len(update.AUTH_EDITORIAL_SITES),13)
         self.assertEqual(len({n for n,_ in update.EXTRA_DIRECT_FEEDS}),len(update.EXTRA_DIRECT_FEEDS))
     def test_news_sitemap_requires_news_date_same_origin(self):
         raw=b'''<?xml version="1.0"?>
@@ -58,6 +58,28 @@ class EditorialTests(unittest.TestCase):
         self.assertEqual(update.editorial_units(w),12)
         self.assertFalse(update.reserve_format_repair(w,12,0))
         self.assertFalse(update.reserve_format_repair({"attempts":1,"repairs":12},96,0))
+    def test_cheap_triage_is_bounded_and_never_drops_candidates(self):
+        candidates=[{"source":"ANSA Cinema","title":f"Annuncio {i}","snippet":"Dettaglio","id":str(i)} for i in range(10)]
+        c=Mock();c.messages.create.return_value.content=[types.SimpleNamespace(type="tool_use",input={"indices":[7,2,7,-1,99,True]})]
+        state={"attempts":1}
+        ranked=update.prioritize_with_claude(c,candidates,[],state,12,0)
+        self.assertEqual([x['id'] for x in ranked[:2]],["7","2"])
+        self.assertEqual(len(ranked),len(candidates))
+        self.assertEqual(update.editorial_units(state),2)
+        self.assertEqual(c.messages.create.call_args.kwargs['model'],update.MODEL_CHEAP)
+        c.reset_mock();state={"attempts":11}
+        self.assertEqual(update.prioritize_with_claude(c,candidates,[],state,12,0),candidates)
+        c.messages.create.assert_not_called()
+    def test_triage_failure_does_not_skip_candidates(self):
+        c=Mock();c.messages.create.side_effect=RuntimeError("failure")
+        candidates=[{"source":"ANSA Cinema","title":f"Annuncio {i}","snippet":"Dettaglio"} for i in range(10)]
+        data={};self.assertEqual(update.prioritize_with_claude(c,candidates,[],data,12,0),candidates)
+        self.assertEqual(update.editorial_units(data),1)
+    def test_news_brief_minimum_is_not_unbounded(self):
+        self.assertEqual(update.NEWS_BRIEF_MIN,50)
+        self.assertEqual(update.rejection_category("Claude: materiale insufficiente"),"selezione: evidenza insufficiente")
+        self.assertEqual(update.rejection_category("Claude: opinione, non notizia"),"selezione: non notizia")
+
     def test_queue_requires_valid_visual_and_preserves_pending(self):
         from datetime import datetime, timezone
         from unittest.mock import patch
