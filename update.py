@@ -2109,8 +2109,7 @@ def support_body():
              "la ricerca, le verifiche editoriali e la manutenzione del sito. "
              "Ogni contributo è volontario: nessun abbonamento obbligatorio e nessun contenuto riservato.</p>")
     if SUPPORT_PAYMENT_URL:
-        return intro + (f'<p><a class="support-cta" href="{esc(SUPPORT_PAYMENT_URL)}" rel="noopener noreferrer">Contribuisci con PayPal</a></p>'
-                        '<p class="note">Scegli liberamente l’importo. Il contributo viene versato tramite PayPal al titolare del progetto, Dario Cangemi, secondo le condizioni e l’informativa del servizio.</p>')
+        return intro + f'<p><a class="support-cta" href="{esc(SUPPORT_PAYMENT_URL)}" rel="noopener noreferrer">Contribuisci con PayPal</a></p>'
     return intro + ('<p>Stiamo predisponendo il sistema per ricevere i contributi. Per informazioni, '
                     '<a href="/contatti.html">contatta la redazione</a>.</p>')
 
