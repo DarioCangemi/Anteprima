@@ -6,6 +6,8 @@ Foto d'archivio di Favreau, premiere The Jungle Book, Sydney 31 marzo 2016, Eva 
 Caption:
 Prima di Topolino c’era Oswald. A quasi un secolo dal suo esordio, il coniglio creato da Walt Disney torna in una serie che unisce animazione e attori in carne e ossa. Jon Favreau firma il progetto: tre episodi dal 17 febbraio 2027 su Disney+.
 
-La notizia è su anteprimanews.com.
+Conoscevi già Oswald?
 
 Foto d’archivio: Jon Favreau, Eva Rinaldi / Wikimedia Commons, CC BY-SA 2.0, ritagliata; copertina con la stessa licenza. https://creativecommons.org/licenses/by-sa/2.0/
+
+Controllo 30 dicembre, 12:30: workflow 52740834114 bloccato dal controllo del collegamento bio prima di qualsiasi richiesta POST a Meta. Tolto il rimando diretto al sito nell'ultima slide e nella caption, senza modificare il profilo. Asset revisionati nel commit 21a8d0684bf2098dc882672f550ecfd90a5c3d1c.
