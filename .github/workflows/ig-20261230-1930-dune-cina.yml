@@ -1,0 +1,223 @@
+name: Anteprima | 30 dicembre 19:30 Dune
+"on":
+  push:
+    branches: [ig-20261230-1930-dune-cina]
+    paths:
+      - '.github/workflows/ig-20261230-1930-dune-cina.yml'
+      - 'social/30dic/1930-dune-cina/vai.json'
+permissions: {}
+concurrency:
+  group: anteprima-20261230-1930
+  cancel-in-progress: false
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Prepara Dune 30 dicembre 1930'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20261230-1930-dune-cina
+      - name: Crea tavole e manifest, senza Meta
+        env:
+          SOURCES: |-
+            # 30 dicembre 2026 — fascia 19:30 — Dune in Cina
+            Articolo Anteprima pubblicato 30 dicembre 2026 ore 16:13: https://www.anteprimanews.com/notizie/dune-parte-tre-confermata-luscita-in-cina-dopo-la-premiere-cancellata-439a86.html
+            AFP 30 dicembre 2026: https://www.afp.com/en/dune-show-china-after-dalai-lama-spat-spoils-premiere
+            Data annuncio calendario ufficiale: 29 dicembre. Data annullamento annunciato: 19 dicembre, première prevista 21 dicembre; uscita prevista 31 dicembre. AFP segnala biglietti per Pechino e Shanghai. Non è stato comunicato il motivo ufficiale dell'annullamento.
+            Foto d'archivio, non fotogramma, cast e troupe alla première di Los Angeles del 2 dicembre 2026, SkywalkerEccleston / Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Cast_Crew_Dune_Part_Three_Premiere.png (opera propria dichiarata; CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0). Copia già sul sito: foto/notizie/53a14f8c63080eeb0297.webp (blob ee04826f923df7e8d154c2c2d3c081650e539eb3), ridimensionata senza alterazioni dei volti, copertina CC BY-SA 4.0. 
+            Nessun invito al link bio non verificato. Variante UTM riservata ai percorsi cliccabili: https://www.anteprimanews.com/notizie/dune-parte-tre-confermata-luscita-in-cina-dopo-la-premiere-cancellata-439a86.html?utm_source=instagram&utm_medium=social&utm_campaign=anteprima_news&utm_content=dune-parte-tre-confermata-luscita-in-cina-dopo-la-premiere-cancellata-439a86
+          CAPTION: |-
+            Dune – Parte Tre arriverà nelle sale cinesi il 31 dicembre, dopo l’annullamento della première prevista per il 21. Il calendario ufficiale della distribuzione e le piattaforme di biglietteria indicano che le proiezioni regolari si terranno. Le ragioni della cancellazione dell’anteprima non sono state comunicate ufficialmente.
+            
+            Il debutto in Cina sarà uno dei dati da seguire nel bilancio del film di Denis Villeneuve. Segui Anteprima per i prossimi aggiornamenti sul box office.
+            
+            Foto d’archivio: première di Los Angeles, 2 dicembre 2026, SkywalkerEccleston / Wikimedia Commons, CC BY-SA 4.0 (ridimensionata). Copertina con la stessa licenza: https://creativecommons.org/licenses/by-sa/4.0
+        shell: python
+        run: |
+          from PIL import Image,ImageDraw,ImageFont,ImageOps
+          from pathlib import Path
+          import hashlib,json,os
+          p=Path("social/30dic/1930-dune-cina")
+          p.mkdir(parents=True,exist_ok=True)
+          ivory="#f2efe5"; black="#181813"; red="#b91e2e"; bright="#ff6872"; muted="#66645d"
+          serif="/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
+          sans="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+          bold="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+          def font(size,f): return ImageFont.truetype(f,size)
+          def put(d,xy,s,size,f,fill,maxw=952):
+              ff=font(size,f)
+              assert d.textlength(s,font=ff)<=maxw,(s,d.textlength(s,font=ff))
+              d.text(xy,s,font=ff,fill=fill,anchor="lt")
+          def lines(d,x,y,s,size,f,fill,step=None,maxw=952):
+              step=step or int(size*1.35)
+              ff=font(size,f)
+              for para in s.split("\n"):
+                  line=""
+                  for w in para.split():
+                      test=(line+" "+w).strip()
+                      if d.textlength(test,font=ff)>maxw and line:
+                          put(d,(x,y),line,size,f,fill,maxw); y+=step; line=w
+                      else: line=test
+                  if line: put(d,(x,y),line,size,f,fill,maxw); y+=step
+                  else: y+=step//2
+              return y
+          def base(i,dark=False):
+              bg,fg=(black,ivory) if dark else (ivory,black)
+              im=Image.new("RGB",(1080,1350),bg); d=ImageDraw.Draw(im)
+              put(d,(64,54),"Anteprima.",48,serif,fg)
+              put(d,(776,72),"CINEMA",27,bold,bright if dark else red,maxw=240)
+              d.line((64,126,1016,126),fill=fg,width=2)
+              d.line((64,1240,1016,1240),fill=fg,width=2)
+              put(d,(64,1263),"anteprimanews.com",28,sans,fg)
+              put(d,(940,1263),f"{i}/4",28,bold,fg,maxw=76)
+              return im,d,fg
+          def save(im,i):
+              im.save(p/f"{i:02}.jpg",quality=94,subsampling=0,optimize=True)
+          im,d,fg=base(1)
+          photo_path=Path("foto/notizie/53a14f8c63080eeb0297.webp")
+          data=photo_path.read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()=="ee04826f923df7e8d154c2c2d3c081650e539eb3"
+          photo=Image.open(photo_path).convert("RGB")
+          photo=ImageOps.fit(photo,(952,654),method=Image.Resampling.LANCZOS)
+          im.paste(photo,(64,153))
+          put(d,(64,822),"LOS ANGELES, 2 DICEMBRE · FOTO D’ARCHIVIO",20,bold,muted)
+          put(d,(64,864),"Dune – Parte Tre,",62,serif,fg)
+          put(d,(64,947),"via libera in Cina",62,serif,fg)
+          put(d,(64,1053),"Nelle sale dal 31 dicembre",39,bold,red)
+          put(d,(64,1124),"Dopo la cancellazione della première.",31,sans,fg)
+          save(im,1)
+          im,d,fg=base(2,True)
+          put(d,(64,181),"Tre date",90,serif,fg)
+          put(d,(64,285),"per capire",90,serif,fg)
+          for y,date,body in [(450,"19 DICEMBRE","L’account ufficiale annuncia l’annullamento della première del 21 dicembre."),(716,"29 DICEMBRE","Il calendario della distribuzione indica il 31 dicembre come data di uscita."),(982,"31 DICEMBRE","Previste le proiezioni regolari; biglietti già disponibili a Pechino e Shanghai.")]:
+              put(d,(64,y),date,34,bold,bright)
+              end=lines(d,64,y+56,body,37,sans,fg,50)
+              assert end<1230
+          save(im,2)
+          im,d,fg=base(3)
+          put(d,(64,188),"Un costume,",78,serif,fg)
+          put(d,(64,283),"una polemica",78,serif,fg)
+          d.line((64,425,1016,425),fill=red,width=7)
+          end=lines(d,64,491,"La costumista del film aveva indicato un abito del Dalai Lama tra i riferimenti per il costume di Timothée Chalamet.",44,sans,fg,62)
+          assert end<800
+          end=lines(d,64,820,"Le autorità cinesi non hanno reso noto il motivo della cancellazione della première.",42,bold,red,58)
+          assert end<1210
+          save(im,3)
+          im,d,fg=base(4,True)
+          put(d,(64,185),"Perché conta",76,serif,fg)
+          d.line((64,320,1016,320),fill=bright,width=7)
+          end=lines(d,64,410,"I primi due capitoli di Dune hanno incassato decine di milioni di dollari in Cina.",49,sans,fg,70)
+          assert end<800
+          end=lines(d,64,805,"Il debutto del terzo film sarà un dato importante per il bilancio di fine anno della saga di Denis Villeneuve.",43,sans,fg,62)
+          assert end<1190
+          save(im,4)
+          (p/"fonti.md").write_text(os.environ["SOURCES"],encoding="utf-8")
+          (p/"caption.txt").write_text(os.environ["CAPTION"],encoding="utf-8")
+          digest={}
+          for i in range(1,5):
+              q=p/f"{i:02}.jpg"
+              with Image.open(q) as img:
+                  assert img.size==(1080,1350) and img.format=="JPEG"
+                  img.verify()
+              digest[q.name]=hashlib.sha256(q.read_bytes()).hexdigest()
+          (p/"sha256.json").write_text(json.dumps(digest,indent=2)+"\n")
+          print("Verificati formato e digest di quattro tavole.")
+      - name: Salva solo il branch dedicato
+        run: |
+          test "$(git branch --show-current)" = "ig-20261230-1930-dune-cina"
+          git config user.name "Anteprima News"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/30dic/1930-dune-cina/01.jpg social/30dic/1930-dune-cina/02.jpg social/30dic/1930-dune-cina/03.jpg social/30dic/1930-dune-cina/04.jpg social/30dic/1930-dune-cina/fonti.md social/30dic/1930-dune-cina/caption.txt social/30dic/1930-dune-cina/sha256.json
+          git commit -m "Asset Dune 30 dicembre 1930"
+          git push origin HEAD:refs/heads/ig-20261230-1930-dune-cina
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica Dune 30 dicembre 1930'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Controlli e invio unico
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        shell: python
+        run: |
+          import datetime,hashlib,json,os,re,time,urllib.request,urllib.error,urllib.parse
+          from zoneinfo import ZoneInfo
+          def require(v,msg):
+              if not v: raise SystemExit(msg)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              require(now.date().isoformat()=="2026-12-30" and 0<=now.hour*60+now.minute-(19*60+30)<55,"Fuori fascia")
+          timely()
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          root="https://raw.githubusercontent.com/DarioCangemi/Anteprima/"
+          p="/social/30dic/1930-dune-cina/"
+          def raw(url):
+              for delay in (0,3,7,12):
+                  time.sleep(delay)
+                  try:
+                      with client.open(url,timeout=25) as x: return x.read(12000000)
+                  except OSError: pass
+              raise SystemExit("Asset non accessibile")
+          marker=json.loads(raw(root+os.environ["GITHUB_SHA"]+p+"vai.json"))
+          sha=marker.get("asset_commit","")
+          require(re.fullmatch(r"[a-f0-9]{40}",sha),"SHA commit non valido")
+          base=root+sha+p
+          digests=json.loads(raw(base+"sha256.json"))
+          require(digests==marker.get("sha256") and set(digests)=={f"{i:02}.jpg" for i in range(1,5)},"Manifest non conforme")
+          for name,digest in digests.items():
+              require(re.fullmatch(r"[a-f0-9]{64}",digest) and hashlib.sha256(raw(base+name)).hexdigest()==digest,"Digest non conforme")
+          caption=raw(base+"caption.txt").decode()
+          require(caption.startswith("Dune – Parte Tre arriverà nelle sale cinesi il 31 dicembre"),"Caption non conforme")
+          require(hashlib.sha256(caption.encode()).hexdigest()==marker.get("caption_sha256"),"Caption cambiata")
+          user=os.environ["ACCOUNT"].strip(); token=os.environ["TOKEN"].strip()
+          require(re.fullmatch(r"[0-9]{10,25}",user) and token and token.isascii() and not any(c.isspace() for c in token),"Credenziali non valide")
+          def graph(path,label,post=False,**params):
+              timely()
+              encoded=urllib.parse.urlencode(params)
+              url="https://graph.facebook.com/v25.0/"+path
+              req=urllib.request.Request(url if post else url+"?"+encoded,data=encoded.encode() if post else None,headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response: return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data={}
+                  try: data=json.load(ex)["error"]
+                  except Exception: pass
+                  codes=[str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+ " ".join(codes))
+              except Exception: raise SystemExit(label+" / esito non confermato, non ritentare")
+          def ident(row):
+              x=str(row.get("id",""));require(re.fullmatch(r"\d+",x),"ID assente");return x
+          acc=graph(user,"Profilo",fields="id,username")
+          require(ident(acc)==user and acc.get("username")=="anteprimanews","Account non conforme")
+          print("Profilo verificato @anteprimanews",flush=True)
+          def unique():
+              data=graph(user+"/media","Controllo duplicati",fields="caption,timestamp",limit=50)["data"]
+              for row in data:
+                  c=(row.get("caption") or "").casefold()
+                  require(not (c.startswith(caption[:55].casefold()) or ("dune" in c and "cin" in c and ("31 dicembre" in c or "première" in c or "anteprima cancellata" in c))),"Possibile duplicato: invio bloccato")
+          unique()
+          def stage(label,**kw):
+              ref=ident(graph(user+"/media",label,True,**kw))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  status=graph(ref,label,fields="status_code").get("status_code")
+                  if status=="FINISHED": print(label+" pronto",flush=True);return ref
+                  require(status=="IN_PROGRESS",label+" / stato non valido")
+              raise SystemExit(label+" / timeout, non ritentare")
+          children=[stage("Tavola "+str(i),image_url=base+f"{i:02}.jpg",is_carousel_item="true") for i in range(1,5)]
+          ref=stage("Carosello",media_type="CAROUSEL",children=",".join(children),caption=caption)
+          unique()
+          mid=ident(graph(user+"/media_publish","Pubblicazione",True,creation_id=ref))
+          print("Pubblicazione accettata da Meta",flush=True)
+          time.sleep(3)
+          result=graph(mid,"Verifica finale",fields="id,permalink,media_type,username,caption,children{id}")
+          link=result.get("permalink","")
+          require(ident(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Identità o permalink non confermati")
+          require(result.get("media_type")=="CAROUSEL_ALBUM" and result.get("caption")==caption and len(result.get("children",{}).get("data",[]))==4,"Formato o caption discordanti")
+          print("META_VERIFICATO "+link,flush=True)
