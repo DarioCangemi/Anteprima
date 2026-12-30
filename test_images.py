@@ -54,7 +54,10 @@ class ImagesTests(TestCase):
         self.assertEqual(q["news_image"],asset)
         self.assertEqual(old["news_image"],asset)
     def test_no_unrelated_festival_fallback(self):
-        self.assertEqual(list(ir.context_keys({"title":"Il San Carlo apre la stagione lirica","section":"attualita"})),[])
+        self.assertEqual(list(ir.context_keys({"title":"Il San Carlo apre la stagione lirica","section":"attualita"})),["sancarlo"])
+        self.assertEqual(list(ir.context_keys({"title":"Premio Paganini: nuove candidature","section":"attualita"})),["paganini"])
+        self.assertEqual(list(ir.context_keys({"title":"Broadway, dati del botteghino","section":"industria"})),["broadway"])
+        self.assertEqual(list(ir.context_keys({"title":"Nuova stagione lirica","section":"attualita"})),[])
         self.assertIn("tv",list(ir.context_keys({"title":"Rai presenta il nuovo palinsesto","section":"attualita"})))
     def test_manual_sync_preserves_verified_visual(self):
         a={"id":"x","title":"Notizia","tags":["Robert Eggers"],"own":True,"date":"","photo":None}

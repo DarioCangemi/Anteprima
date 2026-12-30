@@ -228,6 +228,9 @@ def enrich(data, limit=MAX_LOOKUPS, log=print, now=None):
 # Real, independently licensed context photographs. These never claim to depict
 # the event or the new show, and are replaced as soon as a subject photo is found.
 CONTEXT_FILES = {
+    "sancarlo": ("Interior of Teatro San Carlo (Naples)-6.jpg","Interno del Teatro di San Carlo di Napoli, 2023"),
+    "paganini": ("Il violino di Paganini.jpg","Il violino di Niccolò Paganini a Palazzo Doria-Tursi, Genova, 2017"),
+    "broadway": ("Times Square,New York CC-BY-SA.jpg","Times Square, nel quartiere teatrale di Broadway a New York, 2010"),
     "potter": ("Warner Bros Studio Tour London.jpg","Warner Bros. Studio Tour dedicato a Harry Potter, Londra, 2023"),
     "boxoffice": ("Paris arthouse cinema seats.jpg","Poltrone di una sala cinematografica a Parigi"),
     "cinema": ("Sala cine.jpg","Interno di una sala cinematografica"),
@@ -237,8 +240,17 @@ CONTEXT_FILES = {
     "gundam": ("GUNDAM FACTORY YOKOHAMA 2023.jpg","Ingresso del Gundam Factory Yokohama, 2023"),
 }
 
+SPECIFIC_CONTEXT_KEYS={"potter","boxoffice","gundam","sancarlo","paganini","broadway"}
+TARGETED_CONTEXT_KEYS={"sancarlo","paganini","broadway"}
+
 def context_keys(a):
     title=norm(a.get("title",""))
+    if re.search(r"\b(?:teatro (?:di )?san carlo|san carlo macciardi|san carlo apre)\b",title):
+        yield "sancarlo"; return
+    if "premio paganini" in title:
+        yield "paganini"; return
+    if "broadway" in title:
+        yield "broadway"; return
     if "harry potter" in title: yield "potter"
     if re.search(r"\b(?:box office|incassi|incasso|botteghino)\b",title): yield "boxoffice"
     # Studio/palinsesto context is explicitly labeled, not presented as a frame.
@@ -284,12 +296,16 @@ def fill_context(data, log=print, now=None):
         # Historical gaps may get a licensed topic-specific image, never an unrelated generic festival photo.
         if now-timedelta(hours=48)<=stamp<=now+timedelta(minutes=10):
             recent.append((a,False))
-        elif any(k in {"potter","boxoffice","gundam"} for k in context_keys(a)):
+        elif any(k in SPECIFIC_CONTEXT_KEYS for k in context_keys(a)):
             recent.append((a,True))
     for a,archived in recent:
-        if valid(a.get("context_image")): continue
-        for key in context_keys(a):
-            if archived and key not in {"potter","boxoffice","gundam"}: continue
+        keys=list(context_keys(a))
+        existing=a.get("context_image")
+        if valid(existing):
+            if not keys or keys[0] not in TARGETED_CONTEXT_KEYS or norm(existing.get("file",""))==norm("File:"+CONTEXT_FILES[keys[0]][0]): continue
+            # Replace only with a newly license-verified picture of the specific subject.
+        for key in keys:
+            if archived and key not in SPECIFIC_CONTEXT_KEYS: continue
             asset=get(key)
             if asset:
                 a["context_image"]=asset
