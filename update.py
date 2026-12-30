@@ -702,6 +702,8 @@ def candidate_priority(c):
         priority -= 6
     if len(c.get("snippet") or "") >= 180:
         priority += 1
+    if len(c.get("feed_text") or "") >= 700:
+        priority += 2  # favor public RSS entries with enough primary material
     return priority
 
 def select_candidates(candidates, section_counts=None):
@@ -742,6 +744,22 @@ def select_candidates(candidates, section_counts=None):
     return unique
 
 
+def feed_content(entry):
+    """Use article material explicitly supplied in the public RSS entry."""
+    parts = [clean(entry.get("summary") or entry.get("description") or "")]
+    for item in entry.get("content") or []:
+        if isinstance(item, dict):
+            parts.append(clean(item.get("value") or ""))
+    return max(parts, key=len, default="")[:7000]
+
+
+def best_source_material(item, page_text):
+    """Choose the richer same-source text; never combine unrelated articles."""
+    feed = item.get("feed_text") or ""
+    page = page_text or ""
+    return max((feed, page), key=len)
+
+
 def gather_candidates(sources, seen, section_counts=None, stats=None):
     cutoff = datetime.now(timezone.utc) - timedelta(hours=MAX_AGE_HOURS)
     with cf.ThreadPoolExecutor(WORKERS) as ex:
@@ -767,10 +785,11 @@ def gather_candidates(sources, seen, section_counts=None, stats=None):
             if when is None or when < cutoff or when > datetime.now(timezone.utc) + timedelta(minutes=10):
                 continue
             snippet = clean(entry.get("summary") or entry.get("description"))[:900]
+            feed_text = feed_content(entry)
             if name in BROAD_SOURCE_NAMES and not re.search(r"\b(?:film\w*|cinem\w*|movie\w*|serie\w*|televis\w*|streaming|netflix|disney|hbo|box office|trailer|regista|regia|attor\w*|attric\w*|sceneggi\w*|oscar|emmy|golden globe|palinsest\w*)\b", title+" "+snippet,re.I):
                 continue
             candidate = {"id": uid, "source": name, "url": link, "title": title,
-                         "snippet": snippet, "published": when.isoformat(), "foreign": foreign, "primary":name in PRIMARY_NAMES}
+                         "snippet": snippet, "feed_text": feed_text, "published": when.isoformat(), "foreign": foreign, "primary":name in PRIMARY_NAMES}
             if not low_value_candidate(candidate):
                 local_candidates.append(candidate)
         candidates.extend(sorted(local_candidates,key=lambda c:(candidate_priority(c),c["published"]),reverse=True)[:MAX_PER_SOURCE])
@@ -1215,10 +1234,10 @@ def review(client, prompt, art, lo, hi, diagnostics=None, allow_brief=False, cor
         log("[revisione] non pubblico: " + code)
         return None
     instructions = (
-        f"CONSEGNA: corpo di {lo}-{hi} parole, idealmente {'300-420' if art.get('deep') else '100-170'}, "
+        f"CONSEGNA: corpo di {lo}-{hi} parole, idealmente {'300-420' if art.get('deep') else '90-150'}, "
         "titolo 35-95 caratteri, sommario 90-230 caratteri, almeno due paragrafi separati da una riga vuota. "
         "Nessuna sequenza di 7 parole del titolo nel sommario né 8 del sommario nell'attacco. "
-        "Prima di consegnare conta approssimativamente parole e caratteri. "
+        "Prima di consegnare conta le parole del solo corpo, non titolo e sommario. Per una breve, mira a 90-150 parole lasciando margine rispetto ai limiti. "
         "Se i fatti sono verificabili, correggi tu il formato invece di bocciare per un difetto correggibile; "
         "respingi invece le notizie non verificate, prive di novità, vietate o duplicate. Non gonfiare il testo."
     )
@@ -1244,7 +1263,9 @@ def review(client, prompt, art, lo, hi, diagnostics=None, allow_brief=False, cor
     if not 10 <= len(title) <= 100: return reject("lunghezza titolo")
     if not 40 <= len(summary) <= 280: return reject("lunghezza sommario")
     brief = bool(allow_brief and art.get("deep") and 60 <= n < lo and n <= 230)
-    if not (lo <= n <= hi or brief): return reject("lunghezza corpo")
+    if not (lo <= n <= hi or brief):
+        log(f"[revisione] corpo {n} parole, intervallo {lo}-{hi}")
+        return reject("lunghezza corpo")
     if paras and clean(paras[0]).casefold() == summary.casefold(): return reject("sommario uguale all'attacco")
     if BAD_STYLE.search(body) or BAD_STYLE.search(summary): return reject("formule vietate")
     if editorial_style_problem(title,summary,body): return reject("stile o ripetizioni")
@@ -2635,7 +2656,10 @@ def preflight_duplicate(item, articles):
 def sufficient_evidence(item, fulltext):
     # A thin feed teaser is not a publishable source on its own.
     snippet = item.get("snippet") or ""
-    return len(re.findall(r"\w+", snippet+" "+fulltext)) >= 55
+    # Identical RSS teaser and body must not artificially double the evidence.
+    normalized = clean(fulltext).casefold()
+    extra = "" if clean(snippet).casefold() in normalized else snippet
+    return len(re.findall(r"\w+", extra+" "+fulltext)) >= 55
 
 
 def count_editorial(writing, category):
@@ -2730,7 +2754,8 @@ def main():
             data["seen"].append(item["id"])
             continue
         try:
-            fulltext = fetch_fulltext(item["url"])
+            page_text = fetch_fulltext(item["url"])
+            fulltext = best_source_material(item, page_text)
             if not sufficient_evidence(item, fulltext):
                 count_editorial(writing, "materiale insufficiente prima della bozza")
                 cooldown[item["id"]] = rome_now.timestamp() + 7200
