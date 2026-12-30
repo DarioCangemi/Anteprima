@@ -57,7 +57,25 @@ class EditorialTests(unittest.TestCase):
         self.assertTrue(update.reserve_format_repair(w,12,0))
         self.assertEqual(update.editorial_units(w),12)
         self.assertFalse(update.reserve_format_repair(w,12,0))
-        self.assertFalse(update.reserve_format_repair({"attempts":1,"repairs":6},96,0))
+        self.assertFalse(update.reserve_format_repair({"attempts":1,"repairs":12},96,0))
+    def test_queue_requires_valid_visual_and_preserves_pending(self):
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        now=datetime(2026,12,30,17,tzinfo=timezone.utc)
+        a={"id":"a","title":"Una nuova distribuzione italiana","section":"cinema","summary":"Testo","body":"Testo","slug":"a","url":"https://example.org/a","published":now.isoformat(),"source_published":now.isoformat()}
+        b={**a,"id":"b","title":"Festival apre la selezione","slug":"b","url":"https://example.org/b","news_image":{"path":"valid"}}
+        expired={**a,"id":"old","title":"Notizia scaduta","slug":"old","source_published":"2026-12-27T00:00:00+00:00"}
+        data={"articles":[],"publication_queue":[a,b,expired]}
+        with patch.object(update.image_registry,"valid",side_effect=lambda x: bool(x and x.get("path")=="valid")):
+            self.assertEqual(update.release_publication_queue(data,now,1),1)
+            self.assertEqual([x["id"] for x in data["articles"]],["b"])
+            self.assertEqual([x["id"] for x in data["publication_queue"]],["a"])
+            self.assertEqual(update.release_publication_queue(data,now,1),0)
+            data["publication_queue"][0]["context_image"]={"path":"valid"}
+            self.assertEqual(update.release_publication_queue(data,now,1),1)
+            self.assertEqual(update.release_publication_queue(data,now,1),0)
+        self.assertEqual(len(data["articles"]),2)
+
     def test_deep_review_can_become_complete_short_news(self):
         client=Mock()
         body=("Il film arriva in sala il 31 gennaio. La distribuzione ha annunciato una nuova data per le proiezioni. "

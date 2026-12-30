@@ -42,6 +42,28 @@ class ImagesTests(TestCase):
             exact.assert_not_called()
             ir.enrich(data,now=datetime(2026,12,29,tzinfo=timezone.utc),log=lambda *x:None)
             self.assertEqual(fetch.call_count,1)
+    def test_manual_without_photo_and_queue_receive_verified_cached_assets(self):
+        a={"own":True,"title":"Robert Eggers presenta Werwulf","tags":["Robert Eggers"],"published":"2026-12-30"}
+        q={"title":"Robert Eggers annuncia un progetto","tags":["Robert Eggers"],"published":"2026-12-30"}
+        old={"title":"Robert Eggers torna al cinema","tags":[],"published":"2025-01-01"}
+        asset={"path":"verified"}
+        d={"articles":[a,old],"publication_queue":[q],"image_registry_v2":{"robert eggers":{"asset":asset,"catalog_file":None}}}
+        with patch.object(ir,"valid",side_effect=lambda x: bool(x and x.get("path")=="verified")):
+            ir.enrich(d,limit=0,log=lambda *x:None)
+        self.assertEqual(a["news_image"],asset)
+        self.assertEqual(q["news_image"],asset)
+        self.assertEqual(old["news_image"],asset)
+    def test_no_unrelated_festival_fallback(self):
+        self.assertEqual(list(ir.context_keys({"title":"Il San Carlo apre la stagione lirica","section":"attualita"})),[])
+        self.assertIn("tv",list(ir.context_keys({"title":"Rai presenta il nuovo palinsesto","section":"attualita"})))
+    def test_manual_sync_preserves_verified_visual(self):
+        a={"id":"x","title":"Notizia","tags":["Robert Eggers"],"own":True,"date":"","photo":None}
+        prev={**a,"published":"2026-12-30T12:00:00+00:00","news_image":{"path":"verified"}}
+        d={"articles":[prev]}
+        with patch.object(update,"read_own",return_value=[a.copy()]),patch.object(ir,"valid",side_effect=lambda x: bool(x and x.get("path")=="verified")):
+            update.sync_own(d)
+        self.assertEqual(d["articles"][0]["news_image"],prev["news_image"])
+
     def test_credit_and_own_photo(self):
         own={"photo":"visioni-una-porta.webp","title":"Una porta","section":"visioni"}
         self.assertIn("Illustrazione originale",update.image_credit(own,True))

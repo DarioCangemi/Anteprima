@@ -92,3 +92,31 @@ jobs:
           if [ -f feeds.json ]; then git add feeds.json; fi
           if [ -d redazione ]; then git add -A -- redazione/; fi
           git diff --cached --quiet || (git commit -m "Aggiornamento notizie e fotografie" && git push)
+
+      - name: Riepilogo operativo redazione
+        if: always()
+        shell: python
+        run: |
+          import json, os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          if not os.path.isfile("articles.json"):
+              raise SystemExit(0)
+          with open("articles.json",encoding="utf-8") as f:
+              data=json.load(f)
+          today=datetime.now(ZoneInfo("Europe/Rome")).date()
+          def is_today(a):
+              try: return datetime.fromisoformat(a["published"]).astimezone(ZoneInfo("Europe/Rome")).date()==today
+              except (ValueError,TypeError,KeyError): return False
+          arts=[a for a in data.get("articles",[]) if is_today(a)]
+          state=data.get("daily_writing",{})
+          health=data.get("image_health",{})
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f:
+              f.write("## Anteprima — stato archivio\n")
+              f.write(f"- Notizie automatiche oggi: {sum(not a.get('own') for a in arts)} / 20\n")
+              f.write(f"- Contributi redazionali oggi: {sum(bool(a.get('own')) for a in arts)}\n")
+              f.write(f"- Notizie attualmente in coda: {len(data.get('publication_queue',[]))}\n")
+              f.write(f"- Ultima raccolta: {state.get('last_checked','non disponibile')}\n")
+              f.write(f"- Ultimo controllo immagini: {health.get('checked','non disponibile')}\n")
+              if health:
+                  f.write(f"- Immagini: {health['specific']} specifiche, {health['context']} di contesto, {health['manual']} manuali, {health['legacy']} legacy; {health['missing']} mancanti su {health['total']}\n")

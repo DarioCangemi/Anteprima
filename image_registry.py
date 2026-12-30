@@ -143,10 +143,12 @@ def enrich(data, limit=MAX_LOOKUPS, log=print, now=None):
     now=now or datetime.now(timezone.utc)
     catalog={norm(k):v for k,v in json.loads(CATALOG.read_text()).items()}
     cache=data.setdefault("image_registry_v2",{})
-    arts=sorted(data.get("articles",[]),key=lambda a:a.get("published",""),reverse=True)
+    arts=sorted(data.get("articles",[])+data.get("publication_queue",[]),key=lambda a:a.get("published",""),reverse=True)
     stats={"work":0}
+    cached_names=[k for k,entry in cache.items() if len(k.split())>=2 and valid(entry.get("asset"))]
     def candidates(a):
-        if a.get("own"): return []
+        # Owner-supplied photos are authoritative; owner articles without one use the same search.
+        if a.get("own") and a.get("photo") and Path("foto",a["photo"]).is_file(): return []
         title=" "+norm(a.get("title",""))+" "
         body=" "+norm(" ".join([a.get("title",""),a.get("summary",""),a.get("body","")]))+" "
         tags=[t for t in (a.get("tags") or []) if isinstance(t,str) and len(norm(t).split())>=2 and " "+norm(t)+" " in body]
@@ -154,6 +156,10 @@ def enrich(data, limit=MAX_LOOKUPS, log=print, now=None):
         for k, item in catalog.items():
             if " "+k+" " in title and not any(norm(t)==k for t in tags):
                 tags.append(item.get("tag") or k)
+        # Reuse already verified portraits if the exact subject appears in an older headline.
+        for k in cached_names:
+            if " "+k+" " in title and not any(norm(t)==k for t in tags):
+                tags.append(k)
         tags.sort(key=lambda t:(" "+norm(t)+" " in title,norm(t) in catalog),reverse=True)
         existing=a.get("news_image")
         if valid(existing):
@@ -237,8 +243,13 @@ def context_keys(a):
     if re.search(r"\b(?:box office|incassi|incasso|botteghino)\b",title): yield "boxoffice"
     # Studio/palinsesto context is explicitly labeled, not presented as a frame.
     if re.search(r"\bgundam\b",title): yield "gundam"
-    yield a.get("section","cinema")
-    yield "cinema"
+    section=a.get("section","cinema")
+    # Avoid an unrelated festival or theatre image presented as the news.
+    if section=="attualita":
+        if "locarno" in title: yield "attualita"
+        elif re.search(r"\b(?:tv|rai|mediaset|televisione|televisivo|palinsesto|ascolti)\b",title): yield "tv"
+        elif re.search(r"\b(?:cinema|film|festival cinematografico)\b",title): yield "cinema"
+    elif section in {"cinema","tv","industria"}: yield section
 
 def fill_context(data, log=print, now=None):
     """Provide licensed landscape context only where current stories lack a subject image."""
@@ -264,19 +275,23 @@ def fill_context(data, log=print, now=None):
         bank[key]={"retry_after":(now+timedelta(hours=1)).isoformat()}
         return None
     recent=[]
-    for a in data.get("articles",[]):
-        if a.get("own") or valid(a.get("news_image")): continue
+    for a in data.get("articles",[])+data.get("publication_queue",[]):
+        if valid(a.get("news_image")): continue
         if a.get("photo") and Path("foto",a["photo"]).is_file(): continue
         try: stamp=datetime.fromisoformat(a["published"])
         except (ValueError,TypeError,KeyError): continue
         if stamp.tzinfo is None: stamp=stamp.replace(tzinfo=timezone.utc)
+        # Historical gaps may get a licensed topic-specific image, never an unrelated generic festival photo.
         if now-timedelta(hours=48)<=stamp<=now+timedelta(minutes=10):
-            recent.append(a)
-    for a in recent:
+            recent.append((a,False))
+        elif any(k in {"potter","boxoffice","gundam"} for k in context_keys(a)):
+            recent.append((a,True))
+    for a,archived in recent:
         if valid(a.get("context_image")): continue
         for key in context_keys(a):
+            if archived and key not in {"potter","boxoffice","gundam"}: continue
             asset=get(key)
             if asset:
                 a["context_image"]=asset
                 break
-    log(f"[foto contesto] coperte {sum(valid(a.get('context_image')) for a in recent)}/{len(recent)} notizie recenti senza foto specifica")
+    log(f"[foto contesto] coperte {sum(valid(a.get('context_image')) for a,_ in recent)}/{len(recent)} notizie idonee senza foto specifica")
