@@ -1,0 +1,122 @@
+name: Anteprima | pubblica Oswald 30 dicembre 1230
+"on":
+  push:
+    branches: [ig-20261230-1230-oswald]
+    paths: ['social/30dic/1230-oswald/vai.json']
+permissions: {}
+concurrency:
+  group: anteprimanews-20261230-1230
+  cancel-in-progress: false
+jobs:
+  verifica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica news Oswald 30 dicembre 1230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verifica integrità delle tavole
+        shell: python
+        run: |
+          import hashlib, urllib.request, time
+          base="https://raw.githubusercontent.com/DarioCangemi/Anteprima/ddf2aac165c6f3d58be085bfbf6190ced23367cd/social/30dic/1230-oswald/"
+          for name,digest in {"01.jpg":"2a731684cc6d21847e30f7f5ee512a2b5cdbc7a6be2a3f39951909afa53225ed","02.jpg":"40ce49339df6eb01129231387ec890720c74efbcc90d05e0294a0197fdcb0834","03.jpg":"803802a9336b1fa3a0a5e2a58d73488ceaf53be40e8d3cfb701c3c1639e7eae2","04.jpg":"b6537db7cb008dc2355d891fde5cf10d2f46ef39411940bfc98c78501d1cdb79"}.items():
+              for delay in (0,3,7,15):
+                  time.sleep(delay)
+                  try:
+                      with urllib.request.urlopen(base+name,timeout=25) as r:
+                          data=r.read(8000000)
+                          assert r.headers.get_content_type()=='image/jpeg'
+                          assert hashlib.sha256(data).hexdigest()==digest
+                          print('Verificato',name,flush=True)
+                          break
+                  except OSError:
+                      continue
+              else:
+                  raise SystemExit('Asset non disponibile: '+name)
+          
+  pubblica:
+    needs: verifica
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica news Oswald 30 dicembre 1230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Controlla account, duplicati e fascia. Un solo invio.
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import datetime, os, re, time, urllib.request, urllib.error, urllib.parse, json
+          from zoneinfo import ZoneInfo
+          def require(test,msg):
+              if not test: raise SystemExit(msg)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo('Europe/Rome'))
+              require(now.date().isoformat()=='2026-12-30' and 750<=now.hour*60+now.minute<805,'Fuori finestra 12:30–13:24.')
+          timely()
+          user=os.environ['ACCOUNT'].strip()
+          token=os.environ['TOKEN'].strip()
+          require(re.fullmatch(r'\d{10,25}',user) and token and token.isascii() and not any(c.isspace() for c in token),'Verificare i segreti IG.')
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          marker='https://raw.githubusercontent.com/DarioCangemi/Anteprima/'+os.environ['GITHUB_SHA']+'/social/30dic/1230-oswald/vai.json'
+          with client.open(marker,timeout=25) as r: require(r.read(32).strip()==b'{}','Marker non valido.')
+          def graph(path,label,post=False,**params):
+              timely()
+              require(re.fullmatch(r'\d+(?:/media|/media_publish)?',path),'Percorso API non valido.')
+              url='https://graph.facebook.com/v25.0/'+path
+              encoded=urllib.parse.urlencode(params)
+              req=urllib.request.Request(url if post else url+'?'+encoded,data=encoded.encode() if post else None,headers={'Authorization':'Bearer '+token})
+              try:
+                  with client.open(req,timeout=35) as res: return json.load(res)
+              except urllib.error.HTTPError as ex:
+                  data={}
+                  try: data=json.load(ex)['error']
+                  except Exception: pass
+                  codes=' '.join(str(n) for n in (data.get('code'),data.get('error_subcode')) if type(n)==int)
+                  msg=str(data.get('error_user_msg') or data.get('message','')).replace(token,'***').replace(user,'***')
+                  msg=re.sub(r'\S{23,}|https?://\S+|\d{9,}','…',msg)
+                  raise SystemExit(label+' / HTTP '+str(ex.code)+' / Meta '+codes+' / '+' '.join(msg.split())[:220])
+              except Exception:
+                  raise SystemExit(label+' / Risposta non confermata: nessun nuovo invio prima di verifica.')
+          def identifier(row):
+              x=str(row.get('id',''))
+              require(re.fullmatch(r'\d+',x),'ID non valido.')
+              return x
+          account=graph(user,'Profilo',fields='id,username,website')
+          require(identifier(account)==user and account.get('username')=='anteprimanews','Identità discordante.')
+          site=urllib.parse.urlparse(account.get('website') or '')
+          require(site.scheme=='https' and site.hostname in ('anteprimanews.com','www.anteprimanews.com'),'Link al sito nel profilo non verificato.')
+          print('Confermato @anteprimanews e collegamento al sito',flush=True)
+          caption="Prima di Topolino c’era Oswald. A quasi un secolo dal suo esordio, il coniglio creato da Walt Disney torna in una serie che unisce animazione e attori in carne e ossa. Jon Favreau firma il progetto: tre episodi dal 17 febbraio 2027 su Disney+.\n\nLa notizia è su anteprimanews.com.\n\nFoto d’archivio: Jon Favreau, Eva Rinaldi / Wikimedia Commons, CC BY-SA 2.0, ritagliata; copertina con la stessa licenza. https://creativecommons.org/licenses/by-sa/2.0/"
+          def unique():
+              recent=graph(user+'/media','Controllo duplicati',fields='caption,timestamp',limit=100)['data']
+              for m in recent:
+                  require('oswald' not in (m.get('caption') or '').casefold(),'Notizia Oswald già presente.')
+                  if m.get('timestamp'):
+                      dt=datetime.datetime.fromisoformat(m['timestamp'].replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Rome'))
+                      require(not (dt.date().isoformat()=='2026-12-30' and 750<=dt.hour*60+dt.minute<805),'Fascia già occupata.')
+          unique()
+          base="https://raw.githubusercontent.com/DarioCangemi/Anteprima/ddf2aac165c6f3d58be085bfbf6190ced23367cd/social/30dic/1230-oswald/"
+          def stage(label,**opts):
+              ref=identifier(graph(user+'/media',label,True,**opts))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  state=graph(ref,label,fields='status_code').get('status_code')
+                  if state=='FINISHED':
+                      print(label+' pronta',flush=True)
+                      return ref
+                  require(state=='IN_PROGRESS',label+' / Preparazione non riuscita.')
+              raise SystemExit(label+' / Tempo di preparazione esaurito.')
+          children=[stage('Tavola '+str(i),image_url=base+f'{i:02}.jpg',is_carousel_item='true') for i in range(1,5)]
+          ref=stage('Carosello',media_type='CAROUSEL',children=','.join(children),caption=caption)
+          unique()
+          mid=identifier(graph(user+'/media_publish','Pubblica carosello',True,creation_id=ref))
+          print('Pubblicazione accettata da Meta',flush=True)
+          time.sleep(3)
+          result=graph(mid,'Conferma finale',fields='id,permalink,media_type,username,caption,children{id}')
+          link=result.get('permalink','')
+          require(identifier(result)==mid and result.get('username')=='anteprimanews' and re.fullmatch(r'https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?',link),'Verificare identità e link su Instagram.')
+          require(result.get('media_type')=='CAROUSEL_ALBUM' and result.get('caption')==caption and len(result.get('children',{}).get('data',[]))==4,'Verificare formato, testo e tavole.')
+          print('Pubblicazione verificata: '+link,flush=True)
+          
