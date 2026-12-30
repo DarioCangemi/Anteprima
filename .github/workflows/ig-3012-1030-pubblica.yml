@@ -1,0 +1,97 @@
+name: Anteprima 30 dicembre 1030 carosello
+"on":
+  push:
+    branches: [ig-20261230-1030-holmes]
+    paths: ['social/30dic/1030-holmes/vai.json']
+permissions: {}
+concurrency: ig-20261230-1030-holmes-invio
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica news Holmes 30 dicembre 1030'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verifica integrità, account, duplicati e pubblicazione
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import datetime, hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          from zoneinfo import ZoneInfo
+          def require(test, message):
+              if not test: raise SystemExit(message)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              require(now.date().isoformat()=="2026-12-30" and 630<=now.hour*60+now.minute<685,"Fuori fascia")
+          timely()
+          require(os.environ["GITHUB_REF"]=="refs/heads/ig-20261230-1030-holmes","Branch non autorizzato")
+          user=os.environ["ACCOUNT"].strip()
+          token=os.environ["TOKEN"].strip()
+          require(re.fullmatch(r"[0-9]{10,25}",user) and token and token.isascii() and not any(c.isspace() for c in token),"Credenziali non valide")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          def graph(path,label,post=False,**params):
+              timely()
+              encoded=urllib.parse.urlencode(params)
+              url="https://graph.facebook.com/v25.0/"+path
+              req=urllib.request.Request(url if post else url+"?"+encoded,data=encoded.encode() if post else None,headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as r: return json.load(r)
+              except urllib.error.HTTPError as ex:
+                  data={}
+                  try: data=json.load(ex)["error"]
+                  except Exception: pass
+                  codes=[str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes))
+              except Exception:
+                  raise SystemExit(label+" / Risposta non confermata: non ripetere l'invio")
+          def identifier(row):
+              v=str(row.get("id",""))
+              require(re.fullmatch(r"\d+",v),"ID mancante")
+              return v
+          base="https://raw.githubusercontent.com/DarioCangemi/Anteprima/69151f5a118fe4a806cf74462c07518121335b96/social/30dic/1030-holmes/"
+          marker="https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/social/30dic/1030-holmes/vai.json"
+          def raw(url,limit):
+              for delay in (0,3,6,12):
+                  time.sleep(delay)
+                  try:
+                      with client.open(url,timeout=20) as r: return r.read(limit)
+                  except OSError: continue
+              raise SystemExit("Asset non accessibile")
+          require(raw(marker,128).strip()==b"{}","Marker non valido")
+          digests={"01.jpg":"6a7be10b8ac6304fbda1f30571f9d5738f6e702ad3f2e31976a9231f06dacac2","02.jpg":"ba2b305071859a15ca1740fd4e17524b090d44a066a08f86c6a93e5b91c05c53","03.jpg":"760bedb1744001b45ce17bb97d543727f5aaafacf1fa0c831f8bcb3f0cfeb4a7","04.jpg":"0bc4b14d76af614dccfae905e25a40643a300a51c260fb41cd22ac1b89ee5931"}
+          for f,d in digests.items():
+              require(hashlib.sha256(raw(base+f,18000000)).hexdigest()==d,"File non conforme "+f)
+          caption=raw(base+"caption.txt",12000).decode("utf-8").strip()
+          require(0<len(caption)<=2200 and "You Can See Everything" in caption,"Caption non conforme")
+          account=graph(user,"Profilo",fields="id,username,website")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante")
+          require(urllib.parse.urlparse(account.get("website") or "").hostname in ("anteprimanews.com","www.anteprimanews.com"),"Bio non verificata: rimando al sito sospeso")
+          print("Confermato @anteprimanews e collegamento al sito",flush=True)
+          def unique():
+              rows=graph(user+"/media","Controllo duplicati",fields="caption,timestamp",limit=50)["data"]
+              for row in rows:
+                  c=(row.get("caption") or "").casefold()
+                  require(not any(s in c for s in ["you can see everything","elizabeth holmes","34 giorni prima"]),"Notizia già pubblicata: nessun invio")
+          unique()
+          def stage(label,**options):
+              ref=identifier(graph(user+"/media",label,True,**options))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  state=graph(ref,label,fields="status_code").get("status_code")
+                  if state=="FINISHED": return ref
+                  require(state=="IN_PROGRESS",label+" / Preparazione non riuscita")
+              raise SystemExit(label+" / Tempo esaurito")
+          children=[stage("Tavola "+str(i),image_url=base+f"{i:02}.jpg",is_carousel_item="true") for i in range(1,5)]
+          ref=stage("Carosello",media_type="CAROUSEL",children=",".join(children),caption=caption)
+          unique()
+          mid=identifier(graph(user+"/media_publish","Pubblicazione",True,creation_id=ref))
+          print("Pubblicazione accettata da Meta",flush=True)
+          time.sleep(3)
+          result=graph(mid,"Verifica",fields="id,permalink,media_type,username,caption,children{id}")
+          link=result.get("permalink","")
+          require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Link o profilo non verificato")
+          require(result.get("media_type")=="CAROUSEL_ALBUM" and result.get("caption")==caption and len(result["children"]["data"])==4,"Formato o testo non verificato")
+          print("Meta verificato: "+link,flush=True)
