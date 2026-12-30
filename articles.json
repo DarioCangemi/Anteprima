@@ -11938,10 +11938,6 @@
   }
  ],
  "seen": [
-  "20fafe8fab2e",
-  "5810b9edb7de",
-  "4f30b1757ecd",
-  "70aeb2ce08db",
   "2385436644ad",
   "af77109d311d",
   "bdd4998e4451",
@@ -15937,7 +15933,11 @@
   "30e15deaaf44",
   "e49d91d59611",
   "1425bf030e64",
-  "a619014d5678"
+  "a619014d5678",
+  "e41a39c27449",
+  "5882cba54af4",
+  "3c563ba7a33c",
+  "f2913c3692f8"
  ],
  "version": 4,
  "digests": [
@@ -20900,26 +20900,26 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-30",
-  "attempts": 62,
-  "rejected": 53,
-  "last_checked": "2026-12-30T12:10:50.409320+01:00",
+  "attempts": 66,
+  "rejected": 57,
+  "last_checked": "2026-12-30T12:21:02.882215+01:00",
   "sources_pending": 0,
   "feeds_live": 81,
   "feeds_total": 85,
-  "candidates_available": 251,
+  "candidates_available": 248,
   "candidates_selected": 36,
   "repairs": 6,
   "outcomes": {
    "correzione formale supplementare": 6,
    "accettata": 4,
    "parola del filtro nel testo scritto": 2,
-   "decisione redattore": 36,
-   "revisione: lunghezza corpo": 9,
+   "decisione redattore": 38,
+   "revisione: lunghezza corpo": 10,
    "argomento politico": 1,
    "errore tecnico": 5,
    "revisione: rifiuto del caporedattore": 2,
    "materiale insufficiente prima della bozza": 2,
-   "revisione: lunghezza titolo": 1,
+   "revisione: lunghezza titolo": 2,
    "revisione: lunghezza sommario": 1,
    "lunghezza bozza": 1
   }
