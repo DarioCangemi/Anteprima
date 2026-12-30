@@ -1,6 +1,39 @@
 {
  "articles": [
   {
+   "id": "bc8984c19986",
+   "section": "cinema",
+   "title": "Capri, Hollywood: i premi come migliori attori a John Malkovich e Jeon Do-yeon",
+   "summary": "Per la 31ª edizione i riconoscimenti vanno a You Can See Everything e a Possible Love. Il presidente Vincent Riotta dice che l'intelligenza artificiale cambierà il mestiere, ma il talento resterà più forte.",
+   "body": "John Malkovich e Jeon Do-yeon sono i migliori attori della 31ª edizione di Capri, Hollywood - The International Film Festival. L'annuncio è del presidente Vincent Riotta: l'attore americano è premiato per You Can See Everything, l'attrice sudcoreana per Possible Love.\n\nRiotta parla di un'annata speciale per le interpretazioni. I due vincitori, osserva, hanno stili lontanissimi ma sanno entrambi cambiare il senso di una scena con una pausa, uno sguardo, una parola detta al momento giusto. Da attore, aggiunge, sa quanta esperienza, quanto ascolto e quanto coraggio ci siano dietro quelle scelte.\n\nSull'intelligenza artificiale il presidente sostiene che cambierà molti aspetti del mestiere, ma che il talento resterà più forte: a dare vita a un personaggio, dice, è tutto ciò che l'attore porta di sé, anche quando resta in silenzio.\n\nMalkovich, due volte candidato all'Oscar, ha lavorato nel cinema americano ed europeo, da Le relazioni pericolose a Essere John Malkovich. Jeon Do-yeon ha vinto a Cannes con Secret Sunshine e, secondo la presentazione del festival, è tra le interpreti in corsa per una candidatura all'Oscar grazie a Possible Love.\n\nPossible Love sarà proiettato a Capri, Hollywood il 2 gennaio alle 21.",
+   "slug": "capri-hollywood-i-premi-come-migliori-attori-a-john-malkovic-bc8984",
+   "tags": [
+    "John Malkovich",
+    "Jeon Do-yeon",
+    "Vincent Riotta"
+   ],
+   "scene": "palco",
+   "work": "",
+   "source": "ANSA Cinema",
+   "url": "https://www.ansa.it/sito/notizie/cultura/cinema/2026/12/30/capri-premia-malkovich-e-jeon-do-yeon.-riotta-talento-sempre-piu-forte_53e1f2d4-ac37-4ef5-ac1b-988159d906b3.html",
+   "source_published": "2026-12-30T13:33:07+00:00",
+   "published": "2026-12-30T14:21:43.774559+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Capri premia Malkovich e Jeon Do-yeon. Riotta, 'Talento sempre più forte di AI'",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:John_Malkovich,_Berlinale_2023_cropped.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Elena Ternovaja",
+    "subject": "John Malkovich",
+    "file": "File:John Malkovich, Berlinale 2023 cropped.jpg",
+    "width": 1706,
+    "height": 2559,
+    "path": "/foto/notizie/e04b547fa89cbea40692.webp"
+   }
+  },
+  {
    "id": "790fa3e24ccc",
    "section": "industria",
    "title": "Cinema in Francia, 189,8 milioni di ingressi nel 2026: +18,9% sul 2025",
@@ -11938,18 +11971,6 @@
   }
  ],
  "seen": [
-  "2385436644ad",
-  "af77109d311d",
-  "bdd4998e4451",
-  "41e0185ae9eb",
-  "4870ec12eb60",
-  "854be18481ef",
-  "62c396712cb9",
-  "3155c9c37984",
-  "5fa4407242d0",
-  "c09a830f3dd6",
-  "b854c7c44acc",
-  "29921c3364aa",
   "3aaef7f0c1a2",
   "9af5b732fbac",
   "ce170cf732d2",
@@ -15937,7 +15958,19 @@
   "e41a39c27449",
   "5882cba54af4",
   "3c563ba7a33c",
-  "f2913c3692f8"
+  "f2913c3692f8",
+  "bc8984c19986",
+  "9d2c5934ccb4",
+  "b5e77eb0183a",
+  "4124c071cd84",
+  "d5447ffeaef8",
+  "96e4e930d51c",
+  "50b414a8f2e6",
+  "5b86bcd5bcf5",
+  "89c56dc2b105",
+  "7e368f1c6fad",
+  "edefcb177cd5",
+  "1dfce102cac0"
  ],
  "version": 4,
  "digests": [
@@ -20895,26 +20928,40 @@
   "the odyssey": {
    "retry_after": "2027-01-04T11:13:47.069484+00:00",
    "catalog_file": null
+  },
+  "john malkovich": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:John_Malkovich,_Berlinale_2023_cropped.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Elena Ternovaja",
+    "subject": "John Malkovich",
+    "file": "File:John Malkovich, Berlinale 2023 cropped.jpg",
+    "width": 1706,
+    "height": 2559,
+    "path": "/foto/notizie/e04b547fa89cbea40692.webp"
+   },
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-30",
-  "attempts": 66,
-  "rejected": 57,
-  "last_checked": "2026-12-30T14:21:02.012404+01:00",
+  "attempts": 78,
+  "rejected": 68,
+  "last_checked": "2026-12-30T15:21:18.522541+01:00",
   "sources_pending": 0,
-  "feeds_live": 81,
+  "feeds_live": 75,
   "feeds_total": 85,
-  "candidates_available": 248,
+  "candidates_available": 256,
   "candidates_selected": 36,
   "repairs": 6,
   "outcomes": {
    "correzione formale supplementare": 6,
-   "accettata": 4,
-   "parola del filtro nel testo scritto": 2,
-   "decisione redattore": 38,
-   "revisione: lunghezza corpo": 10,
+   "accettata": 5,
+   "parola del filtro nel testo scritto": 4,
+   "decisione redattore": 44,
+   "revisione: lunghezza corpo": 13,
    "argomento politico": 1,
    "errore tecnico": 5,
    "revisione: rifiuto del caporedattore": 2,
