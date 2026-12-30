@@ -1,0 +1,94 @@
+name: Anteprima | prepara Oswald 30 dicembre 1230
+"on":
+  push:
+    branches: [ig-20261230-1230-oswald]
+    paths: ['.github/workflows/ig-3012-oswald-prepara.yml']
+permissions:
+  contents: write
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Impagina e verifica quattro JPEG
+        shell: python
+        run: |
+          from PIL import Image, ImageDraw, ImageFont, ImageOps
+          from pathlib import Path
+          import subprocess, hashlib, json
+          p=Path('social/30dic/1230-oswald')
+          src=Path('foto/notizie/crop-89ff60be6b75aba9d653.webp')
+          assert subprocess.check_output(['git','hash-object',str(src)],text=True).strip()=='d9d497a15f7b53d4cd06ef7a5c18341a86327e5b'
+          photo=Image.open(src).convert('RGB')
+          assert photo.width>=900 and photo.height>=480
+          iv='#F3F0E7'; ink='#181914'; red='#BE2034'; pink='#FF7181'
+          serif='/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
+          sans='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          def font(f,s): return ImageFont.truetype(f,s)
+          def page(i,dark=False):
+              bg,fg,accent=(ink,iv,pink) if dark else (iv,ink,red)
+              im=Image.new('RGB',(1080,1350),bg); d=ImageDraw.Draw(im)
+              def t(x,y,s,f,size,color=fg):
+                  ft=font(f,size)
+                  assert d.textlength(s,font=ft)<=1016-x, (i,s,size)
+                  d.text((x,y),s,font=ft,fill=color,anchor='lt')
+              def lines(x,y,ss,f,size,leading,color=fg):
+                  for j,s in enumerate(ss): t(x,y+j*leading,s,f,size,color)
+              t(64,55,'Anteprima.',serif,48)
+              t(762,72,'SERIE TV',bold,27,accent)
+              d.line((64,126,1016,126),fill=fg,width=2)
+              d.line((64,1240,1016,1240),fill=fg,width=2)
+              t(64,1260,'anteprimanews.com',sans,28)
+              t(940,1260,f'{i}/4',bold,26)
+              return im,d,t,lines,fg,accent
+          def save(im,i):
+              out=p/f'{i:02}.jpg'; im.save(out,quality=94,subsampling=0)
+              with Image.open(out) as check: assert check.size==(1080,1350); check.verify()
+          im,d,t,l,fg,a=page(1)
+          im.paste(ImageOps.fit(photo,(952,535),method=Image.Resampling.LANCZOS),(64,153))
+          t(64,705,'JON FAVREAU · FOTO D’ARCHIVIO',bold,22,'#68665E')
+          l(64,770,['Prima di Topolino','c’era Oswald'],serif,71,86)
+          t(64,965,'Tre episodi dal 17 febbraio',bold,42,a)
+          l(64,1050,['Il coniglio di Walt Disney torna','in una serie firmata Jon Favreau.'],sans,33,45)
+          save(im,1)
+          im,d,t,l,fg,a=page(2,True)
+          t(64,180,'LA STORIA',bold,27,a)
+          l(64,248,['Un coniglio','fuori dal tempo'],serif,76,94)
+          d.line((64,478,1016,478),fill=a,width=6)
+          l(64,545,['Un terremoto libera Oswald,','rimasto nascosto dagli anni Venti.'],sans,39,58)
+          l(64,748,['Un ragazzo e i suoi amici','lo aiutano a orientarsi','nel mondo contemporaneo.'],sans,39,58)
+          t(64,1120,'Animazione e live action, insieme.',bold,36,a)
+          save(im,2)
+          im,d,t,l,fg,a=page(3)
+          t(64,180,'DIETRO IL PROGETTO',bold,27,a)
+          l(64,250,['La firma di','Jon Favreau'],serif,83,98)
+          d.line((64,495,1016,495),fill=fg,width=2)
+          l(64,550,['Creatore, sceneggiatore','e co-regista della serie.'],sans,40,58)
+          t(64,770,'NEL CAST',bold,27,a)
+          l(64,840,['Ravi Cabot-Conyers','Mykal-Michelle Harris','Ryder Allen, Kathryn Hahn','e Albert Brooks.'],sans,39,58)
+          save(im,3)
+          im,d,t,l,fg,a=page(4,True)
+          t(64,180,'QUANDO VEDERLA',bold,27,a)
+          t(64,260,'17',serif,230)
+          t(64,515,'FEBBRAIO 2027',bold,57,a)
+          d.line((64,620,1016,620),fill=fg,width=2)
+          t(64,690,'3 episodi su Disney+',serif,56)
+          l(64,820,['A un secolo dal suo debutto,','uno dei primi personaggi Disney','incontra una nuova generazione.'],sans,39,60)
+          t(64,1130,'La notizia su anteprimanews.com',bold,29,a)
+          save(im,4)
+          dig={f'{i:02}.jpg':hashlib.sha256((p/f'{i:02}.jpg').read_bytes()).hexdigest() for i in range(1,5)}
+          (p/'sha256.json').write_text(json.dumps(dig,sort_keys=True))
+          print('Verificati quattro JPEG 1080x1350',json.dumps(dig))
+          
+      - name: Conserva asset sul branch dedicato
+        run: |
+          test "$GITHUB_REF" = refs/heads/ig-20261230-1230-oswald
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/30dic/1230-oswald/0{1,2,3,4}.jpg social/30dic/1230-oswald/sha256.json
+          git commit -m "Asset Oswald 30 dicembre 1230"
+          git push origin HEAD:refs/heads/ig-20261230-1230-oswald
