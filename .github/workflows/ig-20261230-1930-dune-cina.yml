@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ig-20261230-1930-dune-cina
+      - name: Installa dipendenza grafica
+        run: python -m pip install Pillow==11.3.0
       - name: Crea tavole e manifest, senza Meta
         env:
           SOURCES: |-
