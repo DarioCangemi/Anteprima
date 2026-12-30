@@ -45,6 +45,8 @@ WORKERS = 12              # richieste in parallelo
 SITE = "https://www.anteprimanews.com"
 INSTAGRAM = "https://www.instagram.com/anteprimanews/"
 YOUTUBE = "https://www.youtube.com/channel/UCvOk0hVsEvgKJOgZ8Y46aoA"
+# Verified, public checkout URL supplied by the publisher. Empty until confirmed.
+SUPPORT_PAYMENT_URL = ""
 BRAND_IMAGE = SITE + "/foto/anteprima-social.jpg"
 SOCIAL_LINKS = (("Instagram", INSTAGRAM), ("YouTube", YOUTUBE))
 PAGES_DIR = "notizie"
@@ -1726,6 +1728,7 @@ CSS += """
 .front-section-grid .front-card .cover{aspect-ratio:16/9}
 .front-period{font:500 .7rem/1.4 var(--sans);color:var(--muted);margin:0 0 12px}
 .front-visions .front-section-grid .cover{aspect-ratio:16/9}
+.support-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:32px 0 16px;padding:22px 24px;border:1px solid var(--line);border-left:3px solid var(--red);background:#eeeae0}.support-panel h2{font:700 1.55rem/1.2 var(--serif);margin:0 0 8px}.support-panel p{margin:0;max-width:620px}.support-cta{display:inline-block;background:var(--red);color:#fff!important;padding:11px 16px;text-decoration:none;font:600 .85rem/1.4 var(--sans);border-radius:2px}.support-cta:hover{text-decoration:underline}.support-cta:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .front-guide{margin:24px 0 0;padding:24px;background:#eeeae0;border-top:3px solid var(--red);border-bottom:1px solid var(--line)}
 .front-guide .front-section-head h2{border-left:0;padding-left:0;font-size:2rem}
 .front-guide .front-section-head{margin-bottom:18px}
@@ -1908,7 +1911,7 @@ def header_html(extra="", show_ticker=True):
 FOOTER = ('<footer class="wrap"><div><span class="logo">Anteprima</span>'
           '<p class="fnote">Cinema, serie TV, industria e cultura. I testi possono essere realizzati con il supporto di strumenti di intelligenza artificiale.</p></div>'
           '<nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a>'
-          '<a href="/contatti.html">Contatti</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/rss.xml">RSS</a>'
+          '<a href="/contatti.html">Contatti</a><a href="/sostieni.html">Sostienici</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/rss.xml">RSS</a>'
           f'{social_links()}</nav></footer>\n</body>\n</html>\n' )
 
 
@@ -2099,7 +2102,28 @@ def render_article_page(a, arts, tag_pages):
     write(os.path.join(PAGES_DIR, a["slug"] + ".html"), "".join(out))
 
 
+def support_body():
+    intro = ("<p>Anteprima nasce dalla passione per il cinema e dalla voglia di raccontarlo ogni giorno. "
+             "Leggere il giornale resta gratuito.</p>"
+             "<p>Se apprezzi il nostro lavoro, puoi scegliere di contribuire alle spese per i contenuti, "
+             "la ricerca, le verifiche editoriali e la manutenzione del sito. "
+             "Ogni contributo è volontario: nessun abbonamento obbligatorio e nessun contenuto riservato.</p>")
+    if SUPPORT_PAYMENT_URL:
+        return intro + (f'<p><a class="support-cta" href="{esc(SUPPORT_PAYMENT_URL)}" rel="noopener noreferrer">Contribuisci con PayPal</a></p>'
+                        '<p class="note">Il pagamento avviene su PayPal, secondo le condizioni e l’informativa del servizio.</p>')
+    return intro + ('<p>Stiamo predisponendo il sistema per ricevere i contributi. Per informazioni, '
+                    '<a href="/contatti.html">contatta la redazione</a>.</p>')
+
+
+def support_panel():
+    return ('<section class="support-panel" aria-labelledby="support-title"><div>'
+            '<h2 id="support-title">Sostieni il nostro giornale</h2>'
+            '<p>Anteprima resta gratuita. Se credi nel nostro lavoro, scopri come sostenerlo.</p></div>'
+            '<a class="support-cta" href="/sostieni.html">Scopri di più →</a></section>')
+
+
 STATIC_PAGES = {
+    "sostieni": ("Sostieni il nostro giornale", "Contribuisci volontariamente al lavoro di Anteprima News.", support_body()),
     "chi-siamo": ("Chi siamo", "Anteprima è un sito italiano di notizie su cinema, serie TV e streaming.",
         "<p>Anteprima racconta ogni giorno le notizie di cinema, serie TV e streaming: uscite in Italia, trailer, produzioni e cast.</p>"
         "<h2>Come lavoriamo</h2><p>Seguiamo le principali testate italiane e internazionali di settore. Per ogni notizia "
@@ -2560,6 +2584,7 @@ def render_frontpage(arts,now):
             out.append(shelf(*current));i+=1
     if visions:
         out.append(shelf("visioni","Visioni · Approfondimenti",visions,vision=True))
+    out.append(support_panel())
     out.append('</main>\n'+FOOTER)
     return "".join(out)
 
