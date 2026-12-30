@@ -12372,6 +12372,17 @@
     "height": 2848,
     "path": "/foto/notizie/210fd10014610165da18.webp",
     "context": true
+   },
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chris_Sanders_2012.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Pat Loika",
+    "subject": "Chris Sanders, voce originale di Stitch, al Comic-Con del 2012 (foto d’archivio)",
+    "file": "File:Chris Sanders 2012.jpg",
+    "width": 1366,
+    "height": 1910,
+    "path": "/foto/notizie/34c3827e34b7d765bec4.webp"
    }
   },
   {
@@ -21521,8 +21532,18 @@
    "catalog_file": "Edoardo Leo.jpg"
   },
   "lilo scratch": {
-   "retry_after": "2027-01-04T20:39:51.526041+00:00",
-   "catalog_file": "Disney Plus logo.svg"
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Chris_Sanders_2012.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Pat Loika",
+    "subject": "Chris Sanders, voce originale di Stitch, al Comic-Con del 2012 (foto d’archivio)",
+    "file": "File:Chris Sanders 2012.jpg",
+    "width": 1366,
+    "height": 1910,
+    "path": "/foto/notizie/34c3827e34b7d765bec4.webp"
+   },
+   "catalog_file": "Chris Sanders 2012.jpg"
   }
  },
  "image_archive_cursor": 402,
@@ -21694,13 +21715,13 @@
  "source_cooldown": {},
  "publication_queue": [],
  "image_health": {
-  "specific": 284,
-  "context": 25,
+  "specific": 285,
+  "context": 24,
   "manual": 2,
   "legacy": 2,
   "missing": 213,
   "total": 526,
   "queue": 0,
-  "checked": "2026-12-30T21:39:52.935569+01:00"
+  "checked": "2026-12-30T21:41:16.843787+01:00"
  }
 }
