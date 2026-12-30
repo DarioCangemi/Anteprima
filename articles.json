@@ -1,6 +1,40 @@
 {
  "articles": [
   {
+   "id": "790fa3e24ccc",
+   "section": "industria",
+   "title": "Cinema in Francia, 189,8 milioni di ingressi nel 2026: +18,9% sul 2025",
+   "summary": "Il CNC stima incassi intorno a 1,4 miliardi di euro. Spider-Man: Brand New Day e The Odyssey sono i due film in testa alla classifica annuale.",
+   "body": "Nel 2026 le sale francesi hanno venduto 189,8 milioni di biglietti, il 18,9% in più rispetto ai 159,7 milioni del 2025. Il dato, comunicato mercoledì dal Centre national du cinéma et de l'image animée (CNC), è aggiornato al 28 dicembre.\n\nL'incasso complessivo si aggira intorno a 1,4 miliardi di euro, circa 1,49 miliardi di dollari. Rispetto al 2024 gli ingressi sono cresciuti del 2,5%.\n\nIn cima alla classifica annuale ci sono Spider-Man: Brand New Day e The Odyssey. Il conteggio non comprende gli ultimi giorni dell'anno.",
+   "slug": "cinema-in-francia-189-8-milioni-di-ingressi-nel-2026-18-9-su-790fa3",
+   "tags": [
+    "CNC",
+    "Spider-Man: Brand New Day",
+    "The Odyssey"
+   ],
+   "scene": "sala",
+   "work": "",
+   "source": "Deadline",
+   "url": "https://deadline.com/2026/12/french-box-office-rebounds-2026-admissions-190m-1237260065/",
+   "source_published": "2026-12-30T10:42:20+00:00",
+   "published": "2026-12-30T11:11:52.771640+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "French Box Office Rebounds In 2026 As Admissions Hit 190M; ‘Spider-Man: Brand New Day’ & ‘The ‘Odyssey’ Top Chart",
+   "context_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sala_cine.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Jorge Simonet",
+    "subject": "Interno di una sala cinematografica",
+    "file": "File:Sala cine.jpg",
+    "width": 4128,
+    "height": 2322,
+    "path": "/foto/notizie/7c16581fcb2962047ec9.webp",
+    "context": true
+   }
+  },
+  {
    "id": "04d23d51b7d3",
    "section": "cinema",
    "title": "Göteborg apre il concorso documentari al mondo: Hazara Town, Father's House e Ashland",
@@ -11904,17 +11938,6 @@
   }
  ],
  "seen": [
-  "a745928ab674",
-  "7a48cfbba1d8",
-  "0c25e8b74478",
-  "25aa8e1193e9",
-  "b8be816cf43f",
-  "f8c2b94c2ea5",
-  "0a90cc384073",
-  "e27623a1c7f8",
-  "0d8bbc97a0b3",
-  "7942a912421b",
-  "8047a9ede90e",
   "20fafe8fab2e",
   "5810b9edb7de",
   "4f30b1757ecd",
@@ -15903,7 +15926,18 @@
   "5790e60ecedf",
   "3c40d4f6a979",
   "7ccefa9cd423",
-  "b969b5773adc"
+  "b969b5773adc",
+  "ecd08ed19e58",
+  "5648414ca116",
+  "596065b32630",
+  "790fa3e24ccc",
+  "b03bac7a525f",
+  "182c5a0c5504",
+  "e7e98ae72080",
+  "30e15deaaf44",
+  "e49d91d59611",
+  "1425bf030e64",
+  "a619014d5678"
  ],
  "version": 4,
  "digests": [
@@ -20853,32 +20887,41 @@
   "hazara town": {
    "retry_after": "2027-01-04T08:23:19.727506+00:00",
    "catalog_file": null
+  },
+  "spider man brand new day": {
+   "retry_after": "2027-01-04T11:13:47.069484+00:00",
+   "catalog_file": null
+  },
+  "the odyssey": {
+   "retry_after": "2027-01-04T11:13:47.069484+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-30",
-  "attempts": 50,
-  "rejected": 43,
-  "last_checked": "2026-12-30T11:20:58.493971+01:00",
+  "attempts": 62,
+  "rejected": 53,
+  "last_checked": "2026-12-30T12:10:50.409320+01:00",
   "sources_pending": 0,
   "feeds_live": 81,
   "feeds_total": 85,
-  "candidates_available": 245,
+  "candidates_available": 251,
   "candidates_selected": 36,
   "repairs": 6,
   "outcomes": {
    "correzione formale supplementare": 6,
-   "accettata": 3,
+   "accettata": 4,
    "parola del filtro nel testo scritto": 2,
-   "decisione redattore": 32,
-   "revisione: lunghezza corpo": 5,
+   "decisione redattore": 36,
+   "revisione: lunghezza corpo": 9,
    "argomento politico": 1,
-   "errore tecnico": 4,
-   "revisione: rifiuto del caporedattore": 1,
+   "errore tecnico": 5,
+   "revisione: rifiuto del caporedattore": 2,
    "materiale insufficiente prima della bozza": 2,
    "revisione: lunghezza titolo": 1,
-   "revisione: lunghezza sommario": 1
+   "revisione: lunghezza sommario": 1,
+   "lunghezza bozza": 1
   }
  },
  "editorial_audit": {
@@ -20888,7 +20931,7 @@
  },
  "context_registry": {
   "industria": {
-   "retry_after": "2026-12-30T00:22:37.071071+00:00"
+   "retry_after": "2026-12-30T12:13:49.009108+00:00"
   },
   "cinema": {
    "asset": {
@@ -20975,7 +21018,5 @@
    }
   }
  },
- "source_cooldown": {
-  "dfb830f9db45": 1798626076.621953
- }
+ "source_cooldown": {}
 }
