@@ -1135,7 +1135,8 @@
     "subject": "Guy Ritchie",
     "file": "File:GuyRitchiebyKathyHutchins.jpg",
     "path": "/foto/notizie/5d9d58cd91679205d634.webp"
-   }
+   },
+   "audit_retry_after": "2027-01-06T08:21:19.394457+01:00"
   },
   {
    "id": "376f23cef688",
@@ -20820,7 +20821,7 @@
   "day": "2026-12-30",
   "attempts": 34,
   "rejected": 30,
-  "last_checked": "2026-12-30T07:21:04.506352+01:00",
+  "last_checked": "2026-12-30T08:21:19.394457+01:00",
   "sources_pending": 0,
   "feeds_live": 81,
   "feeds_total": 85,
@@ -20842,7 +20843,7 @@
  },
  "editorial_audit": {
   "day": "2026-12-30",
-  "attempts": 1,
+  "attempts": 2,
   "corrected": 0
  },
  "context_registry": {
@@ -20934,7 +20935,5 @@
    }
   }
  },
- "source_cooldown": {
-  "dfb830f9db45": 1798615262.743725
- }
+ "source_cooldown": {}
 }
