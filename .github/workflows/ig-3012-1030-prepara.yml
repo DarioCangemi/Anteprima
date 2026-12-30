@@ -1,0 +1,26 @@
+name: Anteprima 30 dicembre 1030 preparazione
+"on":
+  push:
+    branches: [ig-20261230-1030-holmes]
+    paths: ['.github/workflows/ig-3012-1030-prepara.yml']
+permissions:
+  contents: write
+concurrency: ig-20261230-1030-holmes-prepara
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Genera tavole 30 dicembre 1030'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Genera e controlla le quattro tavole
+        run: |
+          set -eu
+          test "$GITHUB_REF" = 'refs/heads/ig-20261230-1030-holmes'
+          python3 -c 'import PIL' || python3 -m pip install Pillow
+          python3 social/30dic/1030-holmes/render.py
+          git config user.name "Anteprima editorial"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add social/30dic/1030-holmes/0[1-4].jpg social/30dic/1030-holmes/sha256.json
+          git commit -m 'Tavole news 30 dicembre 1030 verificate dimensionalmente'
+          git push origin HEAD:refs/heads/ig-20261230-1030-holmes
