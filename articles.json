@@ -12420,6 +12420,17 @@
     "height": 2848,
     "path": "/foto/notizie/210fd10014610165da18.webp",
     "context": true
+   },
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tim_Burton_(7587107898).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Peoria, AZ, United States of America",
+    "subject": "Tim Burton, regista di Beetlejuice Beetlejuice, al Comic-Con del 2012 (foto d’archivio)",
+    "file": "File:Tim Burton (7587107898).jpg",
+    "width": 4752,
+    "height": 3168,
+    "path": "/foto/notizie/cce70ac8b343f79bc4d7.webp"
    }
   },
   {
@@ -21618,8 +21629,18 @@
    "catalog_file": "Chris Sanders 2012.jpg"
   },
   "beetlejuice beetlejuice": {
-   "retry_after": "2027-01-04T21:37:35.363829+00:00",
-   "catalog_file": "Beetlejuice, Beetlejuice-06550.jpg"
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Tim_Burton_(7587107898).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Peoria, AZ, United States of America",
+    "subject": "Tim Burton, regista di Beetlejuice Beetlejuice, al Comic-Con del 2012 (foto d’archivio)",
+    "file": "File:Tim Burton (7587107898).jpg",
+    "width": 4752,
+    "height": 3168,
+    "path": "/foto/notizie/cce70ac8b343f79bc4d7.webp"
+   },
+   "catalog_file": "Tim Burton (7587107898).jpg"
   },
   "casa del cinema": {
    "asset": {
@@ -21805,13 +21826,13 @@
  "source_cooldown": {},
  "publication_queue": [],
  "image_health": {
-  "specific": 286,
-  "context": 25,
+  "specific": 287,
+  "context": 24,
   "manual": 2,
   "legacy": 2,
   "missing": 213,
   "total": 528,
   "queue": 0,
-  "checked": "2026-12-30T22:38:24.917148+01:00"
+  "checked": "2026-12-30T22:39:13.746969+01:00"
  }
 }
