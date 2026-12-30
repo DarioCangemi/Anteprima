@@ -12,6 +12,43 @@ sys.modules.setdefault("feedparser", types.ModuleType("feedparser"))
 import update
 
 class EditorialTests(unittest.TestCase):
+    def test_frontpage_unique_recent_and_weekly_content(self):
+        from datetime import datetime, timedelta
+        from unittest.mock import patch
+        now=datetime(2026,12,30,20,tzinfo=update.ROME)
+        def row(i,h,sec="cinema",**kwargs):
+            t=(now-timedelta(hours=h)).isoformat()
+            return dict(id=str(i),section=sec,title=f"Titolo notizia {i}",summary="Sintesi",body="Testo",slug=f"n-{i}",published=t,source_published=t,url=f"https://example.org/{i}",priority=3,**kwargs)
+        arts=[row(1,1),row(2,2),row(3,3,"tv"),row(4,4,"industria"),row(5,5),row(6,6),row(7,7),row(8,8),row(9,9),row(10,55,"tv"),row(11,95,"industria"),row(12,180,"industria"),row(13,-1),row(14,15,"attualita",sponsor="Test"),row(15,100,"visioni",own=True)]
+        recycled=row(16,3);recycled["source_published"]=(now-timedelta(days=10)).isoformat();arts.append(recycled)
+        with patch.object(update,"editorial_image",return_value=None):
+            lead,secondary,latest,sections,visions=update.front_page_plan(arts,now)
+            opening=[lead,*secondary,*latest]
+            self.assertTrue(all(update.is_home_fresh(a,now) for a in opening))
+            self.assertEqual(len(secondary),2)
+            self.assertEqual(len(latest),6)
+            rows=opening+[a for _,_,items in sections for a in items]+visions
+            ids=[a["id"] for a in rows]
+            self.assertEqual(len(ids),len(set(ids)))
+            self.assertIn("10",ids);self.assertIn("11",ids);self.assertIn("15",ids)
+            self.assertTrue(set(ids).isdisjoint({"12","13","14","16"}))
+            page=update.render_frontpage(arts,now)
+            self.assertIn('class="home-page"',page)
+            self.assertIn("Dagli ultimi sette giorni",page)
+            self.assertNotIn("Titolo notizia 16",page)
+            self.assertNotIn("Ultime ore",page)
+            self.assertEqual(page.count("<h1>"),1)
+    def test_frontpage_no_current_news_does_not_promote_old_article(self):
+        from datetime import datetime, timedelta
+        now=datetime(2026,12,30,20,tzinfo=update.ROME)
+        t=(now-timedelta(days=3)).isoformat()
+        art={"id":"old","section":"cinema","title":"Vecchio articolo","summary":"Sintesi","body":"Testo","slug":"vecchio","published":t,"source_published":t,"url":"https://example.org/a"}
+        lead,secondary,latest,sections,visions=update.front_page_plan([art],now)
+        self.assertIsNone(lead);self.assertFalse(secondary);self.assertFalse(latest)
+        self.assertEqual(sections[0][2],[art])
+        page=update.render_frontpage([art],now)
+        self.assertIn("Non ci sono nuove notizie nelle ultime 48 ore",page)
+        self.assertIn("Dagli ultimi sette giorni",page)
     def test_curated_source_expansion_and_primary_hosts(self):
         names={n for n,_ in update.PRIMARY_NEWSROOMS}
         self.assertIn("ANICA",names)

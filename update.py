@@ -1668,6 +1668,72 @@ footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
 
 """
 
+CSS += """
+/* Front page: a newspaper's hierarchy, not a row of identical cards. */
+.home-page .wrap{max-width:1340px;padding-inline:36px}
+.home-page header .top{min-height:84px;padding:18px 0 16px}
+.home-page header .logo{font-size:clamp(2.9rem,5vw,4.4rem)}
+.home-page header nav{gap:26px;padding:10px 0 13px}
+.home-page .edition-date{font:500 .78rem/1.3 var(--sans);color:var(--muted);white-space:nowrap}
+.front-opening{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.95fr) minmax(0,.82fr);gap:24px;padding:26px 0 30px;border-bottom:2px solid var(--text);align-items:start}
+.front-opening.front-no-latest{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.front-opening.front-only-lead{grid-template-columns:minmax(0,760px)}
+.front-lead{min-width:0}
+.front-lead .photo-frame{margin:0 0 15px}
+.front-lead .cover{aspect-ratio:16/9}
+.front-lead .tag,.front-card .tag{font-size:.68rem;letter-spacing:.11em}
+.front-lead h1{font:900 clamp(2.05rem,3.55vw,3.55rem)/1.07 var(--serif);letter-spacing:-.043em;margin:8px 0 12px;overflow-wrap:anywhere}
+.front-lead h1 a:hover,.front-card h3 a:hover,.front-timeline a:hover{color:var(--red)}
+.front-lead p{font-size:1.04rem;line-height:1.5;color:#514e47;margin:0 0 13px}
+.front-secondary,.front-timeline{border-left:1px solid var(--line);padding-left:24px;min-width:0}
+.front-secondary .front-card+.front-card{padding-top:17px;margin-top:17px;border-top:1px solid var(--line)}
+.front-card{min-width:0}
+.front-card .photo-frame{margin:0 0 9px}
+.front-card .cover{aspect-ratio:16/9}
+.front-card h3{font:700 1.28rem/1.22 var(--serif);letter-spacing:-.02em;margin:5px 0 7px;overflow-wrap:anywhere}
+.front-card p{color:#514e47;line-height:1.46;font-size:.88rem;margin:0 0 9px}
+.front-card .meta,.front-lead .meta{display:block;font-size:.72rem}
+.front-lead .photo-credit-link,.front-card .photo-credit-link{font-size:.62rem;padding-block:3px!important}
+.front-timeline h2{font:700 .77rem/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--red)}
+.front-timeline ol{list-style:none;padding:0;margin:0}
+.front-timeline li{padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.front-timeline li:first-child{padding-top:0}
+.front-timeline a{display:block;font:700 1.03rem/1.32 var(--serif);overflow-wrap:anywhere}
+.front-time{display:block;font:500 .68rem/1.4 var(--sans);color:var(--muted);margin-bottom:4px}
+.front-timeline .more{font-size:.78rem}
+.front-section{padding:24px 0 24px;border-bottom:1px solid var(--line)}
+.front-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.front-section-head h2{font:900 1.8rem/1.1 var(--serif);letter-spacing:-.035em;margin:0;border-left:3px solid var(--red);padding-left:10px}
+.front-section-head .more{margin:0;font-size:.78rem;white-space:nowrap}
+.front-section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.front-section-grid .front-card:not(:first-child){padding-left:22px;border-left:1px solid var(--line)}
+.front-section-grid .front-card h3{font-size:1.28rem}
+.front-section-grid.count-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.front-section-grid.count-1{grid-template-columns:1fr}
+.front-section-grid.count-1 .front-card:has(.photo-frame){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto 1fr auto;column-gap:24px;align-items:start}
+.front-section-grid.count-1 .front-card .photo-frame{grid-column:1;grid-row:1/5;margin:0}
+.front-section-grid.count-1 .front-card:has(.photo-frame)>:not(.photo-frame){grid-column:2}
+.front-section-grid.count-1 .front-card h3{font-size:clamp(1.3rem,2.4vw,2.05rem)}
+.front-section-grid.count-1 .front-card p{font-size:1rem}
+.front-section-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;border-bottom:1px solid var(--line)}
+.front-section-pair .front-section{border-bottom:0}
+.front-section-pair .front-section+.front-section{border-left:1px solid var(--line);padding-left:26px}
+.front-section-pair .front-section-grid.count-1 .front-card:has(.photo-frame){display:block}
+.front-section-pair .front-section-grid.count-1 .front-card .photo-frame{margin:0 0 9px}
+.front-section-pair .front-section-grid.count-1 .front-card h3{font-size:1.3rem}
+@media(max-width:680px){.front-section-pair{grid-template-columns:1fr;gap:0}.front-section-pair .front-section+.front-section{border-left:0;padding-left:0;border-top:1px solid var(--line)}.front-section-grid.count-1 .front-card:has(.photo-frame){display:block}.front-section-grid.count-1 .front-card .photo-frame{margin:0 0 9px}}
+
+.front-section-grid .front-card .cover{aspect-ratio:16/9}
+.front-period{font:500 .7rem/1.4 var(--sans);color:var(--muted);margin:0 0 12px}
+.front-visions .front-section-grid .cover{aspect-ratio:16/9}
+.front-no-news{padding:24px 0;border-bottom:2px solid var(--text)}
+.front-no-news h1{font:900 2.4rem/1.1 var(--serif);margin:0 0 8px}
+.front-no-news p{color:var(--muted);margin:0}
+@media(min-width:861px) and (max-width:1100px){.home-page .wrap{padding-inline:26px}.front-opening{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.8fr);gap:17px}.front-secondary,.front-timeline{padding-left:17px}.front-card h3{font-size:1.12rem}.front-timeline a{font-size:.96rem}}
+@media(max-width:860px){.home-page .wrap{padding-inline:20px}.home-page header .top{min-height:0;padding:16px 0}.home-page header nav{gap:18px}.front-opening,.front-opening.front-no-latest,.front-opening.front-only-lead{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:20px}.front-lead h1{font-size:clamp(2rem,6.8vw,3.3rem)}.front-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:0;padding:18px 0 0;border-top:1px solid var(--line)}.front-secondary .front-card+.front-card{margin:0;padding:0 0 0 16px;border-top:0;border-left:1px solid var(--line)}.front-timeline{border:0;padding:0}.front-timeline li{padding:10px 0}.front-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.front-section-grid .front-card:not(:first-child){padding-left:0;border-left:0}.front-section-grid .front-card:nth-child(n+3){grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:220px;float:left;margin:0 14px 8px 0}.front-section-grid .front-card:nth-child(n+3):after{content:"";display:block;clear:both}}
+@media(max-width:510px){.home-page .wrap{padding-inline:16px}.home-page header .toplinks{justify-content:space-between;width:100%}.home-page header .edition-date{font-size:.7rem}.home-page header .social-links{display:none}.front-secondary .front-card p,.front-section-grid .front-card p{display:none}.front-card h3,.front-section-grid .front-card h3{font-size:1.1rem;line-height:1.25}.front-lead p{font-size:.95rem}.front-section-head h2{font-size:1.52rem}.front-section-head .more{font-size:.7rem}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:110px}.front-section{padding-block:20px}}
+"""
+
 SECTION_SCENES = {
     "cinema": ["sala", "pellicola", "ciak", "proiettore", "popcorn", "tappeto", "premiere"],
     "tv": ["tv", "streaming", "ciak", "popcorn", "proiettore"],
@@ -1812,9 +1878,9 @@ def social_links():
     return "".join(f'<a class="social-link" href="{esc(url)}" rel="noopener noreferrer" target="_blank">{esc(name)}</a>' for name,url in SOCIAL_LINKS)
 
 
-def header_html(extra=""):
+def header_html(extra="", show_ticker=True):
     ticker = ""
-    if _TICKER:
+    if show_ticker and _TICKER:
         ticker = ('<div class="ticker"><b>Ultime ore</b><div>' +
                   "".join(f'<a href="{esc(local_url(a))}"{link_attrs(a)}>{esc(a["title"])}</a>' for a in _TICKER) +
                   '</div></div>')
@@ -2369,6 +2435,88 @@ def editorial_rank(a):
     return (priority, bool(editorial_image(a)), bool(a.get("own")), bool(a.get("deep")), a["published"])
 
 
+def front_page_plan(arts, now):
+    """Only original dates; no repeated story across front-page modules."""
+    eligible=[a for _,a in dated_articles(arts,now) if not a.get("sponsor")]
+    fresh=home_news(eligible,now)
+    lead=home_lead(fresh,now)
+    used={lead["id"]} if lead else set()
+    secondary=[]
+    pool=[a for a in fresh if a["id"] not in used]
+    # Keep the second column recent and varied. A valid photo is preferred, not invented.
+    for _ in range(2):
+        if not pool: break
+        chosen=max(pool,key=lambda a:(is_home_fresh(a,now,24),bool(editorial_image(a)),a["section"] not in {x["section"] for x in secondary},editorial_rank(a)))
+        secondary.append(chosen); used.add(chosen["id"]); pool=[a for a in pool if a["id"]!=chosen["id"]]
+    latest=[a for a in fresh if a["id"] not in used][:6]
+    used.update(a["id"] for a in latest)
+    sections=[]
+    for key,label in SECTIONS:
+        if key=="visioni": continue
+        # The weekly reading shelf is distinct from the opening and the latest news.
+        candidates=[a for a in eligible if a["id"] not in used and a["section"]!="visioni" and belongs_to_section(a,key) and is_home_fresh(a,now,168)]
+        # Avoid exhausting cross-listed stories before their primary desk.
+        exact=[a for a in candidates if a["section"]==key]
+        items=(exact+[a for a in candidates if a["section"]!=key])[:3]
+        if items:
+            sections.append((key,label,items))
+            used.update(a["id"] for a in items)
+    visions=[a for a in eligible if a["section"]=="visioni" and a.get("own") and a["id"] not in used and is_home_fresh(a,now,720)][:3]
+    return lead,secondary,latest,sections,visions
+
+
+def front_photo(a,eager=False):
+    visual=cover(a,eager=eager)
+    if not visual: return ""
+    return f'<div class="photo-frame"><a class="cover" href="{esc(local_url(a))}"{link_attrs(a)}>{visual}</a>{credit_link(a)}</div>'
+
+
+def front_card(a, summary=True):
+    label=dict(SECTIONS)[a["section"]]
+    return ('<article class="front-card">'+front_photo(a)
+            +f'<span class="tag">{esc(label)}</span><h3><a href="{esc(local_url(a))}"{link_attrs(a)}>{esc(a["title"])}</a></h3>'
+            +(f'<p>{esc(a["summary"])}</p>' if summary else "")
+            +f'<span class="meta">{fmt_date(a["published"])}</span></article>')
+
+
+def render_frontpage(arts,now):
+    lead,secondary,latest,sections,visions=front_page_plan(arts,now)
+    # A dated edition, never an artificial live/updated badge.
+    edition=f'<span class="edition-date">{esc(fmt_date(now.isoformat()))}</span>'
+    out=[head("Anteprima News – Cinema, serie TV, industria e cultura",
+              "Notizie, approfondimenti, mercato audiovisivo e cultura del cinema.",SITE+"/").replace("<body>","<body class=\"home-page\">",1),
+         header_html(edition,show_ticker=False),'<main class="wrap">']
+    if lead:
+        classes="front-opening"+(" front-only-lead" if not secondary and not latest else (" front-no-latest" if not latest else ""))
+        out.append(f'<div class="{classes}"><article class="front-lead">'+front_photo(lead,eager=True)
+                   +f'<span class="tag">{esc(dict(SECTIONS)[lead["section"]])}</span>'
+                   +f'<h1><a href="{esc(local_url(lead))}"{link_attrs(lead)}>{esc(lead["title"])}</a></h1>'
+                   +f'<p>{esc(lead["summary"])}</p><span class="meta">{fmt_date(lead["published"])}</span></article>')
+        if secondary:
+            out.append('<div class="front-secondary">'+''.join(front_card(a) for a in secondary)+'</div>')
+        if latest:
+            rows=''.join(f'<li><span class="front-time">{esc(fmt_latest(a["published"],bool(a.get("source_published") or a.get("own"))))} · {esc(dict(SECTIONS)[a["section"]])}</span><a href="{esc(local_url(a))}"{link_attrs(a)}>{esc(a["title"])}</a></li>' for a in latest)
+            out.append('<aside class="front-timeline" aria-label="Altre ultime notizie"><h2>Ultime notizie</h2><ol>'+rows+'</ol><a class="more" href="/archivio.html">Tutte le notizie →</a></aside>')
+        out.append('</div>')
+    else:
+        out.append('<div class="front-no-news"><h1>Le ultime notizie</h1><p>Non ci sono nuove notizie nelle ultime 48 ore. <a class="more" href="/archivio.html">Consulta l’archivio →</a></p></div>')
+    def shelf(key,label,items,vision=False):
+        period='<p class="front-period">Dagli ultimi sette giorni</p>' if not vision and any(not is_home_fresh(a,now) for a in items) else ''
+        return (f'<section class="front-section{" front-visions" if vision else ""}" id="{key}"><div class="front-section-head"><h2>{esc(label)}</h2><a class="more" href="/sezione/{key}.html">{"Tutti gli approfondimenti" if vision else "Tutte le notizie"} →</a></div>{period}<div class="front-section-grid count-{len(items)}">'+''.join(front_card(a) for a in items)+'</div></section>')
+    i=0
+    while i<len(sections):
+        current=sections[i]
+        if len(current[2])==1 and i+1<len(sections) and len(sections[i+1][2])==1:
+            out.append('<div class="front-section-pair">'+shelf(*current)+shelf(*sections[i+1])+'</div>')
+            i+=2
+        else:
+            out.append(shelf(*current));i+=1
+    if visions:
+        out.append(shelf("visioni","Visioni · Approfondimenti",visions,vision=True))
+    out.append('</main>\n'+FOOTER)
+    return "".join(out)
+
+
 def render(data):
     global _TICKER, _CONSIGLI
     _CONSIGLI = read_consigli()
@@ -2381,51 +2529,7 @@ def render(data):
     tag_pages = render_tag_pages(tags)
     by_id = {a["id"]: a for a in arts}
     digests = render_digests(data, by_id)
-    out = [head("Anteprima News – Cinema, serie TV, industria e cultura",
-                "Notizie, approfondimenti, mercato audiovisivo e cultura del cinema.", SITE + "/"),
-           header_html(),
-           '<main class="wrap">\n']
-    shown = set()
-    if news:
-        lead = home_lead(news, now)
-        label = dict(SECTIONS)[lead["section"]]
-        latest = [a for a in news if a["id"] != lead["id"]][:8]
-        remaining = [a for a in news if a["id"] != lead["id"] and a["id"] not in {x["id"] for x in latest}]
-        featured = sorted(remaining[:18], key=editorial_rank, reverse=True)[:3]
-        shown = {a["id"] for a in [lead, *latest, *featured]}
-        latest_html = "".join(latest_html_item(x) for x in latest)
-        out.append('<div class="hero"><article class="lead">'
-                   f'<span class="tag">{esc(label)} · In apertura</span>'
-                    
-                   f'<h1><a href="{esc(local_url(lead))}"{link_attrs(lead)}>{esc(lead["title"])}</a></h1>'
-                   f'<p>{esc(lead["summary"])}</p>'
-                    + (f'<div class="photo-frame"><a class="cover" href="{esc(local_url(lead))}"{link_attrs(lead)}>{cover(lead, eager=True)}</a>{credit_link(lead)}</div>' if editorial_image(lead) else '') +
-                    f'<span class="meta">{esc(label)} – {fmt_date(lead["published"])}</span></article>'
-                   f'<aside class="latest"><h2>Ultime notizie</h2>{latest_html}</aside></div>\n')
-        if featured:
-            out.append('<section class="featured"><h2>In evidenza</h2><div class="grid">' +
-                       "".join(card_html(a) for a in featured) + '</div></section>\n')
-    else:
-        out.append('<div class="hero"><article class="lead"><h1>Le ultime notizie</h1>'
-                   '<p>Al momento non ci sono nuove notizie. <a href="/archivio.html">Consulta l’archivio</a>.</p></article></div>\n')
-
-    for key, label in SECTIONS:
-        if key == "visioni":
-            continue
-        items = fresh_section_items(news,key,shown,now)
-        if items:
-            out.append(section_block(key, label, items))
-            shown.update(a["id"] for a in items)
-
-    visions = [a for a in arts if a["section"] == "visioni" and a.get("own") and is_home_fresh(a,now)]
-    if visions:
-        v = visions[0]
-        out.append('<section class="visions"><h2>Visioni · Approfondimenti</h2><article class="vision-head">'
-                   f'<div><span class="tag">Dentro la scena · {fmt_date(v["published"])}</span><h3><a href="{esc(local_url(v))}">{esc(v["title"])}</a></h3>'
-                   f'<p>{esc(v["summary"])}</p><a class="more" href="{esc(local_url(v))}">Leggi l’approfondimento →</a></div>'
-                   + (f'<div class="photo-frame"><a class="vision-cover cover" href="{esc(local_url(v))}">{cover(v)}</a>{credit_link(v)}</div>' if editorial_image(v) else '')+'</article></section>')
-    out.append('</main>\n' + FOOTER)
-    write(OUT_FILE, "".join(out))
+    write(OUT_FILE,render_frontpage(arts,now))
     for a in arts:
         if a.get("body") and a.get("slug"):
             render_article_page(a, arts, tag_pages)
