@@ -137,5 +137,15 @@
     "file": "Chris Sanders 2012.jpg",
     "subject": "Chris Sanders, voce originale di Stitch, al Comic-Con del 2012 (foto d’archivio)",
     "replace_existing": true
+  },
+  "Beetlejuice Beetlejuice": {
+    "file": "Beetlejuice, Beetlejuice-06550.jpg",
+    "subject": "Cast e regista di Beetlejuice Beetlejuice alla Mostra di Venezia, 28 agosto 2024 (foto d’archivio)",
+    "prefer_landscape": true
+  },
+  "Casa del Cinema": {
+    "file": "Villa Borghese - Casa del Cinema P1020818.JPG",
+    "subject": "Casa del Cinema di Roma a Villa Borghese, fotografia d’archivio del 2014",
+    "prefer_landscape": true
   }
 }
