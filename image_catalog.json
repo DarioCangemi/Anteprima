@@ -134,7 +134,8 @@
     "subject": "Edoardo Leo, fotografia d’archivio"
   },
   "Lilo & Scratch": {
-    "file": "Disney Plus logo.svg",
-    "subject": "Logo della piattaforma Disney+, dal 2023"
+    "file": "Chris Sanders 2012.jpg",
+    "subject": "Chris Sanders, voce originale di Stitch, al Comic-Con del 2012 (foto d’archivio)",
+    "replace_existing": true
   }
 }
