@@ -48,7 +48,8 @@ YOUTUBE = "https://www.youtube.com/channel/UCvOk0hVsEvgKJOgZ8Y46aoA"
 # Verified, public checkout URL supplied by the publisher. Empty until confirmed.
 SUPPORT_PAYMENT_URL = "https://paypal.me/anteprimanews"
 BRAND_IMAGE = SITE + "/foto/anteprima-social.jpg"
-SOCIAL_LINKS = (("Instagram", INSTAGRAM), ("YouTube", YOUTUBE))
+X_PROFILE = "https://x.com/Anteprimanews_"
+SOCIAL_LINKS = (("Instagram", INSTAGRAM), ("YouTube", YOUTUBE), ("X", X_PROFILE))
 PAGES_DIR = "notizie"
 DIGEST_WEEKDAY = 6        # rubrica settimanale: 6 = domenica
 DIGEST_HOUR = 20          # ... dalle 20:00 (ora italiana)
@@ -2135,7 +2136,7 @@ STATIC_PAGES = {
     "contatti": ("Contatti", "Come contattare la redazione di Anteprima.",
         "<p>Per segnalazioni, correzioni, richieste di rimozione o collaborazioni:</p><ul>"
         + (f'<li>Email: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li>' if CONTACT_EMAIL else "")
-        + f"<li>Instagram: <a href=\"{INSTAGRAM}\" rel=\"noopener\">@anteprimanews</a></li><li>YouTube: <a href=\"{YOUTUBE}\" rel=\"noopener\">Anteprima News</a></li></ul>"),
+        + f"<li>Instagram: <a href=\"{INSTAGRAM}\" rel=\"noopener\">@anteprimanews</a></li><li>YouTube: <a href=\"{YOUTUBE}\" rel=\"noopener\">Anteprima News</a></li><li>X: <a href=\"{X_PROFILE}\" rel=\"noopener\">@Anteprimanews_</a></li></ul>"),
     "pubblicita": ("Per le aziende", "Collaborazioni, sponsorizzazioni e pubblicita su Anteprima.",
         "<p>Anteprima è un sito italiano dedicato a cinema, serie TV e streaming: uscite, trailer, produzioni e novità dal mondo "
         "dell’audiovisivo, aggiornato ogni giorno. Il pubblico è fatto di persone interessate a cosa vedere al cinema e in streaming.</p>"
