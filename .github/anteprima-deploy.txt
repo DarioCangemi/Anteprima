@@ -1,2 +1,2 @@
 Checkpoint pubblicazione redazionale — 30 dicembre 2026
-Link PayPal.Me autorizzato e pagina sostieni.html generata e verificata su main.
+Pannello redazione-social.html generato su main con coda pubblica deduplicata e verificata.
