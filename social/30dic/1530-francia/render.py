@@ -35,14 +35,14 @@ save(im,1)
 im,d,fg=page(2,True)
 txt(d,64,170,'Il ritorno\ndel pubblico',92,fg,serif=True,spacing=0)
 txt(d,64,430,'Ingressi annuali (milioni)',35,fg)
-for i,(year,v,label) in enumerate([('2025',159.7,'159,7'),('2026',189.8,'189,8')]):
+for i,(year,v,label) in enumerate([('2025',159.57,'159,6'),('2026',189.8,'189,8')]):
     y=545+i*218
     txt(d,64,y,year,40,fg,bold=True)
     txt(d,765,y,label,40,fg,bold=True)
     d.rounded_rectangle((64,y+70,1016,y+128),radius=8,fill='#3c3b35')
     d.rounded_rectangle((64,y+70,64+int(952*v/189.8),y+128),radius=8,fill=coral if i else '#a9a69a')
 txt(d,64,1030,'+18,9% sul 2025',57,coral,bold=True)
-txt(d,64,1140,'Stime CNC, dati al 28 dicembre.',30,fg)
+txt(d,64,1140,'Stime CNC del 30 dicembre.',30,fg)
 save(im,2)
 im,d,fg=page(3)
 txt(d,64,170,'I film francesi\nrestano centrali',82,fg,serif=True,spacing=1)
