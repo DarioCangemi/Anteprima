@@ -12326,6 +12326,7 @@
    "source": "Redazione Anteprima News",
    "own": true,
    "url": "https://www.anteprimanews.com/notizie/da-edoardo-leo-a-denzel-washington-cinque-appuntamenti-strea-4aeaaf.html",
+   "guide_until": "2027-01-31",
    "published": "2026-12-30T21:39:51.455896+01:00",
    "news_image": {
     "source": "https://commons.wikimedia.org/wiki/File:Edoardo_Leo.jpg",
@@ -12383,6 +12384,77 @@
     "height": 2848,
     "path": "/foto/notizie/210fd10014610165da18.webp",
     "context": true
+   }
+  },
+  {
+   "id": "11d2f3ae299295918a6bdd91d97c903b37c71276",
+   "section": "tv",
+   "title": "Cosa vedere in TV il 31 dicembre 2026: da Age e Scarpelli a Beetlejuice Beetlejuice",
+   "summary": "Le alternative ai concerti di Capodanno: il documentario di Rai 3 sulla commedia italiana, il sequel di Tim Burton su Italia 1 e i classici per tutta la famiglia.",
+   "body": "Non soltanto concerti e countdown. Chi sceglie di trascorrere in casa la sera di San Silvestro può ritrovare sul piccolo schermo alcuni protagonisti del cinema italiano e internazionale. Il 31 dicembre 2026 la programmazione Rai e Mediaset mette insieme titoli molto diversi, dal documentario alla commedia fantastica.\n\nRai 3, ore 21: Riusciranno i nostri eroi? Il cinema di Age & Scarpelli. È la scelta della redazione per chi vuole riscoprire due autori decisivi della commedia all'italiana. Il documentario annunciato da Rai Documentari ripercorre il lavoro di Agenore Incrocci e Furio Scarpelli, attraverso il quale storie apparentemente private hanno illuminato contraddizioni e aspirazioni di un intero Paese.\n\nRai 2, ore 21.20: La spada nella roccia. Il classico animato Disney rilegge l'infanzia di re Artù attraverso l'incontro con Merlino, una storia in cui l'intelligenza e la curiosità contano più della forza. Italia 1 propone invece in prima serata Beetlejuice Beetlejuice (2024). Il sequel di Tim Burton riunisce Michael Keaton e Winona Ryder e introduce Jenna Ortega nella vicenda della famiglia Deetz.\n\nPer chi preferisce un giallo, Mediaset ha annunciato Assassinio allo specchio su Iris; Cine34 sceglie L'allenatore nel pallone. Chi cerca una maratona può seguire Fantaghirò sul canale 27, a partire dalle 19.22.\n\nRestano naturalmente i due appuntamenti musicali: L'anno che verrà su Rai 1, alle 21 da Palermo, e Capodanno in musica su Canale 5, in prima serata da Alghero con Federica Panicucci. Gli orari indicati sono quelli dei palinsesti disponibili il 30 dicembre; possono subire variazioni.",
+   "slug": "cosa-vedere-in-tv-il-31-dicembre-2026-da-age-e-scarpelli-a-b-11d2f3",
+   "tags": [
+    "Da vedere",
+    "Guida TV",
+    "Beetlejuice Beetlejuice"
+   ],
+   "scene": null,
+   "priority": 3,
+   "photo": null,
+   "link": null,
+   "linklabel": "Scopri di più",
+   "sponsor": null,
+   "source": "Redazione Anteprima News",
+   "own": true,
+   "url": "https://www.anteprimanews.com/notizie/cosa-vedere-in-tv-il-31-dicembre-2026-da-age-e-scarpelli-a-b-11d2f3.html",
+   "guide_until": "2026-12-31",
+   "published": "2026-12-30T22:37:35.326212+01:00",
+   "context_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Television_studio_HTV.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Krish Dulal",
+    "subject": "Telecamera in uno studio televisivo",
+    "file": "File:Television studio HTV.jpg",
+    "width": 4256,
+    "height": 2848,
+    "path": "/foto/notizie/210fd10014610165da18.webp",
+    "context": true
+   }
+  },
+  {
+   "id": "8d9014b2f4734cdc0a6e6ef8b4b21911484b76f8",
+   "section": "cinema",
+   "title": "Roma inaugura il 2027 al cinema: da Garrone a Tarantino, quattro film a ingresso libero il 1° gennaio",
+   "summary": "Capodarte propone alla Casa del Cinema e al MACRO quattro proiezioni gratuite: Sacro GRA, Estate romana, Four Rooms e L'ultimo Capodanno.",
+   "body": "Roma comincia il 2027 guardando le proprie strade e le proprie storie attraverso il cinema. Il programma di Capodarte aggiornato il 30 dicembre prevede quattro proiezioni il 1° gennaio, distribuite tra la Casa del Cinema a Villa Borghese e la sala cinematografica del MACRO, tutte a ingresso libero fino a esaurimento posti.\n\nAlla Casa del Cinema, alle 17, torna Sacro GRA di Gianfranco Rosi, il documentario che nel 2013 conquistò il Leone d'oro a Venezia. Alle 19 segue Estate romana di Matteo Garrone. La prima opera restituisce una capitale osservata lungo il suo anello autostradale, la seconda attraversa una città trasformata dai preparativi per il Giubileo del 2000. L'iniziativa apre le celebrazioni dei cinquant'anni dell'Estate Romana ed è curata dalla Fondazione Cinema per Roma.\n\nAl MACRO la rassegna New Year's Stories sceglie invece il Capodanno come ambiente narrativo. Alle 16 è in programma Four Rooms, il film a episodi firmato da Allison Anders, Alexandre Rockwell, Robert Rodriguez e Quentin Tarantino. Alle 18 tocca a L'ultimo Capodanno di Marco Risi. Due opere corali in cui una festa apparentemente ordinaria diventa occasione di collisioni, incontri e imprevisti.\n\nUn doppio percorso per chi vuole trascorrere il primo pomeriggio dell'anno al cinema. Per le due sedi non è prevista la vendita di biglietti: l'accesso è gratuito fino al raggiungimento della capienza, come precisato dal programma ufficiale di Roma Capodarte.",
+   "slug": "roma-inaugura-il-2027-al-cinema-da-garrone-a-tarantino-quatt-8d9014",
+   "tags": [
+    "Da vedere",
+    "Casa del Cinema",
+    "Capodarte"
+   ],
+   "scene": null,
+   "priority": 3,
+   "photo": null,
+   "link": null,
+   "linklabel": "Scopri di più",
+   "sponsor": null,
+   "source": "Redazione Anteprima News",
+   "own": true,
+   "url": "https://www.anteprimanews.com/notizie/roma-inaugura-il-2027-al-cinema-da-garrone-a-tarantino-quatt-8d9014.html",
+   "guide_until": "2027-01-01",
+   "published": "2026-12-30T22:37:35.326212+01:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Villa_Borghese_-_Casa_del_Cinema_P1020818.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Lalupa",
+    "subject": "Casa del Cinema di Roma a Villa Borghese, fotografia d’archivio del 2014",
+    "file": "File:Villa Borghese - Casa del Cinema P1020818.JPG",
+    "width": 2048,
+    "height": 1536,
+    "path": "/foto/notizie/31d2b843bee2119508a2.webp"
    }
   },
   {
@@ -21544,6 +21616,24 @@
     "path": "/foto/notizie/34c3827e34b7d765bec4.webp"
    },
    "catalog_file": "Chris Sanders 2012.jpg"
+  },
+  "beetlejuice beetlejuice": {
+   "retry_after": "2027-01-04T21:37:35.363829+00:00",
+   "catalog_file": "Beetlejuice, Beetlejuice-06550.jpg"
+  },
+  "casa del cinema": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Villa_Borghese_-_Casa_del_Cinema_P1020818.JPG",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Lalupa",
+    "subject": "Casa del Cinema di Roma a Villa Borghese, fotografia d’archivio del 2014",
+    "file": "File:Villa Borghese - Casa del Cinema P1020818.JPG",
+    "width": 2048,
+    "height": 1536,
+    "path": "/foto/notizie/31d2b843bee2119508a2.webp"
+   },
+   "catalog_file": "Villa Borghese - Casa del Cinema P1020818.JPG"
   }
  },
  "image_archive_cursor": 402,
@@ -21715,13 +21805,13 @@
  "source_cooldown": {},
  "publication_queue": [],
  "image_health": {
-  "specific": 285,
-  "context": 24,
+  "specific": 286,
+  "context": 25,
   "manual": 2,
   "legacy": 2,
   "missing": 213,
-  "total": 526,
+  "total": 528,
   "queue": 0,
-  "checked": "2026-12-30T22:36:57.048484+01:00"
+  "checked": "2026-12-30T22:37:36.358125+01:00"
  }
 }
