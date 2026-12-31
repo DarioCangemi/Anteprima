@@ -12,6 +12,7 @@ from PIL import Image
 
 SITE = "https://www.anteprimanews.com"
 PAGE_ID = "1597641606761440"
+SYSTEM_USER_ID = "61597905947943"
 GRAPH = "https://graph.facebook.com/v27.0"
 MAX_IMAGE = 15 * 1024 * 1024
 TOKEN = os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN", "")
@@ -66,6 +67,30 @@ def pages(path, params, maximum=15):
         cursors.add(after)
         params["after"] = after
     raise RuntimeError("Incomplete Graph listing; refusing potential duplicate")
+
+def authenticate_page():
+    """Accept only the existing Page or its dedicated system user."""
+    global TOKEN
+    if not TOKEN:
+        raise RuntimeError("Missing Facebook credential")
+    who = graph("GET", "me", params={"fields": "id,name"})
+    identity = str(who.get("id"))
+    if identity == PAGE_ID:
+        print("Page credential verified")
+        return
+    if identity != SYSTEM_USER_ID:
+        raise RuntimeError("Credential does not match the authorized Page or system user")
+    # Meta's supported system user flow: retrieve the assigned Page token.
+    matches = [p for p in pages("me/accounts", {"fields": "id,name,access_token", "limit": 100})
+               if str(p.get("id")) == PAGE_ID]
+    if len(matches) != 1 or not matches[0].get("access_token"):
+        raise RuntimeError("Expected Page not present among system user's assigned Pages")
+    TOKEN = matches[0]["access_token"]
+    # Do not log either credential; check the derived identity before any write.
+    who = graph("GET", "me", params={"fields": "id,name"})
+    if str(who.get("id")) != PAGE_ID:
+        raise RuntimeError("Derived credential does not match the intended Page")
+    print("System user and derived Page credential verified")
 
 def site_url(url, prefix):
     parsed = urlparse(url)
@@ -170,21 +195,13 @@ def main():
         for item in items[:4]:
             asset(item)
             print("DRY RUN:", item["title"])
-        if not TOKEN:
-            raise RuntimeError("Missing Facebook Page token")
-        who = graph("GET", "me", params={"fields": "id,name"})
-        if str(who.get("id")) != PAGE_ID:
-            raise RuntimeError("Token not scoped to the expected Page")
+        authenticate_page()
         recent_posts(now)
         print("Read-only page authentication verified")
         if not items:
             raise RuntimeError("No recent eligible article available for test")
         return
-    if not TOKEN:
-        raise RuntimeError("Missing Facebook Page token")
-    who = graph("GET", "me", params={"fields": "id,name"})
-    if str(who.get("id")) != PAGE_ID:
-        raise RuntimeError("Token not scoped to the expected Page")
+    authenticate_page()
     posts = recent_posts(now)
     count = 0
     for item in items:
