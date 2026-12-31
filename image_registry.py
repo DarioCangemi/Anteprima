@@ -228,6 +228,7 @@ def enrich(data, limit=MAX_LOOKUPS, log=print, now=None):
 # Real, independently licensed context photographs. These never claim to depict
 # the event or the new show, and are replaced as soon as a subject photo is found.
 CONTEXT_FILES = {
+    "piemonte": ("Torino Mole Antonelliana Vista panoramica 01.jpg","Panorama di Torino dalla Mole Antonelliana, 2020"),
     "sancarlo": ("Interior of Teatro San Carlo (Naples)-6.jpg","Interno del Teatro di San Carlo di Napoli, 2023"),
     "paganini": ("Il violino di Paganini.jpg","Il violino di Niccolò Paganini a Palazzo Doria-Tursi, Genova, 2017"),
     "broadway": ("Times Square,New York CC-BY-SA.jpg","Times Square, nel quartiere teatrale di Broadway a New York, 2010"),
@@ -240,13 +241,15 @@ CONTEXT_FILES = {
     "gundam": ("GUNDAM FACTORY YOKOHAMA 2023.jpg","Ingresso del Gundam Factory Yokohama, 2023"),
 }
 
-SPECIFIC_CONTEXT_KEYS={"potter","boxoffice","gundam","sancarlo","paganini","broadway"}
-TARGETED_CONTEXT_KEYS={"sancarlo","paganini","broadway"}
+SPECIFIC_CONTEXT_KEYS={"potter","boxoffice","gundam","sancarlo","paganini","broadway","piemonte"}
+TARGETED_CONTEXT_KEYS={"sancarlo","paganini","broadway","piemonte"}
 
 def context_keys(a):
     title=norm(a.get("title",""))
     if re.search(r"\b(?:teatro (?:di )?san carlo|san carlo macciardi|san carlo apre)\b",title):
         yield "sancarlo"; return
+    if "piemonte film tv fund" in title:
+        yield "piemonte"
     if "premio paganini" in title:
         yield "paganini"; return
     if "broadway" in title:
@@ -261,7 +264,12 @@ def context_keys(a):
         if "locarno" in title: yield "attualita"
         elif re.search(r"\b(?:tv|rai|mediaset|televisione|televisivo|palinsesto|ascolti)\b",title): yield "tv"
         elif re.search(r"\b(?:cinema|film|festival cinematografico)\b",title): yield "cinema"
-    elif section in {"cinema","tv","industria"}: yield section
+    elif section=="industria":
+        yield "industria"
+        # If the industry-specific image fails licence/network checks, allow a
+        # clearly credited cinema-context photo rather than leaving current stories bare.
+        yield "cinema"
+    elif section in {"cinema","tv"}: yield section
 
 def fill_context(data, log=print, now=None):
     """Provide licensed landscape context only where current stories lack a subject image."""
