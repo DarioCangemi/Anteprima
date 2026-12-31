@@ -1,0 +1,119 @@
+name: Anteprima | Instagram 31 dicembre 18.30
+on:
+  push:
+    branches: [ig-20261231-1830-museo-torino]
+    paths: ['.github/workflows/ig-20261231-1830-pubblica.yml']
+permissions: {}
+concurrency:
+  group: anteprimanews-instagram-20261231-1830
+  cancel-in-progress: false
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica museo Torino 31 dicembre ore 1830'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Preflight, invio unico e riscontro Meta
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import datetime, hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          from zoneinfo import ZoneInfo
+          rome=ZoneInfo('Europe/Rome')
+          start=datetime.datetime(2026,12,31,18,30,tzinfo=rome)
+          def require(test,message):
+              if not test: raise SystemExit(message)
+          def timely():
+              require(start<=datetime.datetime.now(rome)<start+datetime.timedelta(minutes=55),'Fascia non attiva')
+          timely()
+          article='https://www.anteprimanews.com/notizie/museo-del-cinema-di-torino-760mila-visitatori-nel-2026-con-l-81b02e.html'
+          try:
+              with urllib.request.urlopen(urllib.request.Request(article,headers={'User-Agent':'AnteprimaNewsEditorial/1.0'}),timeout=15) as page:
+                  body=page.read(2000000).decode('utf-8','replace')
+                  require(page.status==200 and page.geturl()==article and '760mila visitatori' in body,'Permalink non confermato')
+          except Exception:
+              raise SystemExit('Permalink non verificabile: nessun invio')
+          print('Permalink pubblico verificato',flush=True)
+          base='https://raw.githubusercontent.com/DarioCangemi/Anteprima/'+os.environ['GITHUB_SHA']+'/social/31dic/1830/'
+          expected=['f0c64b06c2d8e448b854d6337e89def5819da1e096cd6c3deef257f211b61ba0','116eaf0aa8ccc265e954d95b5bd8041dec69e42f451c6ed6fdabeb02d295d3d6','b493a3c0bbef94f4bd6738a90c8f07af5e108a72f77017dbf4f43b03202e49a9','e7b2b405e87bb9b04618b66512bd55aba5c8120051242a16512044abe7ea4162']
+          def raw(name,limit):
+              for delay in (0,3,7,12):
+                  time.sleep(delay); timely()
+                  try:
+                      with urllib.request.urlopen(base+name,timeout=20) as r:
+                          require(r.status==200,'File non disponibile')
+                          return r.read(limit)
+                  except OSError: continue
+              raise SystemExit('File non disponibile: '+name)
+          for i,digest in enumerate(expected,1):
+              data=raw(f'{i:02}.jpg',8000000)
+              require(data.startswith(b'\xff\xd8') and hashlib.sha256(data).hexdigest()==digest,'Digest JPEG discordante')
+          caption='Il Museo Nazionale del Cinema di Torino chiude il 2026 con 760mila ingressi, in linea con l’anno precedente. La mostra sui T. rex, aperta il 17 dicembre, racconta oltre un secolo di effetti speciali e rimarrà alla Mole fino al 31 gennaio 2028. Quale film ha acceso la vostra passione per i dinosauri?\n\nFoto della Mole (2022): Wikibusters, Wikimedia Commons, CC BY-SA 4.0, ritagliata; tavola 1 CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0/).'
+          require(raw('copy.txt',5000).decode('utf-8')==caption,'Caption non conforme')
+          print('Integrita di quattro JPEG e copy confermata',flush=True)
+          user=os.environ['ACCOUNT'].strip()
+          token=os.environ['TOKEN'].strip()
+          require(re.fullmatch(r'[0-9]{10,25}',user) and token and token.isascii() and not any(c.isspace() for c in token),'Segreti Instagram non validi')
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          def graph(path,label,post=False,**params):
+              timely()
+              encoded=urllib.parse.urlencode(params)
+              url='https://graph.facebook.com/v25.0/'+path
+              req=urllib.request.Request(url if post else url+'?'+encoded,data=encoded.encode() if post else None,headers={'Authorization':'Bearer '+token})
+              try:
+                  with client.open(req,timeout=35) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  code=''; sub=''
+                  try:
+                      err=json.load(ex).get('error',{})
+                      if type(err.get('code'))==int: code=str(err['code'])
+                      if type(err.get('error_subcode'))==int: sub=str(err['error_subcode'])
+                  except Exception: pass
+                  raise SystemExit(label+' / HTTP '+str(ex.code)+' / Meta '+code+' '+sub)
+              except Exception:
+                  raise SystemExit(label+' / risposta non confermata: non ripetere')
+          def identifier(row):
+              v=str(row.get('id',''))
+              require(re.fullmatch(r'\d+',v),'Identificativo mancante')
+              return v
+          account=graph(user,'Identita',fields='id,username')
+          require(identifier(account)==user and account.get('username')=='anteprimanews','Profilo errato')
+          print('Confermato @anteprimanews',flush=True)
+          def unique():
+              recent=graph(user+'/media','Duplicati',fields='caption,timestamp',limit=50)['data']
+              for row in recent:
+                  text=(row.get('caption') or '').lower()
+                  require(not ('museo' in text and 'torino' in text and ('760mila' in text or '760.000' in text or '760000' in text or 't. rex' in text)),'Notizia duplicata')
+                  require(not text.startswith(caption[:55].lower()),'Caption duplicata')
+                  ts=row.get('timestamp')
+                  require(isinstance(ts,str),'Data media non disponibile')
+                  dt=datetime.datetime.fromisoformat(ts.replace('Z','+00:00'))
+                  require(dt.tzinfo is not None and dt<start,'Uscita nella fascia gia presente')
+          unique()
+          print('Nessun duplicato nella fascia',flush=True)
+          def stage(label,**options):
+              ref=identifier(graph(user+'/media',label,True,**options))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  state=graph(ref,label,fields='status_code').get('status_code')
+                  if state=='FINISHED':
+                      print(label+' pronta',flush=True)
+                      return ref
+                  require(state=='IN_PROGRESS',label+' / preparazione non riuscita')
+              raise SystemExit(label+' / tempo esaurito')
+          children=[stage('Tavola '+str(i),image_url=base+f'{i:02}.jpg',is_carousel_item='true') for i in range(1,5)]
+          parent=stage('Carosello',media_type='CAROUSEL',children=','.join(children),caption=caption)
+          unique()
+          mid=identifier(graph(user+'/media_publish','Invio unico',True,creation_id=parent))
+          print('Invio accettato da Meta; non ripetere',flush=True)
+          time.sleep(3)
+          result=graph(mid,'Riscontro',fields='id,permalink,media_type,username,caption,children{id}')
+          link=result.get('permalink','')
+          require(identifier(result)==mid and result.get('username')=='anteprimanews' and result.get('media_type')=='CAROUSEL_ALBUM' and result.get('caption')==caption and len(result.get('children',{}).get('data',[]))==4,'Riscontro incompleto: non ripetere')
+          require(re.fullmatch(r'https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?',link),'Permalink Meta non confermato')
+          print('PUBBLICAZIONE VERIFICATA '+link,flush=True)
