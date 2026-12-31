@@ -52,7 +52,7 @@ jobs:
               line(d,950,1260,f'{i:02}/04',bold,21,c)
           im,d=base(1)
           # Full photograph with minimal crop, no overlaid lettering.
-          pic=ImageOps.fit(img,(1080,830),method=Image.Resampling.LANCZOS,centering=(.5,.30))
+          pic=ImageOps.fit(img,(1080,830),method=Image.Resampling.LANCZOS,centering=(.5,.0))
           im.paste(pic,(0,145)); d.rectangle((0,975,1080,1350),fill=black)
           lines(d,64,995,['Torino, 760mila','visitatori al Museo','del Cinema'],serif,57,cream,72)
           footer(d,1); im.save(out/'01.jpg',quality=93,subsampling=0)
@@ -76,6 +76,19 @@ jobs:
           d.rectangle((64,600,1016,604),fill=red)
           lines(d,64,695,['In programma incontri con ospiti','internazionali dedicati al suono,','agli effetti speciali e al rapporto','tra cinema e ambiente.'],sans,40,cream,60)
           footer(d,4); im.save(out/'04.jpg',quality=93,subsampling=0)
+          preview=Image.new('RGB',(720,900),cream)
+          for i in range(1,5):
+              with Image.open(out/f'{i:02}.jpg') as tile:
+                  preview.paste(tile.resize((360,450),Image.Resampling.LANCZOS),(((i-1)%2)*360,((i-1)//2)*450))
+          preview.save(out/'preview.png')
+          article='https://www.anteprimanews.com/notizie/museo-del-cinema-di-torino-760mila-visitatori-nel-2026-con-l-81b02e.html'
+          try:
+              with urllib.request.urlopen(urllib.request.Request(article,headers={'User-Agent':'AnteprimaNewsEditorial/1.0'}),timeout=15) as page:
+                  body=page.read(2000000).decode('utf-8','replace')
+                  assert page.status==200 and page.geturl()==article and '760mila visitatori' in body
+                  print('PERMALINK ONLINE',flush=True)
+          except Exception as exc:
+              print('PERMALINK NON CONFERMATO',type(exc).__name__,flush=True)
           for f in sorted(out.glob('*.jpg')):
               with Image.open(f) as check:
                   check.load(); assert check.size==(1080,1350)
