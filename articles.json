@@ -1865,7 +1865,8 @@
    "cited": true,
    "img": "https://upload.wikimedia.org/wikipedia/commons/0/0c/AlejandroMonteverde06TIFF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "img_credit": "Foto: gdcgraphics at https://www.flickr.com/photos/gdcgraphics/ / <a href=\"https://commons.wikimedia.org/wiki/File:AlejandroMonteverde06TIFF.jpg\" target=\"_blank\" rel=\"noopener noreferrer\">Wikimedia Commons</a> (CC BY 2.0)",
-   "img_alt": "Alejandro Monteverde"
+   "img_alt": "Alejandro Monteverde",
+   "audit_retry_after": "2027-01-07T09:21:00.671678+01:00"
   },
   {
    "id": "aa36f86ab94c",
@@ -12628,7 +12629,6 @@
   }
  ],
  "seen": [
-  "72ea5fb9946f",
   "961590e58f8c",
   "edf2d279f939",
   "2c7d5799643d",
@@ -16627,7 +16627,8 @@
   "18cf0790a106",
   "d158c98dcb59",
   "7529b815108c",
-  "8496d28d0c13"
+  "8496d28d0c13",
+  "41f5617b2777"
  ],
  "version": 4,
  "digests": [
@@ -21742,31 +21743,31 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-31",
-  "attempts": 27,
-  "rejected": 11,
-  "last_checked": "2026-12-31T08:20:59.228545+01:00",
+  "attempts": 34,
+  "rejected": 12,
+  "last_checked": "2026-12-31T09:21:00.671678+01:00",
   "sources_pending": 0,
-  "feeds_live": 82,
+  "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 268,
+  "candidates_available": 267,
   "candidates_selected": 36,
-  "triage": 5,
+  "triage": 6,
   "outcomes": {
-   "selezione economica candidati": 5,
-   "errore tecnico": 15,
-   "correzione formale supplementare": 8,
-   "revisione: lunghezza corpo": 3,
+   "selezione economica candidati": 6,
+   "errore tecnico": 21,
+   "correzione formale supplementare": 12,
+   "revisione: lunghezza corpo": 4,
    "accettata": 1,
    "selezione: altro rifiuto": 2,
    "selezione: evidenza insufficiente": 5,
    "revisione: rifiuto del caporedattore": 1
   },
   "triage_selected": 16,
-  "repairs": 8
+  "repairs": 12
  },
  "editorial_audit": {
   "day": "2026-12-31",
-  "attempts": 2,
+  "attempts": 3,
   "corrected": 0
  },
  "context_registry": {
@@ -21910,6 +21911,6 @@
   "missing": 213,
   "total": 530,
   "queue": 0,
-  "checked": "2026-12-31T08:20:59.228545+01:00"
+  "checked": "2026-12-31T09:21:00.671678+01:00"
  }
 }
