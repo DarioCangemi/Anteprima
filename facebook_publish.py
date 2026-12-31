@@ -20,14 +20,25 @@ LIMIT = 1 if MODE == "test" else 4
 
 def checked(response):
     try:
-        response.raise_for_status()
         result = response.json()
-        if "error" in result:
-            raise RuntimeError("Graph request rejected")
-        return result
-    except (requests.RequestException, ValueError):
-        # Never print tokens, request URLs, or raw responses.
-        raise RuntimeError(f"Graph request failed: HTTP {response.status_code}") from None
+    except ValueError:
+        raise RuntimeError(f"Graph request failed: HTTP {response.status_code}; no JSON response") from None
+    if not isinstance(result, dict):
+        raise RuntimeError("Unexpected Graph response")
+    if not response.ok or "error" in result:
+        error = result.get("error", {})
+        if not isinstance(error, dict):
+            error = {}
+        code = error.get("code")
+        subcode = error.get("error_subcode")
+        # Only numeric codes, never raw response or credential.
+        details = f"HTTP {response.status_code}"
+        if isinstance(code, int):
+            details += f", Meta code {code}"
+        if isinstance(subcode, int):
+            details += f", subcode {subcode}"
+        raise RuntimeError("Graph request failed: " + details)
+    return result
 
 def graph(method, path, **kwargs):
     try:
