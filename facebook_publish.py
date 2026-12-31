@@ -75,6 +75,10 @@ def authenticate_page():
         raise RuntimeError("Missing Facebook credential")
     who = graph("GET", "me", params={"fields": "id,name"})
     identity = str(who.get("id"))
+    if identity.isdecimal():
+        print("Graph identity ID:", identity)
+    print("Graph identity matches Page name:", normalize(str(who.get("name", ""))) == "anteprima news")
+    print("Graph identity matches system user name:", normalize(str(who.get("name", ""))) == "anteprimaautomation")
     if identity == PAGE_ID:
         print("Page credential verified")
         return
