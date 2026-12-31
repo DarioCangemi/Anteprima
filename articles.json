@@ -1,6 +1,37 @@
 {
  "articles": [
   {
+   "id": "78b12127b840",
+   "section": "cinema",
+   "title": "Disclosure Day, Emily Blunt: la lingua degli alieni registrata senza IA",
+   "summary": "Spielberg e Blunt avevano pensato all'intelligenza artificiale per il linguaggio extraterrestre, poi hanno scelto suoni registrati in studio. Blunt è candidata ai Critics Choice e ai Golden Globe per il ruolo di Margaret Fairchild.",
+   "body": "Per il linguaggio degli extraterrestri di Disclosure Day, Steven Spielberg ed Emily Blunt avevano inizialmente previsto di usare l'intelligenza artificiale. Poi hanno scelto un metodo più tradizionale, come racconta l'attrice britannica, 42 anni, in un'intervista all'agenzia France Presse.\n\nSecondo Blunt, il regista voleva un suono «quasi matematico», non troppo spaventoso, che richiamasse il codice Morse. Dopo una lunga fase di sperimentazione, l'attrice è entrata in una sala di registrazione per provare le idee elaborate con il regista. Ha inciso schiocchi, ronzii, una specie di canto sommesso, consonanti e respiri. Le tracce sono state poi sovrapposte, finché Spielberg non ha trovato la soluzione che lo convinceva.\n\nBlunt interpreta Margaret Fairchild, meteorologa televisiva che scopre un legame diretto con segreti extraterrestri. Per il ruolo è candidata ai Critics Choice Awards, assegnati domenica 3 gennaio, e ai Golden Globe, in programma il 10 gennaio. L'attrice ha detto di sentire la mancanza del personaggio, come le è già capitato con altri ruoli.",
+   "slug": "disclosure-day-emily-blunt-la-lingua-degli-alieni-registrata-78b121",
+   "tags": [
+    "Emily Blunt",
+    "Steven Spielberg",
+    "Disclosure Day"
+   ],
+   "scene": "microfono",
+   "work": "Disclosure Day",
+   "source": "ANSA Cinema",
+   "url": "https://www.ansa.it/sito/notizie/cultura/cinema/2026/12/31/emily-blunt-cosi-abbiamo-creato-con-spielberg-la-voce-degli-alieni_a85bf2fc-84a8-473a-b1cb-18956ef1f686.html",
+   "source_published": "2026-12-31T12:08:49+00:00",
+   "published": "2026-12-31T15:21:02.755502+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Emily Blunt, 'così abbiamo creato con Spielberg la voce degli alieni senza l'IA'",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Steven_Spielberg_2025.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Raph_PH",
+    "subject": "Steven Spielberg",
+    "file": "File:Steven Spielberg 2025.jpg",
+    "path": "/foto/notizie/cd556d8cba68be035992.webp"
+   }
+  },
+  {
    "id": "81b02e09284b",
    "section": "attualita",
    "title": "Museo del Cinema di Torino, 760mila visitatori nel 2026 con la mostra sui dinosauri",
@@ -13273,7 +13304,6 @@
   }
  ],
  "seen": [
-  "23bb61202cd9",
   "c08f7e05ab53",
   "99f182a86b7c",
   "fedd9df99826",
@@ -17272,7 +17302,8 @@
   "81b02e09284b",
   "29a91bc4b2d3",
   "d64b2021d797",
-  "db0a5c4597d4"
+  "db0a5c4597d4",
+  "78b12127b840"
  ],
  "version": 4,
  "digests": [
@@ -22577,21 +22608,21 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-31",
-  "attempts": 55,
+  "attempts": 56,
   "rejected": 25,
-  "last_checked": "2026-12-31T15:20:57.580994+01:00",
+  "last_checked": "2026-12-31T16:21:02.755502+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 261,
+  "candidates_available": 270,
   "candidates_selected": 36,
-  "triage": 10,
+  "triage": 11,
   "outcomes": {
-   "selezione economica candidati": 10,
+   "selezione economica candidati": 11,
    "errore tecnico": 21,
    "correzione formale supplementare": 12,
    "revisione: lunghezza corpo": 4,
-   "accettata": 8,
+   "accettata": 9,
    "selezione: altro rifiuto": 3,
    "selezione: evidenza insufficiente": 6,
    "revisione: rifiuto del caporedattore": 1,
@@ -22766,13 +22797,13 @@
   }
  ],
  "image_health": {
-  "specific": 296,
+  "specific": 297,
   "context": 32,
   "manual": 2,
   "legacy": 2,
   "missing": 217,
-  "total": 549,
+  "total": 550,
   "queue": 1,
-  "checked": "2026-12-31T15:20:57.580994+01:00"
+  "checked": "2026-12-31T16:21:02.755502+01:00"
  }
 }
