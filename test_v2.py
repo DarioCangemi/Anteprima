@@ -30,13 +30,15 @@ class EditorialTests(unittest.TestCase):
             rows=opening+[a for _,_,items in sections for a in items]+visions
             ids=[a["id"] for a in rows]
             self.assertEqual(len(ids),len(set(ids)))
-            self.assertIn("10",ids);self.assertIn("11",ids);self.assertIn("15",ids)
+            self.assertIn("10",ids);self.assertIn("11",ids);self.assertNotIn("15",ids)
             self.assertTrue(set(ids).isdisjoint({"12","13","14","16"}))
             page=update.render_frontpage(arts,now)
             self.assertIn('class="home-page"',page)
             self.assertIn("Dagli ultimi sette giorni",page)
             self.assertNotIn("Titolo notizia 16",page)
             self.assertNotIn("Ultime ore",page)
+            self.assertNotIn('href="/sezione/visioni.html"',page)
+            self.assertNotIn("Titolo notizia 15",page)
             self.assertEqual(page.count("<h1>"),1)
     def test_frontpage_no_current_news_does_not_promote_old_article(self):
         from datetime import datetime, timedelta
@@ -79,6 +81,29 @@ class EditorialTests(unittest.TestCase):
             self.assertIn("Titolo guida-scaduta",page)
         self.assertFalse(update.guide_active(live,now+timedelta(days=2)))
         self.assertTrue(update.guide_active(month,now+timedelta(days=2)))
+
+    def test_rediscovery_curated_unique_and_archived(self):
+        from datetime import datetime, timedelta
+        from unittest.mock import patch
+        now=datetime(2026,12,31,20,tzinfo=update.ROME)
+        def row(i,h,tags=None,section="cinema",**kwargs):
+            t=(now-timedelta(hours=h)).isoformat()
+            return dict(id=str(i),section=section,title=f"Titolo {i}",summary="Sintesi",body="Testo",slug=f"n-{i}",published=t,source_published=t,url=f"https://example.org/{i}",tags=tags or [],priority=3,**kwargs)
+        arts=[row("r",24,["Cinema da riscoprire"]),row("s",200,["Cinema da riscoprire"]),row("n",1),row("v",1,section="visioni",own=True),row("future",-2,["Cinema da riscoprire"]),row("ad",1,["Cinema da riscoprire"],sponsor="partner")]
+        with patch.object(update,"editorial_image",return_value=None):
+            page=update.render_frontpage(arts,now)
+            self.assertIn('id="cinema-da-riscoprire"',page)
+            self.assertEqual(page.count("Titolo r"),1)
+            self.assertEqual(page.count("Titolo s"),1)
+            self.assertNotIn("Titolo v",page)
+            self.assertNotIn("Titolo future",page)
+            self.assertNotIn("Titolo ad",page)
+            self.assertNotIn('href="/sezione/visioni.html"',page)
+        with patch.object(update,"write") as writer:
+            update.render_rediscovery(arts,now)
+            self.assertEqual(writer.call_args.args[0],"cinema-da-riscoprire.html")
+            self.assertIn("Titolo s",writer.call_args.args[1])
+            self.assertNotIn("Titolo future",writer.call_args.args[1])
 
     def test_curated_source_expansion_and_primary_hosts(self):
         names={n for n,_ in update.PRIMARY_NEWSROOMS}

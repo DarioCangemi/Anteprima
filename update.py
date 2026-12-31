@@ -485,7 +485,7 @@ SCRITTURA E IDENTITÀ
 - Per esempio, invece di "Il cinema si prepara a vivere un nuovo capitolo imperdibile", scrivi "Il film torna nelle sale il 15 gennaio, in una copia restaurata." Questi sono esempi inventati di stile, NON fatti da usare nel pezzo. In una news sugli incassi parti dalla cifra e dal periodo; in un annuncio di casting da chi entra nel film e in quale ruolo; in un festival da ciò che è stato annunciato e dalla data. Non simulare la presenza sul posto, interviste, visioni o fonti non consultate.
 - Fai una scelta editoriale: respingi curiosità senza fatto nuovo, classifiche generiche e promozioni mascherate. Una notizia breve verificabile su un annuncio, un festival, un casting, uno sviluppo industriale, una data o un risultato concreto è ammissibile anche se non riguarda una star o una grande uscita: valuta utilità e novità, non notorietà. Preferisci cinema italiano e internazionale, sale, streaming, produzione, festival e pubblico. Se una fonte è pertinente e offre almeno 50 parole informative, scrivi una breve anziché scartarla soltanto perché è di nicchia.
 - Sezione: cinema (film, sale, autori, festival); tv (serie e streaming); industria (box office, distribuzione, mercato, produzione); attualita (premi, eventi culturali e televisivi, spettacolo di interesse italiano). Visioni è riservata ai contributi originali. Priority da 1 a 5 in base all'interesse per il lettore italiano.
-- Tags: 1-3 nomi esatti dei soggetti centrali, massimo 40 caratteri, preferibilmente persone o opere nel titolo. Work: titolo ufficiale dell'opera principale o stringa vuota. Non inventare tag. Scegli scene solo come metadato.
+- Tags: 1-3 nomi esatti dei soggetti centrali, massimo 40 caratteri, preferibilmente persone o opere nel titolo. Work: titolo ufficiale dell'opera principale o stringa vuota. Non inventare tag. Scegli scene solo come metadato. Per notizie realmente dedicate a retrospettive, restauri, riscoperte o storia di film del passato, usa anche il tag Cinema da riscoprire in uno dei tre posti, senza attribuirlo a normali novità o sequel.
 - Boccia se lo stesso fatto è già presente fra le notizie recenti, salvo un aggiornamento sostanziale verificabile.
 - Non pubblicare morte, lutti, salute di persone reali, indagini o cause legali, accuse, arresti, minorenni, contenuti sessuali o violenti, voci non confermate, politica generica, cronaca, sport, vita privata o interventi estetici. Scarta qualsiasi informazione dubbia, sensazionalista o non verificabile nel materiale disponibile.
 - Rispondi solo tramite lo strumento decidi, indicando publish=false e una ragione concreta quando la notizia non è pubblicabile."""
@@ -1807,7 +1807,12 @@ CSS += """
 
 .front-section-grid .front-card .cover{aspect-ratio:16/9}
 .front-period{font:500 .7rem/1.4 var(--sans);color:var(--muted);margin:0 0 12px}
-.front-visions .front-section-grid .cover{aspect-ratio:16/9}
+.front-rediscovery{padding:25px 0;border-bottom:1px solid var(--line);margin-top:8px}
+.front-rediscovery .front-section-head{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.front-rediscovery .front-section-head h2{border:0;padding:0}
+.front-rediscovery .front-card h3{font-size:clamp(1.2rem,2vw,1.52rem)}
+@media(max-width:680px){.front-rediscovery{padding:20px 0}.front-rediscovery .front-card h3{font-size:1.12rem}.front-rediscovery .front-section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 .support-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:32px 0 16px;padding:22px 24px;border:1px solid var(--line);border-left:3px solid var(--red);background:#eeeae0}.support-panel h2{font:700 1.55rem/1.2 var(--serif);margin:0 0 8px}.support-panel p{margin:0;max-width:620px}.support-cta{display:inline-block;background:var(--red);color:#fff!important;padding:11px 16px;text-decoration:none;font:600 .85rem/1.4 var(--sans);border-radius:2px}.support-cta:hover{text-decoration:underline}.support-cta:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .front-guide{margin:24px 0 0;padding:24px;background:#eeeae0;border-top:3px solid var(--red);border-bottom:1px solid var(--line)}
 .front-guide .front-section-head h2{border-left:0;padding-left:0;font-size:2rem}
@@ -1982,8 +1987,8 @@ def header_html(extra="", show_ticker=True):
             '<form class="search" action="/cerca.html" role="search"><input type="search" name="q" placeholder="Cerca" aria-label="Cerca nel sito"></form>'
             f'<div class="social-links">{social_links()}</div></div></div>' 
             '<nav aria-label="Sezioni">' +
-            "".join(f'<a href="/sezione/{k}.html">{esc(v)}</a>' for k, v in SECTIONS) +
-            '<a href="/da-vedere.html">Da vedere</a><a href="/argomenti/">Argomenti</a><a href="/settimana/">La settimana</a><a href="/archivio.html">Archivio</a>'
+            "".join(f'<a href="/sezione/{k}.html">{esc(v)}</a>' for k, v in SECTIONS if k != "visioni") +
+            '<a href="/da-vedere.html">Cosa vedere</a><a href="/cinema-da-riscoprire.html">Da riscoprire</a><a href="/argomenti/">Argomenti</a><a href="/settimana/">La settimana</a><a href="/archivio.html">Archivio</a>'
             + ('<a href="/consigli.html">Consigli</a>' if _CONSIGLI else '') +
             '</nav>' + ticker + '</div></header>\n')
 
@@ -2455,7 +2460,7 @@ def render_sitemap(arts, tag_pages, digests, now=None):
     # Omit lastmod for pages with no reliable modification record.
     urls = [(SITE + "/", None), (f"{SITE}/archivio.html", None), (f"{SITE}/argomenti/", None), (f"{SITE}/settimana/", None)]
     urls += [(f"{SITE}/sezione/{k}.html", None) for k, _ in SECTIONS]
-    urls.append((f"{SITE}/da-vedere.html", None))
+    urls.extend((f"{SITE}/{slug}.html", None) for slug in ("da-vedere","cinema-da-riscoprire"))
     urls += [(f"{SITE}/{k}.html", None) for k in STATIC_PAGES]
     if _CONSIGLI:
         urls.append((f"{SITE}/consigli.html",None))
@@ -2532,6 +2537,20 @@ def guide_articles(arts,now):
     return [a for _,a in dated_articles(arts,now) if guide_active(a,now)]
 
 
+# A small, hand-selected launch collection; future contributors use the dedicated tag.
+# Editorial selection, never a popularity ranking or a new publication date.
+REDISCOVERY_IDS = {
+    "b5c3942ab9119bcf0fc256e6f2e13175d81a11df",  # Fellini, 8½
+    "bc0cdc9c6e51ac2da9251101f9767737716b07f8",  # Nanni Moretti retrospective
+    "00df328f550f1ffe79009651e64a809f49920ebe",  # Louis Malle and Elia Kazan
+}
+
+def rediscovery_articles(arts, now):
+    return [a for _,a in dated_articles(arts,now)
+            if a["section"]=="cinema" and not a.get("sponsor") and not is_guide(a)
+            and (a["id"] in REDISCOVERY_IDS or
+                 "cinema-da-riscoprire" in {slugify(t) for t in (a.get("tags") or [])})]
+
 def home_news(arts, now):
     return [a for a in arts if a["section"] != "visioni" and is_home_fresh(a, now)
             and (not is_guide(a) or guide_active(a,now))]
@@ -2581,7 +2600,9 @@ def front_page_plan(arts, now):
     eligible=[a for _,a in dated_articles(arts,now) if not a.get("sponsor")]
     # Current guides have their own shelf; never duplicate them in the opening.
     guide_ids={a["id"] for a in guide_articles(arts,now)[:3]}
-    eligible=[a for a in eligible if a["id"] not in guide_ids and (not is_guide(a) or guide_active(a,now))]
+    rediscovery=rediscovery_articles(arts,now)[:3]
+    rubric_ids={a["id"] for a in rediscovery}
+    eligible=[a for a in eligible if a["id"] not in guide_ids|rubric_ids and (not is_guide(a) or guide_active(a,now))]
     fresh=home_news(eligible,now)
     lead=home_lead(fresh,now)
     used={lead["id"]} if lead else set()
@@ -2603,10 +2624,9 @@ def front_page_plan(arts, now):
         exact=[a for a in candidates if a["section"]==key]
         items=(exact+[a for a in candidates if a["section"]!=key])[:3]
         if items:
-            sections.append((key,label,items))
+            sections.append((key,"Dentro l’industria" if key=="industria" else label,items))
             used.update(a["id"] for a in items)
-    visions=[a for a in eligible if a["section"]=="visioni" and a.get("own") and a["id"] not in used and is_home_fresh(a,now,720)][:3]
-    return lead,secondary,latest,sections,visions
+    return lead,secondary,latest,sections,rediscovery
 
 
 def front_photo(a,eager=False):
@@ -2624,7 +2644,7 @@ def front_card(a, summary=True):
 
 
 def render_frontpage(arts,now):
-    lead,secondary,latest,sections,visions=front_page_plan(arts,now)
+    lead,secondary,latest,sections,rediscovery=front_page_plan(arts,now)
     # A dated edition, never an artificial live/updated badge.
     edition=f'<span class="edition-date">{esc(fmt_date(now.isoformat()))}</span>'
     out=[head("Anteprima News – Cinema, serie TV, industria e cultura",
@@ -2647,12 +2667,17 @@ def render_frontpage(arts,now):
     guides=guide_articles(arts,now)[:3]
     if guides:
         out.append('<section class="front-guide" id="da-vedere" aria-labelledby="guide-title">'
-                   '<div class="front-section-head"><h2 id="guide-title">Da vedere</h2>'
+                   '<div class="front-section-head"><h2 id="guide-title">Cosa vedere</h2>'
                    '<a class="more" href="/da-vedere.html">Tutte le guide →</a></div>'
                    f'<div class="front-section-grid count-{len(guides)}">'+''.join(front_card(a) for a in guides)+'</div></section>')
-    def shelf(key,label,items,vision=False):
-        period='<p class="front-period">Dagli ultimi sette giorni</p>' if not vision and any(not is_home_fresh(a,now) for a in items) else ''
-        return (f'<section class="front-section{" front-visions" if vision else ""}" id="{key}"><div class="front-section-head"><h2>{esc(label)}</h2><a class="more" href="/sezione/{key}.html">{"Tutti gli approfondimenti" if vision else "Tutte le notizie"} →</a></div>{period}<div class="front-section-grid count-{len(items)}">'+''.join(front_card(a) for a in items)+'</div></section>')
+    def shelf(key,label,items):
+        period='<p class="front-period">Dagli ultimi sette giorni</p>' if any(not is_home_fresh(a,now) for a in items) else ''
+        return (f'<section class="front-section" id="{key}"><div class="front-section-head"><h2>{esc(label)}</h2><a class="more" href="/sezione/{key}.html">Tutte le notizie →</a></div>{period}<div class="front-section-grid count-{len(items)}">'+''.join(front_card(a) for a in items)+'</div></section>')
+    if rediscovery:
+        out.append('<section class="front-rediscovery" id="cinema-da-riscoprire" aria-labelledby="rediscovery-title">'
+                   '<div class="front-section-head"><h2 id="rediscovery-title">Il cinema che non hai visto</h2>'
+                   '<a class="more" href="/cinema-da-riscoprire.html">Tutti i film da riscoprire →</a></div>'
+                   f'<div class="front-section-grid count-{len(rediscovery)}">'+''.join(front_card(a) for a in rediscovery)+'</div></section>')
     i=0
     while i<len(sections):
         current=sections[i]
@@ -2661,19 +2686,30 @@ def render_frontpage(arts,now):
             i+=2
         else:
             out.append(shelf(*current));i+=1
-    if visions:
-        out.append(shelf("visioni","Visioni · Approfondimenti",visions,vision=True))
     out.append(support_panel())
     out.append('</main>\n'+FOOTER)
     return "".join(out)
 
 
+def render_rediscovery(arts,now):
+    items=rediscovery_articles(arts,now)
+    page=[head("Il cinema che non hai visto | Anteprima",
+               "Classici, retrospettive, restauri e film da riscoprire. La selezione della redazione Anteprima.",SITE+"/cinema-da-riscoprire.html"),
+          header_html(show_ticker=False),'<main class="wrap"><div class="static"><h1>Il cinema che non hai visto</h1>'
+          '<p class="guide-intro">Classici, autori, restauri e retrospettive: film e storie da riscoprire, scelti dalla redazione.</p></div>']
+    if items:
+        page.append('<section class="front-section"><div class="grid">'+''.join(card_html(a) for a in items)+'</div></section>')
+    else:
+        page.append('<p>La selezione sarà aggiornata con nuovi contenuti verificati.</p>')
+    write("cinema-da-riscoprire.html",''.join(page)+'</main>'+FOOTER)
+
+
 def render_guides(arts,now):
     current=guide_articles(arts,now)
     previous=[a for _,a in dated_articles(arts,now) if is_guide(a) and not guide_active(a,now)][:30]
-    page=[head("Da vedere – Cinema, TV e streaming | Anteprima",
+    page=[head("Cosa vedere – Cinema, TV e streaming | Anteprima",
                "Guide della redazione: film al cinema, programmi TV e uscite in streaming, con date e piattaforme.",SITE+"/da-vedere.html"),
-          header_html(show_ticker=False),'<main class="wrap"><div class="static"><h1>Da vedere</h1>'
+          header_html(show_ticker=False),'<main class="wrap"><div class="static"><h1>Cosa vedere</h1>'
           '<p class="guide-intro">Cinema, TV e streaming: guide della redazione con date e piattaforme.</p></div>']
     if current:
         page.append('<section class="front-guide"><div class="front-section-head"><h2>Guide attuali</h2></div><div class="grid">'+
@@ -2700,6 +2736,7 @@ def render(data):
     digests = render_digests(data, by_id)
     write(OUT_FILE,render_frontpage(arts,now))
     render_guides(arts,now)
+    render_rediscovery(arts,now)
     for a in arts:
         if a.get("body") and a.get("slug"):
             render_article_page(a, arts, tag_pages)
