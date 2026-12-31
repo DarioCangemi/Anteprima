@@ -1,0 +1,98 @@
+name: Anteprima | pubblica box office Italia 31 dicembre 12.30
+"on":
+  push:
+    branches: [ig-20261231-1230-box-office-italia]
+    paths: ['.github/workflows/ig-20261231-1230-pubblica.yml']
+permissions: {}
+concurrency:
+  group: anteprimanews-20261231-1230
+  cancel-in-progress: false
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica box office Italia 31 dicembre 1230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Controlla asset, profilo, duplicati e pubblica una volta
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import datetime, hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          from zoneinfo import ZoneInfo
+          def require(test, message):
+              if not test: raise SystemExit(message)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo('Europe/Rome'))
+              require(now.date().isoformat()=='2026-12-31' and 750<=now.hour*60+now.minute<805,'Fuori fascia 12:30.')
+          timely()
+          base='https://raw.githubusercontent.com/DarioCangemi/Anteprima/698b14ca7d2e0615c51d067bf0f4676c61dbd6d5/social/31dic/1230-box-office/'
+          def raw(name,limit):
+              req=urllib.request.Request(base+name,headers={'User-Agent':'AnteprimaNews/1.0'})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  return r.read(limit)
+          digests={'01.jpg':'26a9d2b22cfc68a0a90a7ccebe29680f05a48f45513e4806ffb01879bb4929a9','02.jpg':'dafac2524314f462c97b1700045563d35363581f80ad748a2964f7ca217c456e','03.jpg':'18b3858ef070de128a1fede8deb8c748fd4f3f6a4854febf3bd7851ff8516432','04.jpg':'d90c01e9a5c3e73774dd25cd84748e97aa1d84e1ba8a786f54a5d07c28557524'}
+          for name,digest in digests.items():
+              require(hashlib.sha256(raw(name,3000000)).hexdigest()==digest,'Integrità non confermata: '+name)
+          caption_bytes=raw('copy.txt',10000)
+          require(hashlib.sha1(b'blob '+str(len(caption_bytes)).encode()+b'\0'+caption_bytes).hexdigest()=='408152b8d1e2cc0c66a7e10534b797a76fad349b','Caption non conforme.')
+          caption=caption_bytes.decode('utf-8')
+          print('Integrità quattro tavole e caption confermata.',flush=True)
+          user=os.environ['ACCOUNT'].strip(); token=os.environ['TOKEN'].strip()
+          require(re.fullmatch(r'[0-9]{10,25}',user) and token and token.isascii() and not any(c.isspace() for c in token),'Segreti Instagram mancanti o non validi.')
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          def graph(path,label,post=False,**params):
+              timely()
+              encoded=urllib.parse.urlencode(params)
+              url='https://graph.facebook.com/v25.0/'+path
+              req=urllib.request.Request(url if post else url+'?'+encoded,data=encoded.encode() if post else None,headers={'Authorization':'Bearer '+token})
+              try:
+                  with client.open(req,timeout=35) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  code=''
+                  try:
+                      err=json.load(ex).get('error',{})
+                      code=' '.join(str(err.get(k)) for k in ('code','error_subcode') if type(err.get(k))==int)
+                  except Exception: pass
+                  raise SystemExit(label+' / HTTP '+str(ex.code)+' / Meta '+code)
+              except Exception:
+                  raise SystemExit(label+' / Risposta non confermata. Non ripetere invio.')
+          def ident(row):
+              v=str(row.get('id',''))
+              require(re.fullmatch(r'\d+',v),'Identificativo Meta non valido.')
+              return v
+          account=graph(user,'Profilo',fields='id,username')
+          require(ident(account)==user and account.get('username')=='anteprimanews','Profilo discordante.')
+          print('Confermato @anteprimanews.',flush=True)
+          def unique():
+              rows=graph(user+'/media','Duplicati',fields='caption',limit=50).get('data')
+              require(isinstance(rows,list),'Controllo duplicati non disponibile.')
+              for row in rows:
+                  s=(row.get('caption') or '').lower()
+                  require(not(s.startswith(caption[:65].lower()) or ('658' in s and ('cinetel' in s or '85,5' in s or 'italia' in s))),'Notizia già presente: nessun invio.')
+          unique()
+          def stage(label,**options):
+              ref=ident(graph(user+'/media',label,True,**options))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  state=graph(ref,label,fields='status_code').get('status_code')
+                  if state=='FINISHED':
+                      print(label+' pronta.',flush=True)
+                      return ref
+                  require(state=='IN_PROGRESS',label+' / Preparazione non riuscita.')
+              raise SystemExit(label+' / Tempo preparazione esaurito.')
+          children=[stage('Tavola '+str(i),image_url=base+f'{i:02}.jpg',is_carousel_item='true') for i in range(1,5)]
+          ref=stage('Carosello',media_type='CAROUSEL',children=','.join(children),caption=caption)
+          unique()
+          mid=ident(graph(user+'/media_publish','Invio unico',True,creation_id=ref))
+          print('Pubblicazione accettata da Meta.',flush=True)
+          time.sleep(3)
+          result=graph(mid,'Conferma',fields='id,permalink,media_type,username,caption,children{id}')
+          link=result.get('permalink','')
+          require(ident(result)==mid and result.get('username')=='anteprimanews' and re.fullmatch(r'https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?',link),'Permalink o profilo non confermato.')
+          require(result.get('media_type')=='CAROUSEL_ALBUM' and result.get('caption')==caption and len(result.get('children',{}).get('data',[]))==4,'Formato o caption discordanti.')
+          print('VERIFICATO META / '+link,flush=True)
