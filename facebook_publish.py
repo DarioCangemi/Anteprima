@@ -162,8 +162,11 @@ def asset(item):
         canvas.save(buf, "JPEG", quality=88, optimize=True)
         return buf.getvalue()
 
-def caption(item):
-    return item["title"].strip() + "\n\nL'articolo completo nel primo commento."
+def caption(item, illustration=None):
+    if illustration is None:
+        illustration = urlparse(item.get("image","")).path.startswith("/foto/illustrazione-")
+    return (item["title"].strip() + ("\n\nIllustrazione editoriale generata con IA." if illustration else "")
+            + "\n\nL'articolo completo nel primo commento.")
 
 def recent_posts(now):
     return list(pages(PAGE_ID + "/feed", {
@@ -211,7 +214,9 @@ def main():
     count = 0
     for item in items:
         msg = caption(item)
-        matches = [p for p in posts if normalize(p.get("message", "")) == normalize(msg)]
+        # Recognize the historical caption as well: an image replacement never republishes a story.
+        accepted={normalize(caption(item,False)),normalize(caption(item,True))}
+        matches = [p for p in posts if normalize(p.get("message", "")) in accepted]
         if len(matches) > 1:
             raise RuntimeError("Duplicate captions on Page; manual review required")
         if matches:
