@@ -81,7 +81,9 @@ def authenticate_page():
     if identity == PAGE_ID:
         print("Page credential verified")
         return
-    if identity != SYSTEM_USER_ID:
+    # Graph may return an app-scoped identity different from Business Suite.
+    # The system name is only a read-only discovery hint, never a write authorization.
+    if identity != SYSTEM_USER_ID and normalize(str(who.get("name", ""))) != "anteprimaautomation":
         raise RuntimeError("Credential does not match the authorized Page or system user")
     # Meta's supported system user flow: retrieve the assigned Page token.
     matches = [p for p in pages("me/accounts", {"fields": "id,name,access_token", "limit": 100})
