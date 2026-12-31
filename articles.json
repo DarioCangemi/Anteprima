@@ -1,6 +1,68 @@
 {
  "articles": [
   {
+   "id": "460d5f59b9bc",
+   "section": "attualita",
+   "title": "Palm Springs, The Odyssey premiato il 7 gennaio con l'Ensemble Award",
+   "summary": "Bernthal, Nyong'o, Page e Patel ricevono il riconoscimento con Damon, Leguizamo, Morton e il casting director Papsidera, mentre Emily Blunt consegna il premio.",
+   "body": "Il Palm Springs International Film Awards consegnerà il 7 gennaio l'Ensemble Performance Award al cast di The Odyssey, il film di Christopher Nolan. Alla cerimonia saranno presenti Jon Bernthal, Lupita Nyong'o, Elliot Page e Himesh Patel, che si aggiungono ad alcuni nomi già annunciati: Matt Damon, John Leguizamo, Samantha Morton e il casting director John Papsidera. Il premio sarà consegnato da Emily Blunt, che nel film di Nolan Oppenheimer ha recitato e che quest'anno è protagonista di Disclosure Day.\n\nTratto dal poema omerico, il film guida le candidature dei Critics Choice Awards con un record di 19 nomination e ha ottenuto nove candidature ai Golden Globe, tra cui quelle per miglior film drammatico, regia e interpretazione maschile e femminile. Nel cast figurano anche Tom Holland e Robert Pattinson. Nolan ha scritto e diretto il film, prodotto insieme a Emma Thomas.\n\nLa cerimonia si terrà al Palm Springs Convention Center, nella serata inaugurale di un festival in programma dal 7 al 18 gennaio 2027.",
+   "slug": "palm-springs-the-odyssey-premiato-il-7-gennaio-con-l-ensembl-460d5f",
+   "tags": [
+    "The Odyssey",
+    "Emily Blunt",
+    "Christopher Nolan"
+   ],
+   "scene": "premiere",
+   "work": "The Odyssey",
+   "source": "Variety",
+   "url": "https://variety.com/2026/film/news/the-odyssey-ensemble-performance-award-palm-springs-1236987060/",
+   "source_published": "2026-12-31T20:00:00+00:00",
+   "published": "2026-12-31T23:20:53.939684+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Palm Springs Film Awards: Emily Blunt to Present ‘The Odyssey’ Ensemble Performance Award to Elliot Page, Jon Bernthal and More (EXCLUSIVE)",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:ChrisNolanBFI150224_(2_of_12)_(53532176219).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Raph_PH",
+    "subject": "Christopher Nolan al BFI di Londra, 2024",
+    "file": "File:ChrisNolanBFI150224 (2 of 12) (53532176219).jpg",
+    "path": "/foto/notizie/dd9398223283ad19be16.webp"
+   }
+  },
+  {
+   "id": "716b430f0aa8",
+   "section": "industria",
+   "title": "Dune: Part Three esordisce in Cina con 4,6 milioni di dollari, terzo",
+   "summary": "Il film di Denis Villeneuve è uscito il 31 dicembre dopo la cancellazione delle proiezioni anticipate, sospese dopo un'intervista della costumista Jacqueline West sul Dalai Lama.",
+   "body": "Dune: Part Three ha incassato 4,6 milioni di dollari nel primo giorno di programmazione in Cina continentale, giovedì 31 dicembre, secondo la piattaforma di biglietteria Maoyan. Il film di Denis Villeneuve, con Timothée Chalamet e Zendaya, si è piazzato terzo, dietro i titoli locali Avoid Being Nobody: Extraordinary, con 8,2 milioni, e la commedia sentimentale Huo Jiu Jiu, con 6,3 milioni.\n\nL'uscita era in dubbio da due settimane, quando le proiezioni anticipate erano state cancellate. La costumista Jacqueline West, in un'intervista a W magazine, aveva detto che le vesti di Paul Atreides, il personaggio di Chalamet, si ispiravano a un abito indossato dal Dalai Lama, ma tessuto a mano in Italia.\n\nSecondo fonti citate da TheWrap, l'ufficio cinematografico cinese avrebbe avvisato le sale dell'annullamento, sostenendo che fosse stata superata una \"linea rossa\". Pechino considera il Dalai Lama una figura separatista, e ogni riferimento a lui rischia la censura. Warner Bros. distribuisce il film nella maggior parte dei territori, mentre in Cina se ne occupa Legendary East, la filiale di Legendary Pictures. I rappresentanti di Legendary non hanno risposto alla richiesta di commento di TheWrap.",
+   "slug": "dune-part-three-esordisce-in-cina-con-4-6-milioni-di-dollari-716b43",
+   "tags": [
+    "Dune: Part Three",
+    "Denis Villeneuve",
+    "Jacqueline West"
+   ],
+   "scene": "sala",
+   "work": "Dune: Part Three",
+   "source": "TheWrap",
+   "url": "https://www.thewrap.com/creative-content/movies/dune-part-three-opens-in-china-dalai-lama/",
+   "source_published": "2026-12-31T19:43:51+00:00",
+   "published": "2026-12-31T23:20:53.939684+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "‘Dune: Part Three’ Opens in China After Advance Screenings Were Canceled",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Denis_Villeneuve_at_the_Dune_Part_Three_fan_event,_Paris-01.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Elyot Boudart",
+    "subject": "Denis Villeneuve all’evento di Dune: Parte Tre a Parigi, 7 dicembre 2026",
+    "file": "File:Denis Villeneuve at the Dune Part Three fan event, Paris-01.jpg",
+    "path": "/foto/notizie/724034e7c392b94dc748.webp"
+   }
+  },
+  {
    "id": "247f3434073d",
    "section": "industria",
    "title": "Se domani non torno supera 1,1 milioni di spettatori nel 2026",
@@ -13481,13 +13543,6 @@
   }
  ],
  "seen": [
-  "92b04832b7fe",
-  "7198f2c3e5e7",
-  "db0aff233906",
-  "6bb7cec3eb50",
-  "2582f2884100",
-  "090b59c4ac65",
-  "873916c8f378",
   "567b48a837f7",
   "6960f0537567",
   "fbba6272d424",
@@ -17480,7 +17535,14 @@
   "78b12127b840",
   "b039489a381d",
   "4e8f4915c72e",
-  "247f3434073d"
+  "247f3434073d",
+  "98579e5b0713",
+  "460d5f59b9bc",
+  "218a3ed74181",
+  "442013a4d60b",
+  "26a54b37c6fe",
+  "2c6327196c4b",
+  "716b430f0aa8"
  ],
  "version": 4,
  "digests": [
@@ -22810,34 +22872,26 @@
  },
  "image_archive_cursor": 402,
  "daily_writing": {
-  "day": "2026-12-31",
-  "attempts": 59,
-  "rejected": 26,
-  "last_checked": "2026-12-31T23:21:02.892928+01:00",
+  "day": "2027-01-01",
+  "attempts": 7,
+  "rejected": 5,
+  "last_checked": "2027-01-01T00:20:53.939684+01:00",
   "sources_pending": 0,
-  "feeds_live": 77,
+  "feeds_live": 84,
   "feeds_total": 89,
-  "candidates_available": 269,
+  "candidates_available": 278,
   "candidates_selected": 36,
-  "triage": 13,
+  "triage": 1,
   "outcomes": {
-   "selezione economica candidati": 13,
-   "errore tecnico": 21,
-   "correzione formale supplementare": 12,
-   "revisione: lunghezza corpo": 4,
-   "accettata": 11,
-   "selezione: altro rifiuto": 3,
-   "selezione: evidenza insufficiente": 6,
-   "revisione: rifiuto del caporedattore": 1,
-   "selezione: duplicato": 6,
-   "doppione dopo la bozza": 1,
-   "revisione: stile o ripetizioni": 2,
-   "selezione: fuori perimetro": 1,
-   "sezione non valida": 1,
-   "parola del filtro nel testo scritto": 2
+   "selezione economica candidati": 1,
+   "revisione: rifiuto del caporedattore": 2,
+   "accettata": 2,
+   "parola del filtro nel testo scritto": 1,
+   "selezione: altro rifiuto": 2,
+   "correzione formale supplementare": 1
   },
-  "triage_selected": 16,
-  "repairs": 12
+  "triage_selected": 15,
+  "repairs": 1
  },
  "editorial_audit": {
   "day": "2026-12-31",
@@ -22992,13 +23046,13 @@
  "source_cooldown": {},
  "publication_queue": [],
  "image_health": {
-  "specific": 298,
+  "specific": 300,
   "context": 34,
   "manual": 7,
   "legacy": 1,
   "missing": 213,
-  "total": 553,
+  "total": 555,
   "queue": 0,
-  "checked": "2026-12-31T23:21:02.892928+01:00"
+  "checked": "2027-01-01T00:20:53.939684+01:00"
  }
 }
