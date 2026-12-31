@@ -42,3 +42,5 @@ jobs:
 # Read-only authentication diagnostic after secret setup.
 
 # Verify system-user credentials before first publication.
+
+# Read-only identity reconciliation.
