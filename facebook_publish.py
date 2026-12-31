@@ -1,0 +1,215 @@
+"""Anteprima News: independent, fail-closed Facebook publication."""
+import io
+import json
+import os
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from urllib.parse import urlparse
+
+import requests
+from PIL import Image
+
+SITE = "https://www.anteprimanews.com"
+PAGE_ID = "1597641606761440"
+GRAPH = "https://graph.facebook.com/v27.0"
+MAX_IMAGE = 15 * 1024 * 1024
+TOKEN = os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN", "")
+MODE = os.getenv("FACEBOOK_MODE", "dry-run")
+LIMIT = 1 if MODE == "test" else 4
+
+def checked(response):
+    try:
+        response.raise_for_status()
+        result = response.json()
+        if "error" in result:
+            raise RuntimeError("Graph request rejected")
+        return result
+    except (requests.RequestException, ValueError):
+        # Never print tokens, request URLs, or raw responses.
+        raise RuntimeError(f"Graph request failed: HTTP {response.status_code}") from None
+
+def graph(method, path, **kwargs):
+    try:
+        response = requests.request(method, GRAPH + "/" + path.lstrip("/"),
+                                    headers={"Authorization": "Bearer " + TOKEN},
+                                    timeout=35, allow_redirects=False, **kwargs)
+    except requests.RequestException:
+        raise RuntimeError("Graph network failure; no automatic write retry") from None
+    return checked(response)
+
+def pages(path, params, maximum=15):
+    params = dict(params)
+    cursors = set()
+    for _ in range(maximum):
+        payload = graph("GET", path, params=params)
+        if not isinstance(payload.get("data"), list):
+            raise RuntimeError("Unexpected Graph listing response")
+        yield from payload["data"]
+        paging = payload.get("paging", {})
+        if not paging.get("next"):
+            return
+        after = paging.get("cursors", {}).get("after")
+        if not after or after in cursors:
+            break
+        cursors.add(after)
+        params["after"] = after
+    raise RuntimeError("Incomplete Graph listing; refusing potential duplicate")
+
+def site_url(url, prefix):
+    parsed = urlparse(url)
+    return (parsed.scheme == "https" and parsed.netloc == "www.anteprimanews.com"
+            and parsed.path.startswith(prefix) and not parsed.username
+            and not parsed.fragment and not parsed.query)
+
+def site_get(url, prefix):
+    if not site_url(url, prefix):
+        raise ValueError("Invalid Anteprima URL")
+    response = requests.get(url, timeout=30, allow_redirects=False)
+    if response.status_code != 200:
+        raise ValueError(f"Site HTTP {response.status_code}")
+    return response
+
+def normalize(s):
+    return " ".join(s.split()).casefold()
+
+def article_queue(now):
+    doc = site_get(SITE + "/redazione-social.html", "/redazione-social.html").text
+    match = re.search(r'<script[^>]*id="queue-data"[^>]*>(.*?)</script>', doc, re.S)
+    if not match:
+        raise RuntimeError("Public editorial queue missing")
+    payload = json.loads(match.group(1))
+    seen = set()
+    items = []
+    for item in payload["items"]:
+        title, url, image = (item.get(k, "") for k in ("title", "url", "image"))
+        if not title or not site_url(url, "/notizie/") or not site_url(image, "/foto/"):
+            continue
+        published = datetime.fromisoformat(item["published"])
+        if not now - timedelta(hours=24) <= published <= now:
+            continue
+        if url in seen:
+            continue
+        seen.add(url)
+        items.append(item)
+    return sorted(items, key=lambda x: x["published"], reverse=True)
+
+def asset(item):
+    article = site_get(item["url"], "/notizie/")
+    if normalize(item["title"]) not in normalize(article.text):
+        # HTML entities may encode punctuation; verify decoded markup as well.
+        import html
+        if normalize(item["title"]) not in normalize(html.unescape(article.text)):
+            raise ValueError("Article title does not match public page")
+    response = site_get(item["image"], "/foto/")
+    if not response.headers.get("Content-Type", "").startswith("image/") or len(response.content) > MAX_IMAGE:
+        raise ValueError("Not a valid editorial image")
+    with Image.open(io.BytesIO(response.content)) as source:
+        source.thumbnail((1600, 1600))
+        if min(source.size) < 280:
+            raise ValueError("Image too small")
+        buf = io.BytesIO()
+        canvas = source.convert("RGB")
+        brand = site_get(SITE + "/foto/anteprima-icon.png", "/foto/")
+        with Image.open(io.BytesIO(brand.content)) as mark:
+            icon = mark.convert("RGBA")
+            side = max(40, min(112, round(min(canvas.size) * 0.13)))
+            icon.thumbnail((side, side), Image.Resampling.LANCZOS)
+            margin = max(10, side // 5)
+            canvas.paste(icon, (canvas.width - icon.width - margin,
+                                canvas.height - icon.height - margin), icon)
+        canvas.save(buf, "JPEG", quality=88, optimize=True)
+        return buf.getvalue()
+
+def caption(item):
+    return item["title"].strip() + "\n\nL'articolo completo nel primo commento."
+
+def recent_posts(now):
+    return list(pages(PAGE_ID + "/feed", {
+        "fields": "id,message,created_time,from{id}", "limit": 100,
+        "since": int((now - timedelta(days=8)).timestamp())
+    }))
+
+def existing_comment(post_id, item):
+    for comment in pages(post_id + "/comments", {"fields": "id,message,from{id}", "limit": 100}):
+        if item["url"] in comment.get("message", "") and str(comment.get("from", {}).get("id")) == PAGE_ID:
+            return comment["id"]
+    return None
+
+def ensure_comment(post_id, item):
+    existing = existing_comment(post_id, item)
+    if existing:
+        return existing
+    result = graph("POST", post_id + "/comments", data={"message": "Leggi l'articolo: " + item["url"]})
+    cid = result.get("id")
+    if not cid:
+        raise RuntimeError("Comment response lacks ID; verify manually")
+    check = graph("GET", cid, params={"fields": "id,message"})
+    if item["url"] not in check.get("message", ""):
+        raise RuntimeError("Comment could not be verified")
+    return cid
+
+def main():
+    if MODE not in {"dry-run", "test", "publish"}:
+        raise RuntimeError("Invalid mode")
+    now = datetime.now(timezone.utc)
+    items = article_queue(now)
+    print(f"Eligible articles with images: {len(items)}")
+    if MODE == "dry-run":
+        for item in items[:4]:
+            asset(item)
+            print("DRY RUN:", item["title"])
+        if TOKEN:
+            who = graph("GET", "me", params={"fields": "id,name"})
+            if str(who.get("id")) != PAGE_ID:
+                raise RuntimeError("Token not scoped to the expected Page")
+            recent_posts(now)
+            print("Read-only page authentication verified")
+        return
+    if not TOKEN:
+        raise RuntimeError("Missing Facebook Page token")
+    who = graph("GET", "me", params={"fields": "id,name"})
+    if str(who.get("id")) != PAGE_ID:
+        raise RuntimeError("Token not scoped to the expected Page")
+    posts = recent_posts(now)
+    count = 0
+    for item in items:
+        msg = caption(item)
+        matches = [p for p in posts if normalize(p.get("message", "")) == normalize(msg)]
+        if len(matches) > 1:
+            raise RuntimeError("Duplicate captions on Page; manual review required")
+        if matches:
+            if not existing_comment(matches[0]["id"], item):
+                ensure_comment(matches[0]["id"], item)
+                print("Verified recovered first link:", item["title"])
+            continue
+        if count >= LIMIT:
+            continue
+        try:
+            image = asset(item)
+        except (ValueError, OSError, requests.RequestException):
+            print("Skipped invalid/missing article image:", item["title"])
+            continue
+        result = graph("POST", PAGE_ID + "/photos",
+                       data={"message": msg, "published": "true"},
+                       files={"source": ("anteprima.jpg", image, "image/jpeg")})
+        post_id = result.get("post_id")
+        if not post_id:
+            # Never republish automatically when the write's outcome is uncertain.
+            raise RuntimeError("Photo response lacks post_id; reconcile Page feed before further writes")
+        check = graph("GET", post_id, params={"fields": "id,message,permalink_url"})
+        if normalize(check.get("message", "")) != normalize(msg):
+            raise RuntimeError("Post verification failed")
+        ensure_comment(post_id, item)
+        posts.append({"id": post_id, "message": msg})
+        count += 1
+        print("Verified publication and comment:", item["title"], check.get("permalink_url", ""))
+    print(f"New verified posts: {count}")
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        # Only known sanitized RuntimeError strings are logged; never print request objects.
+        print(str(exc) if isinstance(exc, RuntimeError) else "Facebook workflow failed; check inputs and permissions", file=sys.stderr)
+        sys.exit(1)
