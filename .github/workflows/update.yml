@@ -113,8 +113,10 @@ jobs:
           health=data.get("image_health",{})
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as f:
               f.write("## Anteprima — stato archivio\n")
-              f.write(f"- Notizie automatiche oggi: {sum(not a.get('own') for a in arts)} / 20\n")
-              f.write(f"- Contributi redazionali oggi: {sum(bool(a.get('own')) for a in arts)}\n")
+              fallback=sum(a.get('editorial_origin')=='fallback' for a in arts)
+              main=sum(not a.get('own') for a in arts)
+              f.write(f"- Notizie automatiche oggi: {main+fallback} / 20 (principale: {main}, sostitutiva: {fallback})\n")
+              f.write(f"- Contributi redazionali propri: {sum(bool(a.get('own')) for a in arts)-fallback}\n")
               f.write(f"- Notizie attualmente in coda: {len(data.get('publication_queue',[]))}\n")
               f.write(f"- Ultima raccolta: {state.get('last_checked','non disponibile')}\n")
               f.write(f"- Ultimo controllo immagini: {health.get('checked','non disponibile')}\n")

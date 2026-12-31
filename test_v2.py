@@ -360,6 +360,33 @@ class EditorialTests(unittest.TestCase):
         self.assertIn('type="application/rss+xml"',page)
         self.assertIn('"datePublished": "2026-12-29T06:25:00+00:00"',page)
         self.assertIn('og:image',update.head("Anteprima","Notizie",update.SITE+"/"))
+    def test_fallback_counts_with_main_desk(self):
+        from datetime import datetime
+        now=datetime(2026,12,31,10,tzinfo=update.ROME)
+        data={"articles":[
+            {"id":"main","published":"2026-12-30T23:21:00+00:00"},
+            {"id":"fallback","published":now.isoformat(),"own":True,"editorial_origin":"fallback"},
+            {"id":"manual","published":now.isoformat(),"own":True},
+            {"id":"yesterday","published":"2026-12-30T22:59:00+00:00","editorial_origin":"fallback","own":True},
+        ]}
+        self.assertEqual([a["id"] for a in update.daily_automated_articles(data,now)],["main","fallback"])
+    def test_fallback_parser_requires_evidence_and_body(self):
+        from unittest.mock import patch
+        import tempfile
+        good = " ".join("parola"+str(i) for i in range(55))+"\n\n"+" ".join("termine"+str(i) for i in range(55))
+        header="Titolo: Test redazione sostitutiva\nSezione: cinema\nSintesi: Una sintesi informativa originale.\nFirma: Redazione Anteprima News\nOrigine: fallback\n"
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"scrivi.txt"
+            with patch.object(update,"OWN_FILE",str(path)), patch.object(update.editorial_desk,"read_articles",return_value=[]):
+                path.write_text(header+"Evidenza: https://example.org/news\n---\n"+good,encoding="utf-8")
+                items=update.read_own()
+                self.assertEqual(items[0]["editorial_origin"],"fallback")
+                self.assertEqual(items[0]["editorial_evidence"],["https://example.org/news"])
+                self.assertEqual(items[0]["source"],"Redazione Anteprima News")
+                path.write_text(header+"---\n"+good,encoding="utf-8")
+                self.assertEqual(update.read_own(),[])
+                path.write_text(header+"Evidenza: https://example.org/news\n---\nTroppo breve.",encoding="utf-8")
+                self.assertEqual(update.read_own(),[])
     def test_original_article(self):
         items=update.read_own()
         self.assertTrue(any(x["section"]=="visioni" and len(x["body"].split())>250 for x in items))

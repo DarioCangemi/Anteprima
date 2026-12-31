@@ -2686,6 +2686,15 @@ def read_own():
                     "sponsor": clean(meta.get("sponsor")) or None,
                     "source": clean(meta.get("firma")) or OWN_AUTHOR, "own": True,
                     "url": f"{SITE}/{PAGES_DIR}/{slug}.html", "date": meta.get("data", "")})
+        if meta.get("origine","").casefold() == "fallback":
+            evidence = [safe_link(u) for u in meta.get("evidenza","").split()]
+            evidence = list(dict.fromkeys(u for u in evidence if u))
+            if not evidence or len(out[-1]["body"].split()) < 90 or editorial_style_problem(title, out[-1]["summary"], out[-1]["body"]):
+                log(f"[fallback] articolo non conforme: {title[:60]}")
+                out.pop()
+                continue
+            out[-1]["editorial_origin"] = "fallback"
+            out[-1]["editorial_evidence"] = evidence
         if meta.get("guida fino a"):
             out[-1]["guide_until"]=meta["guida fino a"]
     return out + editorial_desk.read_articles()
@@ -2819,6 +2828,13 @@ def audit_archive(client,data,now=None):
     state["corrected"]+=1
     log("[archivio] articolo revisionato: "+a["id"])
     return 1
+
+
+def daily_automated_articles(data, now):
+    """Count the main and substitute desks together, not owner contributions."""
+    return [a for a in data["articles"]
+            if (not a.get("own") or a.get("editorial_origin") == "fallback")
+            and datetime.fromisoformat(a["published"]).astimezone(ROME).date() == now.date()]
 
 
 def publication_quota(now):
@@ -3006,7 +3022,7 @@ def main():
     rome_now = datetime.now(ROME)
     day = rome_now.date()
     queue=clean_publication_queue(data,rome_now)
-    todays = [x for x in data["articles"] if not x.get("own") and datetime.fromisoformat(x["published"]).astimezone(ROME).date() == day]
+    todays = daily_automated_articles(data,rome_now)
     pub_today = len(todays)
     section_counts = {k:sum(1 for a in todays if belongs_to_section(a,k)) for k,_ in SECTIONS}
     deep_today = sum(1 for x in data["articles"] if x.get("deep") and datetime.fromisoformat(x["published"]).astimezone(ROME).date() == day)
@@ -3014,7 +3030,7 @@ def main():
     initial_release=release_publication_queue(data,rome_now,min(PER_RUN_CAP,max(0,allowed-pub_today)))
     pub_today+=initial_release
     if initial_release:
-        todays=[a for a in data["articles"] if not a.get("own") and datetime.fromisoformat(a["published"]).astimezone(ROME).date()==day]
+        todays=daily_automated_articles(data,rome_now)
         section_counts={k:sum(1 for a in todays if belongs_to_section(a,k)) for k,_ in SECTIONS}
         deep_today=sum(1 for a in todays if a.get("deep"))
     queue=data["publication_queue"]
