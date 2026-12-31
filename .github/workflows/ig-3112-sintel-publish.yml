@@ -1,0 +1,93 @@
+name: Anteprima | Frame Cult Sintel - pubblicazione
+"on":
+  push:
+    branches: [ig-20261231-0830-sintel]
+    paths: ['social/31dic/0830-sintel/vai.sha256']
+permissions: {}
+concurrency: ig-20261231-0830-sintel-publish
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.ref == 'refs/heads/ig-20261231-0830-sintel' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica Frame Cult Sintel 31 dicembre'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Controlla card, profilo, duplicati e pubblica una volta
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import datetime, hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          from zoneinfo import ZoneInfo
+          rome=ZoneInfo("Europe/Rome")
+          def require(test, message):
+              if not test: raise SystemExit(message)
+          def timely():
+              now=datetime.datetime.now(rome)
+              require(now.date().isoformat()=="2026-12-31" and 0<=now.hour*60+now.minute-510<55,"Fuori fascia 08:30.")
+          timely()
+          user=os.environ["ACCOUNT"].strip()
+          token=os.environ["TOKEN"].strip()
+          require(re.fullmatch(r"[0-9]{10,25}",user) and token and token.isascii() and not any(c.isspace() for c in token),"Segreti IG non validi.")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          def graph(path,label,post=False,**params):
+              timely()
+              encoded=urllib.parse.urlencode(params)
+              url="https://graph.facebook.com/v25.0/"+path
+              req=urllib.request.Request(url if post else url+"?"+encoded,data=encoded.encode() if post else None,headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response: return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data={}
+                  try: data=json.load(ex)["error"]
+                  except Exception: pass
+                  codes=[str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes))
+              except Exception:
+                  raise SystemExit(label+" / Risposta non confermata: nessun nuovo invio.")
+          def identifier(row):
+              v=str(row.get("id",""))
+              require(re.fullmatch(r"\d+",v),"ID mancante.")
+              return v
+          base="https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/social/31dic/0830-sintel/"
+          expected="08cbdd99f57d80524dce9fb223a9803d539cd80ac6f01e5ba939a7bfa60aed52"
+          def read_verified(name,limit):
+              for delay in (0,4,8,16):
+                  time.sleep(delay)
+                  try:
+                      with client.open(base+name,timeout=20) as r: return r.read(limit)
+                  except OSError: continue
+              raise SystemExit("File non disponibile: "+name)
+          require(read_verified("vai.sha256",128).strip()==expected.encode(),"Marker non valido.")
+          require(hashlib.sha256(read_verified("card.jpg",2000000)).hexdigest()==expected,"Card non conforme.")
+          account=graph(user,"Profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante.")
+          print("Confermato @anteprimanews",flush=True)
+          caption="Sintel (2010). Quindici minuti per raccontare una ricerca che cambia significato lungo il cammino. Il corto di Colin Levy nasce da un progetto aperto della Blender Foundation: nel fotogramma, Scales viene strappato alla protagonista. Un film da recuperare senza leggere il finale.\n\n© copyright Blender Foundation | durian.blender.org — CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Fotogramma ridimensionato, impaginazione Anteprima."
+          def unique():
+              recent=graph(user+"/media","Controllo duplicati",fields="caption,timestamp",limit=50)["data"]
+              for m in recent:
+                  text=(m.get("caption") or "").casefold()
+                  require("sintel" not in text,"Film già pubblicato.")
+                  if m.get("timestamp"):
+                      stamp=datetime.datetime.fromisoformat(m["timestamp"].replace("Z","+00:00")).astimezone(rome)
+                      require(not(stamp.date().isoformat()=="2026-12-31" and stamp.hour*60+stamp.minute>=480),"Uscita odierna già presente nella fascia mattutina.")
+          unique()
+          ref=identifier(graph(user+"/media","Preparazione card",True,image_url=base+"card.jpg",caption=caption))
+          for delay in (2,3,5,10,15,20,30,45):
+              time.sleep(delay)
+              state=graph(ref,"Verifica card",fields="status_code").get("status_code")
+              if state=="FINISHED": break
+              require(state=="IN_PROGRESS","Preparazione Meta non riuscita.")
+          else: raise SystemExit("Tempo di preparazione esaurito.")
+          unique()
+          mid=identifier(graph(user+"/media_publish","Pubblicazione",True,creation_id=ref))
+          print("Pubblicazione accettata da Meta",flush=True)
+          time.sleep(3)
+          result=graph(mid,"Verifica post",fields="id,permalink,media_type,username,caption")
+          link=result.get("permalink","")
+          require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Controllare il link Instagram.")
+          require(result.get("media_type")=="IMAGE" and result.get("caption")==caption,"Verificare formato e caption.")
+          print("VERIFICATO",link,flush=True)
