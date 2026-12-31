@@ -12626,10 +12626,6 @@
   }
  ],
  "seen": [
-  "2ccca1bf779b",
-  "18ce49d39541",
-  "bfa44afffd79",
-  "802876e567c1",
   "57270a5b74b3",
   "72ea5fb9946f",
   "961590e58f8c",
@@ -16625,7 +16621,11 @@
   "9160ee880bcc",
   "0194a3f027b1",
   "86411003f5df",
-  "6f10c1938ed5"
+  "6f10c1938ed5",
+  "f088f223dee0",
+  "18cf0790a106",
+  "d158c98dcb59",
+  "7529b815108c"
  ],
  "version": 4,
  "digests": [
@@ -21740,26 +21740,27 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-31",
-  "attempts": 16,
-  "rejected": 6,
-  "last_checked": "2026-12-31T05:21:00.866183+01:00",
+  "attempts": 25,
+  "rejected": 10,
+  "last_checked": "2026-12-31T06:21:08.728449+01:00",
   "sources_pending": 0,
-  "feeds_live": 84,
+  "feeds_live": 78,
   "feeds_total": 89,
-  "candidates_available": 285,
+  "candidates_available": 275,
   "candidates_selected": 36,
-  "triage": 3,
+  "triage": 4,
   "outcomes": {
-   "selezione economica candidati": 3,
-   "errore tecnico": 9,
-   "correzione formale supplementare": 5,
-   "revisione: lunghezza corpo": 1,
+   "selezione economica candidati": 4,
+   "errore tecnico": 14,
+   "correzione formale supplementare": 7,
+   "revisione: lunghezza corpo": 2,
    "accettata": 1,
    "selezione: altro rifiuto": 2,
-   "selezione: evidenza insufficiente": 3
+   "selezione: evidenza insufficiente": 5,
+   "revisione: rifiuto del caporedattore": 1
   },
   "triage_selected": 16,
-  "repairs": 5
+  "repairs": 7
  },
  "editorial_audit": {
   "day": "2026-12-30",
@@ -21907,6 +21908,6 @@
   "missing": 213,
   "total": 530,
   "queue": 0,
-  "checked": "2026-12-31T05:21:00.866183+01:00"
+  "checked": "2026-12-31T06:21:08.728449+01:00"
  }
 }
