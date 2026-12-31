@@ -1,0 +1,109 @@
+name: Anteprima | pubblica Hail Mary 31 dicembre 16.30
+"on":
+  push:
+    branches: [ig-20261231-1630-hail-mary]
+    paths: ['.github/workflows/ig-20261231-1630-pubblica.yml']
+permissions: {}
+concurrency:
+  group: anteprimanews-20261231-1630
+  cancel-in-progress: false
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica Hail Mary 31 dicembre 1630'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Controlla asset, profilo, duplicati e pubblica una volta
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import datetime, hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          from zoneinfo import ZoneInfo
+          def require(test, message):
+              if not test: raise SystemExit(message)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo('Europe/Rome'))
+              require(now.date().isoformat()=='2026-12-31' and 990<=now.hour*60+now.minute<1045,'Fuori fascia 16:30.')
+          timely()
+          base='https://raw.githubusercontent.com/DarioCangemi/Anteprima/82cc3b62caadba355a9e0334195eb754f282fd03/social/31dic/1630-hail-mary/'
+          def raw(name,limit):
+              req=urllib.request.Request(base+name,headers={'User-Agent':'AnteprimaNews/1.0'})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  return r.read(limit)
+          digests={'01.jpg':'f4672f6ae4882894dc095c44e470cc3732df6a69914a284ed388c4fe0d7098a2','02.jpg':'c2fe47c7262fd248649a21b188d1b54063366c2e26bcdb14c6feba24cd8d2ee5','03.jpg':'9452610a1badbf651440cb2c863f9ddc87920f7d7f75021426f3cfa066b6e5c9','04.jpg':'7435f78006f433ff4b523cb1482abd30332809d069286836ac2762201ffef5e9'}
+          for name,digest in digests.items():
+              require(hashlib.sha256(raw(name,3000000)).hexdigest()==digest,'Integrità non confermata: '+name)
+          article='https://www.anteprimanews.com/notizie/project-hail-mary-2-drew-goddard-non-sa-di-alcun-sequel-in-s-0f826d.html'
+          try:
+              with urllib.request.urlopen(urllib.request.Request(article,headers={'User-Agent':'AnteprimaNews/1.0'}),timeout=25) as response:
+                  html=response.read(3000000).decode('utf-8','replace')
+                  require(response.status==200 and 'Project Hail Mary' in html and 'Goddard' in html,'Articolo non verificato.')
+          except Exception:
+              raise SystemExit('Articolo non accessibile: nessun invio.')
+          caption_bytes=raw('copy.txt',10000)
+          require(hashlib.sha1(b'blob '+str(len(caption_bytes)).encode()+b'\0'+caption_bytes).hexdigest()=='1879d2e972a11e7f85ea6f60aca2f4c967be6183','Caption non conforme.')
+          caption=caption_bytes.decode('utf-8')
+          print('Integrità quattro tavole e caption confermata.',flush=True)
+          user=os.environ['ACCOUNT'].strip(); token=os.environ['TOKEN'].strip()
+          require(re.fullmatch(r'[0-9]{10,25}',user) and token and token.isascii() and not any(c.isspace() for c in token),'Segreti Instagram mancanti o non validi.')
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          def graph(path,label,post=False,**params):
+              timely()
+              encoded=urllib.parse.urlencode(params)
+              url='https://graph.facebook.com/v25.0/'+path
+              req=urllib.request.Request(url if post else url+'?'+encoded,data=encoded.encode() if post else None,headers={'Authorization':'Bearer '+token})
+              try:
+                  with client.open(req,timeout=35) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  code=''
+                  try:
+                      err=json.load(ex).get('error',{})
+                      code=' '.join(str(err.get(k)) for k in ('code','error_subcode') if type(err.get(k))==int)
+                  except Exception: pass
+                  raise SystemExit(label+' / HTTP '+str(ex.code)+' / Meta '+code)
+              except Exception:
+                  raise SystemExit(label+' / Risposta non confermata. Non ripetere invio.')
+          def ident(row):
+              v=str(row.get('id',''))
+              require(re.fullmatch(r'\d+',v),'Identificativo Meta non valido.')
+              return v
+          account=graph(user,'Profilo',fields='id,username')
+          require(ident(account)==user and account.get('username')=='anteprimanews','Profilo discordante.')
+          print('Confermato @anteprimanews.',flush=True)
+          def unique():
+              rows=graph(user+'/media','Duplicati',fields='caption,timestamp',limit=50).get('data')
+              require(isinstance(rows,list),'Controllo duplicati non disponibile.')
+              for row in rows:
+                  s=(row.get('caption') or '').lower()
+                  stamp=row.get('timestamp')
+                  require(isinstance(stamp,str),'Data post non verificabile.')
+                  dt=datetime.datetime.fromisoformat(stamp.replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Rome'))
+                  require(not(dt.date().isoformat()=='2026-12-31' and 990<=dt.hour*60+dt.minute<1045),'Fascia già occupata: nessun invio.')
+                  require(not(s.startswith(caption[:65].lower()) or ('hail mary' in s and ('sequel' in s or 'seguito' in s or 'secondo capitolo' in s))),'Notizia già presente: nessun invio.')
+          unique()
+          def stage(label,**options):
+              ref=ident(graph(user+'/media',label,True,**options))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  state=graph(ref,label,fields='status_code').get('status_code')
+                  if state=='FINISHED':
+                      print(label+' pronta.',flush=True)
+                      return ref
+                  require(state=='IN_PROGRESS',label+' / Preparazione non riuscita.')
+              raise SystemExit(label+' / Tempo preparazione esaurito.')
+          children=[stage('Tavola '+str(i),image_url=base+f'{i:02}.jpg',is_carousel_item='true') for i in range(1,5)]
+          ref=stage('Carosello',media_type='CAROUSEL',children=','.join(children),caption=caption)
+          unique()
+          mid=ident(graph(user+'/media_publish','Invio unico',True,creation_id=ref))
+          print('Pubblicazione accettata da Meta.',flush=True)
+          time.sleep(3)
+          result=graph(mid,'Conferma',fields='id,permalink,media_type,username,caption,children{id}')
+          link=result.get('permalink','')
+          require(ident(result)==mid and result.get('username')=='anteprimanews' and re.fullmatch(r'https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?',link),'Permalink o profilo non confermato.')
+          require(result.get('media_type')=='CAROUSEL_ALBUM' and result.get('caption')==caption and len(result.get('children',{}).get('data',[]))==4,'Formato o caption discordanti.')
+          print('VERIFICATO META / '+link,flush=True)
