@@ -1,0 +1,297 @@
+name: Anteprima News | Capodanno 2027
+"on":
+  push:
+    branches: [reel-capodanno-2027-recupero]
+    paths: ['.github/workflows/reel-capodanno-2027.yml', 'social/capodanno2027/vai.sha256']
+permissions: {}
+concurrency: anteprimanews-capodanno-2027
+jobs:
+  reel:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Controllo del Reel e invio solo su richiesta
+        shell: python
+        env:
+          REQUEST: ${{ github.event.head_commit.message }}
+          TOKEN: ${{ github.event.head_commit.message == 'Pubblica reel Capodanno 2027' && secrets.IG_ACCESS_TOKEN || '' }}
+          ACCOUNT: ${{ github.event.head_commit.message == 'Pubblica reel Capodanno 2027' && secrets.IG_USER_ID || '' }}
+        run: |
+          import hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          caption = "Un altro anno da vivere al cinema. Film, serie, cultura e storie da scoprire insieme. Buon 2027 da Anteprima News. Ci vediamo al cinema! www.anteprimanews.com #Buon2027 #Cinema #AnteprimaNews"
+          if os.environ["REQUEST"] != "Pubblica reel Capodanno 2027":
+              assert len(caption) < 2200 and not os.getenv("TOKEN") and not os.getenv("ACCOUNT")
+              print("Verifica preliminare completata senza pubblicare.")
+              raise SystemExit(0)
+          reel = True
+          user = os.environ["ACCOUNT"].strip()
+          token = os.environ["TOKEN"].strip()
+          def require(test, message):
+              if not test:
+                  raise SystemExit(message)
+          import datetime
+          from zoneinfo import ZoneInfo
+          base = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/social/capodanno2027/"
+          def timely():
+              now = datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              require(now.date().isoformat()=="2027-01-01", "Fuori data.")
+          timely()
+          require(re.fullmatch(r"[0-9]{10,25}", user) and token and token.isascii() and not any(c.isspace() for c in token), "Verificare i segreti IG.")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs):
+                  return None
+          client = urllib.request.build_opener(Direct)
+          def graph(path, label, post=False, **params):
+              timely()
+              url = "https://graph.facebook.com/v25.0/" + path
+              encoded = urllib.parse.urlencode(params)
+              req = urllib.request.Request(url if post else url+"?"+encoded, data=encoded.encode() if post else None, headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response:
+                      return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data = {}
+                  try:
+                      data = json.load(ex)["error"]
+                  except Exception:
+                      pass
+                  codes = [str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  msg = str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
+                  msg = re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:220])
+              except Exception:
+                  raise SystemExit(label+" / Risposta non confermata. Controllare il profilo prima di qualsiasi altra azione.")
+          def identifier(row):
+              value = str(row.get("id",""))
+              require(re.fullmatch(r"\d+",value),"ID mancante.")
+              return value
+          for delay in (0,5,12,25):
+              time.sleep(delay)
+              try:
+                  with client.open(base+"vai.sha256",timeout=15) as resp:
+                      digest = resp.read(100).decode("ascii").strip()
+                  require(re.fullmatch("[a-f0-9]{64}", digest), "Controlla la firma del file")
+                  with client.open(base+"AnteprimaNews_Buon_2027_Editoriale.mp4",timeout=40) as resp:
+                      video = resp.read(2254121)
+                  require(len(video)==2254120 and video[4:8]==b"ftyp" and hashlib.sha256(video).hexdigest()==digest, "Video non conforme")
+                  break
+              except OSError:
+                  continue
+          else:
+              raise SystemExit("Video non disponibile")
+          account = graph(user,"Profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante.")
+          print("Confermato @anteprimanews",flush=True)
+          def unique(caption):
+              recent = graph(user+"/media","Controllo duplicati",fields="caption",limit=25)["data"]
+              require(not any((m.get("caption") or "").startswith(caption[:55]) for m in recent),"Testo già presente. Invio bloccato.")
+          unique(caption)
+          def stage(label, **options):
+              ref = identifier(graph(user+"/media",label, True, **options))
+              for delay in ([8,15,25,40,50,60,60,60] if reel else [2,3,5,10,15,20,30,45]):
+                  time.sleep(delay)
+                  state = graph(ref,label,fields="status_code").get("status_code")
+                  if state == "FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(state=="IN_PROGRESS",label+" / Preparazione non riuscita.")
+              raise SystemExit("Tempo di preparazione esaurito.")
+          def publish(ref, label, media_type, caption):
+              unique(caption)
+              mid = identifier(graph(user+"/media_publish",label,True,creation_id=ref))
+              print(label+" / Pubblicazione accettata da Meta",flush=True)
+              time.sleep(3)
+              result = graph(mid,label,fields="id,permalink,media_type,username,caption,media_product_type"+("" if reel else ",children{id}"))
+              link = result.get("permalink","")
+              require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?(?:reel|p)/[\w-]+/?",link),"Controllare il link su Instagram.")
+              print(label+" / "+link,flush=True)
+              require(result.get("media_type")==media_type and result.get("caption","")==caption,"Verificare formato e testo.")
+              if reel:
+                  require(result.get("media_product_type")=="REELS","Controllare il formato Reel.")
+              else:
+                  require(len(result["children"]["data"])==4,"Controllare le quattro immagini.")
+          ref = stage("Reel",media_type="REELS",video_url=base+"AnteprimaNews_Buon_2027_Editoriale.mp4",share_to_feed="true",caption=caption)
+          publish(ref,"Reel","VIDEO",caption)
+          print("Verificati profilo, formato e testo integrale.")
+
+  facebook:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica reel Capodanno 2027'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Install dependencies
+        run: python -m pip install --disable-pip-version-check requests Pillow
+      - name: Publish verified reel to Facebook
+        shell: python
+        env:
+          REQUEST: ${{ github.event.head_commit.message }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_ACCESS_TOKEN }}
+        run: |
+          """Anteprima News: independent, fail-closed Facebook publication."""
+          import io
+          import json
+          import os
+          import re
+          import sys
+          from datetime import datetime, timedelta, timezone
+          from urllib.parse import urlparse
+          
+          import requests
+          from PIL import Image
+          
+          SITE = "https://www.anteprimanews.com"
+          PAGE_ID = "1597641606761440"
+          SYSTEM_USER_ID = "61597905947943"
+          GRAPH = "https://graph.facebook.com/v27.0"
+          MAX_IMAGE = 15 * 1024 * 1024
+          TOKEN = os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN", "")
+          MODE = os.getenv("FACEBOOK_MODE", "dry-run")
+          LIMIT = 1 if MODE == "test" else 4
+          
+          def checked(response):
+              try:
+                  result = response.json()
+              except ValueError:
+                  raise RuntimeError(f"Graph request failed: HTTP {response.status_code}; no JSON response") from None
+              if not isinstance(result, dict):
+                  raise RuntimeError("Unexpected Graph response")
+              if not response.ok or "error" in result:
+                  error = result.get("error", {})
+                  if not isinstance(error, dict):
+                      error = {}
+                  code = error.get("code")
+                  subcode = error.get("error_subcode")
+                  # Only numeric codes, never raw response or credential.
+                  details = f"HTTP {response.status_code}"
+                  if isinstance(code, int):
+                      details += f", Meta code {code}"
+                  if isinstance(subcode, int):
+                      details += f", subcode {subcode}"
+                  raise RuntimeError("Graph request failed: " + details)
+              return result
+          
+          def graph(method, path, **kwargs):
+              try:
+                  response = requests.request(method, GRAPH + "/" + path.lstrip("/"),
+                                              headers={"Authorization": "Bearer " + TOKEN},
+                                              timeout=35, allow_redirects=False, **kwargs)
+              except requests.RequestException:
+                  raise RuntimeError("Graph network failure; no automatic write retry") from None
+              return checked(response)
+          
+          def pages(path, params, maximum=15):
+              params = dict(params)
+              cursors = set()
+              for _ in range(maximum):
+                  payload = graph("GET", path, params=params)
+                  if not isinstance(payload.get("data"), list):
+                      raise RuntimeError("Unexpected Graph listing response")
+                  yield from payload["data"]
+                  paging = payload.get("paging", {})
+                  if not paging.get("next"):
+                      return
+                  after = paging.get("cursors", {}).get("after")
+                  if not after or after in cursors:
+                      break
+                  cursors.add(after)
+                  params["after"] = after
+              raise RuntimeError("Incomplete Graph listing; refusing potential duplicate")
+          
+          def authenticate_page():
+              """Accept only the existing Page or its dedicated system user."""
+              global TOKEN
+              if not TOKEN:
+                  raise RuntimeError("Missing Facebook credential")
+              who = graph("GET", "me", params={"fields": "id,name"})
+              identity = str(who.get("id"))
+              print("Graph identity matches known public Facebook profile:", identity == "61598446013999")
+              print("Graph identity matches Page name:", normalize(str(who.get("name", ""))) == "anteprima news")
+              print("Graph identity matches system user name:", normalize(str(who.get("name", ""))) == "anteprimaautomation")
+              if identity == PAGE_ID:
+                  print("Page credential verified")
+                  return
+              # Graph may return an app-scoped identity different from Business Suite.
+              # The system name is only a read-only discovery hint, never a write authorization.
+              if identity != SYSTEM_USER_ID and normalize(str(who.get("name", ""))) != "anteprimaautomation":
+                  raise RuntimeError("Credential does not match the authorized Page or system user")
+              # Meta's supported system user flow: retrieve the assigned Page token.
+              matches = [p for p in pages("me/accounts", {"fields": "id,name,access_token", "limit": 100})
+                         if str(p.get("id")) == PAGE_ID]
+              if len(matches) != 1 or not matches[0].get("access_token"):
+                  raise RuntimeError("Expected Page not present among system user's assigned Pages")
+              TOKEN = matches[0]["access_token"]
+              # Do not log either credential; check the derived identity before any write.
+              who = graph("GET", "me", params={"fields": "id,name"})
+              if str(who.get("id")) != PAGE_ID:
+                  raise RuntimeError("Derived credential does not match the intended Page")
+              print("System user and derived Page credential verified")
+          
+          
+          def normalize(s):
+              return ' '.join(s.split()).casefold()
+          import hashlib, time
+          from urllib.parse import urlparse
+          from zoneinfo import ZoneInfo
+          CAPTION = "Un altro anno da vivere al cinema. Film, serie, cultura e storie da scoprire insieme. Buon 2027 da Anteprima News. Ci vediamo al cinema! www.anteprimanews.com #Buon2027 #Cinema #AnteprimaNews"
+          TITLE = "Buon 2027 da Anteprima News"
+          EXPECTED = "bf10fdf9bfc2d5bb22806f354ea16b7484dd42f8b2b84e8ae5b851fc5d60888d"
+          def require(ok, msg):
+              if not ok: raise RuntimeError(msg)
+          def deduplicate():
+              for row in pages(PAGE_ID+"/feed", {"fields":"message,permalink_url","limit":40}, maximum=5):
+                  if CAPTION[:55].casefold() in str(row.get("message","")).casefold():
+                      raise RuntimeError("Reel gia presente sul feed Facebook; nessun nuovo invio.")
+              for row in pages(PAGE_ID+"/videos", {"fields":"description,permalink_url","limit":40}, maximum=5):
+                  if CAPTION[:55].casefold() in str(row.get("description","")).casefold():
+                      raise RuntimeError("Reel gia presente nei video Facebook; nessun nuovo invio.")
+          try:
+              require(os.getenv("REQUEST") == "Pubblica reel Capodanno 2027", "Invio non autorizzato")
+              require(datetime.now(ZoneInfo("Europe/Rome")).date().isoformat()=="2027-01-01","Fuori data")
+              raw = "https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/social/capodanno2027/"
+              for delay in (0,5,12,25):
+                  time.sleep(delay)
+                  try:
+                      video = requests.get(raw+"AnteprimaNews_Buon_2027_Editoriale.mp4",timeout=30,allow_redirects=False)
+                      marker = requests.get(raw+"vai.sha256",timeout=15,allow_redirects=False)
+                      if video.status_code == marker.status_code == 200:
+                          break
+                  except requests.RequestException:
+                      pass
+              else: raise RuntimeError("File non disponibile")
+              require(len(video.content)==2254120 and hashlib.sha256(video.content).hexdigest()==EXPECTED and marker.text.strip()==EXPECTED,"Video non conforme")
+              authenticate_page()
+              deduplicate()
+              created = graph("POST",PAGE_ID+"/video_reels",data={"upload_phase":"start"})
+              vid=str(created.get("video_id",""))
+              upload=created.get("upload_url","")
+              u=urlparse(upload)
+              require(vid.isdigit() and u.scheme=="https" and u.hostname=="rupload.facebook.com" and not u.username and not u.password and not u.query and u.path.endswith("/"+vid),"Sessione upload non valida")
+              try:
+                  out=requests.post(upload,headers={"Authorization":"OAuth "+TOKEN,"file_url":raw+"AnteprimaNews_Buon_2027_Editoriale.mp4"},timeout=90,allow_redirects=False)
+              except requests.RequestException:
+                  raise RuntimeError("Esito upload non confermato; non ritentare automaticamente") from None
+              require(checked(out).get("success") is True,"Upload non confermato")
+              print("Upload Facebook accettato",flush=True)
+              time.sleep(3)
+              deduplicate()
+              finished=graph("POST",PAGE_ID+"/video_reels",data={"upload_phase":"finish","video_id":vid,"video_state":"PUBLISHED","description":CAPTION,"title":TITLE})
+              require(finished.get("success") is True,"Finish Facebook non confermato")
+              print("Meta ha accettato pubblicazione Facebook; video ID "+vid,flush=True)
+              for delay in (5,10,20,30,45,60):
+                  time.sleep(delay)
+                  row=graph("GET",vid,params={"fields":"status,permalink_url,description"})
+                  s=row.get("status",{})
+                  if s.get("publishing_phase",{}).get("status")=="complete" and s.get("video_status")=="ready":
+                      link=row.get("permalink_url","")
+                      if link.startswith("/"): link="https://www.facebook.com"+link
+                      require(urlparse(link).hostname in ("facebook.com","www.facebook.com","fb.watch"),"Permalink in attesa di verifica")
+                      print("REEL FACEBOOK PUBBLICATO: "+link,flush=True)
+                      break
+                  if s.get("video_status")=="error" or s.get("publishing_phase",{}).get("status")=="error":
+                      raise RuntimeError("Meta ha segnalato errore video")
+              else: raise RuntimeError("Invio accettato ma pubblicazione non confermata, controllare pagina; non ripetere.")
+          except Exception as ex:
+              print("Facebook: "+str(ex)[:180],flush=True)
+              raise SystemExit(1)
+          
