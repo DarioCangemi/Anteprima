@@ -1,0 +1,100 @@
+name: Anteprima | 31 dicembre 20.30 | pubblica
+on:
+  push:
+    branches: [ig-20261231-2030-disclosure-day]
+    paths: ['social/31dic/2030/vai.txt']
+permissions: {}
+concurrency: ig-20261231-2030-publish
+jobs:
+  publish:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica Disclosure Day 31 dicembre 2030'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verifica asset, profilo, duplicati e pubblicazione
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import hashlib,json,os,re,time,urllib.request,urllib.error,urllib.parse,datetime
+          from zoneinfo import ZoneInfo
+          def require(ok,message):
+              if not ok: raise SystemExit(message)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              require(now.date().isoformat()=="2026-12-31" and 1230<=now.hour*60+now.minute<1285,"Fuori fascia 20:30")
+          timely()
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          def public(url):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"AnteprimaNews editorial verification"}),timeout=25) as r:
+                      require(r.status==200,"Risorsa non disponibile")
+                      return r.read(10000000)
+              except Exception:
+                  raise SystemExit("Risorsa pubblica non accessibile, nessun invio.")
+          marker="https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/social/31dic/2030/vai.txt"
+          require(public(marker).strip()==b"538cf16e7d707f292b9fa656eb44c6ee047e06f9","Marker non valido")
+          base="https://raw.githubusercontent.com/DarioCangemi/Anteprima/538cf16e7d707f292b9fa656eb44c6ee047e06f9/social/31dic/2030/"
+          hashes={"01.jpg":"12fe41df3032f979e2eaf2f899acd643788bf547197e7f3dd7ce16ffe232adee","02.jpg":"4aaf9deb5315c72c8dd5fb5e2439809112b78d5ad3905132540dec94397808b6","03.jpg":"0b36527df7204b28dc265c79f067fd196d6d256a3920e9e7955ccc59e4bac23d","04.jpg":"751ec772bd51954230d604d0036f4a57e8aacb54331573230030668192c00e48"}
+          for name,digest in hashes.items():
+              require(hashlib.sha256(public(base+name)).hexdigest()==digest,"Digest discordante "+name)
+          caption=public(base+"copy.txt").decode("utf-8")
+          require("Disclosure Day" in caption and "Raph_PH" in caption and "CC BY 4.0" in caption,"Caption non conforme")
+          article="https://www.anteprimanews.com/notizie/disclosure-day-emily-blunt-la-lingua-degli-alieni-registrata-78b121.html"
+          page=public(article).decode("utf-8",errors="replace")
+          require("Disclosure Day" in page and article in page and "Emily Blunt" in page,"Articolo non verificato")
+          print("Articolo e quattro SHA256 verificati.",flush=True)
+          user=os.environ["ACCOUNT"].strip()
+          token=os.environ["TOKEN"].strip()
+          require(re.fullmatch(r"[0-9]{10,25}",user) and token and token.isascii() and not any(c.isspace() for c in token),"Segreti IG non validi")
+          def graph(path,label,post=False,**params):
+              timely()
+              url="https://graph.facebook.com/v25.0/"+path
+              encoded=urllib.parse.urlencode(params)
+              req=urllib.request.Request(url if post else url+"?"+encoded,data=encoded.encode() if post else None,headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response: return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  try: code=json.load(ex).get("error",{}).get("code","")
+                  except Exception: code=""
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+str(code if type(code)==int else ""))
+              except Exception:
+                  raise SystemExit(label+" / Esito non confermato; non ripetere l'invio.")
+          def identifier(row):
+              v=str(row.get("id",""))
+              require(re.fullmatch(r"\d+",v),"ID mancante")
+              return v
+          account=graph(user,"Profilo",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità discordante")
+          print("Profilo @anteprimanews verificato.",flush=True)
+          def unique():
+              recent=graph(user+"/media","Controllo duplicati",fields="caption",limit=50)
+              require(isinstance(recent.get("data"),list),"Controllo duplicati incompleto")
+              for item in recent["data"]:
+                  s=(item.get("caption") or "").lower()
+                  require(not ("disclosure day" in s and any(x in s for x in ("alieni","extraterrestr","morse","blunt","linguaggio"))),"Notizia già presente, invio bloccato")
+          unique()
+          def stage(label,**options):
+              ref=identifier(graph(user+"/media",label,True,**options))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  state=graph(ref,label,fields="status_code").get("status_code")
+                  if state=="FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(state=="IN_PROGRESS",label+" / Preparazione non riuscita")
+              raise SystemExit(label+" / Tempo esaurito, non ripetere")
+          children=[stage("Tavola "+str(i),image_url=base+f"{i:02}.jpg",is_carousel_item="true") for i in range(1,5)]
+          ref=stage("Carosello",media_type="CAROUSEL",children=",".join(children),caption=caption)
+          unique()
+          mid=identifier(graph(user+"/media_publish","Pubblicazione",True,creation_id=ref))
+          print("Pubblicazione accettata da Meta",flush=True)
+          time.sleep(3)
+          result=graph(mid,"Verifica finale",fields="id,permalink,media_type,username,caption,children{id}")
+          link=result.get("permalink","")
+          require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Permalink o profilo non verificato")
+          require(result.get("media_type")=="CAROUSEL_ALBUM" and result.get("caption")==caption and len(result.get("children",{}).get("data",[]))==4,"Formato o caption discordanti")
+          print("META_VERIFIED "+link+" media_id="+mid+" at="+datetime.datetime.now(ZoneInfo("Europe/Rome")).isoformat(),flush=True)
