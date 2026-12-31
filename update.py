@@ -58,6 +58,80 @@ DIGEST_HOUR = 20          # ... dalle 20:00 (ora italiana)
 HEAD_EXTRA = ""            # qui va incollato il tag di verifica di Google Search Console, se serve
 CONTACT_EMAIL = "redazione@anteprimanews.com"        # indirizzo email pubblico per la pagina Contatti (lascia vuoto per non mostrarlo)
 ANALYTICS = """<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "91901a647320460fa591ae3be1a7f0c4"}'></script>"""  # Cloudflare Web Analytics (senza cookie)
+# GA4 basic consent: the external analytics script is never requested before opt-in.
+GA4_CONSENT = r"""
+<style>
+#an-cookie-panel{position:fixed;bottom:16px;left:16px;right:16px;max-width:640px;margin:auto;z-index:10000;background:#fff;color:#161616;border:1px solid #bbb;padding:18px;border-radius:8px;box-shadow:0 6px 24px #0003;font:14px/1.5 system-ui,sans-serif}
+#an-cookie-panel[hidden]{display:none}
+#an-cookie-panel p{margin:0 0 12px}
+#an-cookie-panel a{text-decoration:underline;color:inherit}
+#an-cookie-panel .an-choice{display:flex;flex-wrap:wrap;gap:8px}
+#an-cookie-panel button{flex:1;min-width:120px;padding:10px 12px;background:#fff;color:#222;border:1px solid #222;border-radius:4px;font:inherit;font-weight:600;cursor:pointer}
+#an-cookie-panel button:focus-visible,#an-cookie-settings:focus-visible{outline:2px solid #175bc4;outline-offset:3px}
+</style>
+<aside id="an-cookie-panel" aria-label="Preferenze cookie" hidden>
+<p><strong>Le tue preferenze</strong><br>Possiamo usare Google Analytics per misurare le visite e migliorare Anteprima News. È facoltativo: puoi leggere tutte le notizie anche rifiutando. <a href="/privacy.html">Informativa privacy e cookie</a>.</p>
+<div class="an-choice"><button type="button" id="an-cookie-no">Rifiuta statistiche</button><button type="button" id="an-cookie-yes">Accetta statistiche</button></div>
+</aside>
+<script>
+(function(){
+  'use strict';
+  if(location.protocol!=='https:' || location.hostname!=='www.anteprimanews.com')return;
+  var id='G-HWQVXD12Q8',key='anteprima_analytics_consent_v1',ttl=180*864e5;
+  var panel=document.getElementById('an-cookie-panel'), no=document.getElementById('an-cookie-no'), yes=document.getElementById('an-cookie-yes'), settings=document.getElementById('an-cookie-settings');
+  var loaded=false, choice=null, now=Date.now();
+  function clearGA(){
+    document.cookie.split(';').forEach(function(c){
+      var name=c.split('=')[0].trim();
+      if(!/^_ga(?:_|$)/.test(name))return;
+      ['', '; domain=www.anteprimanews.com','; domain=anteprimanews.com'].forEach(function(domain){
+        document.cookie=name+'=; Max-Age=0; path=/; Secure; SameSite=Lax'+domain;
+      });
+    });
+  }
+  function loadAnalytics(){
+    if(loaded || location.pathname==='/cerca.html')return;
+    loaded=true;
+    window['ga-disable-'+id]=false;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('consent','update',{analytics_storage:'granted'});
+    window.gtag('js',new Date());
+    var ref='';
+    try{var u=new URL(document.referrer);ref=u.origin===location.origin?u.origin+u.pathname:u.origin+'/';}catch(e){}
+    window.gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:15552000,cookie_update:false,page_location:location.origin+location.pathname,page_referrer:ref});
+    var script=document.createElement('script');
+    script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+    document.head.appendChild(script);
+  }
+  function remember(value){
+    choice=value;
+    try{localStorage.setItem(key,JSON.stringify({value:value,at:Date.now()}));}catch(e){}
+  }
+  function reject(){
+    remember('no');
+    window['ga-disable-'+id]=true;
+    clearGA();
+    panel.hidden=true;
+    if(loaded)location.reload();
+  }
+  function accept(){remember('yes');panel.hidden=true;loadAnalytics();}
+  try{var stored=JSON.parse(localStorage.getItem(key)||'null');
+    if(stored && ['yes','no'].indexOf(stored.value)!==-1 && typeof stored.at==='number' && now>=stored.at && now-stored.at<ttl)choice=stored.value;
+  }catch(e){}
+  if(choice==='yes')loadAnalytics();
+  else{
+    window['ga-disable-'+id]=true;clearGA();
+    if(choice===null)panel.hidden=false;
+  }
+  yes.addEventListener('click',accept);no.addEventListener('click',reject);
+  settings.hidden=false;
+  settings.addEventListener('click',function(e){e.preventDefault();panel.hidden=false;no.focus();});
+})();
+</script>
+"""
+
 UA = "AnteprimaBot/1.0 (+https://www.anteprimanews.com)"
 DATA_FILE = "articles.json"
 FEEDS_FILE = "feeds.json"
@@ -1916,8 +1990,8 @@ def header_html(extra="", show_ticker=True):
 FOOTER = ('<footer class="wrap"><div><span class="logo">Anteprima</span>'
           '<p class="fnote">Cinema, serie TV, industria e cultura. I testi possono essere realizzati con il supporto di strumenti di intelligenza artificiale.</p></div>'
           '<nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a>'
-          '<a href="/contatti.html">Contatti</a><a href="/sostieni.html">Sostienici</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/rss.xml">RSS</a>'
-          f'{social_links()}</nav></footer>\n</body>\n</html>\n' )
+          '<a href="/contatti.html">Contatti</a><a href="/sostieni.html">Sostienici</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/privacy.html" id="an-cookie-settings" hidden>Preferenze cookie</a><a href="/rss.xml">RSS</a>'
+          f'{social_links()}</nav></footer>\n' + GA4_CONSENT + '\n</body>\n</html>\n' )
 
 
 def write(path, text):
@@ -2157,7 +2231,7 @@ STATIC_PAGES = {
     "privacy": ("Privacy", "Informativa sulla privacy di Anteprima.",
         "<p>Anteprima non richiede registrazione e non raccoglie dati personali degli utenti attraverso moduli o commenti. "
         "La ricerca nel sito funziona nel tuo browser e non invia ciò che scrivi.</p>"
-        "<h2>Cookie e statistiche</h2><p>Il sito non usa cookie di profilazione. Per conoscere in forma aggregata il numero di visite usiamo Cloudflare Web Analytics, che non usa cookie e non traccia i singoli visitatori.</p>"
+        "<h2>Cookie e statistiche</h2><p>Il sito non usa cookie pubblicitari. Cloudflare Web Analytics fornisce statistiche aggregate senza cookie. Con il tuo consenso facoltativo, utilizziamo anche Google Analytics 4 (Google) per misurare pagine visitate, provenienza e interazioni di navigazione. Google può ricevere dati tecnici e identificatori pseudonimi per erogare il servizio. Non abilitiamo la personalizzazione pubblicitaria tramite Analytics. I cookie Analytics (_ga e _ga_*) hanno durata impostata fino a 180 giorni; la scelta è memorizzata localmente per 180 giorni. Puoi rifiutare senza limitazioni e modificare o revocare la scelta dal link Preferenze cookie in fondo alle pagine. La revoca interrompe la raccolta futura e rimuove i cookie Analytics accessibili al sito. Per informazioni sul trattamento e sui trasferimenti di dati da parte di Google: <a href=\"https://policies.google.com/technologies/partner-sites?hl=it\">Informativa Google per i siti partner</a>.</p>"
         "<h2>Servizi esterni</h2><p>Per mostrare i caratteri tipografici le pagine caricano i font da Google Fonts: in questo caso Google può "
         "ricevere l’indirizzo IP del visitatore. Dove presente, il trailer di un film o una serie è incorporato da YouTube (youtube-nocookie.com), che può ricevere l’indirizzo IP del visitatore quando il video viene riprodotto. I link alle fonti e ai social portano a siti di terzi, che hanno le proprie informative.</p>"
         "<h2>Contatti</h2><p>Per qualsiasi richiesta sui dati personali usa la pagina <a href=\"/contatti.html\">Contatti</a>.</p>"),
