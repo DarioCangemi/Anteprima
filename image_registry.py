@@ -55,7 +55,7 @@ def photo_info(filename, subject):
     if not filename or not re.search(r"\.(?:jpe?g|png|webp)$",filename,re.I):
         return None
     response=query(COMMONS,titles="File:"+filename,redirects=1,prop="imageinfo",
-                   iiprop="url|size|mime|extmetadata",iiurlwidth=1280,
+                   iiprop="url|size|mime|extmetadata",iiurlwidth=1600,
                    iiextmetadatafilter="Artist|Attribution|LicenseShortName|LicenseUrl|Restrictions|Copyrighted|ImageDescription")
     p=page(response)
     info=(p.get("imageinfo") or [{}])[0]
@@ -71,7 +71,7 @@ def photo_info(filename, subject):
     thumb=info.get("thumburl") or info.get("url","")
     if not safe_host(source,{"commons.wikimedia.org"}) or not safe_host(thumb,{"upload.wikimedia.org","thumb.wikimedia.org"}):
         return None
-    if info.get("mime") not in {"image/jpeg","image/png","image/webp"} or min(info.get("width",0),info.get("height",0))<450:
+    if info.get("mime") not in {"image/jpeg","image/png","image/webp"} or info.get("width",0)<1000 or info.get("height",0)<600:
         return None
     link=val("LicenseUrl")
     if link.startswith("http:"): link="https:"+link[5:]
@@ -118,12 +118,12 @@ def localize(info):
             raw=r.read(MAX_BYTES+1)
         if len(raw)>MAX_BYTES: raise ValueError("Image too large")
         with Image.open(io.BytesIO(raw)) as im:
-            if im.width*im.height>45_000_000 or min(im.size)<450: raise ValueError("Image size unsuitable")
+            if im.width*im.height>45_000_000 or im.width<1000 or im.height<600: raise ValueError("Image size unsuitable")
             im=ImageOps.exif_transpose(im).convert("RGB")
-            im.thumbnail((1440,1440),Image.Resampling.LANCZOS)
+            im.thumbnail((1600,1600),Image.Resampling.LANCZOS)
             path.parent.mkdir(parents=True,exist_ok=True)
             temp=path.with_suffix(".tmp")
-            im.save(temp,format="WEBP",quality=84,method=4)
+            im.save(temp,format="WEBP",quality=87,method=4)
             os.replace(temp,path)
     out={k:v for k,v in info.items() if k!="remote"}
     out["path"]="/"+path.as_posix()

@@ -12,6 +12,41 @@ sys.modules.setdefault("feedparser", types.ModuleType("feedparser"))
 import update
 
 class EditorialTests(unittest.TestCase):
+    def test_unique_images_on_page_across_sections_and_same_source(self):
+        from unittest.mock import patch
+        a={"url":"one","key":"https://example.org/a.jpg","asset":{"source":"https://commons.wikimedia.org/wiki/File:a.jpg"}}
+        b={"url":"two","key":"https://example.org/crop.jpg","asset":a["asset"]}
+        c={"url":"three","key":"https://example.org/b.jpg","asset":{}}
+        with patch.object(update,"editorial_image",side_effect=lambda x:x["key"]),patch.object(update,"selected_image_asset",side_effect=lambda x:x["asset"]):
+            g=update.PageImageGuard()
+            self.assertTrue(g.allow(a))
+            self.assertFalse(g.allow(b))
+            self.assertTrue(g.allow(c))
+            self.assertFalse(g.allow(c))
+            self.assertTrue(update.PageImageGuard().allow(a))
+
+    def test_visual_override_is_labeled_and_real_photo_wins(self):
+        import tempfile, os
+        from PIL import Image
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            old=os.getcwd()
+            try:
+                os.chdir(d)
+                Path("foto").mkdir()
+                Image.new("RGB",(1280,720),"red").save("foto/illustrazione-test.webp")
+                Path("visual_overrides.json").write_text(json.dumps({"a":{"photo":"illustrazione-test.webp","alt":"Illustrazione IA: scena immaginaria"}}))
+                a={"id":"a","title":"Test","body":"Testo","slug":"test","section":"tv"}
+                update.apply_visual_overrides({"articles":[a]})
+                self.assertIn("Illustrazione IA",update.credit_link(a))
+                self.assertIn("non è un fotogramma",update.image_credit(a))
+                a["news_image"]={"path":"/foto/notizie/real.webp","subject":"Foto reale","source":"https://commons.wikimedia.org/wiki/File:real.jpg"}
+                with patch.object(update.image_registry,"valid",side_effect=lambda x:x==a["news_image"]),patch.object(update,"horizontal_local_photo",side_effect=lambda x:x):
+                    self.assertTrue(update.editorial_image(a).endswith("real.webp"))
+            finally:
+                os.chdir(old)
+                update.local_photo_dimensions.cache_clear()
+
     def test_frontpage_unique_recent_and_weekly_content(self):
         from datetime import datetime, timedelta
         from unittest.mock import patch

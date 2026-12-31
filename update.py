@@ -1912,7 +1912,7 @@ def cover(a, eager=False):
     asset=selected_image_asset(a)
     url=editorial_image(a)
     if not url: return ""
-    alt=(asset["subject"]+(" (immagine di contesto)" if asset.get("context") else " (foto d’archivio)")) if asset else a.get("img_alt") or a["title"]
+    alt=(asset["subject"] if re.search(r"\((?:foto d[’']archivio|immagine di contesto)\)$",asset["subject"],re.I) else asset["subject"]+(" (immagine di contesto)" if asset.get("context") else " (foto d’archivio)")) if asset else a.get("img_alt") or a["title"]
     if a.get("photo")=="visioni-una-porta.webp": alt="Illustrazione originale: una porta verde"
     # Local files are served from root; SEO uses the absolute equivalent.
     if url.startswith(SITE+"/"): url=url[len(SITE):]
@@ -2079,13 +2079,57 @@ def credit_link(a, local=False):
     if not editorial_image(a): return ""
     asset=selected_image_asset(a)
     label=("Immagine di contesto" if asset and asset.get("context") else "Foto d’archivio") if asset or not a.get("photo") else ("Foto" if a.get("photo_credit") else "Illustrazione")
+    if not asset and a.get("generated_illustration"): label="Illustrazione IA"
     href=("#crediti-foto" if local else local_url(a)+"#crediti-foto") if a.get("body") and a.get("slug") else ""
     if not href: return ""
     return f'<a class="photo-credit-link" href="{esc(href)}" aria-label="{esc(label)}: autore, fonte e licenza">{esc(label)}</a>'
 
 
-def card_html(a, summary=True):
-    visual=cover(a)
+@lru_cache(maxsize=2048)
+def visual_fingerprint(path):
+    """Fingerprint the actual local image; small recompressions/resizes match too."""
+    try:
+        with Image.open(path) as im:
+            im=ImageOps.exif_transpose(im).convert("L").resize((9,8),Image.Resampling.LANCZOS)
+            pixels=list(im.getdata())
+            dhash=sum((pixels[y*9+x]>pixels[y*9+x+1]) << (y*8+x) for y in range(8) for x in range(8))
+        with open(path,"rb") as f: digest=hashlib.sha256(f.read()).hexdigest()
+        return digest,dhash
+    except (OSError,ValueError):
+        return None,None
+
+
+class PageImageGuard:
+    """One image per page, even if a different article or crop references the original."""
+    def __init__(self):
+        self.keys=set()
+        self.hashes=[]
+    def allow(self,a):
+        url=editorial_image(a)
+        if not url: return False
+        asset=selected_image_asset(a) or {}
+        # Lock the source identity as well as the actual rendered URL and local content.
+        keys={url.split("?")[0]}
+        if asset.get("source"): keys.add(asset["source"])
+        if asset.get("path"): keys.add(asset["path"])
+        if keys & self.keys: return False
+        if url.startswith(SITE+"/"):
+            digest,dhash=visual_fingerprint(url[len(SITE)+1:])
+            if digest and digest in self.keys: return False
+            if dhash is not None and any((dhash^h).bit_count()<=3 for h in self.hashes): return False
+            if digest: keys.add(digest)
+            if dhash is not None: self.hashes.append(dhash)
+        self.keys.update(keys)
+        return True
+
+
+def unique_cover(a, guard=None, eager=False):
+    if guard is not None and not guard.allow(a): return ""
+    return cover(a,eager=eager)
+
+
+def card_html(a, summary=True, guard=None):
+    visual=unique_cover(a,guard)
     return ('<div class="card-wrap">'+f'<a class="card{" card-text" if not visual else ""}" href="{esc(local_url(a))}"{link_attrs(a)}>'
             + (f'<span class="cover">{visual}</span>' if visual else '')
             + f'<h3>{esc(a["title"])}</h3>' + (f'<p>{esc(a["summary"])}</p>' if summary else '')
@@ -2093,8 +2137,8 @@ def card_html(a, summary=True):
             + (credit_link(a) if visual else '') + '</div>')
 
 
-def latest_html_item(a):
-    visual=cover(a)
+def latest_html_item(a, guard=None):
+    visual=unique_cover(a,guard)
     return ('<div class="latest-wrap">'+f'<a class="latest-item" href="{esc(local_url(a))}"{link_attrs(a)}>'
             + (f'<span class="latest-thumb"><span class="cover">{visual}</span></span>' if visual else '')
             + f'<span class="latest-copy"><strong>{esc(a["title"])}</strong>'
@@ -2171,8 +2215,9 @@ def render_article_page(a, arts, tag_pages):
            (f'<div class="photo-credits" id="crediti-foto"><strong>Crediti fotografici</strong>{image_credit(a, linked=True)}</div>' if editorial_image(a) else '') +
            '<a class="back" href="/">← Tutte le notizie</a></article>']
     if related:
+        guard=PageImageGuard(); guard.allow(a)
         out.append('<section class="related"><h2>Da leggere anche</h2><div class="grid">' +
-                   "".join(card_html(r, False) for r in related) + '</div></section>')
+                   "".join(card_html(r, False, guard) for r in related) + '</div></section>')
     ld = {"@context": "https://schema.org", "@type": "Article" if a["section"]=="visioni" or a.get("sponsor") else "NewsArticle", "headline": a["title"],
           "description": a["summary"],
           **({"datePublished": date_pub, "dateModified": date_mod} if date_pub else {}),
@@ -2286,7 +2331,8 @@ def belongs_to_section(a, key):
 def render_section_pages(arts):
     for key, label in SECTIONS:
         items = [a for a in arts if belongs_to_section(a, key) and a.get("body") and a.get("slug")][:80]
-        cards = "".join(card_html(a) for a in items)
+        guard=PageImageGuard()
+        cards = "".join(card_html(a,guard=guard) for a in items)
         write(f"sezione/{key}.html",
               head(f"{label} – Notizie e anteprime | Anteprima", f"Le ultime notizie di {label.lower()} su Anteprima.",
                    f"{SITE}/sezione/{key}.html") + header_html() +
@@ -2369,9 +2415,10 @@ def render_archive(arts):
             order.append(d)
         days[d].append(a)
     body = ""
+    guard=PageImageGuard()
     for d in order:
         body += f'<h2>{esc(d)}</h2><ul class="list">' + "".join(
-            f'<li class="archive-row">{latest_html_item(a)}</li>'
+            f'<li class="archive-row">{latest_html_item(a,guard)}</li>'
             for a in days[d]) + '</ul>'
     write("archivio.html", head("Archivio – Anteprima", "Tutte le notizie di Anteprima, giorno per giorno.", f"{SITE}/archivio.html") +
           header_html() + f'<main class="wrap"><div class="static"><h1>Archivio</h1>{body or "<p>Nessuna notizia.</p>"}</div></main>\n' + FOOTER)
@@ -2381,10 +2428,11 @@ def render_tag_pages(tags):
     pages = {k: v for k, v in tags.items() if len(v["arts"]) >= 2}
     for k, v in pages.items():
         arts = sorted(v["arts"], key=lambda a: a["published"], reverse=True)[:60]
+        guard=PageImageGuard()
         write(f"argomenti/{k}.html",
               head(f"{v['name']} – Notizie | Anteprima", f"Tutte le notizie di Anteprima su {v['name']}.", f"{SITE}/argomenti/{k}.html") +
               header_html() + f'<main class="wrap"><section><h2>{esc(v["name"])}</h2><div class="grid">' +
-              "".join(card_html(a) for a in arts) + '</div></section></main>\n' + FOOTER)
+              "".join(card_html(a,guard=guard) for a in arts) + '</div></section></main>\n' + FOOTER)
     ordered = sorted(pages.items(), key=lambda kv: len(kv[1]["arts"]), reverse=True)[:150]
     write("argomenti/index.html",
           head("Argomenti – Anteprima", "Film, serie, programmi e persone di cui parliamo di più.", f"{SITE}/argomenti/") +
@@ -2629,15 +2677,15 @@ def front_page_plan(arts, now):
     return lead,secondary,latest,sections,rediscovery
 
 
-def front_photo(a,eager=False):
-    visual=cover(a,eager=eager)
+def front_photo(a,eager=False,guard=None):
+    visual=unique_cover(a,guard,eager)
     if not visual: return ""
     return f'<div class="photo-frame"><a class="cover" href="{esc(local_url(a))}"{link_attrs(a)}>{visual}</a>{credit_link(a)}</div>'
 
 
-def front_card(a, summary=True):
+def front_card(a, summary=True, guard=None):
     label=dict(SECTIONS)[a["section"]]
-    return ('<article class="front-card">'+front_photo(a)
+    return ('<article class="front-card">'+front_photo(a,guard=guard)
             +f'<span class="tag">{esc(label)}</span><h3><a href="{esc(local_url(a))}"{link_attrs(a)}>{esc(a["title"])}</a></h3>'
             +(f'<p>{esc(a["summary"])}</p>' if summary else "")
             +f'<span class="meta">{fmt_date(a["published"])}</span></article>')
@@ -2645,6 +2693,7 @@ def front_card(a, summary=True):
 
 def render_frontpage(arts,now):
     lead,secondary,latest,sections,rediscovery=front_page_plan(arts,now)
+    guard=PageImageGuard()
     # A dated edition, never an artificial live/updated badge.
     edition=f'<span class="edition-date">{esc(fmt_date(now.isoformat()))}</span>'
     out=[head("Anteprima News – Cinema, serie TV, industria e cultura",
@@ -2652,12 +2701,12 @@ def render_frontpage(arts,now):
          header_html(edition,show_ticker=False),'<main class="wrap">']
     if lead:
         classes="front-opening"+(" front-only-lead" if not secondary and not latest else (" front-no-latest" if not latest else ""))
-        out.append(f'<div class="{classes}"><article class="front-lead">'+front_photo(lead,eager=True)
+        out.append(f'<div class="{classes}"><article class="front-lead">'+front_photo(lead,eager=True,guard=guard)
                    +f'<span class="tag">{esc(dict(SECTIONS)[lead["section"]])}</span>'
                    +f'<h1><a href="{esc(local_url(lead))}"{link_attrs(lead)}>{esc(lead["title"])}</a></h1>'
                    +f'<p>{esc(lead["summary"])}</p><span class="meta">{fmt_date(lead["published"])}</span></article>')
         if secondary:
-            out.append('<div class="front-secondary">'+''.join(front_card(a) for a in secondary)+'</div>')
+            out.append('<div class="front-secondary">'+''.join(front_card(a,guard=guard) for a in secondary)+'</div>')
         if latest:
             rows=''.join(f'<li><span class="front-time">{esc(fmt_latest(a["published"],bool(a.get("source_published") or a.get("own"))))} · {esc(dict(SECTIONS)[a["section"]])}</span><a href="{esc(local_url(a))}"{link_attrs(a)}>{esc(a["title"])}</a></li>' for a in latest)
             out.append('<aside class="front-timeline" aria-label="Altre ultime notizie"><h2>Ultime notizie</h2><ol>'+rows+'</ol><a class="more" href="/archivio.html">Tutte le notizie →</a></aside>')
@@ -2669,15 +2718,15 @@ def render_frontpage(arts,now):
         out.append('<section class="front-guide" id="da-vedere" aria-labelledby="guide-title">'
                    '<div class="front-section-head"><h2 id="guide-title">Cosa vedere</h2>'
                    '<a class="more" href="/da-vedere.html">Tutte le guide →</a></div>'
-                   f'<div class="front-section-grid count-{len(guides)}">'+''.join(front_card(a) for a in guides)+'</div></section>')
+                   f'<div class="front-section-grid count-{len(guides)}">'+''.join(front_card(a,guard=guard) for a in guides)+'</div></section>')
     def shelf(key,label,items):
         period='<p class="front-period">Dagli ultimi sette giorni</p>' if any(not is_home_fresh(a,now) for a in items) else ''
-        return (f'<section class="front-section" id="{key}"><div class="front-section-head"><h2>{esc(label)}</h2><a class="more" href="/sezione/{key}.html">Tutte le notizie →</a></div>{period}<div class="front-section-grid count-{len(items)}">'+''.join(front_card(a) for a in items)+'</div></section>')
+        return (f'<section class="front-section" id="{key}"><div class="front-section-head"><h2>{esc(label)}</h2><a class="more" href="/sezione/{key}.html">Tutte le notizie →</a></div>{period}<div class="front-section-grid count-{len(items)}">'+''.join(front_card(a,guard=guard) for a in items)+'</div></section>')
     if rediscovery:
         out.append('<section class="front-rediscovery" id="cinema-da-riscoprire" aria-labelledby="rediscovery-title">'
                    '<div class="front-section-head"><h2 id="rediscovery-title">Il cinema che non hai visto</h2>'
                    '<a class="more" href="/cinema-da-riscoprire.html">Tutti i film da riscoprire →</a></div>'
-                   f'<div class="front-section-grid count-{len(rediscovery)}">'+''.join(front_card(a) for a in rediscovery)+'</div></section>')
+                   f'<div class="front-section-grid count-{len(rediscovery)}">'+''.join(front_card(a,guard=guard) for a in rediscovery)+'</div></section>')
     i=0
     while i<len(sections):
         current=sections[i]
@@ -2693,12 +2742,13 @@ def render_frontpage(arts,now):
 
 def render_rediscovery(arts,now):
     items=rediscovery_articles(arts,now)
+    guard=PageImageGuard()
     page=[head("Il cinema che non hai visto | Anteprima",
                "Classici, retrospettive, restauri e film da riscoprire. La selezione della redazione Anteprima.",SITE+"/cinema-da-riscoprire.html"),
           header_html(show_ticker=False),'<main class="wrap"><div class="static"><h1>Il cinema che non hai visto</h1>'
           '<p class="guide-intro">Classici, autori, restauri e retrospettive: film e storie da riscoprire, scelti dalla redazione.</p></div>']
     if items:
-        page.append('<section class="front-section"><div class="grid">'+''.join(card_html(a) for a in items)+'</div></section>')
+        page.append('<section class="front-section"><div class="grid">'+''.join(card_html(a,guard=guard) for a in items)+'</div></section>')
     else:
         page.append('<p>La selezione sarà aggiornata con nuovi contenuti verificati.</p>')
     write("cinema-da-riscoprire.html",''.join(page)+'</main>'+FOOTER)
@@ -2706,6 +2756,7 @@ def render_rediscovery(arts,now):
 
 def render_guides(arts,now):
     current=guide_articles(arts,now)
+    guard=PageImageGuard()
     previous=[a for _,a in dated_articles(arts,now) if is_guide(a) and not guide_active(a,now)][:30]
     page=[head("Cosa vedere – Cinema, TV e streaming | Anteprima",
                "Guide della redazione: film al cinema, programmi TV e uscite in streaming, con date e piattaforme.",SITE+"/da-vedere.html"),
@@ -2713,17 +2764,34 @@ def render_guides(arts,now):
           '<p class="guide-intro">Cinema, TV e streaming: guide della redazione con date e piattaforme.</p></div>']
     if current:
         page.append('<section class="front-guide"><div class="front-section-head"><h2>Guide attuali</h2></div><div class="grid">'+
-                    ''.join(card_html(a) for a in current)+'</div></section>')
+                    ''.join(card_html(a,guard=guard) for a in current)+'</div></section>')
     else:
         page.append('<p>Non ci sono guide attuali. Le prossime saranno pubblicate dopo verifica.</p>')
     if previous:
         page.append('<section class="guide-archive"><h2>Guide precedenti</h2><p class="guide-intro">Archivio: le date e la disponibilità possono essere cambiate.</p><ul class="list">'+
-                    ''.join(f'<li>{latest_html_item(a)}</li>' for a in previous)+'</ul></section>')
+                    ''.join(f'<li>{latest_html_item(a,guard)}</li>' for a in previous)+'</ul></section>')
     write("da-vedere.html",''.join(page)+'</main>'+FOOTER)
+
+
+def apply_visual_overrides(data):
+    """Original, individually attributed editorial illustrations; real photos win."""
+    path="visual_overrides.json"
+    if not os.path.isfile(path): return
+    with open(path,encoding="utf-8") as f: overrides=json.load(f)
+    for a in data.get("articles",[])+data.get("publication_queue",[]):
+        item=overrides.get(a["id"],{})
+        file=item.get("photo","")
+        if not isinstance(file,str) or not re.fullmatch(r"illustrazione-[a-z0-9-]+\.webp|illustrazione-[a-z0-9-]+\.png",file): continue
+        size=local_photo_dimensions("foto/"+file)
+        if not size or size[0]<1200 or size[1]<650 or size[0]/size[1]<1.4: continue
+        if not item.get("alt"): continue
+        if a.get("photo") and not a.get("generated_illustration"): continue
+        a.update(photo=file,photo_credit="Illustrazione di contesto generata con IA da Anteprima News; non è un fotogramma né una fotografia della notizia.",img_alt=item["alt"],generated_illustration=True)
 
 
 def render(data):
     global _TICKER, _CONSIGLI
+    apply_visual_overrides(data)
     _CONSIGLI = read_consigli()
     active = dict(SECTIONS)
     arts = sorted([a for a in data["articles"] if a["section"] in active], key=lambda a: a["published"], reverse=True)
@@ -3112,6 +3180,7 @@ def main():
     data = load_data()
     sync_own(data)
     apply_editorial_overrides(data)
+    apply_visual_overrides(data)
     normalize_archive(data)
     # ritiro manuale: elenco nel codice + eventuale file rimuovi.txt
     remove = list(REMOVE_SLUGS)
