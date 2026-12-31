@@ -1,0 +1,82 @@
+name: Anteprima | Frame Cult Sintel - preparazione
+"on":
+  push:
+    branches: [ig-20261231-0830-sintel]
+    paths: ['.github/workflows/ig-3112-sintel-build.yml']
+permissions:
+  contents: write
+concurrency: ig-20261231-0830-sintel-build
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.ref == 'refs/heads/ig-20261231-0830-sintel' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20261231-0830-sintel
+      - name: Componi la card da fotogramma verificato
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          import hashlib, io, pathlib, urllib.request
+          from PIL import Image, ImageDraw, ImageFont
+          p=pathlib.Path("social/31dic/0830-sintel")
+          p.mkdir(parents=True,exist_ok=True)
+          assert not (p/"card.jpg").exists()
+          url="https://upload.wikimedia.org/wikipedia/commons/f/f2/Sintel-screenshot-3.jpg"
+          req=urllib.request.Request(url,headers={"User-Agent":"AnteprimaNews/1.0 (editorial; https://anteprimanews.com)"})
+          with urllib.request.urlopen(req,timeout=30) as r:
+              data=r.read(2000000)
+          assert len(data)==80427 and hashlib.sha1(data).hexdigest()=="d395fd8b1aa5310b07f4bb6fd10bf6260b551636"
+          source=Image.open(io.BytesIO(data)).convert("RGB")
+          assert source.size==(1280,544)
+          card=Image.new("RGB",(1080,1350),"#141211")
+          # Keep the reaching hand and the dragon in the original composition.
+          frame=source.resize((1080,459),Image.Resampling.LANCZOS)
+          card.paste(frame,(0,112))
+          d=ImageDraw.Draw(card)
+          sans="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+          bold="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+          serif="/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
+          ivory="#F4EDE1"
+          red="#DC433B"
+          d.rectangle((64,55,104,61),fill=red)
+          d.text((124,42),"FRAME CULT",font=ImageFont.truetype(bold,28),fill=ivory)
+          d.text((1016,55),"anteprima.",font=ImageFont.truetype(bold,30),fill=ivory,anchor="rm")
+          lines=[(651,"«Someone very dear?",65,ivory),(732,"A kindred spirit?»",65,ivory),(879,"«A dragon.»",92,ivory)]
+          for y,line,size,color in lines:
+              font=ImageFont.truetype(serif,size)
+              assert d.textbbox((64,y),line,font=font)[2]<1016
+              d.text((64,y),line,font=font,fill=color)
+          d.line((64,1124,1016,1124),fill="#615B55",width=1)
+          d.text((64,1160),"SINTEL",font=ImageFont.truetype(bold,32),fill=ivory)
+          d.text((64,1210),"2010  /  COLIN LEVY",font=ImageFont.truetype(sans,24),fill="#C1B8AC")
+          card.save(p/"card.jpg",quality=95,subsampling=0,optimize=True)
+          with Image.open(p/"card.jpg") as check:
+              assert check.size==(1080,1350) and check.format=="JPEG"
+              check.verify()
+          digest=hashlib.sha256((p/"card.jpg").read_bytes()).hexdigest()
+          (p/"card.sha256").write_text(digest+"\n")
+          (p/"fonti.md").write_text("""# Frame Cult | 31 dicembre 2026, 08:30
+          Sintel (2010), Colin Levy, Blender Foundation. Dialogo originale inglese tra lo sciamano e Sintel (02:18–02:25).
+          Testo: https://commons.wikimedia.org/wiki/TimedText:Sintel_movie_4K.webm.en.srt
+          Trascrizione validata: https://en.wikisource.org/wiki/Page:Sintel_movie_4K.webm/2
+          Crediti: https://durian.blender.org/about/
+          Fotogramma autentico del rapimento di Scales, diverso dal momento della battuta ma direttamente pertinente alla ricerca.
+          https://commons.wikimedia.org/wiki/File:Sintel-screenshot-3.jpg
+          Fonte: https://upload.wikimedia.org/wikipedia/commons/f/f2/Sintel-screenshot-3.jpg
+          Autorizzazione commerciale e di adattamento: https://durian.blender.org/sharing/
+          © copyright Blender Foundation | durian.blender.org — CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+          Fotogramma intero ridimensionato proporzionalmente (nessun ritocco); impaginazione Anteprima. Attribuzione e licenza previste in caption.
+          SHA-1 fonte: d395fd8b1aa5310b07f4bb6fd10bf6260b551636
+          SHA-256 card: """+digest+"\n",encoding="utf-8")
+          print("CARD_SHA256",digest,flush=True)
+          PY
+          git config user.name "Anteprima News"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/31dic/0830-sintel/card.jpg social/31dic/0830-sintel/card.sha256 social/31dic/0830-sintel/fonti.md
+          git commit -m "Prepara Frame Cult Sintel 31 dicembre"
+          git push origin HEAD:refs/heads/ig-20261231-0830-sintel
