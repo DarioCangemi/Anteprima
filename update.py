@@ -31,6 +31,7 @@ except Exception:  # noqa: BLE001
 
 # ----------------------------- IMPOSTAZIONI -----------------------------
 MODEL = os.environ.get("ANTEPRIMA_MODEL", "claude-sonnet-5-5")   # scrittura degli articoli (qualita')
+MODEL_REVIEW = "claude-haiku-5-5"                                  # revisione con output strutturato
 MODEL_CHEAP = "claude-haiku-5-5"                                   # compiti semplici (rubrica settimanale)
 DAILY_CAP = 20           # obiettivo quotidiano di notizie nuove; mai riempitivi
 PER_RUN_CAP = 5          # recupera il ritardo dopo esecuzioni saltate
@@ -1189,7 +1190,7 @@ def attach_photo(data, article):
 
 
 # I modelli piu' recenti non accettano la scelta "forzata" dello strumento: si usa "auto"
-TOOL_CHOICE_REVIEW = ({"type": "tool", "name": "rivedi"} if "haiku" in MODEL else {"type": "auto"})
+TOOL_CHOICE_REVIEW = {"type": "tool", "name": "rivedi"}
 TOOL_CHOICE = ({"type": "tool", "name": "decidi"} if "haiku" in MODEL else {"type": "auto"})
 
 
@@ -1225,7 +1226,7 @@ REVIEW_SYSTEM = """Sei il caporedattore di Anteprima News. Il tuo compito è con
 4. Il lettore deve poter scorrere il pezzo: primo paragrafo con fatto nuovo e dettaglio concreto, poi contesto e fatti ulteriori; non iniziare ogni paragrafo con un nome ripetuto o "intanto", "sul versante", "il quadro che emerge"; non concludere con un commento, una previsione gratuita o una frase sul materiale ricevuto. Usa frasi di lunghezza diversa. Nelle notizie brevi usa il discorso indiretto quando è sufficiente; al massimo una breve citazione indispensabile, con attribuzione esatta. Se un'attribuzione è necessaria, scrivila una volta, non due o tre. Evita traduzioni letterali dei titoli e inglesismi non indispensabili.
 5. Mantieni la sostanza, non la quantità: se un testo più breve è più efficace, accorcialo entro i limiti richiesti. Non gonfiare una breve. Non cambiare i fatti né attribuire al giornale un'esclusiva. Titolo massimo 100 caratteri, sommario massimo 280. Usa paragrafi separati da righe vuote e il solo strumento rivedi.
 6. Valuta prima di tutto la completezza del materiale: le notizie basate su un'unica anticipazione vaga non devono essere pubblicate. Se esiste una citazione, non inventare traduzioni virgolettate; preferisci il discorso indiretto con attribuzione. Il titolo non può anticipare letteralmente il sommario; il sommario non può replicare l'attacco. Elimina parole che descrivono il procedimento di scrittura.
-7. Se rimane un errore, una promessa ingannevole o una prosa meccanica non correggibile con i fatti disponibili, approve=false. Se approvi, restituisci sempre titolo, sommario e corpo integralmente rivisti."""
+7. Se rimane un errore, una promessa ingannevole o una prosa meccanica non correggibile con i fatti disponibili, approve=false. Se approvi, restituisci sempre titolo, sommario e corpo integralmente rivisti e note vuoto. Se respingi, usa approve=false, titolo, sommario e corpo vuoti, e spiega il motivo in note."""
 
 REVIEW_TOOL = {
     "name": "rivedi",
@@ -1234,7 +1235,7 @@ REVIEW_TOOL = {
         "approve": {"type": "boolean"},
         "title": {"type": "string"}, "summary": {"type": "string"}, "body": {"type": "string"},
         "note": {"type": "string", "description": "Motivo in poche parole se approve e' false"}},
-        "required": ["approve"]},
+        "required": ["approve", "title", "summary", "body", "note"]},
 }
 
 
@@ -1259,12 +1260,14 @@ def review(client, prompt, art, lo, hi, diagnostics=None, allow_brief=False, cor
     if correction:
         instructions += " La precedente revisione approvata aveva un difetto formale: " + correction + ". Correggilo mantenendo tutte le verifiche di sostanza; non approvare se permane un dubbio."
     resp = client.messages.create(
-        model=MODEL, max_tokens=2600 if art.get("deep") else 1500, system=REVIEW_SYSTEM,
+        model=MODEL_REVIEW, max_tokens=2600 if art.get("deep") else 1500, system=REVIEW_SYSTEM,
         tools=[REVIEW_TOOL], tool_choice=TOOL_CHOICE_REVIEW,
         messages=[{"role": "user", "content": f"MATERIALE DI PARTENZA:\n{prompt}\n\nBOZZA DEL REDATTORE:\n{draft}\n\n{instructions}"}])
     out = next((b.input for b in resp.content if getattr(b, "type", "") == "tool_use"), None)
     if not isinstance(out, dict):
-        raise Technical("nessuna risposta dalla revisione")
+        raise Technical("nessuna risposta dalla revisione (stop=" + str(getattr(resp,"stop_reason",None)) + ")")
+    if getattr(resp,"stop_reason",None) == "max_tokens":
+        raise Technical("revisione troncata dal limite token")
     if out.get("approve") is not True:
         log(f"[revisione] bocciato: {clean(out.get('note'))[:90]}")
         return reject("rifiuto del caporedattore")
@@ -3054,6 +3057,8 @@ def main():
         candidates=prioritize_with_claude(client,candidates,recent,writing,draft_limit,attempts_at_start)
     fatal = missing_key
     api_errors = 0
+    technical_streak = 0
+    review_blocked = False
     for item in candidates:
         if published >= PER_RUN_CAP-initial_release or pub_today + published >= allowed or len(queue)>=50 or editorial_units(writing)>=draft_limit or editorial_units(writing)-attempts_at_start>=MAX_DRAFTS_PER_RUN:
             break
@@ -3078,6 +3083,7 @@ def main():
             writing["attempts"]+=1
             article, reason = rewrite(client,item,fulltext,recent,deep=is_deep,
                 reserve_repair=lambda:reserve_format_repair(writing,draft_limit,attempts_at_start))
+            technical_streak = 0
             if article and article.get("deep"):
                 deep_run += 1
         except anthropic.AuthenticationError:
@@ -3088,6 +3094,11 @@ def main():
         except Technical as e:
             count_editorial(writing, "errore tecnico")
             log(f"[tecnico] {item['title'][:50]} -> {e}; riprovo alla prossima esecuzione")
+            technical_streak += 1
+            if technical_streak >= 3:
+                review_blocked = True
+                log("[ERRORE GRAVE] tre errori tecnici consecutivi: sospendo scrittura per questo run, preservo le unità residue")
+                break
             continue
         except anthropic.APIStatusError as e:
             count_editorial(writing, "errore API")
@@ -3122,7 +3133,7 @@ def main():
 
     if editorial_units(writing)>=draft_limit and pub_today+published<allowed:
         log(f"[ritmo] limite unità di scrittura per fascia raggiunto ({editorial_units(writing)}/{draft_limit}); ripresa nella prossima fascia")
-    if not fatal:
+    if not fatal and not review_blocked:
         audit_archive(client,data,rome_now)
     if published or queue or rome_now.minute%30<12:
         image_registry.enrich(data, log=log)
@@ -3141,8 +3152,8 @@ def main():
     with open(".anteprima-render-complete","w",encoding="utf-8") as marker:
         marker.write(rome_now.isoformat())
     log(f"[fine] pubblicate {published} notizie")
-    if fatal or (candidates and published == 0 and api_errors >= 5):
-        log("[ERRORE GRAVE] nessuna notizia pubblicata a causa di errori API: il run viene segnato come fallito")
+    if fatal or review_blocked or (candidates and published == 0 and api_errors >= 5):
+        log("[ERRORE GRAVE] elaborazione interrotta da errori API/tecnici: il run viene segnato come fallito")
         sys.exit(1)
 
 

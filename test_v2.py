@@ -201,6 +201,20 @@ class EditorialTests(unittest.TestCase):
         with patch("os.path.exists",return_value=True), patch("builtins.open",mock_open(read_data='{"version":4,"articles":null}')):
             with self.assertRaises(RuntimeError):
                 update.load_data()
+    def test_review_uses_structured_haiku_and_fails_closed(self):
+        client=Mock()
+        art={"title":"Titolo precedente","summary":"Sommario abbastanza lungo per la verifica editoriale.","body":"parola "*85}
+        client.messages.create.return_value=types.SimpleNamespace(content=[],stop_reason="end_turn")
+        with self.assertRaisesRegex(update.Technical,"stop=end_turn"):
+            update.review(client,"materiale",art,60,230)
+        call=client.messages.create.call_args.kwargs
+        self.assertEqual(call["model"],update.MODEL_REVIEW)
+        self.assertEqual(call["tool_choice"],{"type":"tool","name":"rivedi"})
+        self.assertEqual(set(update.REVIEW_TOOL["input_schema"]["required"]),{"approve","title","summary","body","note"})
+        client.messages.create.return_value=types.SimpleNamespace(content=[types.SimpleNamespace(type="tool_use",input={"approve":True})],stop_reason="max_tokens")
+        with self.assertRaisesRegex(update.Technical,"troncata"):
+            update.review(client,"materiale",art,60,230)
+
     def test_review_diagnostic_and_stats(self):
         client=Mock()
         art={"title":"Titolo precedente","summary":"Sommario abbastanza lungo per la verifica editoriale.","body":"parola "*85}
