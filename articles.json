@@ -1821,7 +1821,8 @@
     "subject": "Steven Spielberg",
     "file": "File:Steven Spielberg 2025.jpg",
     "path": "/foto/notizie/cd556d8cba68be035992.webp"
-   }
+   },
+   "audit_retry_after": "2027-01-07T07:21:13.071117+01:00"
   },
   {
    "id": "666b10382182",
@@ -12626,7 +12627,6 @@
   }
  ],
  "seen": [
-  "57270a5b74b3",
   "72ea5fb9946f",
   "961590e58f8c",
   "edf2d279f939",
@@ -16625,7 +16625,8 @@
   "f088f223dee0",
   "18cf0790a106",
   "d158c98dcb59",
-  "7529b815108c"
+  "7529b815108c",
+  "8496d28d0c13"
  ],
  "version": 4,
  "digests": [
@@ -21740,31 +21741,31 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-31",
-  "attempts": 25,
-  "rejected": 10,
-  "last_checked": "2026-12-31T06:21:08.728449+01:00",
+  "attempts": 27,
+  "rejected": 11,
+  "last_checked": "2026-12-31T07:21:13.071117+01:00",
   "sources_pending": 0,
-  "feeds_live": 78,
+  "feeds_live": 82,
   "feeds_total": 89,
-  "candidates_available": 275,
+  "candidates_available": 268,
   "candidates_selected": 36,
-  "triage": 4,
+  "triage": 5,
   "outcomes": {
-   "selezione economica candidati": 4,
-   "errore tecnico": 14,
-   "correzione formale supplementare": 7,
-   "revisione: lunghezza corpo": 2,
+   "selezione economica candidati": 5,
+   "errore tecnico": 15,
+   "correzione formale supplementare": 8,
+   "revisione: lunghezza corpo": 3,
    "accettata": 1,
    "selezione: altro rifiuto": 2,
    "selezione: evidenza insufficiente": 5,
    "revisione: rifiuto del caporedattore": 1
   },
   "triage_selected": 16,
-  "repairs": 7
+  "repairs": 8
  },
  "editorial_audit": {
-  "day": "2026-12-30",
-  "attempts": 3,
+  "day": "2026-12-31",
+  "attempts": 1,
   "corrected": 0
  },
  "context_registry": {
@@ -21908,6 +21909,6 @@
   "missing": 213,
   "total": 530,
   "queue": 0,
-  "checked": "2026-12-31T06:21:08.728449+01:00"
+  "checked": "2026-12-31T07:21:13.071117+01:00"
  }
 }
