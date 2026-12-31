@@ -12700,6 +12700,46 @@
    }
   },
   {
+   "id": "2857000005d9475294c50ee4840f739e44a0c850",
+   "section": "cinema",
+   "title": "Capri Hollywood, Mario Martone consegna a Olivier Assayas il premio alla carriera artistica",
+   "summary": "Il festival celebra il regista francese con il Master of Cinematic Art Award, mentre Il mago del Cremlino figura nel programma della manifestazione.",
+   "body": "L'incontro tra Mario Martone e Olivier Assayas è stato uno degli appuntamenti della trentunesima edizione di Capri, Hollywood. Come riferito dall'ANSA il 30 dicembre, il cineasta napoletano ha consegnato al collega francese il Master of Cinematic Art Award, soffermandosi sulla varietà della sua filmografia e sulla capacità di dirigere gli attori.\n\nAssayas è l'autore di Personal Shopper e di Irma Vep. Tra le opere in programma al festival figura il suo Il mago del Cremlino, nel quale Jude Law interpreta Vladimir Putin. Un film che Martone ha apprezzato anche per il modo in cui si confronta con la storia politica.\n\nLa premiazione è stata anche l'occasione per ricordare il legame di Martone con l'isola: dalle visite alla Certosa di San Giacomo fino alla nascita di Capri-Revolution, il film scritto con Ippolita Di Majo. La manifestazione fondata da Pascal Vicedomini prosegue fino al 2 gennaio.",
+   "slug": "capri-hollywood-mario-martone-consegna-a-olivier-assayas-il-285700",
+   "tags": [
+    "Olivier Assayas",
+    "Mario Martone",
+    "Capri Hollywood"
+   ],
+   "scene": null,
+   "priority": 3,
+   "photo": null,
+   "link": null,
+   "linklabel": "Scopri di più",
+   "sponsor": null,
+   "source": "Redazione Anteprima News",
+   "own": true,
+   "url": "https://www.anteprimanews.com/notizie/capri-hollywood-mario-martone-consegna-a-olivier-assayas-il-285700.html",
+   "editorial_origin": "fallback",
+   "editorial_evidence": [
+    "https://www.ansa.it/amp/sito/notizie/cultura/cinema/2026/12/30/martone-a-capri-dopo-godard-e-truffaut-oggi-ce-olivier-assayas_e980c47a-aec3-4aa5-8637-2a060e94b864.html",
+    "https://www.quotidiano.net/magazine/cinema-serie-tv/capri-hollywood-da-mara-venier-a-bae-doona-e-catherine-hardwicke-tutti-gli-ospiti-festival-08d04855"
+   ],
+   "published": "2026-12-31T10:43:15.540072+01:00",
+   "context_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sala_cine.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Jorge Simonet",
+    "subject": "Interno di una sala cinematografica",
+    "file": "File:Sala cine.jpg",
+    "width": 4128,
+    "height": 2322,
+    "path": "/foto/notizie/7c16581fcb2962047ec9.webp",
+    "context": true
+   }
+  },
+  {
    "id": "c9853c6fd29a8431f100c57f1cee266b5de8c5ff",
    "title": "Il caso De Gennaro e la memoria privata dello Stato",
    "section": "attualita",
@@ -21942,6 +21982,18 @@
   "paolo strippoli": {
    "retry_after": "2027-01-05T09:26:08.528998+00:00",
    "catalog_file": null
+  },
+  "olivier assayas": {
+   "retry_after": "2027-01-05T09:43:15.592130+00:00",
+   "catalog_file": null
+  },
+  "mario martone": {
+   "retry_after": "2027-01-05T09:43:15.592130+00:00",
+   "catalog_file": null
+  },
+  "capri hollywood": {
+   "retry_after": "2027-01-05T09:43:15.592130+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
@@ -22110,12 +22162,12 @@
  "publication_queue": [],
  "image_health": {
   "specific": 290,
-  "context": 27,
+  "context": 28,
   "manual": 2,
   "legacy": 2,
   "missing": 214,
-  "total": 535,
+  "total": 536,
   "queue": 0,
-  "checked": "2026-12-31T10:40:58.151082+01:00"
+  "checked": "2026-12-31T10:43:17.232980+01:00"
  }
 }
