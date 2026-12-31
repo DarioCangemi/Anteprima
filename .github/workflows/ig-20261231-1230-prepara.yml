@@ -1,0 +1,107 @@
+name: Anteprima | prepara box office 31 dicembre
+"on":
+  push:
+    branches: [ig-20261231-1230-box-office-italia]
+    paths: ['.github/workflows/ig-20261231-1230-prepara.yml']
+permissions:
+  contents: write
+concurrency: ig-20261231-1230-prepara
+jobs:
+  render:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20261231-1230-box-office-italia
+      - run: python -m pip install --quiet Pillow
+      - name: Renderizza e verifica le quattro tavole
+        shell: python
+        run: |
+          import hashlib, io, pathlib, urllib.request, json
+          from PIL import Image, ImageDraw, ImageFont, ImageOps
+          p=pathlib.Path('social/31dic/1230-box-office')
+          p.mkdir(parents=True,exist_ok=True)
+          url='https://upload.wikimedia.org/wikipedia/commons/9/93/Paris_arthouse_cinema_seats.jpg'
+          req=urllib.request.Request(url,headers={'User-Agent':'AnteprimaNews/1.0 editorial image retrieval'})
+          with urllib.request.urlopen(req,timeout=25) as r:
+              data=r.read(2000000)
+          assert hashlib.sha1(data).hexdigest()=='93c5f2d4a6ed235215602de6970271464b62383e'
+          photo=Image.open(io.BytesIO(data)).convert('RGB')
+          assert photo.size==(3264,2448)
+          ivory='#f2efe5'; black='#171717'; red='#ad1728'; gray='#55534f'
+          root=pathlib.Path('/usr/share/fonts/truetype')
+          def font(name,n):
+              matches=list(root.rglob(name))
+              assert matches,name
+              return ImageFont.truetype(str(matches[0]),n)
+          def text(d,x,y,s,n,fill=black,face='LiberationSans-Regular.ttf',maxw=944):
+              f=font(face,n)
+              assert d.textbbox((x,y),s,font=f)[2] <= x+maxw,(s,n)
+              d.text((x,y),s,font=f,fill=fill)
+          def serif(d,x,y,s,n,fill=black):
+              text(d,x,y,s,n,fill,'LiberationSerif-Bold.ttf')
+          def base(i,dark=False):
+              im=Image.new('RGB',(1080,1350),black if dark else ivory)
+              d=ImageDraw.Draw(im); d.rectangle((0,0,1080,122),fill=ivory)
+              serif(d,70,30,'Anteprima.',55)
+              text(d,767,44,'INDUSTRIA / NEWS',25,red,'LiberationSans-Bold.ttf',250)
+              c=ivory if dark else black
+              d.line((70,1240,1010,1240),fill='#77756e',width=2)
+              text(d,70,1268,'ANTEPRIMANEWS.COM',25,c,'LiberationSans-Bold.ttf')
+              text(d,899,1268,f'{i:02} / 04',25,c,'LiberationSans-Bold.ttf',112)
+              return im,d,c
+          def save(im,i):
+              path=p/f'{i:02}.jpg'; im.save(path,quality=94,subsampling=0)
+              with Image.open(path) as check:
+                  assert check.size==(1080,1350)
+                  check.verify()
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          digests={}
+          im,d,c=base(1,True)
+          im.paste(ImageOps.fit(photo,(1080,810),method=Image.Resampling.LANCZOS),(0,122))
+          serif(d,70,955,'Il cinema italiano',71,c)
+          serif(d,70,1035,'ritrova il pubblico',71,c)
+          text(d,70,1135,'658 milioni di euro al botteghino nel 2026.',36,c)
+          text(d,70,1194,'Sala a Parigi · immagine di contesto',23,'#d0ccc2')
+          digests['01.jpg']=save(im,1)
+          im,d,c=base(2)
+          serif(d,70,185,'La ripresa in cifre',76)
+          text(d,70,344,'85,5',145,red,'LiberationSans-Bold.ttf')
+          text(d,70,500,'MILIONI DI BIGLIETTI',35,black,'LiberationSans-Bold.ttf')
+          d.line((70,592,1010,592),fill=red,width=7)
+          text(d,70,654,'+25%',116,black,'LiberationSans-Bold.ttf')
+          text(d,70,797,'PRESENZE RISPETTO AL 2025',34,black,'LiberationSans-Bold.ttf')
+          serif(d,70,955,'Ai livelli del 2018.',61)
+          text(d,70,1054,'Prime stime Cinetel, diffuse il 30 dicembre.',36,gray)
+          digests['02.jpg']=save(im,2)
+          im,d,c=base(3,True)
+          serif(d,70,200,'Il botteghino',77,c)
+          serif(d,70,285,'accelera.',77,c)
+          text(d,70,455,'+32%',154,c,'LiberationSans-Bold.ttf')
+          d.rectangle((70,650,1010,672),fill=red)
+          text(d,70,736,'INCASSI RISPETTO AL 2025',36,c,'LiberationSans-Bold.ttf')
+          for j,s in enumerate(['Il valore più alto dal 2016,','il quarto dal 1995, anno di inizio','delle rilevazioni Cinetel.']):
+              text(d,70,860+j*58,s,43,c)
+          digests['03.jpg']=save(im,3)
+          im,d,c=base(4)
+          d.rectangle((70,200,82,785),fill=red)
+          for j,s in enumerate(['La sfida del 2027:','riportare il pubblico','in sala tutto l’anno.']):
+              serif(d,112,210+j*116,s,73)
+          for j,s in enumerate(['Il ritorno degli spettatori è un segnale','positivo. Il prossimo bilancio dirà','se la crescita regge anche lontano','dalle settimane festive.']):
+              text(d,112,800+j*55,s,38,gray,maxw=898)
+          text(d,112,1118,'BILANCIO CINEMA / 2026',29,red,'LiberationSans-Bold.ttf')
+          digests['04.jpg']=save(im,4)
+          (p/'sha256.json').write_text(json.dumps(digests,indent=2))
+          (p/'copy.txt').write_text('Il 2026 si chiude con oltre 85,5 milioni di biglietti venduti nelle sale italiane e circa 658 milioni di euro di incassi, secondo le prime stime Cinetel diffuse il 30 dicembre. Gli spettatori crescono del 25%, gli incassi del 32% rispetto al 2025.\n\nIl bilancio su anteprimanews.com.\n\n#CinemaItaliano #BoxOffice #Cinetel\n\nFoto di contesto: Kotivalo, Paris arthouse cinema seats, Wikimedia Commons, CC BY-SA 4.0, ritaglio e ridimensionamento. Prima tavola con immagine adattata: CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Paris_arthouse_cinema_seats.jpg — https://creativecommons.org/licenses/by-sa/4.0/',encoding='utf-8')
+          (p/'fonti.md').write_text('Articolo: https://www.anteprimanews.com/notizie/il-cinema-italiano-ritrova-il-pubblico-658-milioni-di-euro-a-ca4266.html\nANSA 30 dicembre 2026, 15:25: https://www.ansa.it/sito/notizie/cultura/cinema/2026/12/30/per-cinema-in-sala-un-2026-da-boom-25-in-un-anno-incassi-mai-cosi-alti_572fe209-f28e-4132-8be8-ebeffb00d15f.html\nFoto: https://commons.wikimedia.org/wiki/File:Paris_arthouse_cinema_seats.jpg — Kotivalo, CC BY-SA 4.0, sala parigina, non italiana.\n',encoding='utf-8')
+          print('Quattro tavole verificate per integrità e dimensioni.')
+      - name: Conserva asset sul solo branch editoriale
+        run: |
+          test "$(git branch --show-current)" = "ig-20261231-1230-box-office-italia"
+          git config user.name "Anteprima News"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/31dic/1230-box-office
+          git commit -m "Prepara tavole box office Italia, senza pubblicare"
+          git push origin HEAD:refs/heads/ig-20261231-1230-box-office-italia
