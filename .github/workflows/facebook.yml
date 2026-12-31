@@ -40,3 +40,5 @@ jobs:
         run: python facebook_publish.py
 
 # Read-only authentication diagnostic after secret setup.
+
+# Verify system-user credentials before first publication.
