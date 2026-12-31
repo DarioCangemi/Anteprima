@@ -25,6 +25,12 @@ jobs:
           def timely():
               now=datetime.datetime.now(rome)
               require(now.date().isoformat()=="2026-12-31" and 0<=now.hour*60+now.minute-1290<25,"Fuori fascia 21:30.")
+          # The scheduled run starts a few minutes early; do not contact Meta before 21:30.
+          now=datetime.datetime.now(rome)
+          start=now.replace(hour=21,minute=30,second=0,microsecond=0)
+          delay=(start-now).total_seconds()
+          require(now.date().isoformat()=="2026-12-31" and delay<=300,"Avvio fuori fascia.")
+          if delay>0: time.sleep(delay+1)
           timely()
           user=os.environ["ACCOUNT"].strip()
           token=os.environ["TOKEN"].strip()
