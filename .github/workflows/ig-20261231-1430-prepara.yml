@@ -1,0 +1,111 @@
+name: Anteprima | prepara ArteKino 31 dicembre 14.30
+"on":
+  push:
+    branches: [ig-20261231-1430-artekino]
+    paths: ['.github/workflows/ig-20261231-1430-prepara.yml']
+permissions:
+  contents: write
+concurrency: anteprima-20261231-1430-render
+jobs:
+  render:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20261231-1430-artekino
+      - run: python -m pip install --quiet Pillow
+      - name: Renderizza e verifica quattro tavole
+        shell: python
+        run: |
+          import hashlib, io, pathlib, urllib.request, json
+          from PIL import Image, ImageDraw, ImageFont, ImageOps
+          p=pathlib.Path('social/31dic/1430-artekino')
+          p.mkdir(parents=True,exist_ok=True)
+          req=urllib.request.Request('https://upload.wikimedia.org/wikipedia/commons/d/d2/Sala_cine.jpg',headers={'User-Agent':'AnteprimaNews/1.0 editorial image retrieval'})
+          with urllib.request.urlopen(req,timeout=30) as r:
+              data=r.read(7000000)
+          assert hashlib.sha1(data).hexdigest()=='ed94fa70d3058cac4710c6272f2c27bf79e665a9'
+          photo=Image.open(io.BytesIO(data)).convert('RGB')
+          assert photo.size==(4128,2322)
+          ivory='#f2efe5'; black='#171717'; red='#ad1728'; gray='#55534f'
+          root=pathlib.Path('/usr/share/fonts/truetype')
+          def font(name,n):
+              matches=list(root.rglob(name))
+              assert matches,name
+              return ImageFont.truetype(str(matches[0]),n)
+          def text(d,x,y,s,n,fill=black,face='LiberationSans-Regular.ttf',maxw=944):
+              f=font(face,n)
+              b=d.textbbox((x,y),s,font=f)
+              assert b[2]<=x+maxw and b[3]<=1235 or y>=1260 and b[3]<=1330,(s,b)
+              d.text((x,y),s,font=f,fill=fill)
+          def serif(d,x,y,s,n,fill=black,maxw=944):
+              text(d,x,y,s,n,fill,'LiberationSerif-Bold.ttf',maxw)
+          def base(i,dark=False):
+              im=Image.new('RGB',(1080,1350),black if dark else ivory)
+              d=ImageDraw.Draw(im); d.rectangle((0,0,1080,122),fill=ivory)
+              serif(d,70,30,'Anteprima.',55)
+              text(d,778,44,'CINEMA / NEWS',25,red,'LiberationSans-Bold.ttf',232)
+              c=ivory if dark else black
+              d.line((70,1240,1010,1240),fill='#77756e',width=2)
+              text(d,70,1268,'ANTEPRIMANEWS.COM',25,c,'LiberationSans-Bold.ttf')
+              text(d,899,1268,f'{i:02} / 04',25,c,'LiberationSans-Bold.ttf',112)
+              return im,d,c
+          def save(im,i):
+              path=p/f'{i:02}.jpg'; im.save(path,quality=94,subsampling=0)
+              with Image.open(path) as check:
+                  assert check.size==(1080,1350)
+                  check.verify()
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          digests={}
+          im,d,c=base(1,True)
+          im.paste(ImageOps.fit(photo,(1080,760),method=Image.Resampling.LANCZOS),(0,122))
+          text(d,70,905,'ARTEKINO FESTIVAL 2026',27,'#f2efe5','LiberationSans-Bold.ttf')
+          serif(d,70,955,'Undici film europei',70,c)
+          serif(d,70,1034,'gratis fino a oggi',70,c)
+          text(d,70,1138,'L’ultimo giorno della rassegna online di ARTE.',35,c)
+          text(d,70,1194,'Sala cinematografica · immagine di contesto',23,'#d0ccc2')
+          digests['01.jpg']=save(im,1)
+          im,d,c=base(2)
+          serif(d,70,190,'Il cinema senza',76)
+          serif(d,70,275,'biglietto.',76)
+          text(d,70,410,'11',168,red,'LiberationSans-Bold.ttf')
+          text(d,70,605,'FILM IN VERSIONE ORIGINALE',35,black,'LiberationSans-Bold.ttf')
+          d.line((70,705,1010,705),fill=red,width=7)
+          for j,s in enumerate(['Una selezione di giovani autori europei,','con sottotitoli anche in italiano.','La visione è gratuita su arte.tv.']):
+              text(d,70,800+j*64,s,40,gray)
+          text(d,70,1110,'DISPONIBILI FINO AL 31 DICEMBRE',29,red,'LiberationSans-Bold.ttf')
+          digests['02.jpg']=save(im,2)
+          im,d,c=base(3,True)
+          serif(d,70,183,'Tre storie da scoprire',70,c)
+          items=[('Our Eternal Summer','Un’estate segnata dalla scomparsa','di un amico.'),('How Is Katia?','La storia di una madre','che lavora come paramedico.'),('The Klezmer Project','Una ricerca musicale intrecciata','a una storia sentimentale.')]
+          for j,(a,b,k) in enumerate(items):
+              y=340+j*270
+              d.rectangle((70,y,78,y+170),fill=red)
+              serif(d,108,y,a,56,c,900)
+              text(d,108,y+78,b,38,c,maxw=900)
+              text(d,108,y+130,k,38,c,maxw=900)
+          digests['03.jpg']=save(im,3)
+          im,d,c=base(4)
+          text(d,70,190,'ULTIMO GIORNO',31,red,'LiberationSans-Bold.ttf')
+          serif(d,70,300,'31 dicembre',105)
+          d.line((70,480,1010,480),fill=red,width=7)
+          serif(d,70,570,'Anche il pubblico',72)
+          serif(d,70,654,'può votare.',72)
+          for j,s in enumerate(['La rassegna si chiude oggi.','La selezione e la votazione','sono disponibili sul sito di ARTE.']):
+              text(d,70,845+j*63,s,42,gray)
+          text(d,70,1135,'ARTE.TV / ARTEKINO FESTIVAL',30,red,'LiberationSans-Bold.ttf')
+          digests['04.jpg']=save(im,4)
+          (p/'sha256.json').write_text(json.dumps(digests,indent=2))
+          (p/'copy.txt').write_text("Ultimo giorno per scoprire gratuitamente il giovane cinema europeo su ARTE. La selezione italiana dell’ArteKino Festival comprende undici film in versione originale con sottotitoli in italiano, da Our Eternal Summer a The Klezmer Project. Si chiude oggi, 31 dicembre, anche la possibilità di partecipare alla votazione del pubblico.\n\nLa notizia su anteprimanews.com. #ArteKino #CinemaEuropeo\n\nFoto di contesto: Jorge Simonet, Sala cine.jpg, Wikimedia Commons, CC BY-SA 4.0, ritaglio e ridimensionamento. Prima tavola con immagine adattata: CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Sala_cine.jpg — https://creativecommons.org/licenses/by-sa/4.0/",encoding='utf-8')
+          (p/'fonti.md').write_text('Articolo: https://www.anteprimanews.com/notizie/artekino-festival-ultimo-giorno-per-vedere-gratuitamente-und-c8796a.html\nFonte ufficiale: https://www.arte.tv/it/videos/RC-028276/artekino-festival-2026/\nFoto: https://commons.wikimedia.org/wiki/File:Sala_cine.jpg — Jorge Simonet, CC BY-SA 4.0; immagine di contesto, non fotogramma.\n',encoding='utf-8')
+          print('Quattro tavole verificate per integrità e dimensioni.')
+      - name: Conserva asset sul solo branch editoriale
+        run: |
+          test "$(git branch --show-current)" = "ig-20261231-1430-artekino"
+          git config user.name "Anteprima News"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/31dic/1430-artekino
+          git commit -m "Prepara tavole ArteKino, senza pubblicare"
+          git push origin HEAD:refs/heads/ig-20261231-1430-artekino
