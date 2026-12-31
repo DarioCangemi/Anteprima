@@ -1842,7 +1842,8 @@
    "published": "2026-12-25T22:39:07+00:00",
    "cited": true,
    "photo_tried": true,
-   "modified": "2026-12-28T22:58:36.942338+00:00"
+   "modified": "2026-12-28T22:58:36.942338+00:00",
+   "audit_retry_after": "2027-01-07T08:20:59.228545+01:00"
   },
   {
    "id": "03503cb38a7d",
@@ -21743,7 +21744,7 @@
   "day": "2026-12-31",
   "attempts": 27,
   "rejected": 11,
-  "last_checked": "2026-12-31T07:21:13.071117+01:00",
+  "last_checked": "2026-12-31T08:20:59.228545+01:00",
   "sources_pending": 0,
   "feeds_live": 82,
   "feeds_total": 89,
@@ -21765,7 +21766,7 @@
  },
  "editorial_audit": {
   "day": "2026-12-31",
-  "attempts": 1,
+  "attempts": 2,
   "corrected": 0
  },
  "context_registry": {
@@ -21909,6 +21910,6 @@
   "missing": 213,
   "total": 530,
   "queue": 0,
-  "checked": "2026-12-31T07:21:13.071117+01:00"
+  "checked": "2026-12-31T08:20:59.228545+01:00"
  }
 }
