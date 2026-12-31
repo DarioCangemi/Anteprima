@@ -1,0 +1,11 @@
+{
+  "name": "anteprima-staging",
+  "compatibility_date": "2026-12-31",
+  "main": "./route.mjs",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../dist-anteprima",
+    "binding": "ASSETS",
+    "html_handling": "none"
+  }
+}
