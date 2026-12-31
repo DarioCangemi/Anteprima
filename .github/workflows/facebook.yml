@@ -44,3 +44,5 @@ jobs:
 # Verify system-user credentials before first publication.
 
 # Read-only identity reconciliation.
+
+# Resolve Page from app-scoped system identity.
