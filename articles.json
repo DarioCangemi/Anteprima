@@ -1,6 +1,41 @@
 {
  "articles": [
   {
+   "id": "4e8f4915c72e",
+   "section": "industria",
+   "title": "Corea del Sud, il box office 2026 cresce dell'11,9% con The King's Warden e The Odyssey",
+   "summary": "Dopo due anni di calo, nel 2026 gli ingressi tornano a 118,6 milioni e gli incassi salgono del 17,5%, secondo i dati KOBIS. Il recupero resta parziale rispetto al 2019.",
+   "body": "Il cinema sudcoreano chiude il 2026 con 118,6 milioni di ingressi fino al 30 dicembre, l'11,9% in più rispetto all'intero 2025. Gli incassi salgono del 17,5% e raggiungono 1.230 miliardi di won, circa 922,4 milioni di dollari. I dati sono del Korean Film Council, attraverso il servizio di rilevazione KOBIS.\n\nI film coreani totalizzano 55,9 milioni di presenze, il 28,4% in più, e la quota di mercato cresce di circa sei punti, fino al 47,1%.\n\nLa ripresa segue due anni di calo. Nel 2024 gli ingressi erano scesi dell'1,6% a 123,1 milioni. Nel 2025 erano diminuiti del 13,8%, fino a 106 milioni, e i titoli locali avevano perso il 39% delle presenze. Il recupero resta parziale: gli incassi del 2026 superano del 3% quelli del 2024, ma gli ingressi sono ancora il 3,6% sotto quell'anno e poco più della metà dei 226,6 milioni registrati nel 2019.\n\nIl film dell'anno è The King's Warden, kolossal storico di Showbox diretto da Jang Hang-jun, con Yoo Hae-jin e Park Ji-hoon. Uscito a febbraio, ha superato i 16,9 milioni di spettatori e incassato 163,37 miliardi di won, circa 122,4 milioni di dollari. È il secondo film più visto nella storia del cinema sudcoreano, dietro The Admiral: Roaring Currents, fermo a 17,6 milioni, e il primo per incassi. La storia dell'esilio del giovane re Danjong, della dinastia Joseon, ha contribuito ad alimentare un aumento del turismo a Yeongwol, il luogo in cui il sovrano fu esiliato.\n\nThe Odyssey di Christopher Nolan, in sala dal 5 agosto, è il secondo titolo oltre i 10 milioni, con 12,3 milioni di ingressi e 141,38 miliardi di won, circa 106 milioni di dollari. Terzo posto per Spider-Man: Brand New Day, con 9 milioni di presenze. Agosto è stato il mese più forte dell'anno, con 19,5 milioni di biglietti venduti.\n\nTra i titoli di genere spicca Colony, lo zombie movie di Yeon Sang-ho, quarto con 5.954.770 ingressi. Hope, il film di fantascienza di Na Hong-jin, è sesto con 4,6 milioni.\n\nDicembre è stato più debole. Dal 1° al 30 il mercato ha totalizzato 9,2 milioni di ingressi e 99 miliardi di won, circa 74,2 milioni di dollari, con un calo del 29% nelle presenze e del 27% negli incassi rispetto allo stesso periodo del 2025. Avengers: Doomsday, uscito il 16 dicembre, ha raccolto 4,8 milioni di presenze in appena quindici giorni, pesando per il 52,1% degli incassi del mese.\n\nLa concentrazione resta alta: i primi dieci film hanno raccolto il 56% degli ingressi, e The King's Warden e The Odyssey da soli circa uno su quattro.",
+   "slug": "corea-del-sud-il-box-office-2026-cresce-dell-11-9-con-the-ki-4e8f49",
+   "tags": [
+    "The King's Warden",
+    "The Odyssey",
+    "Avengers: Doomsday"
+   ],
+   "scene": "sala",
+   "work": "The King's Warden",
+   "source": "Variety",
+   "url": "https://variety.com/2026/film/box-office/the-kings-warden-the-odyssey-2026-korea-box-office-rebound-1236986853/",
+   "source_published": "2026-12-31T12:44:25+00:00",
+   "published": "2026-12-31T16:20:54.272185+00:00",
+   "priority": 3,
+   "deep": true,
+   "cited": true,
+   "original_title": "‘The King’s Warden,’ ‘The Odyssey’ Lead 2026 Korea Box Office Rebound",
+   "context_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Paris_arthouse_cinema_seats.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Kotivalo",
+    "subject": "Poltrone di una sala cinematografica a Parigi",
+    "file": "File:Paris arthouse cinema seats.jpg",
+    "width": 3264,
+    "height": 2448,
+    "path": "/foto/notizie/daa29dad5b42aaf0ff4c.webp",
+    "context": true
+   }
+  },
+  {
    "id": "78b12127b840",
    "section": "cinema",
    "title": "Disclosure Day, Emily Blunt: la lingua degli alieni registrata senza IA",
@@ -13304,8 +13339,6 @@
   }
  ],
  "seen": [
-  "c08f7e05ab53",
-  "99f182a86b7c",
   "fedd9df99826",
   "92b04832b7fe",
   "7198f2c3e5e7",
@@ -17303,7 +17336,9 @@
   "29a91bc4b2d3",
   "d64b2021d797",
   "db0a5c4597d4",
-  "78b12127b840"
+  "78b12127b840",
+  "b039489a381d",
+  "4e8f4915c72e"
  ],
  "version": 4,
  "digests": [
@@ -22603,30 +22638,34 @@
     "path": "/foto/notizie/ce2d17c6612c71048312.webp"
    },
    "catalog_file": null
+  },
+  "the king s warden": {
+   "retry_after": "2027-01-05T16:21:33.530527+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-31",
-  "attempts": 56,
-  "rejected": 25,
-  "last_checked": "2026-12-31T16:21:02.755502+01:00",
+  "attempts": 58,
+  "rejected": 26,
+  "last_checked": "2026-12-31T17:20:54.272185+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 270,
+  "candidates_available": 277,
   "candidates_selected": 36,
-  "triage": 11,
+  "triage": 12,
   "outcomes": {
-   "selezione economica candidati": 11,
+   "selezione economica candidati": 12,
    "errore tecnico": 21,
    "correzione formale supplementare": 12,
    "revisione: lunghezza corpo": 4,
-   "accettata": 9,
+   "accettata": 10,
    "selezione: altro rifiuto": 3,
    "selezione: evidenza insufficiente": 6,
    "revisione: rifiuto del caporedattore": 1,
-   "selezione: duplicato": 5,
+   "selezione: duplicato": 6,
    "doppione dopo la bozza": 1,
    "revisione: stile o ripetizioni": 2,
    "selezione: fuori perimetro": 1,
@@ -22643,7 +22682,7 @@
  },
  "context_registry": {
   "industria": {
-   "retry_after": "2026-12-31T15:21:53.280478+00:00"
+   "retry_after": "2026-12-31T17:21:34.366599+00:00"
   },
   "cinema": {
    "asset": {
@@ -22798,12 +22837,12 @@
  ],
  "image_health": {
   "specific": 297,
-  "context": 32,
+  "context": 33,
   "manual": 2,
   "legacy": 2,
   "missing": 217,
-  "total": 550,
+  "total": 551,
   "queue": 1,
-  "checked": "2026-12-31T16:21:02.755502+01:00"
+  "checked": "2026-12-31T17:20:54.272185+01:00"
  }
 }
