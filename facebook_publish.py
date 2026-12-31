@@ -159,12 +159,15 @@ def main():
         for item in items[:4]:
             asset(item)
             print("DRY RUN:", item["title"])
-        if TOKEN:
-            who = graph("GET", "me", params={"fields": "id,name"})
-            if str(who.get("id")) != PAGE_ID:
-                raise RuntimeError("Token not scoped to the expected Page")
-            recent_posts(now)
-            print("Read-only page authentication verified")
+        if not TOKEN:
+            raise RuntimeError("Missing Facebook Page token")
+        who = graph("GET", "me", params={"fields": "id,name"})
+        if str(who.get("id")) != PAGE_ID:
+            raise RuntimeError("Token not scoped to the expected Page")
+        recent_posts(now)
+        print("Read-only page authentication verified")
+        if not items:
+            raise RuntimeError("No recent eligible article available for test")
         return
     if not TOKEN:
         raise RuntimeError("Missing Facebook Page token")
@@ -205,6 +208,8 @@ def main():
         count += 1
         print("Verified publication and comment:", item["title"], check.get("permalink_url", ""))
     print(f"New verified posts: {count}")
+    if MODE == "test" and count != 1:
+        raise RuntimeError("Test did not verify one new post")
 
 if __name__ == "__main__":
     try:
