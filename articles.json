@@ -1,6 +1,72 @@
 {
  "articles": [
   {
+   "id": "81b02e09284b",
+   "section": "attualita",
+   "title": "Museo del Cinema di Torino, 760mila visitatori nel 2026 con la mostra sui dinosauri",
+   "summary": "Il dato conferma quello del 2025 e mantiene il museo nella top ten dei musei più visitati in Italia. La mostra \"T. rex vs. T. rex\" ha superato le 4.000 presenze al giorno dal 26 dicembre.",
+   "body": "Sono 760mila i visitatori che nel 2026 hanno varcato la soglia della Mole Antonelliana, sede del Museo Nazionale del Cinema di Torino. Il risultato è in linea con quello del 2025 e colloca il museo tra i dieci più visitati in Italia.\n\nNelle ultime settimane a sostenere le presenze è stata la mostra \"T. rex vs. T. rex. Da fossili a icone del cinema\", aperta il 17 dicembre e in programma fino al 31 gennaio 2028. Secondo il presidente Enzo Ghigo e il direttore Carlo Chatrian, la media giornaliera dall'apertura è stata di 3.000 visitatori, mentre dal 26 dicembre ogni giorno si sono superate le 4.000 presenze.\n\nPer il 2027 la direzione annuncia una serie di ospiti internazionali che affronteranno temi come il sound design, l'evoluzione degli effetti speciali e l'attenzione all'ambiente. Ghigo e Chatrian ricordano anche che la fondazione conta quasi un milione di frequentatori tra museo, Cinema Massimo, festival, masterclass, Bibliomediateca e workshop del TorinoFilmLab.",
+   "slug": "museo-del-cinema-di-torino-760mila-visitatori-nel-2026-con-l-81b02e",
+   "tags": [
+    "Museo Nazionale del Cinema",
+    "Carlo Chatrian",
+    "Enzo Ghigo"
+   ],
+   "scene": "sala",
+   "work": "T. rex vs. T. rex. Da fossili a icone del cinema",
+   "source": "ANSA Cultura e Spettacoli",
+   "url": "https://www.ansa.it/sito/notizie/cultura/arte/2026/12/31/il-museo-del-cinema-uno-dei-piu-visitati-in-piemonte-760mila-ingressi_95def03f-8015-40fc-a2ff-c45244c5dda9.html",
+   "source_published": "2026-12-31T13:48:44+00:00",
+   "published": "2026-12-31T14:20:57.580994+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Il Museo del Cinema uno dei più visitati in Piemonte, 760mila ingressi nel 2026",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Carlo_Chatrian-2382.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Harald Krichel",
+    "subject": "Carlo Chatrian",
+    "file": "File:Carlo Chatrian-2382.jpg",
+    "width": 3836,
+    "height": 5114,
+    "path": "/foto/notizie/ce2d17c6612c71048312.webp"
+   }
+  },
+  {
+   "id": "db0a5c4597d4",
+   "section": "tv",
+   "title": "Rai 3 trasmette il docufilm su San Francesco con Giorgio Pasotti",
+   "summary": "Domenica alle 16 va in onda \"Francesco, il folle che aveva ragione\", tratto dallo spettacolo di Paolo Logli. Le musiche sono affidate ad Amara, Giovanni Caccamo, Angelica Bove e Mario Incudine.",
+   "body": "Domenica 3 gennaio, alle 16, Rai 3 trasmette \"Francesco, il folle che aveva ragione (perché aveva capito tutto)\", docufilm prodotto da Palco Reale e tratto dall'omonimo spettacolo teatrale ideato da Paolo Logli.\n\nGiorgio Pasotti interpreta un monologo originale scritto da Logli sulla base delle fonti biografiche e dei documenti storici francescani. Il ritratto del santo di Assisi insiste su libertà, ironia e coraggio e collega il suo pensiero a temi attuali come il dialogo tra culture, l'accoglienza e la pace.\n\nIl racconto si intreccia con la musica. Amara canta \"Pezzi di vetro\" di Francesco De Gregori, Mario Incudine \"Mio fratello che guardi il mondo\", Giovanni Caccamo si confronta con le atmosfere di Franco Battiato e Angelica Bove con gli U2. In scaletta ci sono anche \"Non insegnate ai bambini\" di Giorgio Gaber e \"Pensa\".\n\nGli arrangiamenti sono di Valter Sivilotti, che dirige l'Orchestra dell'Istituzione Musicale e Sinfonica del Friuli Venezia Giulia. La ritmica pop è guidata da Jacopo Carlini e la direzione artistica è di Claudio Mansutti.\n\nTra i contributi e le testimonianze compaiono Franco Arminio, Simone Cristicchi, Erri De Luca, Massimiliano Fedriga, Alessandra Ferraro, Maura Locantore, Claudio Mansutti e il cardinale Gianfranco Ravasi.",
+   "slug": "rai-3-trasmette-il-docufilm-su-san-francesco-con-giorgio-pas-db0a5c",
+   "tags": [
+    "Giorgio Pasotti",
+    "Paolo Logli",
+    "Rai 3"
+   ],
+   "scene": "tv",
+   "work": "Francesco, il folle che aveva ragione (perché aveva capito tutto)",
+   "source": "ANSA Cultura e Spettacoli",
+   "url": "https://www.ansa.it/sito/notizie/cultura/tv/2026/12/31/dal-teatro-a-rai3-francesco-il-folle-che-aveva-ragione-con-giorgio_0404b2ba-d7a0-4850-b191-ae311fd35497.html",
+   "source_published": "2026-12-31T12:43:09+00:00",
+   "published": "2026-12-31T14:20:57.580994+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Dal teatro a Rai3, \"Francesco, il folle che aveva ragione\" con Giorgio Pasotti",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Giorgio_Pasotti_-_2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "SinixLab",
+    "subject": "Giorgio Pasotti",
+    "file": "File:Giorgio Pasotti - 2012.jpg",
+    "width": 498,
+    "height": 608,
+    "path": "/foto/notizie/c4e64764c24aa85c8fa0.webp"
+   }
+  },
+  {
    "id": "4fd83175418b04f0573313fc5105c43460dd3314",
    "section": "industria",
    "title": "Piemonte Film TV Fund, oltre 4,2 milioni di euro per tredici nuove produzioni",
@@ -13207,10 +13273,6 @@
   }
  ],
  "seen": [
-  "a97179108cdf",
-  "f66c0661d78a",
-  "66396a39e26d",
-  "eec0a15d4529",
   "23bb61202cd9",
   "c08f7e05ab53",
   "99f182a86b7c",
@@ -17206,7 +17268,11 @@
   "3c19a9945078",
   "a8b13d6b7169",
   "a55e425999be",
-  "ff9966fc99a8"
+  "ff9966fc99a8",
+  "81b02e09284b",
+  "29a91bc4b2d3",
+  "d64b2021d797",
+  "db0a5c4597d4"
  ],
  "version": 4,
  "digests": [
@@ -22474,27 +22540,59 @@
     "path": "/foto/notizie/71bdf353c044dca060fe.webp"
    },
    "catalog_file": null
+  },
+  "giorgio pasotti": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Giorgio_Pasotti_-_2012.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "SinixLab",
+    "subject": "Giorgio Pasotti",
+    "file": "File:Giorgio Pasotti - 2012.jpg",
+    "width": 498,
+    "height": 608,
+    "path": "/foto/notizie/c4e64764c24aa85c8fa0.webp"
+   },
+   "catalog_file": null
+  },
+  "museo nazionale del cinema": {
+   "retry_after": "2027-01-05T14:21:51.138832+00:00",
+   "catalog_file": null
+  },
+  "carlo chatrian": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Carlo_Chatrian-2382.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Harald Krichel",
+    "subject": "Carlo Chatrian",
+    "file": "File:Carlo Chatrian-2382.jpg",
+    "width": 3836,
+    "height": 5114,
+    "path": "/foto/notizie/ce2d17c6612c71048312.webp"
+   },
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2026-12-31",
-  "attempts": 51,
-  "rejected": 23,
-  "last_checked": "2026-12-31T14:20:58.442691+01:00",
+  "attempts": 55,
+  "rejected": 25,
+  "last_checked": "2026-12-31T15:20:57.580994+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 253,
+  "candidates_available": 261,
   "candidates_selected": 36,
-  "triage": 9,
+  "triage": 10,
   "outcomes": {
-   "selezione economica candidati": 9,
+   "selezione economica candidati": 10,
    "errore tecnico": 21,
    "correzione formale supplementare": 12,
    "revisione: lunghezza corpo": 4,
-   "accettata": 6,
-   "selezione: altro rifiuto": 2,
+   "accettata": 8,
+   "selezione: altro rifiuto": 3,
    "selezione: evidenza insufficiente": 6,
    "revisione: rifiuto del caporedattore": 1,
    "selezione: duplicato": 5,
@@ -22502,7 +22600,7 @@
    "revisione: stile o ripetizioni": 2,
    "selezione: fuori perimetro": 1,
    "sezione non valida": 1,
-   "parola del filtro nel testo scritto": 1
+   "parola del filtro nel testo scritto": 2
   },
   "triage_selected": 16,
   "repairs": 12
@@ -22514,7 +22612,7 @@
  },
  "context_registry": {
   "industria": {
-   "retry_after": "2026-12-31T13:42:43.999883+00:00"
+   "retry_after": "2026-12-31T15:21:53.280478+00:00"
   },
   "cinema": {
    "asset": {
@@ -22668,13 +22766,13 @@
   }
  ],
  "image_health": {
-  "specific": 294,
+  "specific": 296,
   "context": 32,
   "manual": 2,
   "legacy": 2,
   "missing": 217,
-  "total": 547,
+  "total": 549,
   "queue": 1,
-  "checked": "2026-12-31T14:20:58.442691+01:00"
+  "checked": "2026-12-31T15:20:57.580994+01:00"
  }
 }
