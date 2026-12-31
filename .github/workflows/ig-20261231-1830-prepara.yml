@@ -1,0 +1,92 @@
+name: Anteprima | preparazione museo Torino 31 dicembre
+on:
+  push:
+    branches: [ig-20261231-1830-museo-torino]
+    paths: ['.github/workflows/ig-20261231-1830-prepara.yml']
+permissions:
+  contents: write
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Renderizza e valida
+        shell: python
+        run: |
+          from PIL import Image, ImageDraw, ImageFont, ImageOps
+          import pathlib, urllib.request, io, hashlib, datetime
+          from zoneinfo import ZoneInfo
+          assert datetime.datetime.now(ZoneInfo('Europe/Rome')).date().isoformat()=='2026-12-31'
+          out=pathlib.Path('social/31dic/1830')
+          out.mkdir(parents=True,exist_ok=True)
+          url='https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Mole_Antonelliana_in_Turin.jpg/960px-Mole_Antonelliana_in_Turin.jpg'
+          req=urllib.request.Request(url,headers={'User-Agent':'AnteprimaNewsEditorial/1.0 (https://www.anteprimanews.com/)'})
+          with urllib.request.urlopen(req,timeout=25) as r: img=Image.open(io.BytesIO(r.read(12000000))).convert('RGB')
+          assert img.width>=800 and img.height>=800
+          cream='#f4ece8'; black='#130f0f'; red='#e8424f'
+          serif='/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
+          sans='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          def font(p,s): return ImageFont.truetype(p,s)
+          def line(d,x,y,t,p,s,c):
+              f=font(p,s); bb=d.textbbox((x,y),t,font=f)
+              assert bb[2]<=1016 and bb[3]<=1290,(t,bb)
+              d.text((x,y),t,font=f,fill=c)
+          def lines(d,x,y,ts,p,s,c,step):
+              for t in ts:
+                  line(d,x,y,t,p,s,c); y+=step
+          def base(i):
+              im=Image.new('RGB',(1080,1350),cream); d=ImageDraw.Draw(im)
+              logo=Image.open('foto/anteprima-icon.png').convert('RGBA')
+              logo.thumbnail((70,70)); im.paste(logo,(64,35),logo)
+              line(d,154,44,'ANTEPRIMA',serif,34,black)
+              line(d,750,50,'CINEMA / NEWS',bold,22,'#ac2535')
+              d.rectangle((64,126,1016,130),fill=red)
+              return im,d
+          def footer(d,i,light=False):
+              c=black if light else cream
+              line(d,64,1260,'31 DICEMBRE 2026',bold,21,c)
+              line(d,950,1260,f'{i:02}/04',bold,21,c)
+          im,d=base(1)
+          # Full photograph with minimal crop, no overlaid lettering.
+          pic=ImageOps.fit(img,(1080,830),method=Image.Resampling.LANCZOS,centering=(.5,.30))
+          im.paste(pic,(0,145)); d.rectangle((0,975,1080,1350),fill=black)
+          lines(d,64,995,['Torino, 760mila','visitatori al Museo','del Cinema'],serif,57,cream,72)
+          footer(d,1); im.save(out/'01.jpg',quality=93,subsampling=0)
+          im,d=base(2); d.rectangle((0,145,1080,1350),fill=black)
+          line(d,64,215,'IL BILANCIO',bold,30,red)
+          line(d,64,365,'760.000',serif,160,cream)
+          line(d,64,570,'visitatori nel 2026',bold,46,cream)
+          d.rectangle((64,690,1016,694),fill=red)
+          lines(d,64,760,['Il dato è in linea con il 2025.','La Mole Antonelliana resta','tra i dieci musei più visitati','d’Italia.'],sans,43,cream,62)
+          footer(d,2); im.save(out/'02.jpg',quality=93,subsampling=0)
+          im,d=base(3)
+          line(d,64,210,'LA MOSTRA',bold,30,'#ac2535')
+          lines(d,64,325,['Dai fossili','al grande schermo'],serif,66,black,85)
+          d.rectangle((64,550,1016,554),fill=red)
+          lines(d,64,625,['Dal 17 dicembre, due scheletri','originali di T. rex raccontano','la storia degli effetti speciali.','Dal 26 dicembre il museo ha','superato 4.000 ingressi al giorno.'],sans,40,black,58)
+          line(d,64,1030,'Fino al 31 gennaio 2028',bold,34,'#ac2535')
+          footer(d,3,True); im.save(out/'03.jpg',quality=93,subsampling=0)
+          im,d=base(4); d.rectangle((0,145,1080,1350),fill=black)
+          line(d,64,225,'IL 2027',bold,30,red)
+          lines(d,64,345,['Il cinema','dietro le immagini'],serif,70,cream,90)
+          d.rectangle((64,600,1016,604),fill=red)
+          lines(d,64,695,['In programma incontri con ospiti','internazionali dedicati al suono,','agli effetti speciali e al rapporto','tra cinema e ambiente.'],sans,40,cream,60)
+          footer(d,4); im.save(out/'04.jpg',quality=93,subsampling=0)
+          for f in sorted(out.glob('*.jpg')):
+              with Image.open(f) as check:
+                  check.load(); assert check.size==(1080,1350)
+              print(f.name,hashlib.sha256(f.read_bytes()).hexdigest())
+          (out/'copy.txt').write_text('Il Museo Nazionale del Cinema di Torino chiude il 2026 con 760mila ingressi, in linea con l’anno precedente. La mostra sui T. rex, aperta il 17 dicembre, racconta oltre un secolo di effetti speciali e rimarrà alla Mole fino al 31 gennaio 2028. Quale film ha acceso la vostra passione per i dinosauri?\\n\\nFoto della Mole (2022): Wikibusters, Wikimedia Commons, CC BY-SA 4.0, ritagliata; tavola 1 CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0/).'.replace('\\n','\n'),encoding='utf-8')
+          (out/'fonti.md').write_text('Articolo: https://www.anteprimanews.com/notizie/museo-del-cinema-di-torino-760mila-visitatori-nel-2026-con-l-81b02e.html\nANSA: https://www.ansa.it/sito/notizie/cultura/arte/2026/12/31/il-museo-del-cinema-uno-dei-piu-visitati-in-piemonte-760mila-ingressi_95def03f-8015-40fc-a2ff-c45244c5dda9.html\nMuseo: https://www.museocinema.it/it/press/comunicati-stampa/natale-al-museo-nazionale-del-cinema-0\nFoto: https://commons.wikimedia.org/wiki/File:Mole_Antonelliana_in_Turin.jpg — Wikibusters, CC BY-SA 4.0, 12 luglio 2022, ritagliata; tavola 1 CC BY-SA 4.0.\n',encoding='utf-8')
+      - name: Conserva sul solo branch editoriale
+        run: |
+          test "$(git branch --show-current)" = "ig-20261231-1830-museo-torino"
+          git config user.name "Anteprima redazione"
+          git config user.email "actions@users.noreply.github.com"
+          git add social/31dic/1830
+          git commit -m "Prepara tavole museo Torino 31 dicembre"
+          git push origin HEAD:ig-20261231-1830-museo-torino
