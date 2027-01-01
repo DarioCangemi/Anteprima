@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "dry-run = verifica; test = una pubblicazione; publish = fino a quattro"
+        description: "dry-run = verifica; test = una pubblicazione; publish = un post se è disponibile uno slot"
         type: choice
         options:
           - dry-run
@@ -28,8 +28,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api "repos/${{ github.repository }}/contents/facebook_publish.py?ref=${{ github.sha }}" -H "Accept: application/vnd.github.raw+json" > facebook_publish.py
+      - name: Fetch cadence tests from exact workflow revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/contents/test_facebook_publish.py?ref=${{ github.sha }}" -H "Accept: application/vnd.github.raw+json" > test_facebook_publish.py
       - name: Install image support
         run: python -m pip install --disable-pip-version-check requests Pillow
+      - name: Test cadence before publication
+        run: python -m unittest test_facebook_publish
       - name: Publish and verify only on Anteprima Facebook
         env:
           FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_ACCESS_TOKEN }}

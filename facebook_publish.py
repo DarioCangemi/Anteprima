@@ -6,6 +6,7 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
 
 import requests
 from PIL import Image
@@ -17,7 +18,11 @@ GRAPH = "https://graph.facebook.com/v27.0"
 MAX_IMAGE = 15 * 1024 * 1024
 TOKEN = os.getenv("FACEBOOK_PAGE_ACCESS_TOKEN", "")
 MODE = os.getenv("FACEBOOK_MODE", "dry-run")
-LIMIT = 1 if MODE == "test" else 4
+LIMIT = 1
+ROME = ZoneInfo("Europe/Rome")
+MIN_GAP = timedelta(minutes=60)
+DAILY_LIMIT = 14
+DAY_START, DAY_END = 8, 23  # Europe/Rome; no new publication at night
 
 def checked(response):
     try:
@@ -174,6 +179,30 @@ def recent_posts(now):
         "since": int((now - timedelta(days=8)).timestamp())
     }))
 
+def publication_window(now, posts):
+    """Enforce cadence using actual Page timestamps, not the cron schedule."""
+    local = now.astimezone(ROME)
+    if not DAY_START <= local.hour < DAY_END:
+        return False, "outside Italian publishing hours"
+    stamps = []
+    for post in posts:
+        owner = str((post.get("from") or {}).get("id") or "")
+        if owner and owner not in {PAGE_ID, "61598446013999"}:
+            continue
+        try:
+            stamp = datetime.fromisoformat(post["created_time"].replace("Z", "+00:00"))
+            if stamp.tzinfo is None or stamp > now:
+                return False, "unverified Page post timestamp"
+        except (KeyError, ValueError, TypeError, AttributeError):
+            return False, "unverified Page post timestamp"
+        stamps.append(stamp)
+    if sum(t.astimezone(ROME).date() == local.date() for t in stamps) >= DAILY_LIMIT:
+        return False, "daily editorial cap reached"
+    if stamps and now - max(stamps) < MIN_GAP:
+        return False, "waiting for minimum one-hour interval"
+    return True, "publication slot available"
+
+
 def existing_comment(post_id, item):
     for comment in pages(post_id + "/comments", {"fields": "id,message,from{id}", "limit": 100}):
         if item["url"] in comment.get("message", "") and str(comment.get("from", {}).get("id")) == PAGE_ID:
@@ -211,6 +240,8 @@ def main():
         return
     authenticate_page()
     posts = recent_posts(now)
+    allowed, reason = publication_window(datetime.now(timezone.utc), posts)
+    print("New publication:", reason)
     count = 0
     for item in items:
         msg = caption(item)
@@ -224,7 +255,7 @@ def main():
                 ensure_comment(matches[0]["id"], item)
                 print("Verified recovered first link:", item["title"])
             continue
-        if count >= LIMIT:
+        if not allowed or count >= LIMIT:
             continue
         try:
             image = asset(item)
@@ -246,7 +277,7 @@ def main():
         count += 1
         print("Verified publication and comment:", item["title"], check.get("permalink_url", ""))
     print(f"New verified posts: {count}")
-    if MODE == "test" and count != 1:
+    if MODE == "test" and allowed and count != 1:
         raise RuntimeError("Test did not verify one new post")
 
 if __name__ == "__main__":

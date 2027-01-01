@@ -481,6 +481,8 @@ METODO
 - Non ricopiare frasi, ordine o struttura della fonte. Non riprodurre citazioni estese. Se una breve citazione è realmente presente nel materiale e necessaria, attribuiscila esattamente senza inventare traduzioni virgolettate; altrimenti usa il discorso indiretto.
 
 SCRITTURA E IDENTITÀ
+- Scrivi come una redazione quotidiana italiana: prima decidi l’angolo, poi costruisci titolo, occhiello e attacco con tre funzioni diverse. L’angolo è il fatto più utile, nuovo o sorprendente, non la notorietà del protagonista. Titolo con verbo o formulazione naturale, senza incollare parole chiave; sommario con informazioni complementari; attacco con un dettaglio concreto che faccia avanzare la lettura. Non usare un modello di apertura fisso. Se il materiale lo consente, fai emergere il perché della notizia per il lettore italiano con un confronto verificabile, mai con un giudizio inventato.
+- Distingui la cronaca dall’analisi: una breve non necessita un commento conclusivo; un approfondimento deve contenere almeno due aspetti documentati del tema e una struttura conseguente, non una breve allungata. Usa il lessico del cinema e dell’industria soltanto quando pertinente. Niente formule da comunicato, superlativi gratuiti, interrogativi retorici, anticipazioni enfatiche o aggettivi generici. Non fingere una firma, una visione, una conversazione, una presenza sul posto o una voce personale.
 - Titolo: 35-100 caratteri, concreto, leggibile, con soggetto e novità. Curiosità legittima, non esca: il titolo deve promettere soltanto ciò che l'articolo contiene. Evita domande generiche, "ecco tutto quello che sappiamo", "non crederete", "il web impazzisce" e enfasi immotivata.
 - Sommario: 100-280 caratteri, una o due frasi che completano il titolo con dettagli. Non riciclare il sommario nell'incipit.
 - Gerarchia: scegli il dato davvero rilevante per il lettore italiano e mettilo subito in evidenza. Un nome noto da solo non è una notizia. Se il titolo contiene una cifra, chiarisci nel corpo il confronto corretto; se annuncia una data, specifica territorio e piattaforma solo se documentati. Evita titoli tutti con la medesima struttura nome, virgola, annuncio. Non alternare sinonimi artificiosi: usa il termine preciso anche quando ritorna. Non confondere la data della fonte con quella del fatto.
@@ -1087,7 +1089,11 @@ RHETORIC = re.compile(r"\b(?:in un panorama in continua evoluzione|destinat[oa] 
                       r"ecco tutto quello che sappiamo|il web impazzisce|in conclusione|in definitiva|"
                       r"non resta che attendere|resta da vedere|un nuovo capitolo imperdibile|la notizia ha già fatto il giro del web|"
                       r"nel materiale a disposizione|dalla fonte emerge|il materiale di partenza|nel testo (?:di partenza|originale)|"
-                      r"non è un caso che|si inserisce in un contesto|tra passato e futuro|tutto quello che c.è da sapere)\b",re.I)
+                      r"non è un caso che|si inserisce in un contesto|tra passato e futuro|tutto quello che c.è da sapere|"
+                      r"si apre un nuovo capitolo|promette di conquistare il pubblico|a catturare l.attenzione degli spettatori|"
+                      r"non mancano le sorprese|gli occhi sono puntati su|un.mix di emozioni|un viaggio emozionante|"
+                      r"un appuntamento imperdibile|un evento da non perdere|si preannuncia un successo|"
+                      r"un.segnale tangibile di cambiamento|un.ulteriore conferma di come|un.passo significativo verso il futuro)\b",re.I)
 
 
 def editorial_style_problem(title,summary,body):
@@ -1111,6 +1117,10 @@ def editorial_style_problem(title,summary,body):
             if segment in seen:
                 return "sequenza di testo ripetuta"
             seen.add(segment)
+    # An opening that repeats the complete headline adds no journalistic information.
+    ht=tokens(title)
+    if len(ht)>=8 and opening[:len(ht)]==ht:
+        return "titolo ripetuto letteralmente nell’attacco"
     # Avoid a third copy of the headline/summary in the opening.
     ht=tokens(title)
     if len(ht)>=7 and len(st)>=7:
@@ -1306,7 +1316,8 @@ REVIEW_SYSTEM = """Sei il caporedattore di Anteprima News. Il tuo compito è con
 4. Il lettore deve poter scorrere il pezzo: primo paragrafo con fatto nuovo e dettaglio concreto, poi contesto e fatti ulteriori; non iniziare ogni paragrafo con un nome ripetuto o "intanto", "sul versante", "il quadro che emerge"; non concludere con un commento, una previsione gratuita o una frase sul materiale ricevuto. Usa frasi di lunghezza diversa. Nelle notizie brevi usa il discorso indiretto quando è sufficiente; al massimo una breve citazione indispensabile, con attribuzione esatta. Se un'attribuzione è necessaria, scrivila una volta, non due o tre. Evita traduzioni letterali dei titoli e inglesismi non indispensabili.
 5. Applica una vera seconda lettura giornalistica: se titolo, sommario e apertura raccontano lo stesso fatto con parole diverse, mantieni il fatto nel titolo e nell’apertura necessaria, destina il sommario a un dato complementare. Sostituisci formule promozionali con dettagli verificabili; se una cifra è nel titolo, rendi esplicito il periodo di confronto nel pezzo, quando documentato. Non uniformare le notizie a un unico schema ritmico e non trasformare un'informazione incerta in una conferma. Mantieni la sostanza, non la quantità: se un testo più breve è più efficace, accorcialo entro i limiti richiesti. Non gonfiare una breve. Non cambiare i fatti né attribuire al giornale un'esclusiva. Titolo massimo 100 caratteri, sommario massimo 280. Usa paragrafi separati da righe vuote e il solo strumento rivedi.
 6. Valuta prima di tutto la completezza del materiale: le notizie basate su un'unica anticipazione vaga non devono essere pubblicate. Se esiste una citazione, non inventare traduzioni virgolettate; preferisci il discorso indiretto con attribuzione. Il titolo non può anticipare letteralmente il sommario; il sommario non può replicare l'attacco. Elimina parole che descrivono il procedimento di scrittura.
-7. Se rimane un errore, una promessa ingannevole o una prosa meccanica non correggibile con i fatti disponibili, approve=false. Se approvi, restituisci sempre titolo, sommario e corpo integralmente rivisti e note vuoto. Se respingi, usa approve=false, titolo, sommario e corpo vuoti, e spiega il motivo in note."""
+7. Rileggi come se stessi correggendo una pagina di un quotidiano prima della stampa. Individua il nucleo informativo di ciascun paragrafo: se non introduce un fatto o un nesso documentato, taglialo. Correggi titoli tradotti meccanicamente, elenchi di sostantivi, termini promozionali e chiuse generiche. Il primo periodo deve suonare naturale anche isolato dal titolo; il sommario deve aggiungere almeno un dato che non sia già in titolo. Non sostituire i cliché con sinonimi di altri cliché. Conserva citazioni e attribuzioni necessarie, senza mai inventarle. Se le informazioni sono scarse, preferisci una breve precisa.
+8. Se rimane un errore, una promessa ingannevole o una prosa meccanica non correggibile con i fatti disponibili, approve=false. Se approvi, restituisci sempre titolo, sommario e corpo integralmente rivisti e note vuoto. Se respingi, usa approve=false, titolo, sommario e corpo vuoti, e spiega il motivo in note."""
 
 REVIEW_TOOL = {
     "name": "rivedi",
@@ -3254,6 +3265,9 @@ def clean_publication_queue(data, now):
     for a in data.get("publication_queue",[]):
         if not isinstance(a,dict) or not all(a.get(k) for k in ("id","title","section","summary","body","slug","url","published")) or not queue_fresh(a,now): continue
         if any(a.get("id")==x.get("id") or similar(a["title"],x["title"]) for x in data["articles"]+queue): continue
+        if editorial_style_problem(a["title"],a["summary"],a["body"]) or BAD_STYLE.search(a["summary"]+" "+a["body"]):
+            log("[coda] bozza non conforme al controllo di stile: "+a["id"])
+            continue
         queue.append(a)
     data["publication_queue"]=queue[:50]
     return data["publication_queue"]

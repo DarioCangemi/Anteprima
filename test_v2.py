@@ -329,6 +329,21 @@ class EditorialTests(unittest.TestCase):
         self.assertTrue(update.editorial_style_problem("Cinema","Sommario informativo","Nel materiale non sono indicati altri dettagli."))
         self.assertTrue(update.editorial_style_problem("Film","Il film torna nelle sale italiane il prossimo venerdì con una copia restaurata","Il film torna nelle sale italiane il prossimo venerdì con una copia restaurata."))
         self.assertFalse(update.editorial_style_problem("Il film torna in sala","Proiezioni da gennaio.","La distribuzione ha fissato l'uscita al 15 gennaio."))
+    def test_newspaper_quality_gate_and_existing_queue(self):
+        from datetime import datetime, timezone
+        from unittest.mock import patch
+        now=datetime(2027,1,1,11,tzinfo=timezone.utc)
+        self.assertTrue(update.editorial_style_problem("Festival di gennaio","Il programma prevede dieci film.","Si apre un nuovo capitolo."))
+        title="Il nuovo film di Rossi arriva nelle sale italiane"
+        self.assertTrue(update.editorial_style_problem(title,"La distribuzione ha comunicato la data.",title+". Le proiezioni partono di venerdì."))
+        self.assertFalse(update.editorial_style_problem(title,"La distribuzione ha comunicato la data.","A partire dal 15 gennaio il pubblico potrà vedere il film."))
+        bad={"id":"bad","section":"cinema","title":"Festival di gennaio","summary":"Le proiezioni iniziano a Roma.","body":"Un appuntamento imperdibile.","slug":"bad","url":"https://example.org/bad","published":now.isoformat(),"news_image":{"path":"valid"}}
+        good={**bad,"id":"good","slug":"good","title":"Una distribuzione italiana","body":"La distribuzione ha fissato l'uscita al 15 gennaio."}
+        data={"articles":[],"publication_queue":[bad,good]}
+        with patch.object(update.image_registry,"valid",return_value=True):
+            self.assertEqual(update.release_publication_queue(data,now,2),1)
+        self.assertEqual([x["id"] for x in data["articles"]],["good"])
+
     def test_review_rejects_boilerplate(self):
         client=Mock()
         art={"title":"Il trailer del film","summary":"Il film di Mario Rossi esce in sala il 31 gennaio.","body":"ANSA riporta la notizia.","source":"ANSA"}
