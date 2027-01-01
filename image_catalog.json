@@ -178,7 +178,6 @@
   "Alicia Keys": {
     "file": "Alicia Keys Way Out West 2013.jpg",
     "subject": "Alicia Keys al festival Way Out West di Göteborg, 2013",
-    "replace_existing": true,
     "prefer_landscape": true
   },
   "Margot Robbie": {
@@ -249,5 +248,11 @@
     "file": "Olivier Assayas-8094.jpg",
     "subject": "Olivier Assayas a Venezia, 31 agosto 2025 (foto d’archivio, non del premio a Capri)",
     "prefer_landscape": true
+  },
+  "Rocky sono io, Anthony Ippolito": {
+    "file": "Anthony Ippolito at TIFF 2026 01.jpg",
+    "subject": "Anthony Ippolito alla première di I Play Rocky al Toronto International Film Festival, 12 settembre 2026 (foto d’archivio)",
+    "prefer_landscape": true,
+    "replace_existing": true
   }
 }
