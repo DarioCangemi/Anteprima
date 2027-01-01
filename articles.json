@@ -423,15 +423,15 @@
    "cited": true,
    "original_title": "Rocky sono io, Anthony Ippolito: \"Non possiamo fare tutto da soli\"",
    "news_image": {
-    "source": "https://commons.wikimedia.org/wiki/File:Anthony_Ippolito_-_I_Play_Rocky.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Anthony_Ippolito_%26_AnnaSophia_Robb_-_I_Play_Rocky.jpg",
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "author": "Kevin Paul",
-    "subject": "Anthony Ippolito",
-    "file": "File:Anthony Ippolito - I Play Rocky.jpg",
-    "width": 1500,
+    "subject": "Rocky sono io, Anthony Ippolito e AnnaSophia Robb al Q&A del film a Burbank, 14 novembre 2026 (foto d’archivio)",
+    "file": "File:Anthony Ippolito & AnnaSophia Robb - I Play Rocky.jpg",
+    "width": 3000,
     "height": 2000,
-    "path": "/foto/notizie/fbe0f8e5afb5503db1c3.webp"
+    "path": "/foto/notizie/8a61517052863d470452.webp"
    }
   },
   {
@@ -23968,8 +23968,18 @@
    "catalog_file": null
   },
   "rocky sono io anthony ippolito": {
-   "retry_after": "2027-01-06T19:04:02.356863+00:00",
-   "catalog_file": "Anthony Ippolito at TIFF 2026 01.jpg"
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Anthony_Ippolito_%26_AnnaSophia_Robb_-_I_Play_Rocky.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Kevin Paul",
+    "subject": "Rocky sono io, Anthony Ippolito e AnnaSophia Robb al Q&A del film a Burbank, 14 novembre 2026 (foto d’archivio)",
+    "file": "File:Anthony Ippolito & AnnaSophia Robb - I Play Rocky.jpg",
+    "width": 3000,
+    "height": 2000,
+    "path": "/foto/notizie/8a61517052863d470452.webp"
+   },
+   "catalog_file": "Anthony Ippolito & AnnaSophia Robb - I Play Rocky.jpg"
   },
   "la bella addormentata nel bosco": {
    "asset": {
@@ -23984,6 +23994,10 @@
     "path": "/foto/notizie/be922609c4bd4f941df4.webp"
    },
    "catalog_file": "SleepingBeautyCastle.JPG"
+  },
+  "werwulf di robert eggers": {
+   "retry_after": "2027-01-06T19:59:44.956183+00:00",
+   "catalog_file": "Lily-Rose Depp TIFF 2026.jpg"
   }
  },
  "image_archive_cursor": 402,
@@ -24287,6 +24301,6 @@
   "missing": 210,
   "total": 573,
   "queue": 2,
-  "checked": "2027-01-01T20:42:34.407132+01:00"
+  "checked": "2027-01-01T20:59:46.531092+01:00"
  }
 }
