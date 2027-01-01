@@ -19,6 +19,8 @@ on:
       - 'scrivi.txt'
       - 'editorial_desk.py'
       - 'test_editorial_desk.py'
+      - 'editorial_panel.py'
+      - 'test_editorial_panel.py'
       - 'redazione/**'
       - '.github/ISSUE_TEMPLATE/articolo.yml'
       - 'foto/*.jpg'
@@ -59,7 +61,7 @@ jobs:
         run: pip install feedparser anthropic Pillow
 
       - name: Test editoriali e immagini
-        run: python test_v2.py && python test_images.py && python test_editorial_desk.py
+        run: python test_v2.py && python test_images.py && python test_editorial_desk.py && python test_editorial_panel.py
 
       - name: Acquisisci l'articolo del titolare
         if: github.event_name == 'issues'

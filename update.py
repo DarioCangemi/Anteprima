@@ -22,6 +22,7 @@ import feedparser
 import image_registry
 import editorial_desk
 import social_desk
+import editorial_panel
 
 try:
     from zoneinfo import ZoneInfo
@@ -1757,7 +1758,7 @@ CSS += """
 .home-page header .logo{font-size:clamp(2.9rem,5vw,4.4rem)}
 .home-page header nav{gap:26px;padding:10px 0 13px}
 .home-page .edition-date{font:500 .78rem/1.3 var(--sans);color:var(--muted);white-space:nowrap}
-.front-opening{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.95fr) minmax(0,.82fr);gap:24px;padding:26px 0 30px;border-bottom:2px solid var(--text);align-items:start}
+.front-opening{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,.96fr) minmax(0,.8fr);gap:24px;padding:26px 0 30px;border-bottom:2px solid var(--text);align-items:start}
 .front-opening.front-no-latest{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
 .front-opening.front-only-lead{grid-template-columns:minmax(0,760px)}
 .front-lead{min-width:0}
@@ -1776,12 +1777,12 @@ CSS += """
 .front-card p{color:#514e47;line-height:1.46;font-size:.88rem;margin:0 0 9px}
 .front-card .meta,.front-lead .meta{display:block;font-size:.72rem}
 .front-lead .photo-credit-link,.front-card .photo-credit-link{font-size:.62rem;padding-block:3px!important}
-.front-timeline h2{font:700 .77rem/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--red);margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--red)}
+.front-timeline h2{font:700 1.24rem/1.3 var(--serif);letter-spacing:-.02em;color:var(--red);margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--red)}
 .front-timeline ol{list-style:none;padding:0;margin:0}
 .front-timeline li{padding:10px 0 12px;border-bottom:1px solid var(--line)}
 .front-timeline li:first-child{padding-top:0}
 .front-timeline a{display:block;font:700 1.03rem/1.32 var(--serif);overflow-wrap:anywhere}
-.front-time{display:block;font:500 .68rem/1.4 var(--sans);color:var(--muted);margin-bottom:4px}
+.front-time{display:block;font:600 .71rem/1.4 var(--sans);color:var(--muted);margin-bottom:5px;font-variant-numeric:tabular-nums}.front-opening .meta{font-variant-numeric:tabular-nums}.front-lead .meta{border-top:1px solid var(--line);padding-top:10px}
 .front-timeline .more{font-size:.78rem}
 .front-section{padding:24px 0 24px;border-bottom:1px solid var(--line)}
 .front-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}
@@ -2690,12 +2691,13 @@ def front_photo(a,eager=False,guard=None):
     return f'<div class="photo-frame"><a class="cover" href="{esc(local_url(a))}"{link_attrs(a)}>{visual}</a>{credit_link(a)}</div>'
 
 
-def front_card(a, summary=True, guard=None):
+def front_card(a, summary=True, guard=None, latest_time=False):
     label=dict(SECTIONS)[a["section"]]
+    stamp=fmt_latest(a["published"],bool(a.get("source_published") or a.get("own"))) if latest_time else fmt_date(a["published"])
     return ('<article class="front-card">'+front_photo(a,guard=guard)
             +f'<span class="tag">{esc(label)}</span><h3><a href="{esc(local_url(a))}"{link_attrs(a)}>{esc(a["title"])}</a></h3>'
             +(f'<p>{esc(a["summary"])}</p>' if summary else "")
-            +f'<span class="meta">{fmt_date(a["published"])}</span></article>')
+            +f'<span class="meta">{stamp}</span></article>')
 
 
 def render_frontpage(arts,now):
@@ -2711,9 +2713,9 @@ def render_frontpage(arts,now):
         out.append(f'<div class="{classes}"><article class="front-lead">'+front_photo(lead,eager=True,guard=guard)
                    +f'<span class="tag">{esc(dict(SECTIONS)[lead["section"]])}</span>'
                    +f'<h1><a href="{esc(local_url(lead))}"{link_attrs(lead)}>{esc(lead["title"])}</a></h1>'
-                   +f'<p>{esc(lead["summary"])}</p><span class="meta">{fmt_date(lead["published"])}</span></article>')
+                   +f'<p>{esc(lead["summary"])}</p><span class="meta">{fmt_latest(lead["published"],bool(lead.get("source_published") or lead.get("own")))}</span></article>')
         if secondary:
-            out.append('<div class="front-secondary">'+''.join(front_card(a,guard=guard) for a in secondary)+'</div>')
+            out.append('<div class="front-secondary">'+''.join(front_card(a,guard=guard,latest_time=True) for a in secondary)+'</div>')
         if latest:
             rows=''.join(f'<li><span class="front-time">{esc(fmt_latest(a["published"],bool(a.get("source_published") or a.get("own"))))} · {esc(dict(SECTIONS)[a["section"]])}</span><a href="{esc(local_url(a))}"{link_attrs(a)}>{esc(a["title"])}</a></li>' for a in latest)
             out.append('<aside class="front-timeline" aria-label="Altre ultime notizie"><h2>Ultime notizie</h2><ol>'+rows+'</ol><a class="more" href="/archivio.html">Tutte le notizie →</a></aside>')
@@ -2822,6 +2824,8 @@ def render(data):
     render_search_index(arts)
     render_sitemap(arts, tag_pages, digests)
     write(social_desk.PAGE, social_desk.render(dated_articles(arts,now), now, active, local_url, editorial_image, SITE))
+    write(editorial_panel.PAGE, editorial_panel.render(dated_articles(arts,now), now, active, editorial_image, front_page_plan(arts,now)[0]))
+    write("pannello-redazionale.html", editorial_panel.render_editor())
 
 
 # --------------------------------- MAIN ---------------------------------
