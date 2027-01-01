@@ -130,8 +130,10 @@
     "prefer_landscape": true
   },
   "Edoardo Leo": {
-    "file": "Edoardo Leo.jpg",
-    "subject": "Edoardo Leo, fotografia d’archivio"
+    "file": "Edoardo leo (14570507223).jpg",
+    "subject": "Edoardo Leo, fotografia d’archivio del 2014",
+    "replace_existing": true,
+    "prefer_landscape": true
   },
   "Lilo & Scratch": {
     "file": "Chris Sanders 2012.jpg",
@@ -171,6 +173,17 @@
   "Brad Bird": {
     "file": "LA Animation Festival - Iron Giant Q&A with director Brad Bird (6852467862).jpg",
     "subject": "Brad Bird al LA Animation Festival, 2012",
+    "prefer_landscape": true
+  },
+  "Alicia Keys": {
+    "file": "Alicia Keys Way Out West 2013.jpg",
+    "subject": "Alicia Keys al festival Way Out West di Göteborg, 2013",
+    "replace_existing": true,
+    "prefer_landscape": true
+  },
+  "Margot Robbie": {
+    "file": "Margot Robbie (27983770104).jpg",
+    "subject": "Margot Robbie al Comic-Con di San Diego, 2016",
     "prefer_landscape": true
   }
 }

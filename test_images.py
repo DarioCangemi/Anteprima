@@ -53,6 +53,27 @@ class ImagesTests(TestCase):
         self.assertEqual(a["news_image"],asset)
         self.assertEqual(q["news_image"],asset)
         self.assertEqual(old["news_image"],asset)
+    def test_headline_subject_replaces_secondary_portrait_only_when_verified(self):
+        old={"path":"old","file":"File:secondary.jpg","subject":"Swizz Beatz"}
+        new={"path":"new","file":"File:Alicia Keys Way Out West 2013.jpg","subject":"Alicia Keys al festival Way Out West di Göteborg, 2013"}
+        row={"title":"Alicia Keys conduce i Grammy","tags":["Alicia Keys","Swizz Beatz"],"summary":"Alicia Keys e Swizz Beatz","published":"2027-01-01","news_image":old}
+        d={"articles":[row],"image_registry_v2":{"alicia keys":{"asset":new,"catalog_file":"Alicia Keys Way Out West 2013.jpg"}}}
+        with patch.object(ir,"valid",side_effect=lambda x: bool(x and x.get("path") in {"old","new"})):
+            ir.enrich(d,limit=0,log=lambda *x:None)
+            self.assertEqual(row["news_image"],new)
+            ir.enrich(d,limit=0,log=lambda *x:None)
+            self.assertEqual(row["news_image"],new)
+            row["news_image"]=old
+            d["image_registry_v2"]={}
+            ir.enrich(d,limit=0,log=lambda *x:None)
+            self.assertEqual(row["news_image"],old)
+
+    def test_precise_context_beats_generic_subject(self):
+        self.assertEqual(list(ir.context_keys({"title":"Concerto di Capodanno di Vienna 2027","section":"attualita"})),["musikverein"])
+        self.assertEqual(list(ir.context_keys({"title":"A24 compra il Los Feliz 3","section":"industria"})),["losfeliz"])
+        self.assertEqual(list(ir.context_keys({"title":"Netflix chiude il 2026 in Borsa","section":"industria"})),["netflixhq"])
+        self.assertEqual(list(ir.context_keys({"title":"Una serie Netflix debutta","section":"tv"})),["tv"])
+
     def test_no_unrelated_festival_fallback(self):
         self.assertEqual(list(ir.context_keys({"title":"Il San Carlo apre la stagione lirica","section":"attualita"})),["sancarlo"])
         self.assertEqual(list(ir.context_keys({"title":"Premio Paganini: nuove candidature","section":"attualita"})),["paganini"])

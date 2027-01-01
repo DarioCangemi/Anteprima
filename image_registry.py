@@ -163,8 +163,18 @@ def enrich(data, limit=MAX_LOOKUPS, log=print, now=None):
         tags.sort(key=lambda t:(" "+norm(t)+" " in title,norm(t) in catalog),reverse=True)
         existing=a.get("news_image")
         if valid(existing):
-            tags=[t for t in tags if catalog.get(norm(t),{}).get("replace_existing")
-                  and norm(existing.get("file",""))!=norm("File:"+catalog[norm(t)]["file"])]
+            # A person mentioned only in the body must not block a verified
+            # photo of the subject actually named in the headline.
+            subject=" "+norm(existing.get("subject",""))+" "
+            headline_tags={norm(t) for t in tags if " "+norm(t)+" " in title}
+            headline_match=any(" "+k+" " in subject for k in headline_tags)
+            def upgrade(t):
+                k=norm(t)
+                choice=catalog.get(k,{})
+                if choice.get("replace_existing") and norm(existing.get("file",""))!=norm("File:"+choice["file"]):
+                    return not headline_match or k in headline_tags or " "+k+" " in subject
+                return not headline_match and k in headline_tags and " "+k+" " not in subject
+            tags=[t for t in tags if upgrade(t)]
         return tags
     def resolve(a, allow_network, stop, max_work, curated_only=False):
         for tag in candidates(a):
@@ -239,13 +249,23 @@ CONTEXT_FILES = {
     "tv": ("Television studio HTV.jpg","Telecamera in uno studio televisivo"),
     "attualita": ("Locarno Film Festival.jpg","Piazza Grande durante il festival cinematografico di Locarno"),
     "gundam": ("GUNDAM FACTORY YOKOHAMA 2023.jpg","Ingresso del Gundam Factory Yokohama, 2023"),
+    "musikverein": ("Musikverein Goldener Saal.jpg","Sala dorata del Musikverein di Vienna, fotografia del 2004"),
+    "losfeliz": ("Los Feliz Theatre.jpg","Los Feliz 3 Theatre, Vermont Avenue, Los Angeles, 2022"),
+    "netflixhq": ("100 Winchester Circle (cropped).jpg","Sede Netflix a Los Gatos, fotografia del 2019"),
 }
 
 SPECIFIC_CONTEXT_KEYS={"potter","boxoffice","gundam","sancarlo","paganini","broadway","piemonte"}
-TARGETED_CONTEXT_KEYS={"sancarlo","paganini","broadway","piemonte"}
+TARGETED_CONTEXT_KEYS={"sancarlo","paganini","broadway","piemonte","musikverein","losfeliz","netflixhq"}
+SPECIFIC_CONTEXT_KEYS |= TARGETED_CONTEXT_KEYS
 
 def context_keys(a):
     title=norm(a.get("title",""))
+    if "los feliz 3" in title:
+        yield "losfeliz"; return
+    if "concerto di capodanno di vienna" in title:
+        yield "musikverein"; return
+    if a.get("section")=="industria" and re.search(r"\bnetflix\b",title) and re.search(r"\b(?:borsa|azioni|bilancio|ricavi|wall street|trimestrale)\b",title):
+        yield "netflixhq"; return
     if re.search(r"\b(?:teatro (?:di )?san carlo|san carlo macciardi|san carlo apre)\b",title):
         yield "sancarlo"; return
     if "piemonte film tv fund" in title:
