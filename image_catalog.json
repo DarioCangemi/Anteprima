@@ -250,14 +250,20 @@
     "prefer_landscape": true
   },
   "Rocky sono io, Anthony Ippolito": {
-    "file": "Anthony Ippolito at TIFF 2026 01.jpg",
-    "subject": "Anthony Ippolito alla première di I Play Rocky al Toronto International Film Festival, 12 settembre 2026 (foto d’archivio)",
+    "file": "Anthony Ippolito & AnnaSophia Robb - I Play Rocky.jpg",
+    "subject": "Rocky sono io, Anthony Ippolito e AnnaSophia Robb al Q&A del film a Burbank, 14 novembre 2026 (foto d’archivio)",
     "prefer_landscape": true,
     "replace_existing": true
   },
   "La bella addormentata nel bosco": {
     "file": "SleepingBeautyCastle.JPG",
     "subject": "Castello della Bella Addormentata a Disneyland, Anaheim, 2009 (fotografia di contesto, non fotogramma del film)",
+    "prefer_landscape": true,
+    "replace_existing": true
+  },
+  "Werwulf di Robert Eggers": {
+    "file": "Lily-Rose Depp TIFF 2026.jpg",
+    "subject": "Werwulf di Robert Eggers — Lily-Rose Depp, interprete del film, incontra i fan alla première di Alpha Gang al TIFF, 14 settembre 2026 (foto d’archivio, non del film)",
     "prefer_landscape": true,
     "replace_existing": true
   }
