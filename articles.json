@@ -1,6 +1,39 @@
 {
  "articles": [
   {
+   "id": "e3739e0d7701",
+   "section": "tv",
+   "title": "Streaming, gennaio 2027: Kill Jackie, Senza Volto, The Wanted Man e Baywatch",
+   "summary": "Dal 4 all'8 gennaio arrivano thriller e action su Sky, Netflix, Apple TV, Crunchyroll, Prime Video e HBO Max, con Catherine Zeta-Jones, Edoardo Leo e Hugh Laurie.",
+   "body": "Il 4 gennaio debutta su Sky e Now Kill Jackie, serie tratta dal romanzo The Price You Pay di Nick Harkaway. Catherine Zeta-Jones interpreta Jackie, una donna con un passato criminale che commercia opere d'arte tra viaggi e lusso. Quando scopre che i Seven Demons, una squadra di sicari, è stata ingaggiata per ucciderla, la sua vita cambia.\n\nIl 6 gennaio arrivano due titoli. Su Netflix esce Senza Volto, film diretto da Fabio Guaglione con Edoardo Leo nel ruolo di un ex agente sotto copertura accusato dell'omicidio della ex moglie. Fugge con la figlia quindicenne, che non vedeva da anni, interpretata da Anita Leo; Fortunato Cerlino è l'antagonista. Su Apple TV debutta la miniserie The Wanted Man, con Hugh Laurie nei panni di un boss della più potente organizzazione criminale britannica, che dal carcere prova a evadere per vendicarsi. Lo stesso giorno Crunchyroll pubblica Sekiro: No Defeat, serie animata tratta dal videogioco Sekiro: Shadows Die Twice e ambientata nel Giappone dell'era Sengoku.\n\nIl 7 gennaio Prime Video propone il reboot di Baywatch, con Stephen Amell, Jessica Belkin e Hassie Harrison. Il giorno dopo HBO Max avvia la terza stagione di The Pitt, con Noah Wyle nel ruolo del dottor Michael «Robby» Robinavitch.",
+   "slug": "streaming-gennaio-2027-kill-jackie-senza-volto-the-wanted-ma-e3739e",
+   "tags": [
+    "Edoardo Leo",
+    "Hugh Laurie",
+    "Catherine Zeta-Jones"
+   ],
+   "scene": "streaming",
+   "work": "",
+   "source": "Cinecittà News",
+   "url": "https://cinecittanews.it/un-inizio-2027-in-salsa-thriller-con-leo-laurie-e-zeta-jones/",
+   "source_published": "2026-12-31T11:55:08+00:00",
+   "published": "2027-01-01T09:20:57.292790+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Un inizio 2027 in salsa thriller con Leo, Laurie e Zeta-Jones",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Edoardo_Leo.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Vincenzo De Francesco from Roma, Italia",
+    "subject": "Edoardo Leo, fotografia d’archivio",
+    "file": "File:Edoardo Leo.jpg",
+    "width": 561,
+    "height": 768,
+    "path": "/foto/notizie/82d6e025c023e274bfa6.webp"
+   }
+  },
+  {
    "id": "33b214a4544f",
    "section": "attualita",
    "title": "Concerto di Capodanno di Vienna 2027, su Rai 2 dirige Tugan Sokhiev",
@@ -13850,7 +13883,6 @@
   }
  ],
  "seen": [
-  "3484e65d9478",
   "eb3e650f4a91",
   "1b81d41c8d9d",
   "ad8e1b31e6fd",
@@ -17849,7 +17881,8 @@
   "277d4103e868",
   "5ff08e2ada4f",
   "33b214a4544f",
-  "274e1d6a34e7"
+  "274e1d6a34e7",
+  "e3739e0d7701"
  ],
  "version": 4,
  "digests": [
@@ -23296,19 +23329,19 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-01",
-  "attempts": 33,
+  "attempts": 34,
   "rejected": 19,
-  "last_checked": "2027-01-01T09:20:56.584921+01:00",
+  "last_checked": "2027-01-01T10:20:57.292790+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
   "candidates_available": 219,
   "candidates_selected": 36,
-  "triage": 8,
+  "triage": 9,
   "outcomes": {
-   "selezione economica candidati": 8,
+   "selezione economica candidati": 9,
    "revisione: rifiuto del caporedattore": 3,
-   "accettata": 13,
+   "accettata": 14,
    "parola del filtro nel testo scritto": 3,
    "selezione: altro rifiuto": 7,
    "correzione formale supplementare": 1,
@@ -23318,7 +23351,7 @@
    "selezione: fuori perimetro": 2,
    "selezione: evidenza insufficiente": 1
   },
-  "triage_selected": 16,
+  "triage_selected": 14,
   "repairs": 1
  },
  "editorial_audit": {
@@ -23517,13 +23550,13 @@
   }
  ],
  "image_health": {
-  "specific": 304,
+  "specific": 305,
   "context": 39,
   "manual": 7,
   "legacy": 1,
   "missing": 213,
-  "total": 564,
+  "total": 565,
   "queue": 2,
-  "checked": "2027-01-01T09:20:56.584921+01:00"
+  "checked": "2027-01-01T10:20:57.292790+01:00"
  }
 }
