@@ -232,5 +232,17 @@
     "subject": "Joseph Gordon-Levitt al Web Summit di Lisbona, 2025 (foto d’archivio)",
     "prefer_landscape": true,
     "replace_existing": true
+  },
+  "Alicia Keys conduce i Grammy 2027": {
+    "file": "SwizzBeatzAliciaKeys-byPhilipRomano.jpg",
+    "subject": "Alicia Keys e Swizz Beatz al primo anniversario di Hell’s Kitchen a Broadway, 9 aprile 2025 (foto d’archivio)",
+    "prefer_landscape": true,
+    "replace_existing": true
+  },
+  "Ascolti TV, Capodanno: L'Anno che Verrà su Rai 1": {
+    "file": "Palermo Teatro Politeama night.jpg",
+    "subject": "Teatro Politeama Garibaldi in piazza Ruggero Settimo, Palermo, 2010 (foto d’archivio del luogo, non della diretta)",
+    "prefer_landscape": true,
+    "replace_existing": true
   }
 }
