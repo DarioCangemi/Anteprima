@@ -252,14 +252,20 @@ CONTEXT_FILES = {
     "musikverein": ("Musikverein Goldener Saal.jpg","Sala dorata del Musikverein di Vienna, fotografia del 2004"),
     "losfeliz": ("Los Feliz Theatre.jpg","Los Feliz 3 Theatre, Vermont Avenue, Los Angeles, 2022"),
     "netflixhq": ("100 Winchester Circle (cropped).jpg","Sede Netflix a Los Gatos, fotografia del 2019"),
+    "tassosorrento": ("Piazza S. Antonino - Sorrento - Teatro Tasso (7557722448).jpg","Teatro Tasso in piazza Sant’Antonino, Sorrento, 2012"),
+    "mic": ("Collegio Romano.jpg","Palazzo del Collegio Romano, sede del Ministero della Cultura a Roma, 2019"),
 }
 
 SPECIFIC_CONTEXT_KEYS={"potter","boxoffice","gundam","sancarlo","paganini","broadway","piemonte"}
-TARGETED_CONTEXT_KEYS={"sancarlo","paganini","broadway","piemonte","musikverein","losfeliz","netflixhq"}
+TARGETED_CONTEXT_KEYS={"sancarlo","paganini","broadway","piemonte","musikverein","losfeliz","netflixhq","tassosorrento","mic"}
 SPECIFIC_CONTEXT_KEYS |= TARGETED_CONTEXT_KEYS
 
 def context_keys(a):
     title=norm(a.get("title",""))
+    if "capodanno al teatro tasso" in title:
+        yield "tassosorrento"; return
+    if a.get("section")=="industria" and "fondo cinema" in title and "riparto" in title and "50 milioni" in title:
+        yield "mic"; return
     if "los feliz 3" in title:
         yield "losfeliz"; return
     if "concerto di capodanno di vienna" in title:

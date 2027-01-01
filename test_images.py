@@ -68,6 +68,13 @@ class ImagesTests(TestCase):
             ir.enrich(d,limit=0,log=lambda *x:None)
             self.assertEqual(row["news_image"],old)
 
+    def test_sorrento_and_fund_context_specific(self):
+        self.assertEqual(list(ir.context_keys({"title":"Capodanno al Teatro Tasso con tre film in corsa per gli Oscar","section":"cinema"})),["tassosorrento"])
+        self.assertEqual(list(ir.context_keys({"title":"Fondo cinema, firmato il riparto dei 50 milioni: nulla ai selettivi","section":"industria"})),["mic"])
+        self.assertNotIn("tassosorrento",list(ir.context_keys({"title":"Sorrento, dal 1° al 6 gennaio il Film & Food Festival al Teatro Tasso","section":"cinema"})))
+        self.assertNotIn("mic",list(ir.context_keys({"title":"Fondo cinema, firmato il riparto dei 50 milioni","section":"tv"})))
+        self.assertNotIn("mic",list(ir.context_keys({"title":"Fondo cinema, stanziati 10 milioni","section":"industria"})))
+
     def test_precise_context_beats_generic_subject(self):
         self.assertEqual(list(ir.context_keys({"title":"Concerto di Capodanno di Vienna 2027","section":"attualita"})),["musikverein"])
         self.assertEqual(list(ir.context_keys({"title":"A24 compra il Los Feliz 3","section":"industria"})),["losfeliz"])
