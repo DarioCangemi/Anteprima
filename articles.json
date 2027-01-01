@@ -66,6 +66,17 @@
     "height": 2848,
     "path": "/foto/notizie/210fd10014610165da18.webp",
     "context": true
+   },
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Francesca_Chillemi_(19786354208).jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Giffoni_ Experience from Italia",
+    "subject": "Che Dio ci aiuti — Francesca Chillemi al Giffoni Film Festival, 2015 (foto d’archivio)",
+    "file": "File:Francesca Chillemi (19786354208).jpg",
+    "width": 1153,
+    "height": 768,
+    "path": "/foto/notizie/51e78bc43555c5409ae8.webp"
    }
   },
   {
@@ -548,15 +559,15 @@
    "cited": true,
    "original_title": "Pendulum : premiers avis désastreux pour le film d’horreur avec Joseph Gordon-Levitt",
    "news_image": {
-    "source": "https://commons.wikimedia.org/wiki/File:Mark_Heyman_-_Pendulum.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Joseph_Gordon-Levitt_2025.jpg",
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
-    "author": "Kevin Paul",
-    "subject": "Mark Heyman",
-    "file": "File:Mark Heyman - Pendulum.jpg",
-    "width": 1500,
-    "height": 2000,
-    "path": "/foto/notizie/93a647af6c630bdd8bc5.webp"
+    "author": "Web Summit",
+    "subject": "Joseph Gordon-Levitt al Web Summit di Lisbona, 2025 (foto d’archivio)",
+    "file": "File:Joseph Gordon-Levitt 2025.jpg",
+    "width": 7731,
+    "height": 5359,
+    "path": "/foto/notizie/43e259a133eca0e4a12f.webp"
    }
   },
   {
@@ -23778,8 +23789,18 @@
    "catalog_file": null
   },
   "che dio ci aiuti": {
-   "retry_after": "2027-01-06T15:21:43.729754+00:00",
-   "catalog_file": null
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Francesca_Chillemi_(19786354208).jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Giffoni_ Experience from Italia",
+    "subject": "Che Dio ci aiuti — Francesca Chillemi al Giffoni Film Festival, 2015 (foto d’archivio)",
+    "file": "File:Francesca Chillemi (19786354208).jpg",
+    "width": 1153,
+    "height": 768,
+    "path": "/foto/notizie/51e78bc43555c5409ae8.webp"
+   },
+   "catalog_file": "Francesca Chillemi (19786354208).jpg"
   },
   "maria pia ammirati": {
    "retry_after": "2027-01-06T15:21:43.729754+00:00",
@@ -23792,6 +23813,20 @@
   "non c e italia senza cinema": {
    "retry_after": "2027-01-06T16:21:43.321101+00:00",
    "catalog_file": null
+  },
+  "gordon levitt": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Joseph_Gordon-Levitt_2025.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Web Summit",
+    "subject": "Joseph Gordon-Levitt al Web Summit di Lisbona, 2025 (foto d’archivio)",
+    "file": "File:Joseph Gordon-Levitt 2025.jpg",
+    "width": 7731,
+    "height": 5359,
+    "path": "/foto/notizie/43e259a133eca0e4a12f.webp"
+   },
+   "catalog_file": "Joseph Gordon-Levitt 2025.jpg"
   }
  },
  "image_archive_cursor": 402,
@@ -24088,13 +24123,13 @@
   }
  ],
  "image_health": {
-  "specific": 312,
-  "context": 45,
+  "specific": 313,
+  "context": 44,
   "manual": 3,
   "legacy": 1,
   "missing": 210,
   "total": 571,
   "queue": 2,
-  "checked": "2027-01-01T18:51:40.053598+01:00"
+  "checked": "2027-01-01T18:56:08.461407+01:00"
  }
 }
