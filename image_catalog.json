@@ -185,5 +185,23 @@
     "file": "Margot Robbie (27983770104).jpg",
     "subject": "Margot Robbie al Comic-Con di San Diego, 2016",
     "prefer_landscape": true
+  },
+  "Madonna": {
+    "file": "Madonna 8, 2012.jpg",
+    "subject": "Madonna durante il tour MDNA a Seattle, 2012 (foto d’archivio)",
+    "prefer_landscape": true
+  },
+  "Alberto Angela": {
+    "file": "Alberto Angela -Laurea Honoris Causa presso Università degli Studi di Bari \"Aldo Moro\" Bari.jpg",
+    "subject": "Alberto Angela alla laurea honoris causa a Bari, 2026 (foto d’archivio)"
+  },
+  "Selvaggia Lucarelli": {
+    "file": "Selvaggia Lucarelli - International Journalism Festival 2015.JPG",
+    "subject": "Selvaggia Lucarelli al Festival internazionale del giornalismo di Perugia, 2015 (foto d’archivio)"
+  },
+  "Il Volo": {
+    "file": "20150517 ESC 2015 Il Volo 0752.jpg",
+    "subject": "Il Volo all’Eurovision Song Contest di Vienna, 2015 (foto d’archivio)",
+    "prefer_landscape": true
   }
 }
