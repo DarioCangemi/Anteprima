@@ -1,0 +1,116 @@
+name: Anteprima | prepara Odyssey 1 gennaio 12.30
+"on":
+  push:
+    branches: [ig-20270101-1230-odyssey]
+    paths: ['.github/workflows/ig-20270101-1230-prepara.yml']
+permissions: {}
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Prepara Odyssey 1 gennaio 1230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20270101-1230-odyssey
+          persist-credentials: true
+      - name: Renderizza quattro tavole e registra le fonti
+        shell: bash
+        run: |
+          python -c 'import PIL' || python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image,ImageDraw,ImageFont,ImageOps
+          from pathlib import Path
+          import hashlib, urllib.request, io
+          p=Path("social/01gen/1230-odyssey")
+          p.mkdir(parents=True,exist_ok=True)
+          W,H=1080,1350
+          iv="#F0EDE1"; black="#191919"; red="#B8112D"; gray="#C7C4BA"
+          serif="/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
+          sans="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+          bold="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+          def font(size,f=sans): return ImageFont.truetype(f,size)
+          def txt(d,x,y,s,size=40,f=sans,c=black,maxw=940):
+              ft=font(size,f)
+              assert d.textlength(s,font=ft)<=maxw, (s,size,d.textlength(s,font=ft))
+              d.text((x,y),s,font=ft,fill=c)
+          def lines(d,x,y,ss,size=42,f=sans,c=black,step=None):
+              for i,s in enumerate(ss): txt(d,x,y+i*(step or int(size*1.35)),s,size,f,c)
+          def base(i,dark=False):
+              im=Image.new("RGB",(W,H),black if dark else iv); d=ImageDraw.Draw(im)
+              d.rectangle((0,0,W,121),fill=iv)
+              txt(d,70,25,"Anteprima.",50,serif)
+              txt(d,700,44,"CINEMA / NEWS",25,bold,red,maxw=310)
+              fg=iv if dark else black
+              d.line((70,1240,1010,1240),fill=gray if dark else black,width=2)
+              txt(d,70,1268,"ANTEPRIMANEWS.COM",24,bold,fg)
+              txt(d,900,1268,f"{i:02} / 04",24,bold,fg,maxw=110)
+              return im,d
+          def save(im,i):
+              im.save(p/f"{i:02}.jpg",quality=94,subsampling=0,optimize=True)
+              assert Image.open(p/f"{i:02}.jpg").size==(W,H)
+          # Original licensed photo; fallback to the verified site copy on this branch.
+          try:
+              req=urllib.request.Request("https://live.staticflickr.com/65535/53532176219_0600548dee_o.jpg",headers={"User-Agent":"AnteprimaNews/1.0"})
+              with urllib.request.urlopen(req,timeout=20) as r: raw=r.read(5000000)
+              assert hashlib.sha1(raw).hexdigest()=="994fd7c4748def3ceeb85db31063203ba3e2185c"
+              pic=Image.open(io.BytesIO(raw)).convert("RGB")
+              origin="originale Flickr, SHA1 verificato"
+          except Exception:
+              raw=Path("foto/notizie/dd9398223283ad19be16.webp").read_bytes()
+              assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()=="50ecedf7ddd60d042bdcc165aa17249b71d74eb0"
+              pic=Image.open(io.BytesIO(raw)).convert("RGB")
+              origin="copia editoriale Anteprima, blob verificato"
+          im,d=base(1,True)
+          im.paste(ImageOps.fit(pic,(1080,770),method=Image.Resampling.LANCZOS,centering=(.5,.5)),(0,122))
+          d=ImageDraw.Draw(im)
+          lines(d,70,916,["The Odyssey, il cast","premiato a Palm Springs"],61,serif,iv,74)
+          txt(d,70,1080,"La cerimonia il 7 gennaio.",36,sans,iv)
+          txt(d,70,1166,"Christopher Nolan al BFI, 2024 · foto d’archivio",22,sans,gray)
+          save(im,1)
+          im,d=base(2)
+          txt(d,70,190,"IL RICONOSCIMENTO",26,bold,red)
+          lines(d,70,255,["Non solo","gli attori."],96,serif,black,115)
+          d.rectangle((70,537,1010,542),fill=red)
+          lines(d,70,612,["Per la prima volta il premio","comprende anche il direttore","del casting: John Papsidera."],47,sans,black,70)
+          lines(d,70,942,["Una novità in linea con l’introduzione","dell’Oscar per il miglior casting."],37,sans,black,54)
+          save(im,2)
+          im,d=base(3,True)
+          txt(d,70,191,"SUL PALCO",26,bold,red)
+          lines(d,70,260,["Sette interpreti,","un solo premio."],79,serif,iv,96)
+          d.line((70,508,1010,508),fill=gray,width=2)
+          for j,s in enumerate(["Matt Damon","John Leguizamo","Samantha Morton","Jon Bernthal","Lupita Nyong’o","Elliot Page","Himesh Patel"]):
+              txt(d,70+(j%2)*480,570+(j//2)*86,s,34,bold,iv,maxw=465)
+          lines(d,70,1000,["A consegnare il riconoscimento","sarà Emily Blunt."],39,sans,iv,58)
+          save(im,3)
+          im,d=base(4)
+          txt(d,70,188,"LA STAGIONE DEI PREMI",26,bold,red)
+          txt(d,70,254,"19",180,serif,red)
+          txt(d,350,312,"candidature",47,bold)
+          txt(d,350,379,"ai Critics Choice",40)
+          d.line((70,510,1010,510),fill=black,width=2)
+          txt(d,70,555,"9",180,serif,red)
+          txt(d,350,618,"candidature",47,bold)
+          txt(d,350,685,"ai Golden Globe",40)
+          d.line((70,808,1010,808),fill=black,width=2)
+          lines(d,70,862,["Il festival californiano apre il 7 gennaio","e si conclude il 18. Il premio al cast","arriva nella serata inaugurale."],37,sans,black,54)
+          save(im,4)
+          caption="Il 7 gennaio The Odyssey di Christopher Nolan riceverà il premio al cast a Palm Springs. Tra i nuovi nomi annunciati ci sono Lupita Nyong’o ed Elliot Page. Per la prima volta il riconoscimento include anche il casting director, John Papsidera.\n\nFoto d’archivio: Raph_PH, CC BY 2.0 (ritaglio), https://creativecommons.org/licenses/by/2.0/"
+          (p/"copy.txt").write_text(caption,encoding="utf-8")
+          (p/"fonti.md").write_text("""Articolo del 1 gennaio 2027, ore 00:20: https://www.anteprimanews.com/notizie/palm-springs-the-odyssey-premiato-il-7-gennaio-con-l-ensembl-460d5f.html
+          Annuncio ufficiale del 17 novembre 2026: https://www.psfilmfest.org/news/palm-springs-international-film-awards-to-honor-christopher-nolans-the-odyssey-with-the-ensemble-performance-award
+          Aggiornamento Variety del 31 dicembre 2026: https://malaysia.news.yahoo.com/palm-springs-film-awards-emily-200000765.html
+          Cerimonia futura: 7 gennaio 2027.
+          Foto: Christopher Nolan In Conversation, BFI Southbank, 15 febbraio 2024. Raph_PH, CC BY 2.0, ritaglio. https://commons.wikimedia.org/wiki/File:ChrisNolanBFI150224_(2_of_12)_(53532176219).jpg
+          Licenza: https://creativecommons.org/licenses/by/2.0/
+          Fonte effettiva: """+origin+"\n",encoding="utf-8")
+          for f in sorted(p.iterdir()):
+              print(f.name,hashlib.sha256(f.read_bytes()).hexdigest())
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- social/01gen/1230-odyssey
+          git commit -m "Asset Odyssey 1 gennaio 1230"
+          git push origin HEAD:refs/heads/ig-20270101-1230-odyssey
