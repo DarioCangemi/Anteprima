@@ -254,5 +254,11 @@
     "subject": "Anthony Ippolito alla première di I Play Rocky al Toronto International Film Festival, 12 settembre 2026 (foto d’archivio)",
     "prefer_landscape": true,
     "replace_existing": true
+  },
+  "La bella addormentata nel bosco": {
+    "file": "SleepingBeautyCastle.JPG",
+    "subject": "Castello della Bella Addormentata a Disneyland, Anaheim, 2009 (fotografia di contesto, non fotogramma del film)",
+    "prefer_landscape": true,
+    "replace_existing": true
   }
 }
