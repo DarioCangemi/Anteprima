@@ -2038,7 +2038,7 @@ def header_html(extra="", show_ticker=True):
             f'<div class="social-links">{social_links()}</div></div></div>' 
             '<nav aria-label="Sezioni">' +
             "".join(f'<a href="/sezione/{k}.html">{esc(v)}</a>' for k, v in SECTIONS if k != "visioni") +
-            '<a href="/da-vedere.html">Cosa vedere</a><a href="/cinema-da-riscoprire.html">Da riscoprire</a><a href="/argomenti/">Argomenti</a><a href="/settimana/">La settimana</a><a href="/newsletter.html">Newsletter</a><a href="/archivio.html">Archivio</a>'
+            '<a href="/da-vedere.html">Cosa vedere</a><a href="/cinema-da-riscoprire.html">Da riscoprire</a><a href="/argomenti/">Argomenti</a><a href="/newsletter.html">Newsletter</a><a href="/archivio.html">Archivio</a>'
             + ('<a href="/consigli.html">Consigli</a>' if _CONSIGLI else '') +
             '</nav>' + ticker + '</div></header>\n')
 
