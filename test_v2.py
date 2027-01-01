@@ -327,6 +327,8 @@ class EditorialTests(unittest.TestCase):
         self.assertIsNone(update.review(client, "materiale", art, 60, 230))
     def test_rhetoric_gate(self):
         self.assertTrue(update.editorial_style_problem("Cinema","Sommario informativo","Nel materiale non sono indicati altri dettagli."))
+        self.assertTrue(update.editorial_style_problem("Cinema","Sommario informativo","Secondo la fonte, le proiezioni riprenderanno a gennaio."))
+        self.assertFalse(update.editorial_style_problem("Cinema","Sommario informativo","Secondo la Biennale, le proiezioni riprenderanno a gennaio."))
         self.assertTrue(update.editorial_style_problem("Film","Il film torna nelle sale italiane il prossimo venerdì con una copia restaurata","Il film torna nelle sale italiane il prossimo venerdì con una copia restaurata."))
         self.assertFalse(update.editorial_style_problem("Il film torna in sala","Proiezioni da gennaio.","La distribuzione ha fissato l'uscita al 15 gennaio."))
     def test_newspaper_quality_gate_and_existing_queue(self):

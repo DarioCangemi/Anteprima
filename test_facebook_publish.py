@@ -34,9 +34,16 @@ class CadenceTests(unittest.TestCase):
             fb.main()
             self.assertEqual(sum(call.args[0]=="POST" for call in graph.call_args_list),1)
 
+    def test_caption_includes_editorial_summary(self):
+        item={"title":"Notizia","summary":"Le sale riaprono il 2 gennaio."}
+        self.assertIn(item["summary"],fb.caption(item))
+        self.assertNotIn(item["summary"],fb.caption(item,include_summary=False))
+        self.assertTrue(fb.caption(item).endswith("L'articolo completo nel primo commento."))
+
     def test_deferred_publication_still_recovers_existing_comment(self):
         item={"title":"Notizia","url":fb.SITE+"/notizie/notizia.html","image":fb.SITE+"/foto/test.jpg"}
-        post={"id":"old","message":fb.caption(item)}
+        item["summary"]="Il festival torna dal 2 gennaio."
+        post={"id":"old","message":fb.caption(item, include_summary=False)}
         with patch.object(fb,"MODE","publish"), patch.object(fb,"article_queue",return_value=[item]), patch.object(fb,"authenticate_page"), patch.object(fb,"recent_posts",return_value=[post]), patch.object(fb,"publication_window",return_value=(False,"waiting")), patch.object(fb,"existing_comment",return_value=None), patch.object(fb,"ensure_comment") as ensure, patch.object(fb,"graph") as graph:
             fb.main()
             ensure.assert_called_once_with("old",item)

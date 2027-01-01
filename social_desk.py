@@ -67,7 +67,10 @@ def render(rows, now, categories, local_url, image, site):
         seen.add(url)
         title=" ".join(a["title"].split())
         copy=title if len(title)<=180 else title[:179].rstrip()+"…"
-        items.append({"title":title,"copy":copy,"url":url,"published":published.isoformat(),
+        summary=" ".join(str(a.get("summary") or "").split())
+        if len(summary)>300 or summary.casefold()==title.casefold():
+            summary=""
+        items.append({"title":title,"copy":copy,"summary":summary,"url":url,"published":published.isoformat(),
                       "section":categories.get(a["section"],a["section"]),"image":image(a) or ""})
     payload=json.dumps({"generated":now.isoformat(),"items":items},ensure_ascii=False,separators=(",",":"))
     payload=payload.replace("&","\\u0026").replace("<","\\u003c").replace(">","\\u003e")
