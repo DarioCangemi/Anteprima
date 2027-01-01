@@ -1,0 +1,103 @@
+name: Anteprima | prepara Werwulf 1 gennaio 14.30
+"on":
+  push:
+    branches: [ig-20270101-1430-werwulf]
+    paths: ['.github/workflows/ig-20270101-1430-prepara.yml']
+permissions: {}
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Prepara Werwulf 1 gennaio 1430'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20270101-1430-werwulf
+      - name: Quattro tavole e registro fonti
+        shell: bash
+        run: |
+          python -c 'import PIL' || python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image,ImageDraw,ImageFont,ImageOps
+          from pathlib import Path
+          import hashlib,urllib.request,io
+          p=Path("social/01gen/1430-werwulf");p.mkdir(parents=True,exist_ok=True)
+          W,H=1080,1350
+          iv="#F0EDE1";black="#191919";red="#B8112D";gray="#C7C4BA"
+          serif="/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
+          sans="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+          bold="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+          def txt(d,x,y,s,size=40,f=sans,c=black,maxw=940):
+              ft=ImageFont.truetype(f,size)
+              assert d.textlength(s,font=ft)<=maxw,(s,size,d.textlength(s,font=ft))
+              d.text((x,y),s,font=ft,fill=c)
+          def lines(d,x,y,ss,size=42,f=sans,c=black,step=None):
+              for i,s in enumerate(ss):txt(d,x,y+i*(step or int(size*1.35)),s,size,f,c)
+          def base(i,dark=False):
+              im=Image.new("RGB",(W,H),black if dark else iv);d=ImageDraw.Draw(im)
+              d.rectangle((0,0,W,121),fill=iv)
+              txt(d,70,25,"Anteprima.",50,serif)
+              txt(d,700,44,"CINEMA / NEWS",25,bold,red,maxw=310)
+              fg=iv if dark else black
+              d.line((70,1240,1010,1240),fill=gray if dark else black,width=2)
+              txt(d,70,1268,"ANTEPRIMANEWS.COM",24,bold,fg)
+              txt(d,900,1268,f"{i:02} / 04",24,bold,fg,maxw=110)
+              return im,d
+          def save(im,i):
+              im.save(p/f"{i:02}.jpg",quality=94,subsampling=0,optimize=True)
+              assert Image.open(p/f"{i:02}.jpg").size==(W,H)
+          url="https://upload.wikimedia.org/wikipedia/commons/3/3f/Willem_Dafoe_2014.jpg"
+          req=urllib.request.Request(url,headers={"User-Agent":"AnteprimaNews/1.0 (editorial use; anteprimanews.com)"})
+          with urllib.request.urlopen(req,timeout=25) as r:raw=r.read(4000000)
+          assert hashlib.sha1(raw).hexdigest()=="3ddd20873356d19c0d567f003353dbbfe66396e3"
+          pic=Image.open(io.BytesIO(raw)).convert("RGB")
+          assert pic.size==(3504,2336)
+          im,d=base(1,True)
+          im.paste(ImageOps.fit(pic,(1080,720),method=Image.Resampling.LANCZOS),(0,122))
+          d=ImageDraw.Draw(im)
+          txt(d,70,860,"Willem Dafoe alla Berlinale, 2014 · foto d’archivio",22,sans,gray)
+          lines(d,70,921,["Werwulf, Eggers","torna a far paura"],68,serif,iv,82)
+          txt(d,70,1120,"Da oggi nelle sale italiane.",40,sans,iv)
+          save(im,1)
+          im,d=base(2)
+          txt(d,70,190,"DOPO NOSFERATU",26,bold,red)
+          lines(d,70,260,["Dal vampiro","al licantropo."],88,serif,black,112)
+          d.rectangle((70,540,1010,545),fill=red)
+          lines(d,70,610,["Eggers sposta l’orrore nell’Inghilterra","del XIII secolo: un villaggio isolato,","una creatura misteriosa, la paura","che alimenta la superstizione."],41,sans,black,64)
+          save(im,2)
+          im,d=base(3,True)
+          txt(d,70,190,"IL CAST",26,bold,red)
+          lines(d,70,260,["Tre volti","che ritornano."],84,serif,iv,100)
+          d.line((70,505,1010,505),fill=gray,width=2)
+          for j,s in enumerate(["Aaron Taylor-Johnson","Lily-Rose Depp","Willem Dafoe"]):
+              txt(d,70,580+j*100,s,48,bold,iv)
+          lines(d,70,980,["Tutti e tre erano già nel cast","di Nosferatu."],42,sans,iv,64)
+          save(im,3)
+          im,d=base(4)
+          txt(d,70,190,"AL CINEMA",26,bold,red)
+          txt(d,70,265,"1 GEN",144,serif,red)
+          txt(d,70,460,"2027",68,serif)
+          d.line((70,565,1010,565),fill=black,width=2)
+          lines(d,70,640,["Regia: Robert Eggers","Sceneggiatura: Eggers e Sjón","Distribuzione: Universal Pictures Italia"],39,sans,black,78)
+          d.line((70,905,1010,905),fill=black,width=2)
+          lines(d,70,965,["Due ore di horror medievale.","Uscita italiana dal 1° gennaio."],41,bold,black,65)
+          save(im,4)
+          caption="Dopo Nosferatu, Robert Eggers torna al folklore europeo con Werwulf, da oggi al cinema. Cambia la creatura, non la compagnia: Aaron Taylor-Johnson, Lily-Rose Depp e Willem Dafoe tornano a lavorare con il regista. Stavolta siamo nell’Inghilterra del XIII secolo.\n\nFoto d’archivio: Siebbi, CC BY 3.0 (ridimensionamento), https://creativecommons.org/licenses/by/3.0/"
+          (p/"copy.txt").write_text(caption,encoding="utf-8")
+          (p/"fonti.md").write_text("""Articolo del 1 gennaio 2027, ore 13:20: https://www.anteprimanews.com/notizie/werwulf-di-robert-eggers-arriva-nelle-sale-italiane-con-univ-114305.html
+          Uscita italiana 1 gennaio: https://www.appuntamentoalcinema.it/film/cast-tecnico/werwulf
+          Trailer ufficiale Universal Italia: https://www.youtube.com/watch?v=nS3Fp2Mj7_w
+          Trama e cast: https://www.cinetecamilano.it/film/werwulf/
+          Foto d’archivio Willem Dafoe, Berlinale 6 febbraio 2014: Siebbi, CC BY 3.0. https://commons.wikimedia.org/wiki/File:Willem_Dafoe_2014.jpg
+          Licenza: https://creativecommons.org/licenses/by/3.0/
+          SHA1 originale verificato: 3ddd20873356d19c0d567f003353dbbfe66396e3. Solo ridimensionamento.
+          """,encoding="utf-8")
+          for f in sorted(p.iterdir()):print(f.name,hashlib.sha256(f.read_bytes()).hexdigest())
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- social/01gen/1430-werwulf
+          git commit -m "Asset Werwulf 1 gennaio 1430"
+          git push origin HEAD:refs/heads/ig-20270101-1430-werwulf
