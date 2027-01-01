@@ -12,6 +12,16 @@ on:
         default: dry-run
   schedule:
     - cron: '13,43 * * * *'
+  # Independent wake-up after the trusted editorial workflow completes.
+  workflow_run:
+    workflows: ['Aggiorna Anteprima']
+    types: [completed]
+    branches: [main]
+  # Validate the new configuration immediately, using the same pacing gate.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/facebook.yml'
 permissions:
   contents: read
 concurrency:
@@ -19,7 +29,15 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && vars.FACEBOOK_AUTO_ENABLED != 'false')
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (vars.FACEBOOK_AUTO_ENABLED != 'false' &&
+      (github.event_name == 'schedule' || github.event_name == 'push' ||
+      (github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))))
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
