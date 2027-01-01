@@ -1,0 +1,50 @@
+name: Anteprima | preparazione Frame Cult Sintel 1 gennaio 2130
+"on":
+  push:
+    branches: [ig-20270101-2130-sintel]
+    paths: ['.github/workflows/ig-0101-sintel-prep.yml']
+permissions: {}
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.event.head_commit.message == 'Prepara Frame Cult Sintel 1 gennaio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Renderizza anteprima senza credenziali
+        shell: bash
+        run: |
+          python -m pip install --quiet Pillow
+          python - <<'PY'
+          import hashlib,urllib.request,io,base64
+          from PIL import Image,ImageDraw,ImageFont
+          url='https://upload.wikimedia.org/wikipedia/commons/f/f2/Sintel-screenshot-3.jpg'
+          req=urllib.request.Request(url,headers={'User-Agent':'AnteprimaNews editorial verification (https://www.anteprimanews.com/contatti.html)'})
+          with urllib.request.urlopen(req,timeout=25) as r:
+              raw=r.read(4000000)
+          assert hashlib.sha1(raw).hexdigest()=='d395fd8b1aa5310b07f4bb6fd10bf6260b551636'
+          src=Image.open(io.BytesIO(raw)).convert('RGB')
+          assert src.size==(1280,544)
+          im=Image.new('RGB',(1080,1350),'#111111')
+          d=ImageDraw.Draw(im)
+          def font(name,size): return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+name+'.ttf',size)
+          serif='DejaVuSerif'; bold='DejaVuSerif-Bold'; sans='DejaVuSans'
+          ivory='#f3ebdb'; red='#c33737'
+          d.text((70,58),'Anteprima',font=font(bold,46),fill=ivory)
+          d.text((70+d.textlength('Anteprima',font=font(bold,46)),58),'.',font=font(bold,46),fill=red)
+          d.text((1010,82),'FRAME CULT',font=font(sans,25),fill=ivory,anchor='ra')
+          d.line((70,143,1010,143),fill=red,width=3)
+          im.paste(src.crop((0,0,1080,544)),(0,173))
+          d.rectangle((70,770,128,776),fill=red)
+          lines=[('“Someone very dear?',64),('A kindred spirit?”',64),('“A dragon.”',90)]
+          for (s,z),y in zip(lines,[803,885,986]):
+              assert d.textlength(s,font=font(serif,z))<940
+              d.text((70,y),s,font=font(serif,z),fill=ivory)
+          d.line((70,1129,1010,1129),fill='#49443d',width=2)
+          d.text((70,1160),'Sintel',font=font(bold,45),fill=ivory)
+          d.text((70,1224),'COLIN LEVY  /  2010',font=font(sans,25),fill=ivory)
+          out=io.BytesIO();im.save(out,format='JPEG',quality=92,subsampling=0,optimize=True)
+          raw=out.getvalue(); print('CARD_SHA256='+hashlib.sha256(raw).hexdigest())
+          b64=base64.b64encode(raw).decode()
+          for i in range(0,len(b64),6000): print('CARD_DATA='+b64[i:i+6000])
+          print('CARD_END')
+          PY
