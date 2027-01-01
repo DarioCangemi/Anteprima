@@ -47,6 +47,23 @@ class EditorialTests(unittest.TestCase):
                 os.chdir(old)
                 update.local_photo_dimensions.cache_clear()
 
+    def test_home_lead_rotates_after_four_hours(self):
+        from datetime import datetime, timedelta
+        from unittest.mock import patch
+        now=datetime(2027,1,1,12,tzinfo=update.ROME)
+        def row(i,h,priority):
+            ts=(now-timedelta(hours=h)).isoformat()
+            return dict(id=i,title=i,section="cinema",published=ts,source_published=ts,priority=priority)
+        older=row("important",4,5)
+        fresh=row("newest",1,2)
+        medium=row("priority",2,4)
+        with patch.object(update,"editorial_image",return_value=None):
+            self.assertEqual(update.home_lead([older,fresh,medium],now),medium)
+            self.assertEqual(update.home_lead([older,fresh,medium],now+timedelta(hours=2)),fresh)
+            self.assertEqual(update.home_lead([older,fresh,medium],now+timedelta(hours=7)),fresh)
+            self.assertEqual(update.home_lead([older],now),older)
+            self.assertIsNone(update.home_lead([],now))
+
     def test_frontpage_unique_recent_and_weekly_content(self):
         from datetime import datetime, timedelta
         from unittest.mock import patch

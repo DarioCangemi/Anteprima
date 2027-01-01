@@ -2607,9 +2607,16 @@ def home_news(arts, now):
 def home_lead(news, now):
     if not news:
         return None
-    # Rank by editorial importance only among the very latest news, never old material.
-    return max([a for a in news if is_home_fresh(a, now, 12)] or
-               [a for a in news if is_home_fresh(a, now, 24)] or news[:5], key=editorial_rank)
+    # Rank by editorial importance only among stories published within four hours.
+    # In a quiet edition, prefer the newest verified story, not yesterday's priority.
+    dated=[(dt,a) for a in news if (dt:=confirmed_publication(a)) and dt<=now]
+    if not dated:
+        return None
+    recent=[a for dt,a in dated if now-dt < timedelta(hours=4)]
+    if recent:
+        return max(recent,key=editorial_rank)
+    newest=max(dt for dt,_ in dated)
+    return max([a for dt,a in dated if dt==newest],key=editorial_rank)
 
 
 def fresh_section_items(arts,key,shown,now):
