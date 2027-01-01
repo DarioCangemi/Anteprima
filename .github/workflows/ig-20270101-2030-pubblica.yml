@@ -1,0 +1,91 @@
+name: Anteprima | pubblica fondo cinema 1 gennaio 2030
+"on":
+  push:
+    branches: [ig-20270101-2030-fondo]
+    paths: ['.github/workflows/ig-20270101-2030-pubblica.yml']
+permissions: {}
+concurrency: anteprimanews-20270101-2030
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica fondo cinema 1 gennaio 2030'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Controlla asset, profilo, duplicati e pubblica una volta
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import datetime,hashlib,json,os,re,time,urllib.request,urllib.error,urllib.parse
+          from zoneinfo import ZoneInfo
+          def require(test,msg):
+              if not test: raise SystemExit(msg)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo('Europe/Rome'))
+              require(now.date().isoformat()=='2027-01-01' and 1230<=now.hour*60+now.minute<1285,'Fascia non attiva.')
+          timely()
+          token=os.environ['TOKEN'].strip(); user=os.environ['ACCOUNT'].strip()
+          require(re.fullmatch(r'[0-9]{10,25}',user) and token and token.isascii() and not any(c.isspace() for c in token),'Segreti IG non validi.')
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          def graph(path,label,post=False,**params):
+              timely()
+              url='https://graph.facebook.com/v25.0/'+path
+              encoded=urllib.parse.urlencode(params)
+              req=urllib.request.Request(url if post else url+'?'+encoded,data=encoded.encode() if post else None,headers={'Authorization':'Bearer '+token})
+              try:
+                  with client.open(req,timeout=35) as response: return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data={}
+                  try: data=json.load(ex).get('error',{})
+                  except Exception: pass
+                  codes=[str(x) for x in (data.get('code'),data.get('error_subcode')) if type(x)==int]
+                  raise SystemExit(label+' / HTTP '+str(ex.code)+' / Meta '+ ' '.join(codes))
+              except Exception: raise SystemExit(label+' / Risposta non confermata, non ripetere.')
+          def ident(row):
+              x=str(row.get('id',''))
+              require(re.fullmatch(r'\d+',x),'ID non confermato.')
+              return x
+          raw='https://raw.githubusercontent.com/DarioCangemi/Anteprima/45b55387299e59a77fb68fd5c92bd6b02604cb5a/social/01gen/2030-fondo/'
+          digests=['407a337467442b61466d0dbfd7ba4ccd454a8c0432b257e07a5ecbc71173b8ce','66e24df7a33fa06d0dd964a9c24bb47391f335ea2615601938478cb8531441e7','a9cc8ae75668f734a3aee57f9b0c4a228ba1cfd36d876bd39107c511e467c388','77b72f6446d57c3d92094b746f34cdfe6e0a739d132886c2472a05d5890e7014']
+          for i,digest in enumerate(digests,1):
+              for delay in (0,3,7):
+                  time.sleep(delay)
+                  try:
+                      with client.open(raw+f'{i:02}.jpg',timeout=20) as r:
+                          require(r.headers.get_content_type()=='image/jpeg' and hashlib.sha256(r.read(5000000)).hexdigest()==digest,'Tavola non conforme.')
+                      break
+                  except OSError: continue
+              else: raise SystemExit('Tavola non disponibile.')
+          with client.open(raw+'copy.txt',timeout=20) as r: caption=r.read(10000).decode('utf-8')
+          require(caption.startswith('Il decreto del 30 dicembre destina altri 50 milioni al tax credit:') and 'CC BY-SA 4.0' in caption,'Caption non valida.')
+          account=graph(user,'Profilo',fields='id,username')
+          require(ident(account)==user and account.get('username')=='anteprimanews','Profilo discordante.')
+          def unique():
+              recent=graph(user+'/media','Duplicati',fields='caption',limit=50)['data']
+              for m in recent:
+                  c=(m.get('caption') or '').casefold()
+                  require(not (c.startswith(caption[:55].casefold()) or ('50 milioni' in c and ('tax credit' in c or 'fondo cinema' in c))),'Notizia già presente.')
+          unique()
+          def stage(label,**opts):
+              ref=ident(graph(user+'/media',label,True,**opts))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  state=graph(ref,label,fields='status_code').get('status_code')
+                  if state=='FINISHED': return ref
+                  require(state=='IN_PROGRESS',label+' / Preparazione non riuscita.')
+              raise SystemExit(label+' / Timeout senza pubblicazione.')
+          children=[stage('Tavola '+str(i),image_url=raw+f'{i:02}.jpg',is_carousel_item='true') for i in range(1,5)]
+          ref=stage('Carosello',media_type='CAROUSEL',children=','.join(children),caption=caption)
+          unique()
+          mid=ident(graph(user+'/media_publish','Invio unico',True,creation_id=ref))
+          print('Meta ha accettato l’invio; controllo consegna.',flush=True)
+          time.sleep(3)
+          result=graph(mid,'Conferma',fields='id,permalink,media_type,username,caption,children{id}')
+          link=result.get('permalink','')
+          require(ident(result)==mid and result.get('username')=='anteprimanews' and re.fullmatch(r'https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?',link),'Permalink o profilo non confermato.')
+          require(result.get('media_type')=='CAROUSEL_ALBUM' and result.get('caption')==caption and len(result.get('children',{}).get('data',[]))==4,'Formato o caption discordanti.')
+          print('VERIFICATO META / '+link,flush=True)
+          
