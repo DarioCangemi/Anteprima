@@ -1,6 +1,70 @@
 {
  "articles": [
   {
+   "id": "550e137d660d",
+   "section": "tv",
+   "title": "Capodanno in Musica, Canale 5 va in diretta da Alghero con Panicucci",
+   "summary": "Per la prima volta il Capodanno televisivo di Mediaset si svolge in Sardegna, sulla Banchina Dogana. Tra gli artisti Gigi D'Alessio, The Kolors e Patty Pravo. Su Rai 1 va L'Anno che Verrà da Palermo.",
+   "body": "Giovedì 31 dicembre 2026 Canale 5 trasmette in diretta da Alghero Capodanno in Musica, condotto da Federica Panicucci. È la prima volta che lo show di Capodanno di Mediaset si svolge in Sardegna. Il palco è sulla Banchina Dogana, affacciata sul mare.\n\nIl comunicato diffuso da Mediaset il 15 dicembre indica undici nomi: Baby K, Gigi D'Alessio, LDA, Marco Carta, Marco Masini, Patty Pravo, Righeira, Samurai Jay, Sarah Toscano, The Kolors e Vida Loca. Sono previsti anche collegamenti con altre località dell'isola, con esibizioni musicali. La regia è di Luigi Antonini, e la serata va in onda anche sulle frequenze di R101, radio partner dell'iniziativa.\n\nNella stessa fascia oraria Rai 1 trasmette L'Anno che Verrà in diretta da Palermo, condotto da Marco Liorni.",
+   "slug": "capodanno-in-musica-canale-5-va-in-diretta-da-alghero-con-pa-550e13",
+   "tags": [
+    "Federica Panicucci",
+    "Capodanno in Musica",
+    "Gigi D'Alessio"
+   ],
+   "scene": "palco",
+   "work": "Capodanno in Musica",
+   "source": "TvBlog",
+   "url": "https://www.tvblog.it/post/capodanno-in-musica-federica-panicucci-da-alghero-per-canale-5-da-gigi-dalessio-ai-the-kolors-il-cast-della-serata",
+   "source_published": "2026-12-31T12:00:11+00:00",
+   "published": "2027-01-01T23:20:53.385734+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Capodanno in Musica, Federica Panicucci da Alghero per Canale 5: da Gigi D’Alessio ai The Kolors, il cast della serata",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Federica_Panicucci,_Capodanno_2024,_Genova.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Comune di Genova",
+    "subject": "Federica Panicucci",
+    "file": "File:Federica Panicucci, Capodanno 2024, Genova.jpg",
+    "width": 1000,
+    "height": 1500,
+    "path": "/foto/notizie/8d02f592df9be14c4cd7.webp"
+   }
+  },
+  {
+   "id": "a5260fb912df",
+   "section": "attualita",
+   "title": "Sanremo 2027, cover il giovedì e Serata Performance il venerdì",
+   "summary": "Cambia la struttura del Festival condotto da Stefano De Martino: la scelta dell'Eurovision passa dal vincitore assoluto al premio della nuova serata. In gara 25 Big, compresi Jalisse e Salmo.",
+   "body": "La 77ª edizione del Festival di Sanremo si terrà da martedì 16 a sabato 20 febbraio 2027 al Teatro Ariston, con Stefano De Martino alla conduzione e alla direzione artistica, al posto di Carlo Conti.\n\nLa serata delle cover è stata anticipata a giovedì 18 febbraio e avrà una classifica separata da quella del vincitore assoluto. Venerdì 19 febbraio debutta la Serata Performance: i Campioni dovranno proporre una nuova versione del brano in gara, intervenendo su arrangiamento, scenografia o interpretazione.\n\nCambia anche la scelta dell'artista che rappresenterà l'Italia all'Eurovision Song Contest 2027. Non sarà necessariamente il vincitore del Festival, ma l'artista premiato nella Serata Performance, con il voto del pubblico e di una giuria internazionale istituita per l'occasione.",
+   "slug": "sanremo-2027-cover-il-giovedi-e-serata-performance-il-venerd-a5260f",
+   "tags": [
+    "Stefano De Martino",
+    "Festival di Sanremo",
+    "Jalisse"
+   ],
+   "scene": "palco",
+   "work": "Festival di Sanremo 2027",
+   "source": "BadTaste",
+   "url": "https://www.badtaste.it/articoli/sanremo-2027-inizia-il-conto-alla-rovescia-stefano-de-martino-cambia-le-regole-del-festival",
+   "source_published": "2027-01-01T15:59:03+00:00",
+   "published": "2027-01-01T23:20:53.385734+00:00",
+   "priority": 4,
+   "cited": true,
+   "original_title": "Sanremo 2027, inizia il conto alla rovescia: Stefano De Martino cambia le regole del Festival",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Stefano_De_Martino_2024_Funweek.png",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Funweek.it",
+    "subject": "Stefano De Martino",
+    "file": "File:Stefano De Martino 2024 Funweek.png",
+    "path": "/foto/notizie/0c85c61d067744f3d154.webp"
+   }
+  },
+  {
    "id": "7873f51ecac6",
    "section": "tv",
    "title": "Capodanno 2027 su Rai 1: alle 21.30 La bella addormentata nel bosco",
@@ -14258,8 +14322,6 @@
   }
  ],
  "seen": [
-  "6393372b1982",
-  "950a3b9b9bcb",
   "a446d1b9868b",
   "cf96f3155ec1",
   "195ff592e1e8",
@@ -18257,7 +18319,9 @@
   "c0fc9fcb0a23",
   "f8739d0fff7c",
   "420199d7e8f4",
-  "7873f51ecac6"
+  "7873f51ecac6",
+  "550e137d660d",
+  "a5260fb912df"
  ],
  "version": 4,
  "digests": [
@@ -24049,35 +24113,41 @@
   "la valle dei sorrisi": {
    "retry_after": "2027-01-06T21:02:56.868039+00:00",
    "catalog_file": "Michele Riondino al Lucca Film Festival.jpg"
+  },
+  "federica panicucci": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Federica_Panicucci,_Capodanno_2024,_Genova.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Comune di Genova",
+    "subject": "Federica Panicucci",
+    "file": "File:Federica Panicucci, Capodanno 2024, Genova.jpg",
+    "width": 1000,
+    "height": 1500,
+    "path": "/foto/notizie/8d02f592df9be14c4cd7.webp"
+   },
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
-  "day": "2027-01-01",
-  "attempts": 46,
-  "rejected": 20,
-  "last_checked": "2027-01-01T23:20:52.587631+01:00",
+  "day": "2027-01-02",
+  "attempts": 2,
+  "rejected": 0,
+  "last_checked": "2027-01-02T00:20:53.385734+01:00",
   "sources_pending": 0,
-  "feeds_live": 84,
+  "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 247,
+  "candidates_available": 249,
   "candidates_selected": 36,
-  "triage": 17,
+  "triage": 1,
   "outcomes": {
-   "selezione economica candidati": 17,
-   "revisione: rifiuto del caporedattore": 3,
-   "accettata": 22,
-   "parola del filtro nel testo scritto": 3,
-   "selezione: altro rifiuto": 7,
-   "correzione formale supplementare": 3,
-   "doppione dopo la bozza": 4,
-   "sezione non valida": 1,
-   "selezione: duplicato": 3,
-   "selezione: fuori perimetro": 2,
-   "selezione: evidenza insufficiente": 1
+   "selezione economica candidati": 1,
+   "correzione formale supplementare": 1,
+   "accettata": 2
   },
   "triage_selected": 16,
-  "repairs": 3
+  "repairs": 1
  },
  "editorial_audit": {
   "day": "2027-01-01",
@@ -24345,13 +24415,13 @@
   }
  ],
  "image_health": {
-  "specific": 317,
+  "specific": 319,
   "context": 39,
   "manual": 6,
   "legacy": 1,
   "missing": 210,
-  "total": 573,
+  "total": 575,
   "queue": 2,
-  "checked": "2027-01-01T23:20:52.587631+01:00"
+  "checked": "2027-01-02T00:20:53.385734+01:00"
  }
 }
