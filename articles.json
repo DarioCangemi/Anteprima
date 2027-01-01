@@ -468,15 +468,15 @@
    "cited": true,
    "original_title": "Alicia Keys Set to Return as Grammys Host for First Time Since 2020",
    "news_image": {
-    "source": "https://commons.wikimedia.org/wiki/File:Alicia_Keys_Way_Out_West_2013.jpg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "author": "Kim Metso",
-    "subject": "Alicia Keys al festival Way Out West di Göteborg, 2013",
-    "file": "File:Alicia Keys Way Out West 2013.jpg",
-    "width": 3216,
-    "height": 2140,
-    "path": "/foto/notizie/94ea93fd9cbb882f2be8.webp"
+    "source": "https://commons.wikimedia.org/wiki/File:Alicia_Keys_at_Apple_kickoff.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Tessa Bury",
+    "subject": "Alicia Keys al pianoforte durante l’evento per i 50 anni di Apple alla Grand Central Terminal di New York, 13 marzo 2026 (foto d’archivio)",
+    "file": "File:Alicia Keys at Apple kickoff.jpg",
+    "width": 3911,
+    "height": 3129,
+    "path": "/foto/notizie/bad636a993ebffab554a.webp"
    }
   },
   {
@@ -13775,6 +13775,17 @@
     "https://www.quotidiano.net/magazine/cinema-serie-tv/capri-hollywood-da-mara-venier-a-bae-doona-e-catherine-hardwicke-tutti-gli-ospiti-festival-08d04855"
    ],
    "published": "2026-12-31T10:43:15.540072+01:00",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Olivier_Assayas-8094.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Harald Krichel",
+    "subject": "Olivier Assayas a Venezia, 31 agosto 2025 (foto d’archivio, non del premio a Capri)",
+    "file": "File:Olivier Assayas-8094.jpg",
+    "width": 6375,
+    "height": 4781,
+    "path": "/foto/notizie/3bdc9c7ac80d0295e2cf.webp"
+   },
    "context_image": {
     "source": "https://commons.wikimedia.org/wiki/File:Sala_cine.jpg",
     "license": "CC BY-SA 4.0",
@@ -13786,17 +13797,6 @@
     "height": 2322,
     "path": "/foto/notizie/7c16581fcb2962047ec9.webp",
     "context": true
-   },
-   "news_image": {
-    "source": "https://commons.wikimedia.org/wiki/File:Olivier_Assayas-8094.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "Harald Krichel",
-    "subject": "Olivier Assayas a Venezia, 31 agosto 2025 (foto d’archivio, non del premio a Capri)",
-    "file": "File:Olivier Assayas-8094.jpg",
-    "width": 6375,
-    "height": 4781,
-    "path": "/foto/notizie/3bdc9c7ac80d0295e2cf.webp"
    }
   },
   {
@@ -23933,6 +23933,10 @@
   "alexandre heboyan": {
    "retry_after": "2027-01-06T18:21:22.136686+00:00",
    "catalog_file": null
+  },
+  "rocky sono io anthony ippolito": {
+   "retry_after": "2027-01-06T19:04:02.356863+00:00",
+   "catalog_file": "Anthony Ippolito at TIFF 2026 01.jpg"
   }
  },
  "image_archive_cursor": 402,
@@ -24236,6 +24240,6 @@
   "missing": 210,
   "total": 572,
   "queue": 2,
-  "checked": "2027-01-01T19:41:53.431186+01:00"
+  "checked": "2027-01-01T20:04:02.849769+01:00"
  }
 }
