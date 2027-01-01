@@ -1,6 +1,37 @@
 {
  "articles": [
   {
+   "id": "114305adb178",
+   "section": "cinema",
+   "title": "Werwulf di Robert Eggers arriva nelle sale italiane con Universal",
+   "summary": "Dopo Nosferatu, Eggers affronta il lupo mannaro con Aaron Taylor-Johnson e Lily-Rose Depp di nuovo protagonisti. Il film è distribuito in Italia da Universal Pictures Italia.",
+   "body": "Werwulf, il nuovo film di Robert Eggers, esce oggi nelle sale italiane, 1° gennaio, distribuito da Universal Pictures Italia. Nei ruoli principali tornano Aaron Taylor-Johnson e Lily-Rose Depp, già insieme in Nosferatu.\n\nDopo il vampiro, il regista si confronta con il lupo mannaro, altra figura fondativa dell'horror. Eggers ha raccontato di essersi chiesto quale fosse l'opera horror più cupa che potesse realizzare personalmente.\n\nIl suo percorso comincia con The Witch, premiato per la miglior regia al Sundance nel gennaio 2015 e distribuito da A24, con Anya Taylor-Joy all'esordio. Seguono The Lighthouse e The Northman. Il successo commerciale di Nosferatu ha poi consolidato il suo ruolo nell'horror contemporaneo e gli ha lasciato ampia libertà nella scelta del progetto successivo.",
+   "slug": "werwulf-di-robert-eggers-arriva-nelle-sale-italiane-con-univ-114305",
+   "tags": [
+    "Robert Eggers",
+    "Aaron Taylor-Johnson",
+    "Lily-Rose Depp"
+   ],
+   "scene": "sala",
+   "work": "Werwulf",
+   "source": "ComingSoon",
+   "url": "https://www.comingsoon.it/cinema/news/werwulf-il-lupo-mannaro-secondo-robert-eggers-tra-la-cupezza-assoluta-del/n238220/",
+   "source_published": "2027-01-01T09:30:00+00:00",
+   "published": "2027-01-01T12:20:56.439671+00:00",
+   "priority": 4,
+   "cited": true,
+   "original_title": "Werwulf, il lupo mannaro secondo Robert Eggers: tra la cupezza assoluta del Male e la tenue luce dell'Amore",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Eggers_-_The_Witch,Fantastic_Fest_2015-1667_(28894993650)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Anna Hanks from Austin, Texas, USA",
+    "subject": "Robert Eggers",
+    "file": "File:Robert Eggers - The Witch,Fantastic Fest 2015-1667 (28894993650) (cropped).jpg",
+    "path": "/foto/notizie/7f5e75888e2c8d6cc3b8.webp"
+   }
+  },
+  {
    "id": "c9d63c542943",
    "section": "tv",
    "title": "Ascolti TV, Capodanno: L'Anno che Verrà su Rai 1 al 37,4%",
@@ -13971,10 +14002,6 @@
   }
  ],
  "seen": [
-  "ad8e1b31e6fd",
-  "2398e6aeb5f1",
-  "f77b7a5de15b",
-  "2a16dd21f157",
   "162480bc8c5f",
   "d9282be541d8",
   "c0a621781c86",
@@ -17970,7 +17997,11 @@
   "274e1d6a34e7",
   "e3739e0d7701",
   "a3460e50e71e",
-  "c9d63c542943"
+  "c9d63c542943",
+  "bba2152cf1f6",
+  "ec3eed9e444b",
+  "79261e572615",
+  "114305adb178"
  ],
  "version": 4,
  "digests": [
@@ -23559,29 +23590,29 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-01",
-  "attempts": 36,
-  "rejected": 19,
-  "last_checked": "2027-01-01T12:20:51.453719+01:00",
+  "attempts": 40,
+  "rejected": 20,
+  "last_checked": "2027-01-01T13:20:56.439671+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
   "candidates_available": 219,
   "candidates_selected": 36,
-  "triage": 11,
+  "triage": 12,
   "outcomes": {
-   "selezione economica candidati": 11,
+   "selezione economica candidati": 12,
    "revisione: rifiuto del caporedattore": 3,
-   "accettata": 16,
+   "accettata": 17,
    "parola del filtro nel testo scritto": 3,
    "selezione: altro rifiuto": 7,
    "correzione formale supplementare": 1,
-   "doppione dopo la bozza": 1,
+   "doppione dopo la bozza": 3,
    "sezione non valida": 1,
-   "selezione: duplicato": 2,
+   "selezione: duplicato": 3,
    "selezione: fuori perimetro": 2,
    "selezione: evidenza insufficiente": 1
   },
-  "triage_selected": 16,
+  "triage_selected": 14,
   "repairs": 1
  },
  "editorial_audit": {
@@ -23850,13 +23881,13 @@
   }
  ],
  "image_health": {
-  "specific": 306,
+  "specific": 307,
   "context": 40,
   "manual": 7,
   "legacy": 1,
   "missing": 213,
-  "total": 567,
+  "total": 568,
   "queue": 2,
-  "checked": "2027-01-01T12:20:51.453719+01:00"
+  "checked": "2027-01-01T13:20:56.439671+01:00"
  }
 }
