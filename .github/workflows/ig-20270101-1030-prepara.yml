@@ -1,0 +1,108 @@
+name: Anteprima | preparazione Capodarte 1 gennaio 1030
+"on":
+  push:
+    branches: [ig-20270101-1030-capodarte]
+    paths: ['.github/workflows/ig-20270101-1030-prepara.yml']
+permissions:
+  contents: write
+concurrency: anteprima-20270101-1030-prepara
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Prepara Capodarte 1 gennaio 1030'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20270101-1030-capodarte
+      - name: Renderizza e valida quattro JPEG
+        shell: bash
+        run: |
+          test "$(git branch --show-current)" = "ig-20270101-1030-capodarte"
+          python -c "import PIL" || python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw, ImageFont
+          from pathlib import Path
+          import hashlib, subprocess, datetime
+          from zoneinfo import ZoneInfo
+          assert datetime.datetime.now(ZoneInfo("Europe/Rome")).date().isoformat()=="2027-01-01"
+          out=Path("social/01gen/1030-capodarte")
+          out.mkdir(parents=True,exist_ok=False)
+          photo=Path("foto/notizie/31d2b843bee2119508a2.webp").read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(photo)).encode()+b"\0"+photo).hexdigest()=="7feeb6429b5f522b81ae06257cec05aacbb3d9b7"
+          src=Image.open("foto/notizie/31d2b843bee2119508a2.webp").convert("RGB")
+          assert src.width>=1000 and src.height>=650
+          iv="#F0EEE3"; black="#181818"; red="#B90E24"; grey="#CCC9BF"
+          def font(size,bold=False,serif=False):
+              name=("LiberationSerif" if serif else "LiberationSans")+("-Bold" if bold else "-Regular")+".ttf"
+              return ImageFont.truetype(str(next(Path("/usr/share/fonts/truetype").rglob(name))),size)
+          def text(d,x,y,s,size,col=iv,bold=False,serif=False,spacing=12):
+              f=font(size,bold,serif)
+              bounds=d.multiline_textbbox((x,y),s,font=f,spacing=spacing)
+              assert bounds[2]<=1014 and bounds[3]<1350,(s,bounds)
+              d.multiline_text((x,y),s,font=f,fill=col,spacing=spacing)
+          def canvas(n,light=False):
+              bg=iv if light else black
+              fg=black if light else iv
+              im=Image.new("RGB",(1080,1350),bg); d=ImageDraw.Draw(im)
+              d.rectangle((0,0,1080,121),fill=iv)
+              text(d,70,30,"Anteprima.",55,black,True,True)
+              text(d,746,44,"CINEMA / NEWS",26,red,True)
+              d.line((70,1240,1010,1240),fill="#827E77",width=2)
+              text(d,70,1268,"ANTEPRIMANEWS.COM",25,fg,True)
+              text(d,898,1268,f"{n:02d} / 04",25,fg,True)
+              return im,d,fg
+          def save(im,n):
+              im.save(out/f"{n:02d}.jpg",quality=94,subsampling=0,optimize=True)
+          im,d,fg=canvas(1)
+          im.paste(ImageOps.fit(src,(1080,810),method=Image.Resampling.LANCZOS,centering=(.5,.5)),(0,122))
+          text(d,70,960,"Capodanno a Roma:\n4 film a ingresso libero",66,iv,True,True,7)
+          text(d,70,1128,"Oggi, 1° gennaio, alla Casa del Cinema e al MACRO.",32)
+          text(d,70,1190,"Casa del Cinema · foto d’archivio",23,grey)
+          save(im,1)
+          im,d,fg=canvas(2,True)
+          text(d,70,174,"VILLA BORGHESE",29,red,True)
+          text(d,70,240,"Casa del Cinema",78,black,True,True)
+          text(d,70,390,"17:00",64,red,True)
+          text(d,70,478,"Sacro GRA",68,black,True,True)
+          text(d,70,570,"Il documentario di Gianfranco Rosi,\nLeone d’oro a Venezia nel 2013.",38,black)
+          d.line((70,715,1010,715),fill="#B6B2A9",width=2)
+          text(d,70,770,"19:00",64,red,True)
+          text(d,70,858,"Estate romana",68,black,True,True)
+          text(d,70,950,"Matteo Garrone racconta la capitale\nalla vigilia del Giubileo del 2000.",38,black)
+          text(d,70,1164,"Largo Marcello Mastroianni, 1",30,black)
+          save(im,2)
+          im,d,fg=canvas(3)
+          text(d,70,174,"VIA NIZZA",29,red,True)
+          text(d,70,240,"MACRO",96,iv,True,True)
+          text(d,70,390,"16:00",64,red,True)
+          text(d,70,478,"Four Rooms",68,iv,True,True)
+          text(d,70,570,"Quattro registi, tra cui Tarantino,\nquattro storie in un albergo.",38,iv)
+          d.line((70,715,1010,715),fill="#827E77",width=2)
+          text(d,70,770,"18:00",64,red,True)
+          text(d,70,858,"L’ultimo Capodanno",68,iv,True,True)
+          text(d,70,950,"La notte di San Silvestro diventa\ncommedia nera per Marco Risi.",38,iv)
+          text(d,70,1164,"Via Nizza, 138",30,grey)
+          save(im,3)
+          im,d,fg=canvas(4,True)
+          text(d,70,180,"CAPODARTE 2027",29,red,True)
+          text(d,70,280,"0 €",222,red,True,True)
+          text(d,70,550,"Ingresso libero",76,black,True,True)
+          text(d,70,674,"Fino a esaurimento dei posti.\nQuattro proiezioni in due sedi,\nsolo oggi, 1° gennaio.",43,black)
+          d.line((70,900,1010,900),fill="#B6B2A9",width=2)
+          text(d,70,954,"Il programma della Casa del Cinema\napre le celebrazioni dei cinquant’anni\ndell’Estate Romana.",36,black)
+          text(d,70,1164,"Salva gli orari.",31,red,True)
+          save(im,4)
+          caption="Il primo giorno del 2027, quattro film a ingresso libero a Roma. Rosi e Garrone alla Casa del Cinema, Four Rooms e L’ultimo Capodanno al MACRO. Ingresso fino a esaurimento dei posti. Salva il programma per oggi.\n\nFoto di copertina: Lalupa / Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), ritagliata; adattamento della foto sotto la stessa licenza. #Capodarte #CinemaRoma"
+          (out/"copy.txt").write_text(caption,encoding="utf-8")
+          (out/"fonti.md").write_text("Articolo: https://www.anteprimanews.com/notizie/roma-inaugura-il-2027-al-cinema-da-garrone-a-tarantino-quatt-8d9014.html\nPubblicato 30 dicembre 2026; evento 1 gennaio 2027.\nhttps://culture.roma.it/evento-capodarte/capodarte-50-anni-di-estate-romana/\nhttps://culture.roma.it/evento-capodarte/new-years-stories/\nFoto: https://commons.wikimedia.org/wiki/File:Villa_Borghese_-_Casa_del_Cinema_P1020818.JPG — Lalupa, CC BY-SA 4.0; crop e adattamento foto stessa licenza. Fonte file: foto/notizie/31d2b843bee2119508a2.webp, Git blob verificato.\nUTM: https://www.anteprimanews.com/notizie/roma-inaugura-il-2027-al-cinema-da-garrone-a-tarantino-quatt-8d9014.html?utm_source=instagram&utm_medium=social&utm_campaign=anteprima_news&utm_content=roma-inaugura-il-2027-al-cinema-da-garrone-a-tarantino-quatt-8d9014\n",encoding="utf-8")
+          items=sorted(out.glob("*.jpg"))+[out/"copy.txt",out/"fonti.md"]
+          for f in items:
+              if f.suffix==".jpg":
+                  with Image.open(f) as im: assert im.size==(1080,1350) and im.format=="JPEG"; im.verify()
+              print(f.name,hashlib.sha256(f.read_bytes()).hexdigest())
+          (out/"sha256.txt").write_text("\n".join(hashlib.sha256(f.read_bytes()).hexdigest()+"  "+f.name for f in items)+"\n")
+          PY
+          git add -- social/01gen/1030-capodarte
+          git -c user.name='Anteprima News' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Asset Capodarte 1 gennaio 1030'
+          git push origin HEAD:refs/heads/ig-20270101-1030-capodarte
