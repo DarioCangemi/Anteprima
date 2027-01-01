@@ -23854,8 +23854,18 @@
    "catalog_file": "Palermo Teatro Politeama night.jpg"
   },
   "alicia keys conduce i grammy 2027": {
-   "retry_after": "2027-01-06T18:08:35.242104+00:00",
-   "catalog_file": "SwizzBeatzAliciaKeys-byPhilipRomano.jpg"
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Alicia_Keys_at_Apple_kickoff.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Tessa Bury",
+    "subject": "Alicia Keys al pianoforte durante l’evento per i 50 anni di Apple alla Grand Central Terminal di New York, 13 marzo 2026 (foto d’archivio)",
+    "file": "File:Alicia Keys at Apple kickoff.jpg",
+    "width": 3911,
+    "height": 3129,
+    "path": "/foto/notizie/bad636a993ebffab554a.webp"
+   },
+   "catalog_file": "Alicia Keys at Apple kickoff.jpg"
   }
  },
  "image_archive_cursor": 402,
@@ -24159,6 +24169,6 @@
   "missing": 210,
   "total": 571,
   "queue": 2,
-  "checked": "2027-01-01T19:08:36.902776+01:00"
+  "checked": "2027-01-01T19:10:35.847834+01:00"
  }
 }
