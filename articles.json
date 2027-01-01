@@ -1,6 +1,40 @@
 {
  "articles": [
   {
+   "id": "c0fc9fcb0a23",
+   "section": "tv",
+   "title": "Rai Fiction, Che Dio ci aiuti 9 apre il 2027 su Rai 1",
+   "summary": "Dal 10 gennaio Tutte per Una, dal 12 Costanza 2, dal 25 Il Milanese. In programma anche Il Medico di Tutti con Rocco Papaleo e Game Over con Giuseppe Fiorello.",
+   "body": "La nona stagione di Che Dio ci aiuti va in onda su Rai 1 da giovedì 7 gennaio, con Francesca Chillemi nei panni di suor Azzurra, Giovanni Scifoni, Sara Drago e la partecipazione di Elena Sofia Ricci e Valeria Fabrizi. Lo ha detto la direttrice di Rai Fiction, Maria Pia Ammirati, in una conversazione con l'ANSA, illustrando un catalogo che unisce sequel attesi, volti consolidati e prime visioni.\n\nDa domenica 10 gennaio debutta Tutte per Una, sull'amicizia tra cinque donne: nel cast Bianca Guaccero, Nicole Grimaudo, Valeria Angelozzi, Grace Kicaj e Aurora Ruffino. Dal 12 gennaio torna Costanza 2, quattro prime serate tratte dai romanzi di Alessia Gazzola, girate tra Verona e Vicenza, con Miriam Dalmazio e Marco Rossetti. Il Milanese, con Alessandro Tedeschi e Vittoria Puccini, parte il 25 gennaio. La data de La preside non è ancora stata fissata.",
+   "slug": "rai-fiction-che-dio-ci-aiuti-9-apre-il-2027-su-rai-1-c0fc9f",
+   "tags": [
+    "Maria Pia Ammirati",
+    "Che Dio ci aiuti",
+    "Tutte per Una"
+   ],
+   "scene": "tv",
+   "work": "",
+   "source": "ANSA Cultura e Spettacoli",
+   "url": "https://www.ansa.it/sito/notizie/cultura/tv/2027/01/01/ammirati-la-fiction-rai-riparte-dalle-donne-tra-novita-e-ritorni_da087fcf-5247-44f4-8b0a-d9c37be4b270.html",
+   "source_published": "2027-01-01T15:06:00+00:00",
+   "published": "2027-01-01T15:20:52.343032+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Ammirati, 'la fiction Rai riparte dalle donne, tra novità e ritorni'",
+   "context_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Television_studio_HTV.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Krish Dulal",
+    "subject": "Telecamera in uno studio televisivo",
+    "file": "File:Television studio HTV.jpg",
+    "width": 4256,
+    "height": 2848,
+    "path": "/foto/notizie/210fd10014610165da18.webp",
+    "context": true
+   }
+  },
+  {
    "id": "52197c6ae325",
    "section": "cinema",
    "title": "The Debut di Jesse Eisenberg con Julianne Moore esce nelle sale il 1° gennaio",
@@ -14057,8 +14091,6 @@
   }
  ],
  "seen": [
-  "d9282be541d8",
-  "c0a621781c86",
   "cf2a87498ba4",
   "a7501d8c90de",
   "04acd71413fc",
@@ -18056,7 +18088,9 @@
   "ec3eed9e444b",
   "79261e572615",
   "114305adb178",
-  "52197c6ae325"
+  "52197c6ae325",
+  "05dea5079a01",
+  "c0fc9fcb0a23"
  ],
  "version": 4,
  "digests": [
@@ -23678,35 +23712,47 @@
     "path": "/foto/notizie/e04dfa483f73058dda23.webp"
    },
    "catalog_file": null
+  },
+  "che dio ci aiuti": {
+   "retry_after": "2027-01-06T15:21:43.729754+00:00",
+   "catalog_file": null
+  },
+  "maria pia ammirati": {
+   "retry_after": "2027-01-06T15:21:43.729754+00:00",
+   "catalog_file": null
+  },
+  "tutte per una": {
+   "retry_after": "2027-01-06T15:21:43.729754+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-01",
-  "attempts": 41,
+  "attempts": 43,
   "rejected": 20,
-  "last_checked": "2027-01-01T15:20:52.997101+01:00",
+  "last_checked": "2027-01-01T16:20:52.343032+01:00",
   "sources_pending": 0,
-  "feeds_live": 85,
+  "feeds_live": 84,
   "feeds_total": 89,
-  "candidates_available": 225,
+  "candidates_available": 233,
   "candidates_selected": 36,
-  "triage": 13,
+  "triage": 14,
   "outcomes": {
-   "selezione economica candidati": 13,
+   "selezione economica candidati": 14,
    "revisione: rifiuto del caporedattore": 3,
-   "accettata": 18,
+   "accettata": 19,
    "parola del filtro nel testo scritto": 3,
    "selezione: altro rifiuto": 7,
-   "correzione formale supplementare": 1,
-   "doppione dopo la bozza": 3,
+   "correzione formale supplementare": 3,
+   "doppione dopo la bozza": 4,
    "sezione non valida": 1,
    "selezione: duplicato": 3,
    "selezione: fuori perimetro": 2,
    "selezione: evidenza insufficiente": 1
   },
   "triage_selected": 16,
-  "repairs": 1
+  "repairs": 3
  },
  "editorial_audit": {
   "day": "2027-01-01",
@@ -23975,12 +24021,12 @@
  ],
  "image_health": {
   "specific": 310,
-  "context": 40,
+  "context": 41,
   "manual": 7,
   "legacy": 1,
   "missing": 211,
-  "total": 569,
+  "total": 570,
   "queue": 2,
-  "checked": "2027-01-01T15:20:52.997101+01:00"
+  "checked": "2027-01-01T16:20:52.343032+01:00"
  }
 }
