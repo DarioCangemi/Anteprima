@@ -1,0 +1,102 @@
+name: Anteprima | preparazione grafica Rocky
+on:
+  push:
+    branches: [ig-20270101-1630-rocky]
+    paths: ['.github/workflows/ig-20270101-1630-prepare.yml']
+permissions:
+  contents: write
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Prepara Rocky 1 gennaio 1630'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20270101-1630-rocky
+      - name: Genera e verifica tavole
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image,ImageDraw,ImageFont,ImageOps
+          from pathlib import Path
+          import urllib.request,hashlib,io,json
+          p=Path('social/01gen/1630-rocky'); p.mkdir(parents=True,exist_ok=True)
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'AnteprimaNews editorial graphics (anteprimanews.com)'}),timeout=30) as f: return f.read(12000000)
+          article='https://www.anteprimanews.com/notizie/rocky-sono-io-anthony-ippolito-non-sapevo-quante-scene-fosse-277d41.html'
+          assert b'Anthony Ippolito' in get(article)
+          src='https://upload.wikimedia.org/wikipedia/commons/b/b9/Anthony_Ippolito_-_I_Play_Rocky.jpg'
+          data=get(src)
+          assert hashlib.sha1(data).hexdigest()=='8cd8eb734f2617271b636fdff3fe230b40faab97'
+          photo=Image.open(io.BytesIO(data)).convert('RGB'); assert photo.size==(1500,2000)
+          ref=Image.open(io.BytesIO(get('https://raw.githubusercontent.com/DarioCangemi/Anteprima/ig-20270101-1430-werwulf/social/01gen/1430-werwulf/01.jpg'))).convert('RGB')
+          assert ref.size==(1080,1350)
+          iv='#f0eddf'; black='#191919'; red='#b50930'; gray='#c9c5b9'
+          def font(n,serif=False,bold=False):
+              family='DejaVuSerif' if serif else 'DejaVuSans'
+              return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+family+('-Bold' if bold else '')+'.ttf',n)
+          def text(d,x,y,s,n,color,serif=False,bold=False):
+              f=font(n,serif,bold); assert d.textlength(s,font=f)<=940,(s,n)
+              d.text((x,y),s,font=f,fill=color,anchor='lt')
+          def lines(d,x,y,ss,n,color,serif=False,bold=False,step=None):
+              for i,s in enumerate(ss): text(d,x,y+i*(step or int(n*1.35)),s,n,color,serif,bold)
+          def base(i,bg=black):
+              im=Image.new('RGB',(1080,1350),bg); im.paste(ref.crop((0,0,1080,122)),(0,0))
+              d=ImageDraw.Draw(im); col=iv if bg==black else black
+              d.line((70,1240,1010,1240),fill=gray if bg==black else black,width=2)
+              text(d,70,1272,'ANTEPRIMANEWS.COM',24,col,bold=True); text(d,900,1272,f'{i:02} / 04',24,col,bold=True)
+              return im,d
+          def save(im,i): im.save(p/f'{i:02}.jpg',quality=94,subsampling=0)
+          im,d=base(1)
+          # preserve full face: scale portrait to panel height and fill remaining width with ivory, no distorted crop.
+          panel=Image.new('RGB',(1080,720),iv)
+          pic=ImageOps.contain(photo,(1080,720),Image.Resampling.LANCZOS)
+          panel.paste(pic,(0,0))
+          pd=ImageDraw.Draw(panel)
+          pd.rectangle((pic.width,0,1080,720),fill=red)
+          for y,s in [(100,'50'),(290,'ANNI'),(352,'DI'),(414,'ROCKY')]:
+              f=font(180 if s=='50' else 47,True,True)
+              pd.text((pic.width+35,y),s,font=f,fill=iv,anchor='lt')
+          im.paste(panel,(0,122))
+          text(d,70,863,'Anthony Ippolito · foto d’archivio',23,gray)
+          lines(d,70,924,['Rocky, le scene nate','per caso sul set'],64,iv,True,True,77)
+          text(d,70,1120,'Il racconto di Anthony Ippolito.',37,iv)
+          save(im,1)
+          im,d=base(2,iv)
+          text(d,70,175,'01 / LA GENESI',26,red,bold=True)
+          lines(d,70,300,['Prima di diventare','una leggenda'],72,black,True,True,86)
+          d.rectangle((70,560,1010,571),fill=red)
+          lines(d,70,665,['Stallone scrisse Rocky e volle','interpretarlo. Il film di Peter','Farrelly ricostruisce la battaglia','per ottenere quel ruolo.'],42,black,step=63)
+          text(d,70,1100,'ROCKY SONO IO  /  2026',27,red,bold=True)
+          save(im,2)
+          im,d=base(3)
+          text(d,70,175,'02 / DIETRO LA MACCHINA DA PRESA',25,iv,bold=True)
+          text(d,70,320,'1976',200,iv,True,True)
+          d.rectangle((70,570,1010,582),fill=red)
+          lines(d,70,658,['Rocky fu tra i primi film a usare','la Steadicam. Ippolito ha incontrato','anche il suo inventore, Garrett Brown,','durante le riprese del biopic.'],40,iv,step=62)
+          save(im,3)
+          im,d=base(4,iv)
+          text(d,70,175,'03 / AL CINEMA',26,red,bold=True)
+          lines(d,70,298,['Le sorprese','della lavorazione'],67,black,True,True,85)
+          d.rectangle((70,555,1010,565),fill=red)
+          lines(d,70,638,['Ippolito racconta a ScreenWEEK','che molti momenti del film nacquero','da cambiamenti improvvisi sul set.','Oggi interpreta il giovane Stallone.'],40,black,step=62)
+          text(d,70,1100,'IN SALA DAL 31 DICEMBRE',32,red,bold=True)
+          save(im,4)
+          caption='Anthony Ippolito conosceva Rocky a memoria, ma non sapeva quanto della sua lavorazione fosse nato dall’improvvisazione. Nel film di Peter Farrelly, in sala dal 31 dicembre, interpreta Sylvester Stallone prima che diventasse una star. A ScreenWEEK ha raccontato anche l’incontro con Garrett Brown, inventore della Steadicam.\\n\\nFoto: Kevin Paul, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), ridimensionata.'
+          (p/'copy.txt').write_text(caption.replace('\\n','\n'),encoding='utf-8')
+          (p/'fonti.md').write_text('Articolo: '+article+'\nIntervista 31 dicembre 2026: https://www.screenweek.it/rocky-sono-io-anthony-ippolito-non-possiamo-fare-tutto-da-soli/\nFoto autentica Q&A 14 novembre 2026, Kevin Paul: https://commons.wikimedia.org/wiki/File:Anthony_Ippolito_-_I_Play_Rocky.jpg ; CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ ; ridimensionata senza alterazioni.\n',encoding='utf-8')
+          for i in range(1,5):
+              q=p/f'{i:02}.jpg'
+              assert Image.open(q).size==(1080,1350)
+              print(q.name,hashlib.sha256(q.read_bytes()).hexdigest())
+          
+          PY
+      - name: Salva solo il materiale editoriale
+        run: |
+          test "$(git branch --show-current)" = 'ig-20270101-1630-rocky'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'social/01gen/1630-rocky'
+          git commit -m 'Asset Rocky 1 gennaio 1630'
+          git push origin HEAD:refs/heads/ig-20270101-1630-rocky
