@@ -1,6 +1,73 @@
 {
  "articles": [
   {
+   "id": "2f0ab730ea02",
+   "section": "cinema",
+   "title": "Pirati dei Caraibi 6, Margot Robbie protagonista. Depp in trattative",
+   "summary": "Secondo Deadline, Sparrow sarebbe un personaggio terziario ma essenziale, affiancato da un nuovo protagonista maschile più giovane.",
+   "body": "Margot Robbie sarà la protagonista del sesto capitolo di Pirati dei Caraibi, secondo quanto riferisce Deadline. La testata riporta che Johnny Depp è in trattative per tornare nel ruolo di Jack Sparrow, ma con uno spazio narrativo ridotto: il personaggio sarebbe \"terziario, ma comunque essenziale\". Accanto a Robbie è previsto un nuovo protagonista maschile, più giovane. Si tratta di trattative, non di un accordo chiuso.\n\nL'ultimo film della saga risale a quasi dieci anni fa. Durante il tour promozionale di Ebenezer, Depp non ha confermato nulla. Ha detto che non rifiuterebbe una richiesta del produttore Jerry Bruckheimer, con cui ha una lunga amicizia, e che vorrebbe chiudere la saga \"con una nota migliore\".\n\nAnche altri storici interpreti si sono detti disponibili. Geoffrey Rush, il capitano Barbossa, tornerebbe a condizione che la sceneggiatura sia valida. Orlando Bloom, Will Turner, ha dichiarato di sentire ogni tanto Depp, ma di non avere notizie sul film.",
+   "slug": "pirati-dei-caraibi-6-margot-robbie-protagonista-depp-in-trat-2f0ab7",
+   "tags": [
+    "Margot Robbie",
+    "Johnny Depp",
+    "Pirati dei Caraibi"
+   ],
+   "scene": "premiere",
+   "work": "Pirates of the Caribbean",
+   "source": "JoBlo",
+   "url": "https://www.joblo.com/pirates-of-the-caribbean-6-johnny-depp-margot-robbie/",
+   "source_published": "2026-12-31T00:15:12+00:00",
+   "published": "2027-01-01T05:20:57.141415+00:00",
+   "priority": 4,
+   "cited": true,
+   "original_title": "Pirates of the Caribbean 6: Margot Robbie confirmed with Johnny Depp in talks to return for smaller but “essential” role",
+   "context_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sala_cine.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Jorge Simonet",
+    "subject": "Interno di una sala cinematografica",
+    "file": "File:Sala cine.jpg",
+    "width": 4128,
+    "height": 2322,
+    "path": "/foto/notizie/7c16581fcb2962047ec9.webp",
+    "context": true
+   }
+  },
+  {
+   "id": "4d0263e00003",
+   "section": "attualita",
+   "title": "Alicia Keys conduce i Grammy 2027 per la terza volta, su ABC",
+   "summary": "L'annuncio è arrivato in diretta durante «Dick Clark's New Year's Rockin' Eve» con un video registrato insieme al marito Swizz Beatz. La cerimonia del 7 febbraio tornerà sulla rete dopo la trasmissione su CBS.",
+   "body": "Alicia Keys presenterà la cerimonia dei Grammy 2027, in programma il 7 febbraio. Sarà la sua terza conduzione, dopo quelle del 2019 e del 2020. Lo show torna su ABC, la rete che lo trasmetteva da decenni prima del passaggio a CBS, dove è andato in onda per l'ultima volta il 1° febbraio 2026.\n\nL'annuncio è arrivato nella notte di Capodanno, durante lo speciale «Dick Clark's New Year's Rockin' Eve» trasmesso da ABC. Keys lo ha dato con un video registrato insieme al marito, Swizz Beatz.\n\nNel filmato la cantante ha ricordato anche due appuntamenti vicini. Il 5 febbraio esce «Lovers Rose», il primo album realizzato con Swizz Beatz. Il 14 febbraio, durante il Super Bowl trasmesso sempre da ABC, canterà «America the Beautiful».\n\nNella dichiarazione ufficiale Keys ha spiegato che i Grammy fanno parte della sua storia dai 21 anni, quando vinse cinque premi in una sola notte con il disco d'esordio. Tornare a condurre proprio nella settimana di «Lovers Rose» le sembra un cerchio che si chiude.\n\nTrevor Noah ha condotto tutte le edizioni dal 2021 al 2026. Prima di Keys, l'ultima conduttrice donna era stata Queen Latifah, nel 2005.",
+   "slug": "alicia-keys-conduce-i-grammy-2027-per-la-terza-volta-su-abc-4d0263",
+   "tags": [
+    "Alicia Keys",
+    "Grammy Awards",
+    "Swizz Beatz"
+   ],
+   "scene": "palco",
+   "work": "Grammy Awards",
+   "source": "Variety",
+   "url": "https://variety.com/2026/music/news/alicia-keys-grammys-host-2027-return-1236987254/",
+   "source_published": "2027-01-01T05:20:00+00:00",
+   "published": "2027-01-01T05:20:57.141415+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Alicia Keys Set to Return as Grammys Host for First Time Since 2020",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:SwizzBeatz-byPhilipRomano.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "PhilipRomanoPhoto",
+    "subject": "Swizz Beatz",
+    "file": "File:SwizzBeatz-byPhilipRomano.jpg",
+    "width": 4024,
+    "height": 6048,
+    "path": "/foto/notizie/6304373ee00bfcc72b36.webp"
+   }
+  },
+  {
    "id": "2b3cc124bdf0",
    "section": "industria",
    "title": "Netflix chiude il 2026 in Borsa a -33,5%, peggio dei concorrenti",
@@ -13677,9 +13744,6 @@
   }
  ],
  "seen": [
-  "5e57191aa87f",
-  "db9e2966e0ab",
-  "0c2533bc0503",
   "c49d189524ea",
   "c9ca787a6cbb",
   "aab326771570",
@@ -17676,7 +17740,10 @@
   "91087fb408db",
   "bbe633368a76",
   "2b3cc124bdf0",
-  "2f2ee41042fb"
+  "2f2ee41042fb",
+  "3166876db58c",
+  "2f0ab730ea02",
+  "4d0263e00003"
  ],
  "version": 4,
  "digests": [
@@ -23044,33 +23111,59 @@
   "greg peters": {
    "retry_after": "2027-01-06T03:21:46.473344+00:00",
    "catalog_file": null
+  },
+  "alicia keys": {
+   "retry_after": "2027-01-06T05:21:38.915955+00:00",
+   "catalog_file": null
+  },
+  "swizz beatz": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:SwizzBeatz-byPhilipRomano.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "PhilipRomanoPhoto",
+    "subject": "Swizz Beatz",
+    "file": "File:SwizzBeatz-byPhilipRomano.jpg",
+    "width": 4024,
+    "height": 6048,
+    "path": "/foto/notizie/6304373ee00bfcc72b36.webp"
+   },
+   "catalog_file": null
+  },
+  "margot robbie": {
+   "retry_after": "2027-01-06T05:21:38.915955+00:00",
+   "catalog_file": null
+  },
+  "pirati dei caraibi": {
+   "retry_after": "2027-01-06T05:21:38.915955+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-01",
-  "attempts": 19,
-  "rejected": 12,
-  "last_checked": "2027-01-01T05:20:52.395345+01:00",
+  "attempts": 22,
+  "rejected": 13,
+  "last_checked": "2027-01-01T06:20:57.141415+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 244,
+  "candidates_available": 238,
   "candidates_selected": 36,
-  "triage": 4,
+  "triage": 5,
   "outcomes": {
-   "selezione economica candidati": 4,
+   "selezione economica candidati": 5,
    "revisione: rifiuto del caporedattore": 3,
-   "accettata": 6,
+   "accettata": 8,
    "parola del filtro nel testo scritto": 3,
-   "selezione: altro rifiuto": 3,
+   "selezione: altro rifiuto": 4,
    "correzione formale supplementare": 1,
    "doppione dopo la bozza": 1,
    "sezione non valida": 1,
    "selezione: duplicato": 1,
    "selezione: fuori perimetro": 1
   },
-  "triage_selected": 14,
+  "triage_selected": 16,
   "repairs": 1
  },
  "editorial_audit": {
@@ -23226,13 +23319,13 @@
  "source_cooldown": {},
  "publication_queue": [],
  "image_health": {
-  "specific": 301,
-  "context": 37,
+  "specific": 302,
+  "context": 38,
   "manual": 7,
   "legacy": 1,
   "missing": 213,
-  "total": 559,
+  "total": 561,
   "queue": 0,
-  "checked": "2027-01-01T05:20:52.395345+01:00"
+  "checked": "2027-01-01T06:20:57.141415+01:00"
  }
 }
