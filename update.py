@@ -2609,7 +2609,7 @@ def home_lead(news, now):
         return None
     # Rank by editorial importance only among stories published within four hours.
     # In a quiet edition, prefer the newest verified story, not yesterday's priority.
-    dated=[(dt,a) for a in news if (dt:=confirmed_publication(a)) and dt<=now]
+    dated=[(dt,a) for a in news if (dt:=iso_timestamp(a.get("published"))) and dt<=now and is_home_fresh(a,now)]
     if not dated:
         return None
     recent=[a for dt,a in dated if now-dt < timedelta(hours=4)]
