@@ -1,0 +1,47 @@
+name: Anteprima | preparazione Frame Cult 1 gennaio 0830
+"on":
+  push:
+    branches: [ig-20270101-0830-sita]
+    paths: ['.github/workflows/ig-0101-sita-prep.yml']
+permissions: {}
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.event.head_commit.message == 'Prepara Frame Cult Sita 1 gennaio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Renderizza anteprima senza credenziali
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib,urllib.request,io,base64
+          from PIL import Image,ImageDraw,ImageFont
+          url='https://upload.wikimedia.org/wikipedia/commons/b/b3/05.RamSitaGods.png'
+          req=urllib.request.Request(url,headers={'User-Agent':'AnteprimaNews editorial verification (https://www.anteprimanews.com/contatti.html)'})
+          with urllib.request.urlopen(req,timeout=25) as r:
+              raw=r.read(4000000)
+          assert hashlib.sha1(raw).hexdigest()=='76cd264a756ee88cb8c77ec0627f0db9a38bac4e'
+          src=Image.open(io.BytesIO(raw)).convert('RGB')
+          assert src.size==(4000,2250)
+          im=Image.new('RGB',(1080,1350),'#111111')
+          d=ImageDraw.Draw(im)
+          def font(name,size): return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/'+name+'.ttf',size)
+          serif='DejaVuSerif'; bold='DejaVuSerif-Bold'; sans='DejaVuSans'
+          ivory='#f3ebdb'; red='#c33737'
+          d.text((70,58),'Anteprima',font=font(bold,46),fill=ivory)
+          d.text((70+d.textlength('Anteprima',font=font(bold,46)),58),'.',font=font(bold,46),fill=red)
+          d.text((1010,82),'FRAME CULT',font=font(sans,25),fill=ivory,anchor='ra')
+          d.line((70,143,1010,143),fill=red,width=3)
+          im.paste(src.resize((1080,608),Image.Resampling.LANCZOS),(0,173))
+          d.rectangle((70,830,128,836),fill=red)
+          d.text((70,865),'“Whoops. I guess you',font=font(serif,66),fill=ivory)
+          d.text((70,946),'were pure after all.”',font=font(serif,66),fill=ivory)
+          d.line((70,1119,1010,1119),fill='#49443d',width=2)
+          d.text((70,1150),'Sita Sings the Blues',font=font(bold,45),fill=ivory)
+          d.text((70,1212),'NINA PALEY  /  2008',font=font(sans,25),fill=ivory)
+          out=io.BytesIO();im.save(out,format='JPEG',quality=91,subsampling=0,optimize=True)
+          raw=out.getvalue(); print('CARD_SHA256='+hashlib.sha256(raw).hexdigest())
+          b64=base64.b64encode(raw).decode()
+          for i in range(0,len(b64),6000): print('CARD_DATA='+b64[i:i+6000])
+          print('CARD_END')
+          PY
