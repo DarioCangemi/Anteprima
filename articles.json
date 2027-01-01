@@ -1,6 +1,40 @@
 {
  "articles": [
   {
+   "id": "2b3cc124bdf0",
+   "section": "industria",
+   "title": "Netflix chiude il 2026 in Borsa a -33,5%, peggio dei concorrenti",
+   "summary": "Il titolo è sceso a 62,34 dollari, mentre Disney è salita del 17%. Wall Street si chiede se Netflix possa riprendere la crescita perduta.",
+   "body": "Il titolo Netflix ha perso il 33,5% nel 2026 e ha chiuso l'anno a 62,34 dollari. Il calo è stato più ampio di quello dei concorrenti, che pure hanno puntato su nuove offerte e sul taglio dei costi per aumentare i profitti.\n\nDisney è salita del 17% a 133,12 dollari, sostenuta anche da parchi, hotel e crociere oltre che dallo streaming e dagli incassi di Avengers: Doomsday. Fox Corp. è rimasta praticamente ferma (+0,6%, a 73,55 dollari), Comcast ha ceduto lo 0,5% a 27,21 dollari e Charter Communications il 15% a 177,66 dollari. Roku ha guadagnato il 52% e Lionsgate è salita di quasi il 46% a 13,30 dollari, per le voci su una fusione con Legendary e Mediawan.\n\nPer il 2027 Netflix dovrebbe continuare a investire in contenuti, sport, eventi dal vivo e videogiochi, dopo una serie di licenziamenti e una riorganizzazione della gestione dei contenuti. Tra i fattori di incertezza per Wall Street ci sono la concorrenza di YouTube e la possibilità di alzare i prezzi degli abbonamenti e i ricavi pubblicitari. I co-amministratori delegati Ted Sarandos e Greg Peters dovranno convincere gli investitori, anche con l'uso dell'intelligenza artificiale per rendere più efficiente la produzione.",
+   "slug": "netflix-chiude-il-2026-in-borsa-a-33-5-peggio-dei-concorrent-2b3cc1",
+   "tags": [
+    "Netflix",
+    "Ted Sarandos",
+    "Greg Peters"
+   ],
+   "scene": "streaming",
+   "work": "",
+   "source": "The Hollywood Reporter",
+   "url": "https://www.hollywoodreporter.com/business/business-news/netflixs-spending-blitz-boost-stagnant-share-1236788004/",
+   "source_published": "2026-12-31T21:55:10+00:00",
+   "published": "2027-01-01T03:20:57.648336+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Netflix Stock Fell 33 Percent This Year as It Looks to Regain Momentum",
+   "context_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Sala_cine.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Jorge Simonet",
+    "subject": "Interno di una sala cinematografica",
+    "file": "File:Sala cine.jpg",
+    "width": 4128,
+    "height": 2322,
+    "path": "/foto/notizie/7c16581fcb2962047ec9.webp",
+    "context": true
+   }
+  },
+  {
    "id": "09e9e3b5f154",
    "section": "industria",
    "title": "Fondo cinema, firmato il riparto dei 50 milioni: nulla ai selettivi",
@@ -13643,9 +13677,6 @@
   }
  ],
  "seen": [
-  "3b06ad229864",
-  "cef62fb6a0b6",
-  "73fead443105",
   "21c6cc7a1055",
   "5e57191aa87f",
   "db9e2966e0ab",
@@ -17642,7 +17673,10 @@
   "20c4817dbd70",
   "8c6f7cca5440",
   "09e9e3b5f154",
-  "fe801eb7e056"
+  "fe801eb7e056",
+  "91087fb408db",
+  "bbe633368a76",
+  "2b3cc124bdf0"
  ],
  "version": 4,
  "digests": [
@@ -23002,32 +23036,41 @@
   "coordinamento autori e autrici": {
    "retry_after": "2027-01-06T02:21:34.331944+00:00",
    "catalog_file": null
+  },
+  "ted sarandos": {
+   "retry_after": "2027-01-06T03:21:46.473344+00:00",
+   "catalog_file": null
+  },
+  "greg peters": {
+   "retry_after": "2027-01-06T03:21:46.473344+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-01",
-  "attempts": 15,
-  "rejected": 9,
-  "last_checked": "2027-01-01T03:20:56.546096+01:00",
+  "attempts": 18,
+  "rejected": 11,
+  "last_checked": "2027-01-01T04:20:57.648336+01:00",
   "sources_pending": 0,
-  "feeds_live": 84,
+  "feeds_live": 83,
   "feeds_total": 89,
-  "candidates_available": 256,
+  "candidates_available": 253,
   "candidates_selected": 36,
-  "triage": 3,
+  "triage": 4,
   "outcomes": {
-   "selezione economica candidati": 3,
+   "selezione economica candidati": 4,
    "revisione: rifiuto del caporedattore": 3,
-   "accettata": 5,
-   "parola del filtro nel testo scritto": 1,
+   "accettata": 6,
+   "parola del filtro nel testo scritto": 2,
    "selezione: altro rifiuto": 3,
    "correzione formale supplementare": 1,
    "doppione dopo la bozza": 1,
    "sezione non valida": 1,
-   "selezione: duplicato": 1
+   "selezione: duplicato": 1,
+   "selezione: fuori perimetro": 1
   },
-  "triage_selected": 16,
+  "triage_selected": 14,
   "repairs": 1
  },
  "editorial_audit": {
@@ -23037,7 +23080,7 @@
  },
  "context_registry": {
   "industria": {
-   "retry_after": "2027-01-01T03:21:36.734445+00:00"
+   "retry_after": "2027-01-01T04:21:48.463297+00:00"
   },
   "cinema": {
    "asset": {
@@ -23184,12 +23227,12 @@
  "publication_queue": [],
  "image_health": {
   "specific": 301,
-  "context": 36,
+  "context": 37,
   "manual": 7,
   "legacy": 1,
   "missing": 213,
-  "total": 558,
+  "total": 559,
   "queue": 0,
-  "checked": "2027-01-01T03:20:56.546096+01:00"
+  "checked": "2027-01-01T04:20:57.648336+01:00"
  }
 }
