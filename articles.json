@@ -2975,9 +2975,9 @@
   {
    "id": "aa36f86ab94c",
    "section": "tv",
-   "title": "Harry Potter, la serie HBO si apre con Voldemort a Godric's Hollow",
-   "summary": "Il primo episodio, Harry Potter e la Pietra Filosofale, è disponibile dal 25 dicembre su HBO Max e si discosta dal romanzo di J.K. Rowling e dal film del 2001.",
-   "body": "La serie HBO dedicata a Harry Potter si apre con una scena diversa da quella del materiale originale: il primo episodio, Harry Potter e la Pietra Filosofale, comincia con l'arrivo di Lord Voldemort a Godric's Hollow.\n\nIl primo romanzo di J.K. Rowling e il film del 2001 iniziavano in altro modo, e l'apertura ha sorpreso gli spettatori che conoscono bene la storia.\n\nL'episodio è disponibile dal 25 dicembre su HBO Max. Il regista della serie ha spiegato il motivo del cambiamento.",
+   "title": "Harry Potter, la serie HBO apre con Voldemort a Godric's Hollow",
+   "summary": "Il primo episodio, disponibile dal 25 dicembre su HBO Max, anticipa l'attacco ai Potter del 1981, scena assente nel romanzo e nel film del 2001.",
+   "body": "Il primo episodio della nuova serie HBO di Harry Potter comincia con l'arrivo di Lord Voldemort a Godric's Hollow, nella notte di Halloween del 1981, prima dell'attacco alla famiglia Potter. Nel romanzo di J.K. Rowling e nel film di Chris Columbus del 2001 la vicenda non viene ricostruita in questo modo.\n\nSecondo il regista e produttore esecutivo Mark Mylod, intervistato da TVLine, la scelta risponde a tre esigenze. L'attacco è l'evento che determina il destino di Harry. Inoltre una sequenza iniziale così forte cattura subito lo spettatore. Infine, la serie vuole attenuare il passaggio da un primo libro più innocente ai volumi successivi, che diventano progressivamente più cupi.\n\nLa scena non mostra ogni dettaglio dell'omicidio, ma ne lascia intuire la violenza. Il primo episodio, intitolato Harry Potter e la Pietra Filosofale, è disponibile dal 25 dicembre su HBO Max.",
    "slug": "harry-potter-la-serie-hbo-si-apre-con-voldemort-a-godric-s-h-aa36f8",
    "tags": [
     "Harry Potter",
@@ -3002,7 +3002,9 @@
     "file": "File:J. K. Rowling 2010.jpg",
     "path": "/foto/notizie/42a5ffb20191ebed295b.webp"
    },
-   "modified": "2026-12-28T22:58:36.942665+00:00"
+   "modified": "2027-01-01T07:20:59.886640+01:00",
+   "audit_retry_after": "2027-01-08T07:20:59.886640+01:00",
+   "archive_reviewed": "2027-01-01T07:20:59.886640+01:00"
   },
   {
    "id": "d776a792aa18",
@@ -13744,9 +13746,6 @@
   }
  ],
  "seen": [
-  "c49d189524ea",
-  "c9ca787a6cbb",
-  "aab326771570",
   "a4748bb61001",
   "a56be32de938",
   "e22c777c8a8f",
@@ -17743,7 +17742,10 @@
   "2f2ee41042fb",
   "3166876db58c",
   "2f0ab730ea02",
-  "4d0263e00003"
+  "4d0263e00003",
+  "b1fce0e2903d",
+  "4b0df7014692",
+  "d33618b8df2a"
  ],
  "version": 4,
  "digests": [
@@ -23137,39 +23139,47 @@
   "pirati dei caraibi": {
    "retry_after": "2027-01-06T05:21:38.915955+00:00",
    "catalog_file": null
+  },
+  "vasco rossi": {
+   "retry_after": "2027-01-06T06:21:37.857643+00:00",
+   "catalog_file": null
+  },
+  "gaetano curreri": {
+   "retry_after": "2027-01-06T06:21:37.857643+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-01",
-  "attempts": 22,
-  "rejected": 13,
-  "last_checked": "2027-01-01T06:20:57.141415+01:00",
+  "attempts": 25,
+  "rejected": 15,
+  "last_checked": "2027-01-01T07:20:59.886640+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 238,
+  "candidates_available": 233,
   "candidates_selected": 36,
-  "triage": 5,
+  "triage": 6,
   "outcomes": {
-   "selezione economica candidati": 5,
+   "selezione economica candidati": 6,
    "revisione: rifiuto del caporedattore": 3,
-   "accettata": 8,
+   "accettata": 9,
    "parola del filtro nel testo scritto": 3,
    "selezione: altro rifiuto": 4,
    "correzione formale supplementare": 1,
    "doppione dopo la bozza": 1,
    "sezione non valida": 1,
-   "selezione: duplicato": 1,
-   "selezione: fuori perimetro": 1
+   "selezione: duplicato": 2,
+   "selezione: fuori perimetro": 2
   },
   "triage_selected": 16,
   "repairs": 1
  },
  "editorial_audit": {
-  "day": "2026-12-31",
-  "attempts": 3,
-  "corrected": 0
+  "day": "2027-01-01",
+  "attempts": 1,
+  "corrected": 1
  },
  "context_registry": {
   "industria": {
@@ -23317,7 +23327,29 @@
   }
  },
  "source_cooldown": {},
- "publication_queue": [],
+ "publication_queue": [
+  {
+   "id": "d33618b8df2a",
+   "section": "attualita",
+   "title": "Vasco Rossi: il Vasco Live supera i 3 milioni, l'8 gennaio la prima «folata»",
+   "summary": "Nel messaggio di fine anno il rocker bilancia la quinta edizione del tour e annuncia il nuovo brano scritto con Gaetano Curreri, poi dieci concerti all'Olimpico a giugno 2027.",
+   "body": "Vasco Rossi ha salutato il 2026 con un messaggio sui social: l'anno è stato «supervissuto» e il tour «semplicemente strepitoso». Alla fine della quinta edizione, ha scritto, il Vasco Live ha raggiunto oltre 3 milioni di spettatori.\n\nTra i riconoscimenti, il cantautore di Zocca cita il Taormina Legend Award, premio alla carriera, e il dottorato di ricerca honoris causa in Politica e Comunicazione conferito dall'Università degli Studi di Salerno. Nel bilancio ammette anche i problemi fisici: un intervento alla schiena e la spalla rotta dopo una caduta dalla bicicletta.\n\nPer il 2027 ha annunciato dieci concerti allo Stadio Olimpico di Roma, in programma per tutto il mese di giugno, che chiama «Giubileo Rock». Prima, l'8 gennaio, arriverà «la prima folata di Vasco», un brano su testo di Rossi musicato da Gaetano Curreri. Il testo, spiega, gli era tornato dopo circa un mese e mezzo con la musica: una composizione semplice e profonda, che secondo lui sarà capita da pochi, forse tra vent'anni.",
+   "slug": "vasco-rossi-il-vasco-live-supera-i-3-milioni-l-8-gennaio-la-d33618",
+   "tags": [
+    "Vasco Rossi",
+    "Gaetano Curreri"
+   ],
+   "scene": "palco",
+   "work": "",
+   "source": "ANSA Cultura e Spettacoli",
+   "url": "https://www.ansa.it/sito/notizie/cultura/musica/2026/12/31/vasco-rossi-saluto-un-anno-supervissuto-l8-gennaio-2027-prima-folata-di-musica_fc26a499-c399-4ade-bd98-a1b63cb0263a.html",
+   "source_published": "2026-12-31T15:49:37+00:00",
+   "published": "2027-01-01T06:21:30.793056+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Vasco Rossi, 'saluto un anno supervissuto, l'8 gennaio 2027 prima folata di musica'"
+  }
+ ],
  "image_health": {
   "specific": 302,
   "context": 38,
@@ -23325,7 +23357,7 @@
   "legacy": 1,
   "missing": 213,
   "total": 561,
-  "queue": 0,
-  "checked": "2027-01-01T06:20:57.141415+01:00"
+  "queue": 1,
+  "checked": "2027-01-01T07:20:59.886640+01:00"
  }
 }
