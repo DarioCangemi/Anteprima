@@ -1,0 +1,48 @@
+name: Anteprima | riscontro duplicati Sintel 1 gennaio
+"on":
+  push:
+    branches: [ig-20270101-2130-sintel]
+    paths: ['.github/workflows/ig-0101-sintel-riscontro.yml']
+permissions: {}
+jobs:
+  riscontro:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.event.head_commit.message == 'Verifica solo lettura Sintel'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Controlla solo permalink pubblici senza inviare contenuti
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import os,re,json,datetime,urllib.request,urllib.parse
+          from zoneinfo import ZoneInfo
+          token=os.environ['TOKEN'].strip(); user=os.environ['ACCOUNT'].strip()
+          assert re.fullmatch(r'[0-9]{10,25}',user) and token
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw): return None
+          client=urllib.request.build_opener(Direct)
+          def get(path,**params):
+              req=urllib.request.Request('https://graph.facebook.com/v25.0/'+path+'?'+urllib.parse.urlencode(params),headers={'Authorization':'Bearer '+token})
+              try:
+                  with client.open(req,timeout=25) as r: return json.load(r)
+              except Exception: raise SystemExit('Riscontro Meta non disponibile')
+          account=get(user,fields='id,username')
+          assert str(account.get('id'))==user and account.get('username')=='anteprimanews'
+          print('PROFILO_VERIFICATO')
+          rows=get(user+'/media',fields='caption,timestamp,permalink,media_type',limit=50)['data']
+          count=0
+          for row in rows:
+              caption=(row.get('caption') or '').lower()
+              stamp=row.get('timestamp')
+              if not stamp: continue
+              t=datetime.datetime.fromisoformat(stamp.replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Rome'))
+              same='sintel' in caption
+              slot=t.date().isoformat()=='2027-01-01' and 1290<=t.hour*60+t.minute<1345
+              if not(same or slot): continue
+              link=row.get('permalink','')
+              if not re.fullmatch(r'https://(?:www\.)?instagram\.com/(?:anteprimanews/)?(?:p|reel)/[\w-]+/?',link): continue
+              count+=1
+              print('RISCONTRO_PUBBLICO',t.isoformat(),'SINTEL' if same else 'ALTRO','FASCIA' if slot else 'PRECEDENTE',link)
+          print('RISCONTRI',count)
