@@ -1,6 +1,39 @@
 {
  "articles": [
   {
+   "id": "52197c6ae325",
+   "section": "cinema",
+   "title": "The Debut di Jesse Eisenberg con Julianne Moore esce nelle sale il 1° gennaio",
+   "summary": "Distribuito da I Wonder Pictures con Unipol Biografilm Collection, il film prodotto da A24 ha sei candidature ai Golden Globe 2027, tra cui miglior film commedia o musicale.",
+   "body": "\"The Debut – La grande occasione\", commedia scritta e diretta da Jesse Eisenberg, arriva nelle sale italiane il 1° gennaio 2027. Il film è distribuito da I Wonder Pictures in collaborazione con Unipol Biografilm Collection.\n\nProdotto da A24, ha ottenuto sei candidature ai Golden Globe 2027: miglior film commedia o musicale, regia, sceneggiatura e canzone originale, \"This City May Have Chewed Me Up – But It Hasn't Spit Me Out\", firmata dallo stesso Eisenberg. Ci sono poi le candidature di Julianne Moore come miglior attrice protagonista in una commedia o musical e di Paul Giamatti come miglior attore non protagonista.\n\nNel cast figurano anche Halle Bailey e lo stesso Eisenberg, già candidato due volte all'Oscar per \"The Social Network\" e \"A Real Pain\".\n\nProtagonista è Mona Friedman, donna timida e riservata che viene scelta per entrare in una compagnia teatrale amatoriale. Spinta da un regista deciso a farne emergere il talento, Mona diventa un'attrice tenace, pronta a difendere il proprio ruolo e la propria visione artistica. Il percorso la porta a riprendere in mano la propria vita.",
+   "slug": "the-debut-di-jesse-eisenberg-con-julianne-moore-esce-nelle-s-52197c",
+   "tags": [
+    "Jesse Eisenberg",
+    "Julianne Moore",
+    "Paul Giamatti"
+   ],
+   "scene": "sala",
+   "work": "The Debut",
+   "source": "RB Casting",
+   "url": "https://www.rbcasting.com/speciali/2027/01/01/arriva-al-cinema-the-debut-il-film-di-jesse-eisenberg-con-julianne-moore/",
+   "source_published": "2027-01-01T13:21:28+00:00",
+   "published": "2027-01-01T14:20:52.997101+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Arriva al cinema “The Debut”, il film di Jesse Eisenberg con Julianne Moore",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jesse_Eisenberg_Portrait_2026.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Montclair Film",
+    "subject": "Jesse Eisenberg",
+    "file": "File:Jesse Eisenberg Portrait 2026.jpg",
+    "width": 2905,
+    "height": 4017,
+    "path": "/foto/notizie/e04dfa483f73058dda23.webp"
+   }
+  },
+  {
    "id": "114305adb178",
    "section": "cinema",
    "title": "Werwulf di Robert Eggers arriva nelle sale italiane con Universal",
@@ -14024,7 +14057,6 @@
   }
  ],
  "seen": [
-  "162480bc8c5f",
   "d9282be541d8",
   "c0a621781c86",
   "cf2a87498ba4",
@@ -18023,7 +18055,8 @@
   "bba2152cf1f6",
   "ec3eed9e444b",
   "79261e572615",
-  "114305adb178"
+  "114305adb178",
+  "52197c6ae325"
  ],
  "version": 4,
  "digests": [
@@ -23631,24 +23664,38 @@
     "path": "/foto/notizie/92386f69e40dea1a7e0b.webp"
    },
    "catalog_file": "Madonna 8, 2012.jpg"
+  },
+  "jesse eisenberg": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jesse_Eisenberg_Portrait_2026.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Montclair Film",
+    "subject": "Jesse Eisenberg",
+    "file": "File:Jesse Eisenberg Portrait 2026.jpg",
+    "width": 2905,
+    "height": 4017,
+    "path": "/foto/notizie/e04dfa483f73058dda23.webp"
+   },
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-01",
-  "attempts": 40,
+  "attempts": 41,
   "rejected": 20,
-  "last_checked": "2027-01-01T14:31:12.768249+01:00",
+  "last_checked": "2027-01-01T15:20:52.997101+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 219,
+  "candidates_available": 225,
   "candidates_selected": 36,
-  "triage": 12,
+  "triage": 13,
   "outcomes": {
-   "selezione economica candidati": 12,
+   "selezione economica candidati": 13,
    "revisione: rifiuto del caporedattore": 3,
-   "accettata": 17,
+   "accettata": 18,
    "parola del filtro nel testo scritto": 3,
    "selezione: altro rifiuto": 7,
    "correzione formale supplementare": 1,
@@ -23658,7 +23705,7 @@
    "selezione: fuori perimetro": 2,
    "selezione: evidenza insufficiente": 1
   },
-  "triage_selected": 14,
+  "triage_selected": 16,
   "repairs": 1
  },
  "editorial_audit": {
@@ -23927,13 +23974,13 @@
   }
  ],
  "image_health": {
-  "specific": 309,
+  "specific": 310,
   "context": 40,
   "manual": 7,
   "legacy": 1,
   "missing": 211,
-  "total": 568,
+  "total": 569,
   "queue": 2,
-  "checked": "2027-01-01T14:31:12.768249+01:00"
+  "checked": "2027-01-01T15:20:52.997101+01:00"
  }
 }
