@@ -2661,7 +2661,23 @@ def render_sitemap(arts, tag_pages, digests, now=None):
           + items + '</channel></rss>\n')
 
 
+def current_editorial_day(a, now):
+    """Stop promoting day-bound announcements after their original local day."""
+    expiry=a.get("guide_until")
+    if expiry:
+        try:
+            return now.astimezone(ROME).date()<=datetime.fromisoformat(expiry).date()
+        except (ValueError,TypeError):
+            return False
+    if not re.search(r"\b(?:ultim[oa] giorn[oa]|ultima serata|scade oggi|stasera|questa sera|questa notte)\b",a.get("title",""),re.I):
+        return True
+    stamp=iso_timestamp((a.get("source_published") if not a.get("own") else None) or a.get("published"))
+    return bool(stamp and stamp.astimezone(ROME).date()==now.astimezone(ROME).date())
+
+
 def is_home_fresh(a, now, hours=HOME_AGE_HOURS):
+    if not current_editorial_day(a,now):
+        return False
     published = datetime.fromisoformat(a["published"])
     if published.tzinfo is None:
         published = published.replace(tzinfo=ROME)
@@ -2696,7 +2712,7 @@ def guide_active(a, now):
             return now.astimezone(ROME).date()<=end and now-pub<=timedelta(days=35)
         except (ValueError,TypeError):
             return False
-    return now-pub<=timedelta(days=7)
+    return now-pub<=timedelta(days=7) and current_editorial_day(a,now)
 
 
 def guide_articles(arts,now):
@@ -2784,7 +2800,7 @@ def front_page_plan(arts, now):
     # Keep the second column recent and varied. A valid photo is preferred, not invented.
     for _ in range(2):
         if not pool: break
-        chosen=max(pool,key=lambda a:(is_home_fresh(a,now,24),bool(editorial_image(a)),a["section"] not in {x["section"] for x in secondary},editorial_rank(a)))
+        chosen=max(pool,key=lambda a:(is_home_fresh(a,now,12),is_home_fresh(a,now,24),bool(editorial_image(a)),a["section"] not in {x["section"] for x in secondary},editorial_rank(a)))
         secondary.append(chosen); used.add(chosen["id"]); pool=[a for a in pool if a["id"]!=chosen["id"]]
     latest=[a for a in fresh if a["id"] not in used][:6]
     used.update(a["id"] for a in latest)

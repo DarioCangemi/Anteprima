@@ -92,6 +92,24 @@ class EditorialTests(unittest.TestCase):
             self.assertNotIn('href="/sezione/visioni.html"',page)
             self.assertNotIn("Titolo notizia 15",page)
             self.assertEqual(page.count("<h1>"),1)
+    def test_day_bound_headlines_expire_at_rome_midnight(self):
+        from datetime import datetime, timedelta
+        from unittest.mock import patch
+        now=datetime(2027,1,1,10,tzinfo=update.ROME)
+        stamp=(now-timedelta(hours=15)).isoformat()
+        old={"id":"old","section":"cinema","title":"ArteKino, ultimo giorno per vedere i film","summary":"Sintesi","body":"Testo","slug":"old","published":stamp,"own":True,"priority":5}
+        current={**old,"id":"new","slug":"new","title":"Stasera al cinema","published":now.isoformat()}
+        durable={**old,"id":"durable","slug":"durable","title":"Cinema: i film dell'anno"}
+        self.assertFalse(update.is_home_fresh(old,now,168))
+        self.assertTrue(update.is_home_fresh(current,now))
+        self.assertTrue(update.is_home_fresh(durable,now))
+        self.assertTrue(update.is_home_fresh(old,now-timedelta(hours=12)))
+        with patch.object(update,"editorial_image",return_value=None):
+            page=update.render_frontpage([old,current,durable],now)
+            self.assertNotIn(old["title"],page)
+            self.assertIn(current["title"],page)
+            self.assertIn(update.esc(durable["title"]),page)
+
     def test_frontpage_no_current_news_does_not_promote_old_article(self):
         from datetime import datetime, timedelta
         now=datetime(2026,12,30,20,tzinfo=update.ROME)
