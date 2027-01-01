@@ -58,6 +58,9 @@ DIGEST_WEEKDAY = 6        # rubrica settimanale: 6 = domenica
 DIGEST_HOUR = 20          # ... dalle 20:00 (ora italiana)
 HEAD_EXTRA = ""            # qui va incollato il tag di verifica di Google Search Console, se serve
 CONTACT_EMAIL = "redazione@anteprimanews.com"        # indirizzo email pubblico per la pagina Contatti (lascia vuoto per non mostrarlo)
+# Public signup URL only: never store subscriber addresses or credentials here.
+NEWSLETTER_SIGNUP_URL = ""
+NEWSLETTER_REQUESTS_BY_EMAIL = False
 ANALYTICS = """<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "91901a647320460fa591ae3be1a7f0c4"}'></script>"""  # Cloudflare Web Analytics (senza cookie)
 # GA4 basic consent: the external analytics script is never requested before opt-in.
 GA4_CONSENT = r"""
@@ -1831,6 +1834,21 @@ CSS += """
 @media(min-width:861px) and (max-width:1100px){.home-page .wrap{padding-inline:26px}.front-opening{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.8fr);gap:17px}.front-secondary,.front-timeline{padding-left:17px}.front-card h3{font-size:1.12rem}.front-timeline a{font-size:.96rem}}
 @media(max-width:860px){.home-page .wrap{padding-inline:20px}.home-page header .top{min-height:0;padding:16px 0}.home-page header nav{gap:18px}.front-opening,.front-opening.front-no-latest,.front-opening.front-only-lead{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:20px}.front-lead h1{font-size:clamp(2rem,6.8vw,3.3rem)}.front-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:0;padding:18px 0 0;border-top:1px solid var(--line)}.front-secondary .front-card+.front-card{margin:0;padding:0 0 0 16px;border-top:0;border-left:1px solid var(--line)}.front-timeline{border:0;padding:0}.front-timeline li{padding:10px 0}.front-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.front-section-grid .front-card:not(:first-child){padding-left:0;border-left:0}.front-section-grid .front-card:nth-child(n+3){grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:220px;float:left;margin:0 14px 8px 0}.front-section-grid .front-card:nth-child(n+3):after{content:"";display:block;clear:both}}
 @media(max-width:510px){.home-page .wrap{padding-inline:16px}.home-page header .toplinks{justify-content:space-between;width:100%}.home-page header .edition-date{font-size:.7rem}.home-page header .social-links{display:none}.front-secondary .front-card p,.front-section-grid .front-card p{display:none}.front-card h3,.front-section-grid .front-card h3{font-size:1.1rem;line-height:1.25}.front-lead p{font-size:.95rem}.front-section-head h2{font-size:1.52rem}.front-section-head .more{font-size:.7rem}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:110px}.front-section{padding-block:20px}}
+/* Newsletter: uncluttered newspaper-style callout and landing. */
+.newsletter-panel{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;background:#ebe6db;border-top:3px solid var(--red);padding:22px 24px;margin:26px auto;max-width:1120px}
+.home-page .newsletter-panel{max-width:none}.newsletter-kicker{display:block;color:var(--red);font:700 .72rem/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+.newsletter-panel h2{border:0;padding:0;margin:0 0 6px;font:700 clamp(1.35rem,3vw,2rem)/1.15 var(--serif)}.newsletter-panel p{margin:0;color:#504b43;font-size:.95rem;line-height:1.55;max-width:60ch}
+.newsletter-button{display:inline-block;background:var(--red);color:white;padding:13px 18px;font:650 .9rem/1.4 var(--sans);text-decoration:none;border:1px solid var(--red)}
+.newsletter-button:hover,.newsletter-button:focus-visible{background:#76212a;color:white}
+.newsletter-page{max-width:1120px}.newsletter-hero{display:grid;grid-template-columns:1.3fr .8fr;gap:45px;padding:48px 0 32px;align-items:center;border-bottom:1px solid var(--line)}
+.newsletter-hero h1{font:900 clamp(3rem,7.5vw,5.6rem)/.97 var(--serif);letter-spacing:-.06em;margin:12px 0 20px}.newsletter-hero h1 span{color:var(--red)}
+.newsletter-intro{font:400 1.14rem/1.6 var(--sans);color:#4b4740;max-width:55ch;margin:0 0 24px}.newsletter-points p{margin:0 0 9px;font-size:.95rem}
+.newsletter-signup{padding:26px;background:#eeeae0;border-top:3px solid var(--red)}.newsletter-signup h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.15 var(--serif);margin:8px 0 18px;padding:0;border:0}
+.newsletter-note{font-size:.84rem;line-height:1.55;color:var(--muted);margin:15px 0 0}.newsletter-note a{color:var(--red);text-decoration:underline}
+.newsletter-preview{max-width:800px;margin:28px auto 0}.newsletter-preview-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}.newsletter-preview-head h2{font:700 1.8rem/1.25 var(--serif);padding:0;border:0;margin:0}.newsletter-preview-head span{font-size:.8rem;color:var(--muted)}
+.newsletter-preview ol{padding:0;margin:12px 0 0;list-style:none}.newsletter-preview li{border-bottom:1px solid var(--line);padding:19px 0}.newsletter-category{font:700 .7rem/1.5 var(--sans);color:var(--red);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:5px}
+.newsletter-preview li a{font:700 clamp(1.15rem,2.4vw,1.52rem)/1.25 var(--serif)}.newsletter-preview li a:hover{color:var(--red)}.newsletter-preview li p{line-height:1.6;color:#514e47;margin:7px 0 0}
+@media(max-width:700px){.newsletter-hero{grid-template-columns:1fr;padding:28px 0;gap:24px}.newsletter-panel{padding:16px;gap:14px}.newsletter-panel .newsletter-button{width:100%;text-align:center}.newsletter-signup{padding:20px}.newsletter-intro{font-size:1rem}}
 /* Reader journey: compact editorial navigation and unobtrusive social links. */
 .article-breadcrumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap;overflow:visible;padding:0;margin:0 0 14px;font:600 .75rem/1.5 var(--sans);color:var(--muted)}
 .article-breadcrumb a{padding:0;border:0;border-radius:0;font:inherit;white-space:normal;color:var(--red)}
@@ -2007,7 +2025,7 @@ def header_html(extra="", show_ticker=True):
             f'<div class="social-links">{social_links()}</div></div></div>' 
             '<nav aria-label="Sezioni">' +
             "".join(f'<a href="/sezione/{k}.html">{esc(v)}</a>' for k, v in SECTIONS if k != "visioni") +
-            '<a href="/da-vedere.html">Cosa vedere</a><a href="/cinema-da-riscoprire.html">Da riscoprire</a><a href="/argomenti/">Argomenti</a><a href="/settimana/">La settimana</a><a href="/archivio.html">Archivio</a>'
+            '<a href="/da-vedere.html">Cosa vedere</a><a href="/cinema-da-riscoprire.html">Da riscoprire</a><a href="/argomenti/">Argomenti</a><a href="/settimana/">La settimana</a><a href="/newsletter.html">Newsletter</a><a href="/archivio.html">Archivio</a>'
             + ('<a href="/consigli.html">Consigli</a>' if _CONSIGLI else '') +
             '</nav>' + ticker + '</div></header>\n')
 
@@ -2015,7 +2033,7 @@ def header_html(extra="", show_ticker=True):
 FOOTER = ('<footer class="wrap"><div><span class="logo">Anteprima</span>'
           '<p class="fnote">Cinema, serie TV, industria e cultura. I testi possono essere realizzati con il supporto di strumenti di intelligenza artificiale.</p></div>'
           '<nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a>'
-          '<a href="/contatti.html">Contatti</a><a href="/sostieni.html">Sostienici</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/privacy.html" id="an-cookie-settings" hidden>Preferenze cookie</a><a href="/rss.xml">RSS</a>'
+          '<a href="/contatti.html">Contatti</a><a href="/newsletter.html">Newsletter</a><a href="/sostieni.html">Sostienici</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/privacy.html" id="an-cookie-settings" hidden>Preferenze cookie</a><a href="/rss.xml">RSS</a>'
           f'{social_links()}</nav></footer>\n' + GA4_CONSENT + '\n</body>\n</html>\n' )
 
 
@@ -2258,6 +2276,7 @@ def render_article_page(a, arts, tag_pages):
         guard=PageImageGuard(); guard.allow(a)
         out.append('<section class="related"><h2>Da leggere anche</h2><div class="grid">' +
                    "".join(card_html(r, False, guard) for r in related) + '</div></section>')
+    out.append(newsletter_panel())
     out.append(follow_panel())
     ld = {"@context": "https://schema.org", "@type": "Article" if a["section"]=="visioni" or a.get("sponsor") else "NewsArticle", "headline": a["title"],
           "description": a["summary"],
@@ -2285,6 +2304,60 @@ def support_body():
         return intro + f'<p><a class="support-cta" href="{esc(SUPPORT_PAYMENT_URL)}" rel="noopener noreferrer">Contribuisci con PayPal</a></p>'
     return intro + ('<p>Stiamo predisponendo il sistema per ricevere i contributi. Per informazioni, '
                     '<a href="/contatti.html">contatta la redazione</a>.</p>')
+
+
+def newsletter_signup():
+    """Only live, verified collection methods. No static form or public subscriber database."""
+    public_url=NEWSLETTER_SIGNUP_URL.strip()
+    if public_url and re.fullmatch(r"https://[A-Za-z0-9.-]+/[^\s<>]+",public_url):
+        return ('<a class="newsletter-button" href="'+esc(public_url)+'" rel="noopener noreferrer">Iscriviti gratuitamente</a>'
+                '<p class="newsletter-note">Completa la registrazione e conferma l’indirizzo dalla tua email. Puoi disiscriverti in ogni momento. <a href="/privacy.html">Privacy</a></p>')
+    if NEWSLETTER_REQUESTS_BY_EMAIL and CONTACT_EMAIL:
+        subject=quote("Richiesta iscrizione — Il cinema del mattino")
+        body=quote("Desidero iscrivermi a Il cinema del mattino, la newsletter gratuita di Anteprima News. Autorizzo l’utilizzo del mio indirizzo email unicamente per ricevere la newsletter. Attendo la conferma di iscrizione.")
+        return (f'<a class="newsletter-button" href="mailto:{esc(CONTACT_EMAIL)}?subject={esc(subject)}&amp;body={esc(body)}">Richiedi l’iscrizione via email</a>'
+                '<p class="newsletter-note">Apre la tua app di posta: invia il messaggio per richiedere l’iscrizione. Non sarai ancora iscritto fino alla conferma della redazione. Nessun pagamento. <a href="/privacy.html">Privacy</a></p>')
+    return '<p class="newsletter-note">Le iscrizioni apriranno a breve. Il modulo non è ancora attivo.</p>'
+
+
+def newsletter_panel():
+    label="Scopri la newsletter" if not (NEWSLETTER_SIGNUP_URL or NEWSLETTER_REQUESTS_BY_EMAIL) else "Iscriviti gratis"
+    return ('<aside class="newsletter-panel" aria-label="Newsletter Anteprima"><div>'
+            '<span class="newsletter-kicker">Newsletter</span><h2>Il cinema del mattino.</h2>'
+            '<p>Una selezione di notizie, storie e consigli per iniziare la giornata con Anteprima.</p></div>'
+            f'<a class="newsletter-button" href="/newsletter.html">{label} →</a></aside>')
+
+
+def newsletter_articles(arts,now):
+    rows=[a for _,a in dated_articles(arts,now) if a["section"]!="visioni" and not a.get("sponsor") and (not is_guide(a) or guide_active(a,now)) and is_home_fresh(a,now,48)]
+    picked=[];sections=set();seen=set()
+    for a in rows:
+        if a["section"] in sections or slugify(a["title"]) in seen: continue
+        picked.append(a);sections.add(a["section"]);seen.add(slugify(a["title"]))
+        if len(picked)==5: return picked
+    for a in rows:
+        if slugify(a["title"]) in seen: continue
+        picked.append(a);seen.add(slugify(a["title"]))
+        if len(picked)==5: break
+    return picked
+
+
+def render_newsletter(arts,now):
+    selected=newsletter_articles(arts,now)
+    rows="".join(f'<li><span class="newsletter-category">{esc(dict(SECTIONS)[a["section"]])}</span><a href="{esc(local_url(a))}">{esc(a["title"])}</a><p>{esc(a["summary"])}</p></li>' for a in selected)
+    content=('<main class="wrap newsletter-page"><section class="newsletter-hero"><div>'
+             '<p class="newsletter-kicker">La newsletter di Anteprima News</p>'
+             '<h1>Il cinema<br>del mattino<span>.</span></h1>'
+             '<p class="newsletter-intro">Il mondo del cinema, in poche righe. Le notizie da conoscere, i film da scoprire e le storie da non perdere, direttamente nella tua casella di posta.</p>'
+             '<div class="newsletter-points"><p><strong>Cinque notizie</strong> selezionate dalla redazione.</p><p><strong>Una storia</strong> per guardare il cinema da un’altra prospettiva.</p><p><strong>Un consiglio</strong> su cosa vedere.</p></div>'
+             '</div><div class="newsletter-signup"><p class="newsletter-kicker">Edizione gratuita</p><h2>Inizia la giornata con noi.</h2>'
+             +newsletter_signup()+'</div></section>'
+             '<section class="newsletter-preview"><div class="newsletter-preview-head"><h2>Un assaggio della newsletter</h2>'
+             f'<span>{esc(fmt_date(now.isoformat()))}</span></div>'
+             '<p class="newsletter-note">Selezione aggiornata dal sito. Anteprima del formato, non una newsletter già inviata.</p>'
+             + ('<ol>'+rows+'</ol>' if rows else '<p>La prossima selezione sarà disponibile con le nuove notizie.</p>')
+             +'</section></main>')
+    write("newsletter.html",head("Il cinema del mattino – Newsletter Anteprima News","La newsletter gratuita di Anteprima News: cinema, serie TV, approfondimenti e consigli.",SITE+"/newsletter.html")+header_html(show_ticker=False)+content+FOOTER)
 
 
 def support_panel():
@@ -2325,6 +2398,7 @@ STATIC_PAGES = {
     "privacy": ("Privacy", "Informativa sulla privacy di Anteprima.",
         "<p>Anteprima non richiede registrazione e non raccoglie dati personali degli utenti attraverso moduli o commenti. "
         "La ricerca nel sito funziona nel tuo browser e non invia ciò che scrivi.</p>"
+        "<h2>Newsletter</h2><p>La pagina Newsletter non registra direttamente indirizzi email nel sito o nel repository. Eventuali richieste inviate volontariamente alla redazione sono gestite esclusivamente per l’iscrizione e l’invio della newsletter, previa conferma; puoi richiedere la revoca tramite la pagina Contatti. L’informativa sul servizio di invio sarà aggiornata prima di attivare il relativo modulo.</p>"
         "<h2>Cookie e statistiche</h2><p>Il sito non usa cookie pubblicitari. Cloudflare Web Analytics fornisce statistiche aggregate senza cookie. Con il tuo consenso facoltativo, utilizziamo anche Google Analytics 4 (Google) per misurare pagine visitate, provenienza e interazioni di navigazione. Google può ricevere dati tecnici e identificatori pseudonimi per erogare il servizio. Non abilitiamo la personalizzazione pubblicitaria tramite Analytics. I cookie Analytics (_ga e _ga_*) hanno durata impostata fino a 180 giorni; la scelta è memorizzata localmente per 180 giorni. Puoi rifiutare senza limitazioni e modificare o revocare la scelta dal link Preferenze cookie in fondo alle pagine. La revoca interrompe la raccolta futura e rimuove i cookie Analytics accessibili al sito. Per informazioni sul trattamento e sui trasferimenti di dati da parte di Google: <a href=\"https://policies.google.com/technologies/partner-sites?hl=it\">Informativa Google per i siti partner</a>.</p>"
         "<h2>Servizi esterni</h2><p>Per mostrare i caratteri tipografici le pagine caricano i font da Google Fonts: in questo caso Google può "
         "ricevere l’indirizzo IP del visitatore. Dove presente, il trailer di un film o una serie è incorporato da YouTube (youtube-nocookie.com), che può ricevere l’indirizzo IP del visitatore quando il video viene riprodotto. I link alle fonti e ai social portano a siti di terzi, che hanno le proprie informative.</p>"
@@ -2551,7 +2625,7 @@ def render_sitemap(arts, tag_pages, digests, now=None):
     # Omit lastmod for pages with no reliable modification record.
     urls = [(SITE + "/", None), (f"{SITE}/archivio.html", None), (f"{SITE}/argomenti/", None), (f"{SITE}/settimana/", None)]
     urls += [(f"{SITE}/sezione/{k}.html", None) for k, _ in SECTIONS]
-    urls.extend((f"{SITE}/{slug}.html", None) for slug in ("da-vedere","cinema-da-riscoprire"))
+    urls.extend((f"{SITE}/{slug}.html", None) for slug in ("da-vedere","cinema-da-riscoprire","newsletter"))
     urls += [(f"{SITE}/{k}.html", None) for k in STATIC_PAGES]
     if _CONSIGLI:
         urls.append((f"{SITE}/consigli.html",None))
@@ -2787,6 +2861,7 @@ def render_frontpage(arts,now):
             i+=2
         else:
             out.append(shelf(*current));i+=1
+    out.append(newsletter_panel())
     out.append(support_panel())
     out.append('</main>\n'+FOOTER)
     return "".join(out)
@@ -2856,6 +2931,7 @@ def render(data):
     digests = render_digests(data, by_id)
     write(OUT_FILE,render_frontpage(arts,now))
     render_guides(arts,now)
+    render_newsletter(arts,now)
     render_rediscovery(arts,now)
     for a in arts:
         if a.get("body") and a.get("slug"):

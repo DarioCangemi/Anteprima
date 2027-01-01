@@ -478,6 +478,31 @@ class EditorialTests(unittest.TestCase):
         self.assertEqual(rows[0]["id"],"b")
         self.assertIn(update.INSTAGRAM,update.follow_panel())
         self.assertIn(update.YOUTUBE,update.follow_panel())
+    def test_newsletter_no_fake_collection_and_valid_preview(self):
+        from datetime import datetime
+        from unittest.mock import patch
+        now=datetime(2027,1,1,12,tzinfo=update.ROME)
+        first={"id":"a","slug":"a","title":"Film al cinema","section":"cinema","body":"Testo","summary":"Sommario","published":now.isoformat(),"own":True,"tags":[]}
+        other={**first,"id":"b","slug":"b","title":"Notizia TV","section":"tv"}
+        sponsor={**first,"id":"c","title":"Sponsor","sponsor":True}
+        guide={**first,"id":"d","title":"Guida conclusa","tags":["da vedere"],"guide_until":"2026-12-30"}
+        with patch.object(update,"NEWSLETTER_SIGNUP_URL",""),patch.object(update,"NEWSLETTER_REQUESTS_BY_EMAIL",False):
+            self.assertIn("non è ancora attivo",update.newsletter_signup())
+            self.assertNotIn("mailto:",update.newsletter_signup())
+            with patch.object(update,"write") as write:
+                update.render_newsletter([first,other,sponsor,guide],now)
+                path,html=write.call_args.args
+                self.assertEqual(path,"newsletter.html")
+                self.assertIn("Film al cinema",html)
+                self.assertIn("Notizia TV",html)
+                self.assertNotIn("Guida conclusa",html)
+                self.assertNotIn("Sponsor",html)
+                self.assertNotIn('type="email"',html)
+        with patch.object(update,"NEWSLETTER_REQUESTS_BY_EMAIL",True),patch.object(update,"NEWSLETTER_SIGNUP_URL",""):
+            self.assertIn("mailto:",update.newsletter_signup())
+            self.assertIn("Non sarai ancora iscritto",update.newsletter_signup())
+        with patch.object(update,"NEWSLETTER_SIGNUP_URL","https://example.com/signup"):
+            self.assertIn("https://example.com/signup",update.newsletter_signup())
     def test_original_article(self):
         items=update.read_own()
         self.assertTrue(any(x["section"]=="visioni" and len(x["body"].split())>250 for x in items))
