@@ -1831,6 +1831,17 @@ CSS += """
 @media(min-width:861px) and (max-width:1100px){.home-page .wrap{padding-inline:26px}.front-opening{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.8fr);gap:17px}.front-secondary,.front-timeline{padding-left:17px}.front-card h3{font-size:1.12rem}.front-timeline a{font-size:.96rem}}
 @media(max-width:860px){.home-page .wrap{padding-inline:20px}.home-page header .top{min-height:0;padding:16px 0}.home-page header nav{gap:18px}.front-opening,.front-opening.front-no-latest,.front-opening.front-only-lead{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:20px}.front-lead h1{font-size:clamp(2rem,6.8vw,3.3rem)}.front-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:0;padding:18px 0 0;border-top:1px solid var(--line)}.front-secondary .front-card+.front-card{margin:0;padding:0 0 0 16px;border-top:0;border-left:1px solid var(--line)}.front-timeline{border:0;padding:0}.front-timeline li{padding:10px 0}.front-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.front-section-grid .front-card:not(:first-child){padding-left:0;border-left:0}.front-section-grid .front-card:nth-child(n+3){grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:220px;float:left;margin:0 14px 8px 0}.front-section-grid .front-card:nth-child(n+3):after{content:"";display:block;clear:both}}
 @media(max-width:510px){.home-page .wrap{padding-inline:16px}.home-page header .toplinks{justify-content:space-between;width:100%}.home-page header .edition-date{font-size:.7rem}.home-page header .social-links{display:none}.front-secondary .front-card p,.front-section-grid .front-card p{display:none}.front-card h3,.front-section-grid .front-card h3{font-size:1.1rem;line-height:1.25}.front-lead p{font-size:.95rem}.front-section-head h2{font-size:1.52rem}.front-section-head .more{font-size:.7rem}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:110px}.front-section{padding-block:20px}}
+/* Reader journey: compact editorial navigation and unobtrusive social links. */
+.article-breadcrumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap;overflow:visible;padding:0;margin:0 0 14px;font:600 .75rem/1.5 var(--sans);color:var(--muted)}
+.article-breadcrumb a{padding:0;border:0;border-radius:0;font:inherit;white-space:normal;color:var(--red)}
+.article-breadcrumb a:hover{text-decoration:underline}
+.post .chapo{font:500 clamp(1.05rem,2.4vw,1.3rem)/1.53 var(--sans);margin:0 0 20px;max-width:65ch}
+.post .article-photo{margin:0 0 24px}.post .article-photo .cover{margin:0}
+.related{margin:24px auto 0;border-top:2px solid var(--text);padding-top:18px}.related h2{font:700 clamp(1.5rem,3vw,2rem)/1.2 var(--serif);margin-bottom:18px}
+.follow-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:24px auto;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:1120px}
+.home-page .follow-panel{max-width:none}.follow-panel h2{font:700 1.23rem/1.25 var(--serif);margin:0 0 3px;padding:0;border:0}.follow-panel p{font:.83rem/1.5 var(--sans);margin:0;color:var(--muted)}
+.follow-links{display:flex;gap:9px;flex-wrap:wrap}.follow-links .social-link{display:block;border:1px solid var(--line);padding:9px 13px;color:var(--text);font-size:.84rem;text-decoration:none}.follow-links .social-link:hover,.follow-links .social-link:focus-visible{border-color:var(--red);color:var(--red)}
+@media(max-width:510px){.post{padding-top:22px}.post h1{font-size:clamp(1.9rem,8vw,2.65rem)}.post .body p{font-size:1.13rem;line-height:1.65}.follow-panel{gap:10px;margin:18px auto}.follow-links{width:100%}.follow-links .social-link{text-align:center;flex:1}.related .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.related .grid .card-wrap:last-child:nth-child(odd){grid-column:1/-1}.related .grid h3{font-size:1.05rem}}
 """
 
 SECTION_SCENES = {
@@ -1977,6 +1988,13 @@ def social_links():
     return "".join(f'<a class="social-link" href="{esc(url)}" rel="noopener noreferrer" target="_blank">{esc(name)}</a>' for name,url in SOCIAL_LINKS)
 
 
+def follow_panel():
+    """Only links to the publication's verified existing channels."""
+    return ('<aside class="follow-panel" aria-label="Segui Anteprima News"><div>'
+            '<h2>Segui Anteprima</h2><p>Notizie, approfondimenti e video anche sui nostri canali.</p></div>'
+            '<div class="follow-links">'+social_links()+'</div></aside>')
+
+
 def header_html(extra="", show_ticker=True):
     ticker = ""
     if show_ticker and _TICKER:
@@ -2022,18 +2040,30 @@ def build_tags(arts):
     return tags
 
 
-def related_for(a, arts):
-    mine = {slugify(t) for t in a.get("tags") or []}
-    scored = []
+def related_for(a, arts, now=None):
+    """Prioritize relevant, distinct internal articles; avoid expired guides and sponsored material."""
+    now=now or datetime.now(ROME)
+    mine={slugify(t) for t in a.get("tags") or [] if t}
+    scored=[]
     for r in arts:
-        if r["id"] == a["id"] or not r.get("body"):
+        if r["id"]==a["id"] or not r.get("body") or not r.get("slug") or r.get("sponsor"):
             continue
-        score = 2 * len(mine & {slugify(t) for t in r.get("tags") or []}) + (1 if r["section"] == a["section"] else 0)
-        if score:
-            scored.append((score, r["published"], r))
-    scored.sort(key=lambda x: (x[0], x[1]), reverse=True)
-    return [r for _, _, r in scored[:3]]
-
+        if slugify(r["title"])==slugify(a["title"]): continue
+        dt=confirmed_publication(r)
+        if dt and dt>now: continue
+        if is_guide(r) and not guide_active(r,now): continue
+        overlap=len(mine & {slugify(t) for t in r.get("tags") or [] if t})
+        same=r["section"]==a["section"]
+        if overlap or same:
+            scored.append((overlap,bool(same),r["published"],r))
+    scored.sort(key=lambda x:x[:3],reverse=True)
+    result=[];seen=set()
+    for _,_,_,r in scored:
+        k=slugify(r["title"])
+        if k in seen: continue
+        seen.add(k);result.append(r)
+        if len(result)==3: break
+    return result
 
 @lru_cache(maxsize=2048)
 def horizontal_local_photo(path):
@@ -2075,6 +2105,15 @@ def editorial_image(a):
         return SITE+"/"+horizontal_local_photo("foto/"+photo)
     return legacy_photo(a)
 
+
+def editorial_image_kind(a):
+    asset=selected_image_asset(a)
+    if asset and asset.get("context"): return "Immagini di contesto"
+    if asset: return "Foto d’archivio"
+    if a.get("generated_illustration"): return "Illustrazioni IA dichiarate"
+    if legacy_photo(a): return "Foto d’archivio"
+    if a.get("photo_credit"): return "Foto con crediti"
+    return "Altre illustrazioni"
 
 def credit_link(a, local=False):
     if not editorial_image(a): return ""
@@ -2201,12 +2240,12 @@ def render_article_page(a, arts, tag_pages):
                  if date_pub else fmt_date(a["published"]))
     out = [head(f"{a['title']} – Anteprima", a["summary"], url, "article", editorial_image(a), date_pub, date_mod), header_html(),
            '<main class="wrap"><article class="post">'
-           f'<a class="tag" href="/sezione/{a["section"]}.html">{esc(label)}</a>'
+           f'<nav class="article-breadcrumb" aria-label="Percorso"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/sezione/{a["section"]}.html">{esc(label)}</a></nav>'
            f'<h1>{esc(a["title"])}</h1>'
            f'<span class="when">{esc(a["source"] if a.get("own") else "Redazione Anteprima")} · '
             f'{date_html} · {minutes} min di lettura' + (' · Approfondimento' if a.get("deep") else '') + '</span>'
+           + f'<p class="chapo">{esc(a["summary"])}</p>'
            + (f'<figure class="article-photo"><span class="cover">{cover(a, eager=True)}</span>{credit_link(a, local=True)}</figure>' if editorial_image(a) else "") +
-           f'<p class="chapo">{esc(a["summary"])}</p>'
            f'<div class="body">{paras}</div>'
            + (f'<div class="trailer"><iframe src="https://www.youtube-nocookie.com/embed/{esc(a["yt"])}" title="Trailer: {esc(a.get("work") or a["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
               f'<span class="trailer-cap">Trailer: {esc(a.get("yt_title") or "")}</span>' if a.get("yt") else '')
@@ -2219,6 +2258,7 @@ def render_article_page(a, arts, tag_pages):
         guard=PageImageGuard(); guard.allow(a)
         out.append('<section class="related"><h2>Da leggere anche</h2><div class="grid">' +
                    "".join(card_html(r, False, guard) for r in related) + '</div></section>')
+    out.append(follow_panel())
     ld = {"@context": "https://schema.org", "@type": "Article" if a["section"]=="visioni" or a.get("sponsor") else "NewsArticle", "headline": a["title"],
           "description": a["summary"],
           **({"datePublished": date_pub, "dateModified": date_mod} if date_pub else {}),
@@ -2229,6 +2269,8 @@ def render_article_page(a, arts, tag_pages):
           "publisher": {"@type": "Organization", "name": "Anteprima News", "url": SITE,
                         "logo": {"@type": "ImageObject", "url": SITE+"/foto/anteprima-icon.png"}}}
     out.append('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + '</script>')
+    breadcrumb={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},{"@type":"ListItem","position":2,"name":label,"item":SITE+f"/sezione/{a['section']}.html"},{"@type":"ListItem","position":3,"name":a["title"],"item":url}]}
+    out.append('<script type="application/ld+json">'+json.dumps(breadcrumb,ensure_ascii=False).replace("</","<\\/")+'</script>')
     out.append('</main>\n' + FOOTER)
     write(os.path.join(PAGES_DIR, a["slug"] + ".html"), "".join(out))
 
@@ -2722,6 +2764,7 @@ def render_frontpage(arts,now):
         out.append('</div>')
     else:
         out.append('<div class="front-no-news"><h1>Le ultime notizie</h1><p>Non ci sono nuove notizie nelle ultime 48 ore. <a class="more" href="/archivio.html">Consulta l’archivio →</a></p></div>')
+    out.append(follow_panel())
     guides=guide_articles(arts,now)[:3]
     if guides:
         out.append('<section class="front-guide" id="da-vedere" aria-labelledby="guide-title">'
@@ -2824,7 +2867,7 @@ def render(data):
     render_search_index(arts)
     render_sitemap(arts, tag_pages, digests)
     write(social_desk.PAGE, social_desk.render(dated_articles(arts,now), now, active, local_url, editorial_image, SITE))
-    write(editorial_panel.PAGE, editorial_panel.render(dated_articles(arts,now), now, active, editorial_image, front_page_plan(arts,now)[0]))
+    write(editorial_panel.PAGE, editorial_panel.render(dated_articles(arts,now), now, active, editorial_image, front_page_plan(arts,now)[0], editorial_image_kind))
     write("pannello-redazionale.html", editorial_panel.render_editor())
 
 

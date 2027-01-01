@@ -9,22 +9,25 @@ def shell(title,body,script="",payload=None):
     data = "" if payload is None else '<script type="application/json" id="payload">'+json.dumps(payload,ensure_ascii=False).replace("<","\\u003c")+'</script>'
     return '<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>'+title+' | Anteprima News</title><style>'+STYLE+'</style><main><header><a href="/">ANTEPRIMA NEWS</a><small>Redazione</small></header>'+body+'<footer class="muted"><a href="/">Homepage</a> · <a href="/dashboard.html">Dashboard</a> · <a href="/pannello-redazionale.html">Pannello redazionale</a> · <a href="/redazione-social.html">Coda social</a></footer></main>'+data+'<script>'+script+'</script></html>'
 
-def snapshot(dated, now, sections, image, lead):
+def snapshot(dated, now, sections, image, lead, image_kind=None):
     rows=[(d.astimezone(now.tzinfo),a) for d,a in dated if d<=now]
     days=[(now.date()-timedelta(days=i)).isoformat() for i in range(6,-1,-1)]
     week=[a for d,a in rows if d.date().isoformat() in days]
     today=[a for d,a in rows if d.date()==now.date()]
+    images=[(a,image(a)) for a in week]
+    image_urls=Counter(url.split("?")[0] for _,url in images if isinstance(url,str) and url)
+    classified=Counter(image_kind(a) for a,url in images if url and image_kind)
     return {"updated":now.isoformat(),"today":len(today),"week":len(week),"total":len(rows),
             "days":[[day,sum(d.date().isoformat()==day for d,a in rows)] for day in days],
             "sections":[[label,sum(a["section"]==key for a in week)] for key,label in sections.items()],
-            "photo":sum(bool(image(a)) for a in week),"manual":sum(bool(a.get("own")) and a.get("editorial_origin")!="fallback" for a in week),
+            "photo":sum(bool(url) for _,url in images),"repeat_urls":sum(n-1 for n in image_urls.values() if n>1),"image_types":dict(classified),"manual":sum(bool(a.get("own")) and a.get("editorial_origin")!="fallback" for a in week),
             "fallback":sum(a.get("editorial_origin")=="fallback" for a in week),
             "automatic":sum(not a.get("own") and a.get("editorial_origin")!="fallback" for a in week),
             "lead":None if not lead else {"title":lead["title"],"published":lead["published"]}}
 
 DASH = """<h1>Dashboard editoriale</h1><p class="muted" id="updated"></p><div class="grid" id="kpi"></div>
 <section class="card"><h2>Notizia di apertura</h2><p id="lead"></p><p class="muted" id="leadtime"></p></section>
-<div class="grid"><section class="card"><h2>Pubblicazioni · 7 giorni</h2><table><tbody id="days"></tbody></table><p class="muted">Conteggio per data editoriale verificata, non per orario di esecuzione del sistema.</p></section><section class="card"><h2>Distribuzione per sezione</h2><table><tbody id="sections"></tbody></table><p id="quality"></p><p id="origins" class="muted"></p></section></div>
+<div class="grid"><section class="card"><h2>Pubblicazioni · 7 giorni</h2><table><tbody id="days"></tbody></table><p class="muted">Conteggio per data editoriale verificata, non per orario di esecuzione del sistema.</p></section><section class="card"><h2>Distribuzione per sezione</h2><table><tbody id="sections"></tbody></table><p id="quality"></p><p class="muted" id="imageDetails"></p><p class="muted" id="imageRepeat"></p><p id="origins" class="muted"></p></section></div>
 <section class="card"><h2>Traffico e community</h2><p class="notice">Nessun collegamento live ai servizi analytics. Inserisci soltanto valori verificati: restano in questo browser, non sul sito. Celle vuote = dato non disponibile.</p>
 <div class="row"><label>Data di rilevazione<input id="date" type="date"></label><label>Periodo misurato<select id="period"><option value="day">Giorno</option><option value="24h">Ultime 24 ore</option><option value="total">Totale profilo / cumulativo</option></select></label></div><div class="grid" id="fields" style="margin:14px 0"></div><div class="row"><button id="save">Salva rilevazione</button><button class="secondary" id="export">Esporta CSV</button></div><p class="status" id="status" role="status"></p><table><thead><tr><th>Data / periodo</th><th>Valori registrati</th></tr></thead><tbody id="history"></tbody></table></section>
 <p class="muted">Questa pagina non è protetta da login: espone soltanto aggregati di articoli pubblici. Non inserire dati personali o riservati.</p>"""
@@ -36,7 +39,9 @@ put($('updated'),'Ultimo riepilogo editoriale: '+itDate(d.updated));
 for(const [label,value] of [['Oggi',d.today],['Ultimi 7 giorni',d.week],['Articoli con data verificata',d.total],['Con foto valida (7 giorni)',d.photo]]){const c=document.createElement('div');c.className='card';const b=document.createElement('span');b.className='big';put(b,value);c.append(b,document.createTextNode(label));$('kpi').append(c)}
 put($('lead'),d.lead?d.lead.title:'Nessuna apertura disponibile');put($('leadtime'),d.lead?'Data editoriale: '+itDate(d.lead.published):'');
 for(const [id,arr] of [['days',d.days],['sections',d.sections]]){for(const [k,v] of arr){const tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');put(a,k);put(b,v);tr.append(a,b);$(id).append(tr)}}
-put($('quality'),'Foto valida: '+d.photo+' su '+d.week+' articoli.');
+put($('quality'),'Immagine valida: '+d.photo+' su '+d.week+' articoli.');
+put($('imageDetails'),Object.entries(d.image_types||{}).map(([k,v])=>k+': '+v).join(' · '));
+put($('imageRepeat'),'Riutilizzi dello stesso URL negli ultimi 7 giorni: '+(d.repeat_urls??'—')+'. Il controllo delle somiglianze nella homepage è separato.');
 put($('origins'),'Automatici: '+d.automatic+' · Recupero: '+d.fallback+' · Redazionali propri: '+d.manual);
 const fields=[['visits','Cloudflare · visite'],['views','Cloudflare · visualizzazioni'],['clicks','Search Console · clic'],['impressions','Search Console · impressioni'],['ig','Instagram · follower'],['fb','Facebook · follower'],['yt','YouTube · iscritti'],['x','X · follower']];
 let history={};let durable=true;const key='anteprima-kpi-v1';try{history=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){durable=false}
@@ -48,8 +53,8 @@ $('date').onchange=$('period').onchange=refresh;
 $('save').onclick=()=>{if(!$('date').value){put($('status'),'Seleziona una data.');return}const r={};for(const [id] of fields){const x=$(id);if(!x.checkValidity()){put($('status'),'Usa solo numeri interi non negativi.');return}if(x.value!=='')r[id]=Number(x.value)}if(Object.keys(r).length)history[rowkey()]=r;else delete history[rowkey()];try{localStorage.setItem(key,JSON.stringify(history));}catch(e){durable=false}put($('status'),durable?'Rilevazione salvata in questo browser.':'Memoria locale non disponibile: esporta il CSV prima di chiudere.');refresh()};
 $('export').onclick=()=>{const csv=[['data','periodo',...fields.map(([id])=>id)].join(','),...Object.entries(history).sort().map(([k,r])=>[...k.split('|'),...fields.map(([id])=>r[id]??'')].join(','))].join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='anteprima-metriche.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};refresh();
 """
-def render(dated,now,sections,image,lead):
-    return shell("Dashboard editoriale",DASH,DASH_JS,snapshot(dated,now,sections,image,lead))
+def render(dated,now,sections,image,lead,image_kind=None):
+    return shell("Dashboard editoriale",DASH,DASH_JS,snapshot(dated,now,sections,image,lead,image_kind))
 
 EDITOR = """<h1>Pannello redazionale</h1><p class="notice">Le bozze rimangono in questo browser. La pubblicazione richiede un account GitHub autorizzato: solo Dario è attivo al momento. Su dispositivi condivisi scarica la bozza e svuota i campi.</p>
 <div class="card"><form id="article"><label>Titolo<input id="title" maxlength="150" required></label><p class="muted" id="titleCount"></p><label>Sommario / descrizione SEO<textarea id="summary" maxlength="400" required></textarea></label><p class="muted" id="summaryCount"></p>

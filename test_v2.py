@@ -464,6 +464,20 @@ class EditorialTests(unittest.TestCase):
                 self.assertEqual(update.read_own(),[])
                 path.write_text(header+"Evidenza: https://example.org/news\n---\nTroppo breve.",encoding="utf-8")
                 self.assertEqual(update.read_own(),[])
+    def test_reader_journey_related_and_social(self):
+        from datetime import datetime
+        now=datetime(2027,1,1,12,tzinfo=update.ROME)
+        first={"id":"a","slug":"a","title":"Film al cinema","section":"cinema","body":"Testo","published":now.isoformat(),"own":True,"tags":["cinema italiano"]}
+        close={**first,"id":"b","slug":"b","title":"Un nuovo film"}
+        irrelevant={**first,"id":"c","slug":"c","title":"Altra notizia","section":"tv","tags":[]}
+        duplicate={**close,"id":"d","slug":"d"}
+        sponsor={**close,"id":"e","slug":"e","title":"Sponsor","sponsor":True}
+        guide={**first,"id":"f","slug":"f","title":"Guida conclusa","tags":["da vedere","cinema italiano"],"guide_until":"2026-12-30"}
+        rows=update.related_for(first,[first,close,irrelevant,duplicate,sponsor,guide],now)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["id"],"b")
+        self.assertIn(update.INSTAGRAM,update.follow_panel())
+        self.assertIn(update.YOUTUBE,update.follow_panel())
     def test_original_article(self):
         items=update.read_own()
         self.assertTrue(any(x["section"]=="visioni" and len(x["body"].split())>250 for x in items))

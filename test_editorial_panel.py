@@ -9,6 +9,12 @@ class PanelTest(unittest.TestCase):
         b={"title":"Test 2","section":"cinema","published":now.isoformat(),"own":True,"editorial_origin":"fallback"}
         d=snapshot([(now,a),(now.astimezone(timezone.utc)-timedelta(minutes=30),b),(now+timedelta(days=1),a)],now,{"cinema":"Cinema"},lambda a:True,a)
         self.assertEqual((d["today"],d["week"],d["manual"],d["fallback"],d["photo"]),(2,2,1,1,2))
+    def test_image_quality_counts(self):
+        now=datetime(2027,1,1,12,tzinfo=timezone.utc)
+        rows=[(now,{"section":"cinema","image":url}) for url in ("https://example.com/a.jpg","https://example.com/a.jpg?x=1",None)]
+        d=snapshot(rows,now,{"cinema":"Cinema"},lambda a:a["image"],None,lambda a:"Foto con crediti")
+        self.assertEqual((d["photo"],d["repeat_urls"]),(2,1))
+        self.assertEqual(d["image_types"],{"Foto con crediti":2})
     def test_scripts_and_noindex(self):
         now=datetime.now(timezone.utc)
         h=render([],now,{},lambda a:False,{"title":"</script><script>unsafe","published":now.isoformat()})
