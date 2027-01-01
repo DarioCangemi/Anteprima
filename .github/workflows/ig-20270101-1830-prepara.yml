@@ -1,0 +1,107 @@
+name: Anteprima | prepara A24 1 gennaio 18.30
+"on":
+  push:
+    branches: [ig-20270101-1830-a24]
+    paths: ['.github/workflows/ig-20270101-1830-prepara.yml']
+permissions: {}
+jobs:
+  prepara:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Prepara A24 1 gennaio 1830'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20270101-1830-a24
+      - name: Quattro tavole e registro fonti
+        shell: bash
+        run: |
+          python -c 'import PIL' || python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image,ImageDraw,ImageFont,ImageOps
+          from pathlib import Path
+          import hashlib,urllib.request,io
+          p=Path("social/01gen/1830-a24");p.mkdir(parents=True,exist_ok=True)
+          W,H=1080,1350
+          iv="#F0EDE1";black="#191919";red="#B8112D";gray="#C7C4BA"
+          serif="/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
+          sans="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+          bold="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+          def txt(d,x,y,s,size=40,f=sans,c=black,maxw=940):
+              ft=ImageFont.truetype(f,size)
+              assert d.textlength(s,font=ft)<=maxw,(s,size,d.textlength(s,font=ft))
+              d.text((x,y),s,font=ft,fill=c)
+          def lines(d,x,y,ss,size=42,f=sans,c=black,step=None):
+              for i,s in enumerate(ss):txt(d,x,y+i*(step or int(size*1.35)),s,size,f,c)
+          def base(i,dark=False):
+              im=Image.new("RGB",(W,H),black if dark else iv);d=ImageDraw.Draw(im)
+              d.rectangle((0,0,W,121),fill=iv)
+              txt(d,70,25,"Anteprima.",50,serif)
+              txt(d,750,44,"INDUSTRIA",27,bold,red,maxw=260)
+              fg=iv if dark else black
+              d.line((70,1240,1010,1240),fill=gray if dark else black,width=2)
+              txt(d,70,1268,"ANTEPRIMANEWS.COM",24,bold,fg)
+              txt(d,900,1268,f"{i:02} / 04",24,bold,fg,maxw=110)
+              return im,d
+          def save(im,i):
+              im.save(p/f"{i:02}.jpg",quality=94,subsampling=0,optimize=True)
+              assert Image.open(p/f"{i:02}.jpg").size==(W,H)
+          url="https://upload.wikimedia.org/wikipedia/commons/0/00/Los_Feliz_Theatre.jpg"
+          req=urllib.request.Request(url,headers={"User-Agent":"AnteprimaNews/1.0 (editorial use; anteprimanews.com)"})
+          with urllib.request.urlopen(req,timeout=25) as r:raw=r.read(4000000)
+          assert hashlib.sha1(raw).hexdigest()=="4bc1a1a414284d11cd8f94cd84467c027e664c29"
+          pic=Image.open(io.BytesIO(raw)).convert("RGB")
+          assert pic.size==(3360,1869)
+          im,d=base(1,True)
+          im.paste(ImageOps.fit(pic,(1080,710),method=Image.Resampling.LANCZOS),(0,122))
+          d=ImageDraw.Draw(im)
+          txt(d,70,850,"Los Feliz Theatre, 2022 · foto d’archivio",22,sans,gray)
+          lines(d,70,908,["A24 compra","un cinema storico"],68,serif,iv,84)
+          txt(d,70,1110,"Il Los Feliz 3 di Los Angeles.",38,sans,iv)
+          save(im,1)
+          im,d=base(2)
+          txt(d,70,190,"UNA SALA DI QUARTIERE",26,bold,red)
+          txt(d,70,265,"1935",160,serif,red)
+          lines(d,70,510,["Una sola sala.","Poi diventano tre."],68,serif,black,86)
+          d.rectangle((70,740,1010,745),fill=red)
+          lines(d,70,810,["Il Los Feliz è un punto di riferimento","del cinema indipendente. A24 lo ha","acquistato da Vintage Cinemas."],40,sans,black,63)
+          save(im,2)
+          im,d=base(3,True)
+          txt(d,70,190,"DA NEW YORK A LOS ANGELES",26,bold,red)
+          lines(d,70,265,["Due città,","due indirizzi."],82,serif,iv,100)
+          d.line((70,505,1010,505),fill=gray,width=2)
+          txt(d,70,560,"2023",74,serif,iv)
+          txt(d,70,665,"Cherry Lane Theater · New York",37,sans,iv)
+          d.line((70,755,1010,755),fill=gray,width=2)
+          txt(d,70,810,"2026",74,serif,iv)
+          txt(d,70,915,"Los Feliz 3 · Los Angeles",37,sans,iv)
+          save(im,3)
+          im,d=base(4)
+          txt(d,70,190,"COSA CAMBIA",26,bold,red)
+          lines(d,70,260,["Non solo","proiezioni."],82,serif,black,100)
+          d.line((70,520,1010,520),fill=black,width=2)
+          lines(d,70,600,["Lavori previsti dall’autunno 2027.","Fino ad allora continueranno le","proiezioni dell’American Cinematheque."],40,sans,black,65)
+          d.line((70,855,1010,855),fill=black,width=2)
+          lines(d,70,920,["Il progetto prevede anche musica","e spettacoli dal vivo. La data esatta","di riapertura non è stata annunciata."],40,sans,black,63)
+          save(im,4)
+          caption="A24 ha acquistato il Los Feliz 3, cinema di quartiere aperto nel 1935 a Los Angeles. Dopo il Cherry Lane Theater di New York, lo studio indipendente investe ancora negli spazi fisici del cinema. I lavori partiranno nell’autunno 2027; il progetto prevede anche musica e spettacoli dal vivo.\n\nFoto: Downtowngal, CC BY-SA 4.0, ritaglio e ridimensionamento. Licenza della tavola 1: https://creativecommons.org/licenses/by-sa/4.0/"
+          (p/"copy.txt").write_text(caption,encoding="utf-8")
+          (p/"fonti.md").write_text("""Articolo del 1 gennaio 2027: https://www.anteprimanews.com/notizie/a24-compra-il-los-feliz-3-di-los-angeles-chiusura-per-lavori-fe801e.html
+          Annuncio dell'acquisizione del 31 dicembre 2026: https://www.thewrap.com/industry-news/business/a24-buys-los-feliz-theatre/
+          https://theplaylist.net/a24-buys-the-los-feliz-3-theaters-in-los-angeles-20261231/
+          https://lamag.com/film/a24-purchases-historic-los-feliz-theatre-in-latest-expansion/
+          Data precisa di riapertura non confermata: non ripresa dal titolo del sito.
+          Foto: Downtowngal, 28 gennaio 2022, CC BY-SA 4.0; https://commons.wikimedia.org/wiki/File:Los_Feliz_Theatre.jpg
+          https://creativecommons.org/licenses/by-sa/4.0/ — tavola 1 distribuita sotto la stessa licenza. Ritaglio e ridimensionamento.
+          SHA1 originale: 4bc1a1a414284d11cd8f94cd84467c027e664c29
+          UTM: https://www.anteprimanews.com/notizie/a24-compra-il-los-feliz-3-di-los-angeles-chiusura-per-lavori-fe801e.html?utm_source=instagram&utm_medium=social&utm_campaign=anteprima_news&utm_content=a24-compra-il-los-feliz-3-di-los-angeles-chiusura-per-lavori-fe801e
+          """,encoding="utf-8")
+          for f in sorted(p.iterdir()):print(f.name,hashlib.sha256(f.read_bytes()).hexdigest())
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- social/01gen/1830-a24
+          git commit -m "Asset A24 1 gennaio 1830"
+          git push origin HEAD:refs/heads/ig-20270101-1830-a24
