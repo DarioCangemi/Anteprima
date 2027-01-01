@@ -52,7 +52,8 @@ YOUTUBE = "https://www.youtube.com/channel/UCvOk0hVsEvgKJOgZ8Y46aoA"
 SUPPORT_PAYMENT_URL = "https://paypal.me/anteprimanews"
 BRAND_IMAGE = SITE + "/foto/anteprima-social.jpg"
 X_PROFILE = "https://x.com/Anteprimanews_"
-SOCIAL_LINKS = (("Instagram", INSTAGRAM), ("YouTube", YOUTUBE), ("X", X_PROFILE))
+FACEBOOK = "https://www.facebook.com/profile.php?id=61598446013999"
+SOCIAL_LINKS = (("Instagram", INSTAGRAM), ("Facebook", FACEBOOK), ("YouTube", YOUTUBE), ("X", X_PROFILE))
 PAGES_DIR = "notizie"
 DIGEST_WEEKDAY = 6        # rubrica settimanale: 6 = domenica
 DIGEST_HOUR = 20          # ... dalle 20:00 (ora italiana)
@@ -1833,7 +1834,7 @@ CSS += """
 .front-no-news p{color:var(--muted);margin:0}
 @media(min-width:861px) and (max-width:1100px){.home-page .wrap{padding-inline:26px}.front-opening{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.8fr);gap:17px}.front-secondary,.front-timeline{padding-left:17px}.front-card h3{font-size:1.12rem}.front-timeline a{font-size:.96rem}}
 @media(max-width:860px){.home-page .wrap{padding-inline:20px}.home-page header .top{min-height:0;padding:16px 0}.home-page header nav{gap:18px}.front-opening,.front-opening.front-no-latest,.front-opening.front-only-lead{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:20px}.front-lead h1{font-size:clamp(2rem,6.8vw,3.3rem)}.front-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:0;padding:18px 0 0;border-top:1px solid var(--line)}.front-secondary .front-card+.front-card{margin:0;padding:0 0 0 16px;border-top:0;border-left:1px solid var(--line)}.front-timeline{border:0;padding:0}.front-timeline li{padding:10px 0}.front-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.front-section-grid .front-card:not(:first-child){padding-left:0;border-left:0}.front-section-grid .front-card:nth-child(n+3){grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:220px;float:left;margin:0 14px 8px 0}.front-section-grid .front-card:nth-child(n+3):after{content:"";display:block;clear:both}}
-@media(max-width:510px){.home-page .wrap{padding-inline:16px}.home-page header .toplinks{justify-content:space-between;width:100%}.home-page header .edition-date{font-size:.7rem}.home-page header .social-links{display:none}.front-secondary .front-card p,.front-section-grid .front-card p{display:none}.front-card h3,.front-section-grid .front-card h3{font-size:1.1rem;line-height:1.25}.front-lead p{font-size:.95rem}.front-section-head h2{font-size:1.52rem}.front-section-head .more{font-size:.7rem}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:110px}.front-section{padding-block:20px}}
+@media(max-width:510px){.home-page .wrap{padding-inline:16px}.home-page header .toplinks{justify-content:space-between;width:100%}.home-page header .edition-date{font-size:.7rem}.home-page header .social-links{display:flex;flex-basis:100%;gap:16px;justify-content:center;padding-block:2px}.front-secondary .front-card p,.front-section-grid .front-card p{display:none}.front-card h3,.front-section-grid .front-card h3{font-size:1.1rem;line-height:1.25}.front-lead p{font-size:.95rem}.front-section-head h2{font-size:1.52rem}.front-section-head .more{font-size:.7rem}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:110px}.front-section{padding-block:20px}}
 /* Newsletter: uncluttered newspaper-style callout and landing. */
 .newsletter-panel{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;background:#ebe6db;border-top:3px solid var(--red);padding:22px 24px;margin:26px auto;max-width:1120px}
 .home-page .newsletter-panel{max-width:none}.newsletter-kicker{display:block;color:var(--red);font:700 .72rem/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
@@ -2381,7 +2382,7 @@ STATIC_PAGES = {
     "contatti": ("Contatti", "Come contattare la redazione di Anteprima.",
         "<p>Per segnalazioni, correzioni, richieste di rimozione o collaborazioni:</p><ul>"
         + (f'<li>Email: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li>' if CONTACT_EMAIL else "")
-        + f"<li>Instagram: <a href=\"{INSTAGRAM}\" rel=\"noopener\">@anteprimanews</a></li><li>YouTube: <a href=\"{YOUTUBE}\" rel=\"noopener\">Anteprima News</a></li><li>X: <a href=\"{X_PROFILE}\" rel=\"noopener\">@Anteprimanews_</a></li></ul>"),
+        + f"<li>Instagram: <a href=\"{INSTAGRAM}\" rel=\"noopener\">@anteprimanews</a></li><li>YouTube: <a href=\"{YOUTUBE}\" rel=\"noopener\">Anteprima News</a></li><li>X: <a href=\"{X_PROFILE}\" rel=\"noopener\">@Anteprimanews_</a></li><li>Facebook: <a href=\"{FACEBOOK}\" rel=\"noopener\">Anteprima News</a></li></ul>"),
     "pubblicita": ("Per le aziende", "Collaborazioni, sponsorizzazioni e pubblicita su Anteprima.",
         "<p>Anteprima è un sito italiano dedicato a cinema, serie TV e streaming: uscite, trailer, produzioni e novità dal mondo "
         "dell’audiovisivo, aggiornato ogni giorno. Il pubblico è fatto di persone interessate a cosa vedere al cinema e in streaming.</p>"

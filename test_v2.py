@@ -478,6 +478,10 @@ class EditorialTests(unittest.TestCase):
         self.assertEqual(rows[0]["id"],"b")
         self.assertIn(update.INSTAGRAM,update.follow_panel())
         self.assertIn(update.YOUTUBE,update.follow_panel())
+        self.assertIn(update.FACEBOOK,update.follow_panel())
+        self.assertIn(update.FACEBOOK,update.header_html())
+        self.assertIn(update.FACEBOOK,update.FOOTER)
+        self.assertEqual(update.social_links().count(update.FACEBOOK),1)
     def test_newsletter_no_fake_collection_and_valid_preview(self):
         from datetime import datetime
         from unittest.mock import patch
