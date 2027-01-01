@@ -283,5 +283,11 @@
     "subject": "La valle dei sorrisi — Michele Riondino, interprete del film, al Lucca Film Festival (foto d’archivio, non fotogramma)",
     "prefer_landscape": true,
     "replace_existing": true
+  },
+  "Sanremo 2027, cover il giovedì e Serata Performance il venerdì": {
+    "file": "Teatro Ariston Sanremo.jpg",
+    "subject": "Teatro Ariston di Sanremo, 28 ottobre 2024 (foto d’archivio della sede del Festival, non dell’edizione 2027)",
+    "prefer_landscape": true,
+    "replace_existing": true
   }
 }
