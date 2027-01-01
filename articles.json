@@ -1,6 +1,40 @@
 {
  "articles": [
   {
+   "id": "f8739d0fff7c",
+   "section": "industria",
+   "title": "Fondo cinema, autori contro il riparto: 50 milioni tutti al tax credit",
+   "summary": "Il Coordinamento Autori e Autrici: fondi ai Contributi Selettivi tagliati di 50 milioni, nessuna integrazione, mentre gli incentivi per le produzioni straniere salgono di 20 milioni.",
+   "body": "Il Coordinamento Autori e Autrici contesta il decreto del 30 dicembre 2026 con cui il ministro Alessandro Giuli ha destinato i 50 milioni di euro recuperati. Secondo il Coordinamento, l'intera somma è andata al tax credit per la produzione, senza nulla per reintegrare il taglio di 50 milioni subìto dai Contributi Selettivi, assegnati in base alla valutazione dei contenuti.\n\nIl Coordinamento sostiene che il tax credit produzione avesse già mantenuto i livelli del 2025 e che gli incentivi per attrarre produzioni straniere, già raddoppiati rispetto all'anno precedente, ricevano ora altri 20 milioni. Di qui la critica: più fondi ai film stranieri a danno di quelli italiani.\n\nNella recente audizione davanti al Consiglio Superiore del Cinema e dell'Audiovisivo, ricorda la nota, il Coordinamento aveva chiesto di destinare almeno una parte delle risorse al ripristino dei Contributi Selettivi. Una richiesta condivisa dall'appello «Non c'è Italia senza Cinema», firmato da oltre 6.000 professionisti del settore. Il Governo, scrive il Coordinamento, non ha accolto la proposta.\n\nIl Coordinamento riunisce 100autori, ACMF, AIDAC, AIR3, ANAC e Writers Guild Italia e dice che continuerà a chiedere che il sostegno alla creatività nazionale torni al centro delle politiche per il cinema.",
+   "slug": "fondo-cinema-autori-contro-il-riparto-50-milioni-tutti-al-ta-f8739d",
+   "tags": [
+    "Coordinamento Autori e Autrici",
+    "Alessandro Giuli",
+    "Non c'è Italia senza Cinema"
+   ],
+   "scene": "microfono",
+   "work": "",
+   "source": "RB Casting",
+   "url": "https://www.rbcasting.com/flash-news/2027/01/01/coordinamento-autori-e-autrici-piu-risorse-alle-produzioni-straniere-penalizzata-la-creativita-italiana/",
+   "source_published": "2027-01-01T13:57:02+00:00",
+   "published": "2027-01-01T16:21:11.425993+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Coordinamento Autori e Autrici: “Più risorse alle produzioni straniere, penalizzata la creatività italiana”",
+   "context_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Collegio_Romano.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Kaga tau",
+    "subject": "Palazzo del Collegio Romano, sede del Ministero della Cultura a Roma, 2019",
+    "file": "File:Collegio Romano.jpg",
+    "width": 4032,
+    "height": 2016,
+    "path": "/foto/notizie/f1412cbe89ec9623cc27.webp",
+    "context": true
+   }
+  },
+  {
    "id": "c0fc9fcb0a23",
    "section": "tv",
    "title": "Rai Fiction, Che Dio ci aiuti 9 apre il 2027 su Rai 1",
@@ -14091,7 +14125,6 @@
   }
  ],
  "seen": [
-  "cf2a87498ba4",
   "a7501d8c90de",
   "04acd71413fc",
   "6393372b1982",
@@ -18090,7 +18123,8 @@
   "114305adb178",
   "52197c6ae325",
   "05dea5079a01",
-  "c0fc9fcb0a23"
+  "c0fc9fcb0a23",
+  "f8739d0fff7c"
  ],
  "version": 4,
  "digests": [
@@ -23724,24 +23758,28 @@
   "tutte per una": {
    "retry_after": "2027-01-06T15:21:43.729754+00:00",
    "catalog_file": null
+  },
+  "non c e italia senza cinema": {
+   "retry_after": "2027-01-06T16:21:43.321101+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-01",
-  "attempts": 43,
+  "attempts": 44,
   "rejected": 20,
-  "last_checked": "2027-01-01T16:20:52.343032+01:00",
+  "last_checked": "2027-01-01T17:21:11.425993+01:00",
   "sources_pending": 0,
-  "feeds_live": 84,
+  "feeds_live": 78,
   "feeds_total": 89,
-  "candidates_available": 233,
+  "candidates_available": 235,
   "candidates_selected": 36,
-  "triage": 14,
+  "triage": 15,
   "outcomes": {
-   "selezione economica candidati": 14,
+   "selezione economica candidati": 15,
    "revisione: rifiuto del caporedattore": 3,
-   "accettata": 19,
+   "accettata": 20,
    "parola del filtro nel testo scritto": 3,
    "selezione: altro rifiuto": 7,
    "correzione formale supplementare": 3,
@@ -24021,12 +24059,12 @@
  ],
  "image_health": {
   "specific": 310,
-  "context": 41,
+  "context": 42,
   "manual": 7,
   "legacy": 1,
   "missing": 211,
-  "total": 570,
+  "total": 571,
   "queue": 2,
-  "checked": "2027-01-01T16:20:52.343032+01:00"
+  "checked": "2027-01-01T17:21:11.425993+01:00"
  }
 }
