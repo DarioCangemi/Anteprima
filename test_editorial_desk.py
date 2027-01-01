@@ -84,6 +84,37 @@ class DeskTests(unittest.TestCase):
             with self.assertRaises(ValueError):d.write_issue(e,d.OWNER,d.REPO,root,photos)
             e["issue"]["body"]=e["issue"]["body"].replace("### Crediti foto\n\n_No response_","### Crediti foto\n\nDario Cangemi, foto propria")
             self.assertEqual(d.write_issue(e,d.OWNER,d.REPO,root,photos)["photo_credit"],"Dario Cangemi, foto propria")
+    def test_explicit_redactor_allowlist(self):
+        with TemporaryDirectory() as temp:
+            path=Path(temp)/"redazione"
+            e=event();e["issue"]["user"]["login"]="redattore-test"
+            with patch.dict(os.environ,{"ANTEPRIMA_PUBLISHERS":""}):
+                with self.assertRaises(PermissionError):
+                    d.write_issue(e,"redattore-test",d.REPO,path)
+            with patch.dict(os.environ,{"ANTEPRIMA_PUBLISHERS":'["redattore-test"]'}):
+                with self.assertRaises(PermissionError):
+                    d.write_issue(e,"altro",d.REPO,path)
+                self.assertEqual(d.write_issue(e,"redattore-test",d.REPO,path)["manual_issue"],72)
+            with patch.dict(os.environ,{"ANTEPRIMA_PUBLISHERS":'{"redattore-test":true}'}):
+                self.assertEqual(d.allowed_publishers(),{d.OWNER.casefold()})
+    def test_attachment_validated_reencoded_and_imported(self):
+        import io
+        url="https://github.com/user-attachments/assets/12345678-1234-1234-1234-123456789abc"
+        self.assertEqual(d.attachment_url("![foto]("+url+")"),url)
+        self.assertIsNone(d.attachment_url("https://example.com/image.jpg"))
+        self.assertFalse(d.approved_asset_url("https://github.com@evil.example/user-attachments/assets/x"))
+        self.assertFalse(d.approved_asset_url("http://objects.githubusercontent.com/x"))
+        with TemporaryDirectory() as temp:
+            root=Path(temp)/"redazione"; photos=Path(temp)/"foto"
+            e=event();e["issue"]["body"]=e["issue"]["body"].replace("### Foto\n\n_No response_", "### Foto\n\n![foto]("+url+")").replace("### Crediti foto\n\n_No response_", "### Crediti foto\n\nFotografo autorizzato")
+            out=io.BytesIO();Image.new("RGB",(1200,675),"blue").save(out,format="PNG")
+            with patch.object(d,"build_opener") as opener:
+                response=opener.return_value.open.return_value.__enter__.return_value
+                response.geturl.return_value=url;response.read.return_value=out.getvalue()
+                item=d.write_issue(e,d.OWNER,d.REPO,root,photos)
+                self.assertTrue((photos/item["photo"]).is_file())
+                with Image.open(photos/item["photo"]) as image: self.assertEqual(image.format,"JPEG")
+            self.assertEqual(item["photo_credit"],"Fotografo autorizzato")
     def test_fresh_homepage_repeats_before_old(self):
         now=datetime(2026,12,28,21,tzinfo=update.ROME)
         new={"id":"new","section":"industria","title":"Notizia nuova","published":"2026-12-28T19:00:00+01:00"}

@@ -1,11 +1,11 @@
 name: Pubblica un articolo su Anteprima
-description: Modulo redazionale riservato al titolare di Anteprima News.
+description: Modulo redazionale riservato ai redattori autorizzati di Anteprima News.
 title: "[PUBBLICA] "
 body:
   - type: markdown
     attributes:
       value: |
-        Scrivi il titolo sopra, lasciando il prefisso **[PUBBLICA]**. Il modulo pubblica solo dal profilo GitHub DarioCangemi. Il repository è pubblico: invia soltanto testi pronti per andare online. Per una fotografia, caricala prima nella cartella foto del repository.
+        Scrivi il titolo sopra, lasciando il prefisso **[PUBBLICA]**. Il modulo pubblica soltanto dagli account GitHub autorizzati. Il repository è pubblico: invia soltanto testi pronti per andare online. Per una fotografia, allega il file direttamente nel campo Foto e attendi il completamento del caricamento.
   - type: dropdown
     id: sezione
     attributes:
@@ -29,7 +29,7 @@ body:
     id: firma
     attributes:
       label: Firma
-      value: Dario Cangemi
+      placeholder: Nome e cognome del redattore
     validations:
       required: true
   - type: input
@@ -39,11 +39,11 @@ body:
       description: Nomi di film, persone o temi separati da virgola.
     validations:
       required: false
-  - type: input
+  - type: textarea
     id: foto
     attributes:
       label: Foto
-      description: Nome del file già caricato nella cartella foto (esempio immagine.webp). Facoltativo.
+      description: Allega qui una sola foto JPG, PNG o WebP (max 10 MB) oppure indica il nome di un file già presente in foto/. Facoltativo.
     validations:
       required: false
   - type: input

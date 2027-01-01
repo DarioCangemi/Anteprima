@@ -43,11 +43,12 @@ concurrency:
 
 jobs:
   update:
-    if: github.event_name != 'issues' || (github.actor == 'DarioCangemi' && github.event.issue.user.login == 'DarioCangemi' && startsWith(github.event.issue.title, '[PUBBLICA] '))
+    if: github.event_name != 'issues' || (contains(fromJSON('["DarioCangemi"]'), github.actor) && github.event.issue.user.login == github.actor && startsWith(github.event.issue.title, '[PUBBLICA] '))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
       PYTHONDONTWRITEBYTECODE: "1"
+      ANTEPRIMA_PUBLISHERS: '["DarioCangemi"]'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,7 +64,7 @@ jobs:
       - name: Test editoriali e immagini
         run: python test_v2.py && python test_images.py && python test_editorial_desk.py && python test_editorial_panel.py
 
-      - name: Acquisisci l'articolo del titolare
+      - name: Acquisisci l'articolo del redattore autorizzato
         if: github.event_name == 'issues'
         run: python editorial_desk.py
 

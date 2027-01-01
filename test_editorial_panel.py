@@ -15,5 +15,5 @@ class PanelTest(unittest.TestCase):
         self.assertNotIn("</script><script>unsafe",h)
         self.assertIn("noindex,nofollow",h)
         self.assertIn("localStorage",h)
-        self.assertIn("Solo il titolare",render_editor())
+        self.assertIn("solo Dario è attivo",render_editor())
 if __name__=="__main__": unittest.main()
