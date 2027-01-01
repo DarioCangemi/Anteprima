@@ -1,0 +1,91 @@
+name: Anteprima | Frame Cult 1 gennaio 0830
+"on":
+  push:
+    branches: [ig-20270101-0830-sita]
+    paths: ['social/01gen/0830/vai.sha256']
+permissions: {}
+concurrency: anteprimanews-20270101-0830
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica Frame Cult Sita 1 gennaio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verifica integrita, identita e pubblicazione unica
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import os, re, json, time, hashlib, datetime, urllib.request, urllib.parse, urllib.error
+          from zoneinfo import ZoneInfo
+          def require(test, message):
+              if not test: raise SystemExit(message)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo('Europe/Rome'))
+              require(now.date().isoformat()=='2027-01-01' and 510<=now.hour*60+now.minute<565,'Fuori fascia')
+          timely()
+          base='https://raw.githubusercontent.com/DarioCangemi/Anteprima/'+os.environ['GITHUB_SHA']+'/social/01gen/0830/'
+          expected='368072052dacb1648f63e49b0a4510eb4ce6e24718fa51d284337e5dd9919680'
+          def read(name, maxbytes):
+              for delay in (0,3,6,12):
+                  time.sleep(delay)
+                  try:
+                      with urllib.request.urlopen(base+name,timeout=15) as r: return r.read(maxbytes)
+                  except OSError: pass
+              raise SystemExit('Asset non disponibile: '+name)
+          require(read('vai.sha256',128).decode().strip()==expected,'Marker non valido')
+          raw=read('card.jpg',2000000)
+          require(hashlib.sha256(raw).hexdigest()==expected,'SHA256 immagine non conforme')
+          caption=read('copy.txt',4096).decode('utf-8')
+          require(caption=="Rama ha appena scoperto che la prova del fuoco non dimostrava ciò che credeva. Nina Paley gli mette in bocca una scusa quasi distratta: è in questo scarto fra tragedia e commedia che Sita Sings the Blues (2008) riscrive il Ramayana.\n\nUn film d’animazione indipendente da riscoprire. Fotogramma: Nina Paley, CC0 1.0.",'Caption discordante')
+          user=os.environ['ACCOUNT'].strip(); token=os.environ['TOKEN'].strip()
+          require(re.fullmatch(r'[0-9]{10,25}',user) and token and token.isascii() and not any(c.isspace() for c in token),'Credenziali non valide')
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw): return None
+          client=urllib.request.build_opener(Direct)
+          def graph(path,label,post=False,**params):
+              timely()
+              url='https://graph.facebook.com/v25.0/'+path
+              encoded=urllib.parse.urlencode(params)
+              req=urllib.request.Request(url if post else url+'?'+encoded,data=encoded.encode() if post else None,headers={'Authorization':'Bearer '+token})
+              try:
+                  with client.open(req,timeout=35) as res: return json.load(res)
+              except urllib.error.HTTPError as ex:
+                  try: err=json.load(ex).get('error',{})
+                  except Exception: err={}
+                  code=err.get('code'); sub=err.get('error_subcode')
+                  raise SystemExit(label+' / HTTP '+str(ex.code)+' / Meta '+str(code if type(code)==int else '')+' '+str(sub if type(sub)==int else ''))
+              except Exception: raise SystemExit(label+' / Risposta non confermata: nessun retry')
+          def identifier(row):
+              v=str(row.get('id',''))
+              require(re.fullmatch(r'\d+',v),'Identificativo mancante')
+              return v
+          account=graph(user,'Profilo',fields='id,username')
+          require(identifier(account)==user and account.get('username')=='anteprimanews','Profilo errato')
+          print('Confermato @anteprimanews',flush=True)
+          def unique():
+              rows=graph(user+'/media','Controllo duplicati',fields='caption,timestamp',limit=50)['data']
+              for row in rows:
+                  old=(row.get('caption') or '').lower()
+                  require('sita sings the blues' not in old and not old.startswith(caption[:55].lower()),'Contenuto gia presente')
+                  stamp=row.get('timestamp')
+                  if stamp:
+                      local=datetime.datetime.fromisoformat(stamp.replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Rome'))
+                      require(not (local.date().isoformat()=='2027-01-01' and 510<=local.hour*60+local.minute<565),'Fascia gia occupata')
+          unique()
+          ref=identifier(graph(user+'/media','Preparazione card',True,image_url=base+'card.jpg',caption=caption))
+          for delay in (2,3,5,10,15,20,30):
+              time.sleep(delay)
+              state=graph(ref,'Stato card',fields='status_code').get('status_code')
+              if state=='FINISHED': break
+              require(state=='IN_PROGRESS','Preparazione non riuscita')
+          else: raise SystemExit('Preparazione non confermata')
+          unique()
+          mid=identifier(graph(user+'/media_publish','Pubblicazione unica',True,creation_id=ref))
+          print('Pubblicazione accettata da Meta',flush=True)
+          time.sleep(3)
+          result=graph(mid,'Conferma finale',fields='id,username,permalink,media_type,caption')
+          link=result.get('permalink','')
+          require(identifier(result)==mid and result.get('username')=='anteprimanews' and result.get('media_type')=='IMAGE' and result.get('caption')==caption and re.fullmatch(r'https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?',link),'Esito non confermato')
+          print('META_VERIFIED '+link,flush=True)
