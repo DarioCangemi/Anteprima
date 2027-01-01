@@ -13677,7 +13677,6 @@
   }
  ],
  "seen": [
-  "21c6cc7a1055",
   "5e57191aa87f",
   "db9e2966e0ab",
   "0c2533bc0503",
@@ -17676,7 +17675,8 @@
   "fe801eb7e056",
   "91087fb408db",
   "bbe633368a76",
-  "2b3cc124bdf0"
+  "2b3cc124bdf0",
+  "2f2ee41042fb"
  ],
  "version": 4,
  "digests": [
@@ -23049,20 +23049,20 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-01",
-  "attempts": 18,
-  "rejected": 11,
-  "last_checked": "2027-01-01T04:41:45.787498+01:00",
+  "attempts": 19,
+  "rejected": 12,
+  "last_checked": "2027-01-01T05:20:52.395345+01:00",
   "sources_pending": 0,
-  "feeds_live": 83,
+  "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 253,
+  "candidates_available": 244,
   "candidates_selected": 36,
   "triage": 4,
   "outcomes": {
    "selezione economica candidati": 4,
    "revisione: rifiuto del caporedattore": 3,
    "accettata": 6,
-   "parola del filtro nel testo scritto": 2,
+   "parola del filtro nel testo scritto": 3,
    "selezione: altro rifiuto": 3,
    "correzione formale supplementare": 1,
    "doppione dopo la bozza": 1,
@@ -23233,6 +23233,6 @@
   "missing": 213,
   "total": 559,
   "queue": 0,
-  "checked": "2027-01-01T04:41:45.787498+01:00"
+  "checked": "2027-01-01T05:20:52.395345+01:00"
  }
 }
