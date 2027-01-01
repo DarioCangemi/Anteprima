@@ -266,11 +266,22 @@
     "subject": "Werwulf di Robert Eggers — Lily-Rose Depp, interprete del film, incontra i fan alla première di Alpha Gang al TIFF, 14 settembre 2026 (foto d’archivio, non del film)",
     "prefer_landscape": true,
     "replace_existing": true
-  }
-,
+  },
   "Patti Smith": {
     "file": "Patti Smith Quartet 2026-20.jpg",
     "subject": "Patti Smith Quartet al festival Ravnedalen Live, Kristiansand, Norvegia, 18 luglio 2026 (foto d’archivio, non del documentario)",
     "prefer_landscape": true
+  },
+  "The Debut di Jesse Eisenberg con Julianne Moore": {
+    "file": "TIFF-2026-THE-DEBUT-JULIANNE-MOORE-01.png",
+    "subject": "The Debut — Julianne Moore al Toronto International Film Festival, 13 settembre 2026 (foto d’archivio della presentazione, non fotogramma)",
+    "prefer_landscape": true,
+    "replace_existing": true
+  },
+  "La valle dei sorrisi": {
+    "file": "Michele Riondino al Lucca Film Festival.jpg",
+    "subject": "La valle dei sorrisi — Michele Riondino, interprete del film, al Lucca Film Festival (foto d’archivio, non fotogramma)",
+    "prefer_landscape": true,
+    "replace_existing": true
   }
 }
