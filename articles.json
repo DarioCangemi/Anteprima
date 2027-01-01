@@ -1,6 +1,39 @@
 {
  "articles": [
   {
+   "id": "277d4103e868",
+   "section": "cinema",
+   "title": "Rocky sono io, Anthony Ippolito: «Non sapevo quante scene fossero nate per caso»",
+   "summary": "Nel film di Peter Farrelly, in sala dal 31 dicembre, l'attore che interpreta il giovane Sylvester Stallone racconta i retroscena scoperti leggendo la sceneggiatura e il confronto avuto con lo stesso Stallone.",
+   "body": "Anthony Ippolito, che in Rocky sono io interpreta il giovane Sylvester Stallone, ha detto a ScreenWEEK di essere stato fan del film fin da bambino, ma di non conoscerne la lavorazione. Leggendo la sceneggiatura ha scoperto molti episodi che ignorava.\n\nTra questi, che Stallone avesse coreografato la scena dell'incontro di boxe e che Rocky fosse uno dei primi film a usare la Steadicam. In uno dei giorni di riprese era presente sul set anche Garrett Brown, l'inventore della Steadicam. Ippolito dice che ciò che più lo ha colpito è che molte scene non erano previste: secondo lui i piani sono cambiati proprio quel giorno e quei momenti sono diventati leggendari.\n\nIl colloquio con Stallone, racconta l'attore, è stato per lui molto utile, perché Stallone gli ha parlato con franchezza di quel periodo della propria vita. Ippolito definisce toccanti anche le parole di apprezzamento che Stallone ha rivolto alla sua interpretazione.\n\nDiretto da Peter Farrelly, il film racconta di Stallone, attore sconosciuto che scrive la sceneggiatura di Rocky e si convince di doverlo interpretare. Lo studio vorrebbe un volto famoso e offre cifre sempre più alte perché faccia un passo indietro, ma Stallone rifiuta. Nel cast Jay Duplass interpreta John G. Avildsen, regista di Rocky.",
+   "slug": "rocky-sono-io-anthony-ippolito-non-sapevo-quante-scene-fosse-277d41",
+   "tags": [
+    "Anthony Ippolito",
+    "Sylvester Stallone",
+    "Peter Farrelly"
+   ],
+   "scene": "premiere",
+   "work": "I Play Rocky",
+   "source": "ScreenWeek",
+   "url": "https://www.screenweek.it/rocky-sono-io-anthony-ippolito-non-possiamo-fare-tutto-da-soli/",
+   "source_published": "2026-12-31T15:52:53+00:00",
+   "published": "2027-01-01T07:20:55.958401+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Rocky sono io, Anthony Ippolito: \"Non possiamo fare tutto da soli\"",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Anthony_Ippolito_-_I_Play_Rocky.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Kevin Paul",
+    "subject": "Anthony Ippolito",
+    "file": "File:Anthony Ippolito - I Play Rocky.jpg",
+    "width": 1500,
+    "height": 2000,
+    "path": "/foto/notizie/fbe0f8e5afb5503db1c3.webp"
+   }
+  },
+  {
    "id": "2f0ab730ea02",
    "section": "cinema",
    "title": "Pirati dei Caraibi 6, Margot Robbie protagonista. Depp in trattative",
@@ -3043,9 +3076,9 @@
   {
    "id": "23dcd932d4e3",
    "section": "tv",
-   "title": "A Thousand Blows cancellata da Hulu dopo due stagioni: niente terza stagione",
-   "summary": "La serie in costume creata da Steven Knight, con Stephen Graham e Malachi Kirby, non tornerà: Sugar Goodson e Hezekiah Moscow non risaliranno sul ring.",
-   "body": "A Thousand Blows si ferma alla seconda stagione. Hulu ha deciso di non rinnovare la serie per un terzo ciclo di episodi, come riporta TV Insider, e Sugar Goodson e Hezekiah Moscow non torneranno quindi sul ring.\n\nIl period drama criminale è creato da Steven Knight, l'autore di Peaky Blinders. Nel cast ci sono Stephen Graham, che interpreta Sugar Goodson, e Malachi Kirby, nel ruolo di Hezekiah Moscow, i due protagonisti attorno ai quali ruota la storia.\n\nLa cancellazione chiude quindi il racconto dopo due stagioni. Al momento non risultano progetti alternativi per proseguire la serie.",
+   "title": "A Thousand Blows non avrà una terza stagione: Hulu cancella la serie",
+   "summary": "Secondo Deadline, la serie in costume di Steven Knight si chiude con la stagione 2, che ha chiuso il racconto di Sugar Goodson, Hezekiah Moscow e Mary Carr.",
+   "body": "Hulu non rinnoverà A Thousand Blows per una terza stagione. La notizia, riportata da Deadline, è stata ripresa da TV Insider e arriva quasi un anno dopo la prima della seconda stagione, avvenuta il 9 gennaio 2026. Secondo Deadline, la cancellazione non è stata annunciata ufficialmente.\n\nLa serie, creata e scritta da Steven Knight, autore di Peaky Blinders, è ambientata nella Londra dell'East End degli anni Ottanta dell'Ottocento. Nel cast figurano Stephen Graham, nel ruolo di Sugar Goodson, e Malachi Kirby, che interpreta Hezekiah Moscow. Erin Doherty è Mary Carr.\n\nIl finale di stagione, secondo la ricostruzione della fonte, lascia Hezekiah e Mary con il progetto di trasferirsi in America, mentre Sugar sopravvive a uno scontro quasi fatale e si riconcilia con la famiglia. Deadline riferisce anche che la serie ha faticato a trovare un pubblico numeroso negli Stati Uniti.",
    "slug": "a-thousand-blows-cancellata-da-hulu-dopo-due-stagioni-niente-23dcd9",
    "tags": [
     "A Thousand Blows",
@@ -3069,7 +3102,10 @@
     "subject": "Steven Knight",
     "file": "File:Stephen Knight Portrait by Taylor Rooke.jpg",
     "path": "/foto/notizie/1e0cbc5670e5081f5c55.webp"
-   }
+   },
+   "audit_retry_after": "2027-01-08T08:20:55.958401+01:00",
+   "modified": "2027-01-01T08:20:55.958401+01:00",
+   "archive_reviewed": "2027-01-01T08:20:55.958401+01:00"
   },
   {
    "id": "487f11a5204b",
@@ -13746,11 +13782,6 @@
   }
  ],
  "seen": [
-  "a4748bb61001",
-  "a56be32de938",
-  "e22c777c8a8f",
-  "b1a20a60526c",
-  "839061ce5655",
   "f1e195b13526",
   "8c23dc37a5f1",
   "bf2a070913d5",
@@ -17745,7 +17776,12 @@
   "4d0263e00003",
   "b1fce0e2903d",
   "4b0df7014692",
-  "d33618b8df2a"
+  "d33618b8df2a",
+  "05a2ee69b03c",
+  "37cf4ce4c1e1",
+  "19db0a19dfa6",
+  "a7b3bb9e94dd",
+  "277d4103e868"
  ],
  "version": 4,
  "digests": [
@@ -23147,26 +23183,40 @@
   "gaetano curreri": {
    "retry_after": "2027-01-06T06:21:37.857643+00:00",
    "catalog_file": null
+  },
+  "anthony ippolito": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Anthony_Ippolito_-_I_Play_Rocky.jpg",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Kevin Paul",
+    "subject": "Anthony Ippolito",
+    "file": "File:Anthony Ippolito - I Play Rocky.jpg",
+    "width": 1500,
+    "height": 2000,
+    "path": "/foto/notizie/fbe0f8e5afb5503db1c3.webp"
+   },
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-01",
-  "attempts": 25,
-  "rejected": 15,
-  "last_checked": "2027-01-01T07:20:59.886640+01:00",
+  "attempts": 30,
+  "rejected": 18,
+  "last_checked": "2027-01-01T08:20:55.958401+01:00",
   "sources_pending": 0,
-  "feeds_live": 85,
+  "feeds_live": 84,
   "feeds_total": 89,
-  "candidates_available": 233,
+  "candidates_available": 228,
   "candidates_selected": 36,
-  "triage": 6,
+  "triage": 7,
   "outcomes": {
-   "selezione economica candidati": 6,
+   "selezione economica candidati": 7,
    "revisione: rifiuto del caporedattore": 3,
-   "accettata": 9,
+   "accettata": 11,
    "parola del filtro nel testo scritto": 3,
-   "selezione: altro rifiuto": 4,
+   "selezione: altro rifiuto": 7,
    "correzione formale supplementare": 1,
    "doppione dopo la bozza": 1,
    "sezione non valida": 1,
@@ -23178,8 +23228,8 @@
  },
  "editorial_audit": {
   "day": "2027-01-01",
-  "attempts": 1,
-  "corrected": 1
+  "attempts": 2,
+  "corrected": 2
  },
  "context_registry": {
   "industria": {
@@ -23348,16 +23398,37 @@
    "priority": 3,
    "cited": true,
    "original_title": "Vasco Rossi, 'saluto un anno supervissuto, l'8 gennaio 2027 prima folata di musica'"
+  },
+  {
+   "id": "19db0a19dfa6",
+   "section": "attualita",
+   "title": "Bologna, il Vecchione di Altan in piazza Maggiore sarà bruciato stanotte",
+   "summary": "Si chiama Trabucco ed è stato realizzato dalla cooperativa Atto II. Il nome, spiega l'autore, richiama una bocca da fuoco, non il personaggio verdiano.",
+   "body": "Il 31 dicembre, in piazza Maggiore a Bologna, residenti e turisti si sono fermati davanti al Vecchione 2026 per un selfie, in attesa del conto alla rovescia. Il pupazzo, intitolato Trabucco e firmato dal vignettista Altan, sarà bruciato nella notte, come vuole la tradizione: il rogo simboleggia ciò che la città vuole lasciarsi alle spalle.\n\nTrabucco ha il volto accigliato, la barba e i colori rosso e blu. Presentandolo, Altan ha detto che il personaggio è nato in modo un po' istintivo. Il nome non rimanda al burbero Mastro Trabucco della Forza del destino di Verdi, ma a uno strumento, una specie di bocca da fuoco. I due colori sono un omaggio a Bologna e alla squadra di calcio rossoblù.\n\nIl Vecchione è stato realizzato da giovani artisti della cooperativa Atto II. Con Trabucco, Altan entra nella galleria dei Vecchioni firmati negli anni da artisti contemporanei.",
+   "slug": "bologna-il-vecchione-di-altan-in-piazza-maggiore-sara-brucia-19db0a",
+   "tags": [
+    "Altan",
+    "Vecchione di Bologna"
+   ],
+   "scene": "luci",
+   "work": "",
+   "source": "ANSA Cultura e Spettacoli",
+   "url": "https://www.ansa.it/sito/notizie/cultura/libri/libro_in_piazza/2026/12/31/il-vecchione-di-altan-aspetta-il-conto-alla-rovescia-in-piazza-maggiore_47893a99-a249-4615-9e77-c1edfdcc078c.html",
+   "source_published": "2026-12-31T15:51:53+00:00",
+   "published": "2027-01-01T07:21:28.188561+00:00",
+   "priority": 2,
+   "cited": true,
+   "original_title": "Il Vecchione di Altan aspetta il conto alla rovescia in piazza Maggiore"
   }
  ],
  "image_health": {
-  "specific": 302,
+  "specific": 303,
   "context": 38,
   "manual": 7,
   "legacy": 1,
   "missing": 213,
-  "total": 561,
-  "queue": 1,
-  "checked": "2027-01-01T07:20:59.886640+01:00"
+  "total": 562,
+  "queue": 2,
+  "checked": "2027-01-01T08:20:55.958401+01:00"
  }
 }
