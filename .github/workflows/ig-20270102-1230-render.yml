@@ -1,0 +1,106 @@
+name: Anteprima | prepara box office 2 gennaio 1230
+on:
+  push:
+    branches: [ig-20270102-1230-box-office-nord-america]
+    paths: ['.github/workflows/ig-20270102-1230-render.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.ref == 'refs/heads/ig-20270102-1230-box-office-nord-america' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-20270102-1230-box-office-nord-america
+      - name: Renderizza materiale editoriale
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image,ImageDraw,ImageFont,ImageOps
+          from pathlib import Path
+          import hashlib
+          p=Path("social/02gen/1230-box-office-nord-america")
+          p.mkdir(parents=True,exist_ok=True)
+          src=Path("foto/notizie/c2d7f179d475b4e516b5.webp")
+          raw=src.read_bytes()
+          assert hashlib.sha1(("blob "+str(len(raw))+"\0").encode()+raw).hexdigest()=="7c3e18931c9aa44c11338d1600ae79f9687a14bf"
+          photo=Image.open(src).convert("RGB")
+          W,H=1080,1350
+          ink="#151412"; ivory="#f4eee0"; red="#a63842"; muted="#bcb4a7"; darkred="#852b37"
+          fonts="/usr/share/fonts/truetype/dejavu/"
+          def f(size, serif=False, bold=False):
+              return ImageFont.truetype(fonts+("DejaVuSerif" if serif else "DejaVuSans")+("-Bold" if bold else "")+".ttf",size)
+          def put(d,xy,s,size,color,serif=False,bold=False):
+              font=f(size,serif,bold)
+              assert xy[0]+d.textlength(s,font=font)<=1030,(s,xy)
+              d.text(xy,s,font=font,fill=color,anchor="lt")
+          def lines(d,x,y,ss,size,color,serif=False,bold=False,step=None):
+              for i,s in enumerate(ss): put(d,(x,y+i*(step or int(size*1.35))),s,size,color,serif,bold)
+          def base(n,light=False):
+              bg,fg=(ivory,ink) if light else (ink,ivory)
+              im=Image.new("RGB",(W,H),bg); d=ImageDraw.Draw(im)
+              put(d,(76,54),"Anteprima",52,fg,True,True)
+              xx=76+d.textlength("Anteprima",font=f(52,True,True))
+              d.ellipse((xx+2,91,xx+16,105),fill=red)
+              put(d,(775,73),"INDUSTRIA",27,darkred if light else red,False,True)
+              d.line((76,132,1004,132),fill=red,width=3)
+              put(d,(76,1276),"02 GENNAIO 2027",21,fg)
+              put(d,(923,1276),f"{n:02}/04",21,fg)
+              return im,d,fg
+          def save(im,n): im.save(p/f"{n:02}.jpg",quality=94,subsampling=0,optimize=True)
+          im,d,fg=base(1)
+          im.paste(ImageOps.fit(photo,(1080,765),method=Image.Resampling.LANCZOS,centering=(.5,.5)),(0,149))
+          put(d,(76,938),"BOX OFFICE 2026  /  NORD AMERICA",25,red,False,True)
+          lines(d,76,990,["Il cinema torna","sopra i 10 miliardi"],70,fg,True,step=86)
+          put(d,(76,1190),"AMC Veterans 24, Tampa (foto d’archivio)",26,muted)
+          save(im,1)
+          im,d,fg=base(2,True)
+          put(d,(76,196),"IL DATO DELL’ANNO",28,darkred,False,True)
+          put(d,(67,295),"10,6",244,fg,True)
+          put(d,(79,575),"miliardi di dollari",59,fg,True)
+          d.line((76,696,1004,696),fill=darkred,width=3)
+          put(d,(76,748),"+17%",133,darkred,True)
+          lines(d,79,945,["Rispetto al 2025.","È il risultato migliore dal 2019,","quando gli incassi raggiunsero","11,4 miliardi."],40,fg,step=56)
+          save(im,2)
+          im,d,fg=base(3)
+          lines(d,76,193,["Chi guida","gli studios"],78,fg,True,step=94)
+          put(d,(76,414),"Incassi 2026 in USA e Canada",29,muted)
+          for i,(name,val,num,delta) in enumerate([("Disney",2.42,"2,42 mld","−3%"),("Universal",2,"2,00 mld","+12%"),("Sony",1.55,"1,55 mld","+153%")]):
+              y=510+i*226
+              put(d,(76,y),name,44,fg,True)
+              put(d,(695,y+8),num,37,fg,False,True)
+              d.rectangle((76,y+67,76+int(900*val/2.42),y+88),fill=red if i==0 else "#706c64")
+              put(d,(76,y+110),delta+" sul 2025",30,muted)
+          save(im,3)
+          im,d,fg=base(4,True)
+          put(d,(76,193),"IL FILM PIÙ VISTO PER INCASSI",26,darkred,False,True)
+          lines(d,76,267,["Spider-Man:","Brand New Day"],79,fg,True,step=94)
+          put(d,(72,510),"968",180,darkred,True)
+          put(d,(82,708),"milioni di dollari",50,fg,True)
+          d.line((76,812,1004,812),fill=darkred,width=3)
+          lines(d,76,871,["Seguono Avengers: Doomsday","e The Odyssey nella classifica","nordamericana del 2026."],40,fg,step=56)
+          lines(d,76,1090,["Il totale annuale di mercato è ancora","una stima: il consuntivo potrà variare."],31,fg,step=44)
+          save(im,4)
+          for i in range(1,5):
+              q=p/f"{i:02}.jpg"
+              with Image.open(q) as im: assert im.size==(1080,1350); im.verify()
+              print(q.name,hashlib.sha256(q.read_bytes()).hexdigest())
+          (p/"sha256.txt").write_text("".join(hashlib.sha256((p/f"{i:02}.jpg").read_bytes()).hexdigest()+"  "+f"{i:02}.jpg\n" for i in range(1,5)))
+          (p/"fonti.md").write_text("""Articolo del 2 gennaio 2027 10:20: https://www.anteprimanews.com/notizie/box-office-nord-america-2026-a-10-6-miliardi-il-dato-piu-alt-d49999.html
+          Rentrak via Deadline, 1 gennaio 2027: https://malaysia.news.yahoo.com/2026-u-box-office-ends-195006192.html
+          Classifica film: https://www.boxofficemojo.com/year/2026/?area=Domestic (valore Spider-Man 968 milioni, ordine top 3; non riportiamo l'importo di Avengers che varia fra rilevazioni).
+          Foto di archivio AMC Veterans 24, Tampa, 14 marzo 2025; MatthewHoobin, Wikimedia Commons, CC BY-SA 4.0: https://commons.wikimedia.org/wiki/File:AMC_Veterans_24_exterior_in_Tampa,_Florida,_US,_at_night_on_14_March_2025.jpg
+          Licenza https://creativecommons.org/licenses/by-sa/4.0/ ; ritagliata/ridimensionata; tavola 01 distribuita CC BY-SA 4.0. Foto non riferita direttamente agli incassi 2026.
+          """)
+          (p/"caption.txt").write_text("Il box office di Stati Uniti e Canada chiude il 2026 a circa 10,6 miliardi di dollari: +17% sul 2025, secondo le prime rilevazioni Rentrak. Disney guida gli studios, mentre Spider-Man: Brand New Day è il film con i maggiori incassi nordamericani.\n\nFoto d’archivio: MatthewHoobin / Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), ritaglio e ridimensionamento. Tavola 1 CC BY-SA 4.0.")
+          
+          PY
+      - name: Salva sul solo branch editoriale
+        run: |
+          git config user.name "Anteprima News"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/02gen/1230-box-office-nord-america
+          git commit -m "Materiali box office 2 gennaio 1230"
+          git push origin HEAD:refs/heads/ig-20270102-1230-box-office-nord-america
