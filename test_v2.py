@@ -12,6 +12,12 @@ sys.modules.setdefault("feedparser", types.ModuleType("feedparser"))
 import update
 
 class EditorialTests(unittest.TestCase):
+    def test_primary_navigation_support_and_archive_retained(self):
+        header = update.header_html(show_ticker=False)
+        self.assertIn('<a href="/sostieni.html">Sostienici</a>', header)
+        self.assertNotIn('<a href="/archivio.html">Archivio</a>', header)
+        self.assertIn("sostieni", update.STATIC_PAGES)
+
     def test_unique_images_on_page_across_sections_and_same_source(self):
         from unittest.mock import patch
         a={"url":"one","key":"https://example.org/a.jpg","asset":{"source":"https://commons.wikimedia.org/wiki/File:a.jpg"}}
