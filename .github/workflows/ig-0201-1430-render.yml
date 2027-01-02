@@ -67,6 +67,7 @@ jobs:
               t(d,795,y,("11" if v==11 else str(v).replace(".",","))+"%",55,red if year=="2026" else ink)
               d.rectangle((64,y+73,1016,y+105),fill="#DFD2C2")
               d.rectangle((64,y+73,64+int(952*v/15),y+105),fill=red if year=="2026" else "#605B56")
+          t(d,64,1083,"Scala delle barre: 0–15%",27,ink,False)
           foot(d,2,True); save(im,2)
           im=Image.new("RGB",(W,H),ink); d=ImageDraw.Draw(im); header(d,False,3)
           t(d,64,186,"Un altro arretramento",63,cream)
@@ -80,7 +81,7 @@ jobs:
           im=Image.new("RGB",(W,H),cream); d=ImageDraw.Draw(im); header(d,True,4)
           lines(d,64,180,["Vent’anni di cinema,","ancora poche registe"],66,ink,78)
           t(d,55,405,"7%",310,red)
-          lines(d,71,760,["La quota complessiva di registe","nei 2.000 film più redditizi al","botteghino USA tra 2007 e 2026."],46,ink,60)
+          lines(d,71,760,["La quota complessiva di registe","nei 2.000 film con più incassi al","botteghino USA tra 2007 e 2026."],46,ink,60)
           t(d,71,1015,"Il rapporto considera 2.120 incarichi di regia.",34,ink,False)
           foot(d,4,True); save(im,4)
           for q in sorted(p.glob("*.jpg")):
