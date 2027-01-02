@@ -75,10 +75,11 @@ class EditorialTests(unittest.TestCase):
         recycled=row(16,3);recycled["source_published"]=(now-timedelta(days=10)).isoformat();arts.append(recycled)
         with patch.object(update,"editorial_image",return_value=None):
             lead,secondary,latest,sections,visions=update.front_page_plan(arts,now)
-            opening=[lead,*secondary,*latest]
+            opening=[lead,*secondary]
             self.assertTrue(all(update.is_home_fresh(a,now) for a in opening))
             self.assertEqual(len(secondary),2)
-            self.assertEqual(len(latest),6)
+            self.assertEqual([a["id"] for a in latest],[str(i) for i in range(1,10)])
+            self.assertTrue({a["id"] for a in opening}.issubset({a["id"] for a in latest}))
             rows=opening+[a for _,_,items in sections for a in items]+visions
             ids=[a["id"] for a in rows]
             self.assertEqual(len(ids),len(set(ids)))
@@ -142,6 +143,39 @@ class EditorialTests(unittest.TestCase):
             self.assertIn(trailer["title"],page)
         self.assertEqual(update.clean_publication_queue({"articles":[],"publication_queue":[cap,rai]},now),[])
     
+    def test_latest_news_complete_chronological_feed_across_midnight(self):
+        from datetime import datetime, timedelta, timezone
+        from unittest.mock import patch
+        now=datetime(2027,1,2,2,tzinfo=update.ROME)
+        def row(i,h,**kwargs):
+            t=(now-timedelta(hours=h)).astimezone(timezone.utc).isoformat()
+            a=dict(id=str(i),section="cinema",title=f"Notizia {i:02}",summary="Sintesi",body="Testo",slug=f"n-{i}",published=t,source_published=t,url=f"https://example.org/{i}",priority=3)
+            a.update(kwargs)
+            return a
+        all_rows=[row(i,i) for i in range(1,21)]
+        all_rows[2].update(tags=["Da vedere"],guide_until="2027-01-03")
+        all_rows[3].update(tags=["Cinema da riscoprire"])
+        expired=row(21,2,title="Palinsesto: stasera in tv",section="tv",source_published="2027-01-01T10:00:00+01:00")
+        old=row(22,25)
+        future=row(23,-1)
+        stale=row(24,1,source_published="2026-12-29T10:00:00+01:00")
+        ad=row(25,1,sponsor="partner")
+        arts=list(reversed(all_rows))+[all_rows[0],expired,old,future,stale,ad]
+        with patch.object(update,"editorial_image",return_value=None):
+            lead,secondary,latest,sections,rediscovery=update.front_page_plan(arts,now)
+            self.assertEqual([a["id"] for a in latest],[str(i) for i in range(1,21)])
+            self.assertIn(lead,latest)
+            self.assertTrue(all(a in latest for a in secondary))
+            timeline=update.render_latest_timeline(latest)
+            self.assertEqual(timeline.count("<li>"),20)
+            self.assertIn("20 notizie nelle ultime 24 ore",timeline)
+            self.assertIn("23:00 · 1 gennaio 2027",timeline)
+            self.assertEqual([timeline.index(f"Notizia {i:02}") for i in range(1,21)],sorted(timeline.index(f"Notizia {i:02}") for i in range(1,21)))
+            self.assertNotIn("Palinsesto: stasera in tv",timeline)
+            page=update.render_frontpage([all_rows[2]],now)
+            self.assertIn("Ultime notizie",page)
+            self.assertIn("Notizia 03",page)
+
     def test_frontpage_no_current_news_does_not_promote_old_article(self):
         from datetime import datetime, timedelta
         now=datetime(2026,12,30,20,tzinfo=update.ROME)
@@ -171,8 +205,8 @@ class EditorialTests(unittest.TestCase):
             self.assertEqual(update.guide_articles(arts,now),[live,month])
             home=update.render_frontpage(arts,now)
             self.assertIn('id="da-vedere"',home)
-            self.assertEqual(home.count("Titolo guida-serata"),1)
-            self.assertEqual(home.count("Titolo guida-mese"),1)
+            self.assertEqual(home.count("Titolo guida-serata"),2)  # card + independent timeline
+            self.assertEqual(home.count("Titolo guida-mese"),2)
             self.assertNotIn("Titolo guida-scaduta",home)
             self.assertIn("Titolo notizia",home)
         with patch.object(update,"write") as writer:
@@ -195,7 +229,7 @@ class EditorialTests(unittest.TestCase):
         with patch.object(update,"editorial_image",return_value=None):
             page=update.render_frontpage(arts,now)
             self.assertIn('id="cinema-da-riscoprire"',page)
-            self.assertEqual(page.count("Titolo r"),1)
+            self.assertEqual(page.count("Titolo r"),2)  # curated card + independent timeline
             self.assertEqual(page.count("Titolo s"),1)
             self.assertNotIn("Titolo v",page)
             self.assertNotIn("Titolo future",page)
