@@ -2844,10 +2844,16 @@ def latest_news(arts, now):
     """Complete independent chronological feed of eligible news in the last 24h."""
     seen=set()
     rows=[]
-    for _,a in dated_articles(arts,now):
+    for published,a in dated_articles(arts,now):
         if a["id"] in seen or a.get("sponsor") or a["section"]=="visioni":
             continue
-        if not is_home_fresh(a,now,24) or (is_guide(a) and not guide_active(a,now)):
+        if published<now-timedelta(hours=24) or not current_editorial_day(a,now):
+            continue
+        # The source must have been fresh when the article was released, not
+        # continuously for 24h afterward: otherwise valid news disappears early.
+        if not a.get("own") and not queue_fresh(a,published):
+            continue
+        if is_guide(a) and not guide_active(a,now):
             continue
         rows.append(a)
         seen.add(a["id"])
