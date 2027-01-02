@@ -305,5 +305,11 @@
     "file": "Marvel Studios panelists (48471731221).jpg",
     "subject": "Kevin Feige e gli ospiti del panel Marvel Studios al Comic-Con di San Diego, 20 luglio 2019 (foto d’archivio, non relativa agli incassi 2026)",
     "prefer_landscape": true
+  },
+  "Werwulf, Willem Dafoe racconta le otto ore a cavallo sotto il maltempo": {
+    "file": "Willem Dafoe at TIFF 2025.jpg",
+    "subject": "Willem Dafoe al Toronto International Film Festival, 5 settembre 2025 (foto d’archivio, non dal set di Werwulf)",
+    "prefer_landscape": true,
+    "replace_existing": true
   }
 }
