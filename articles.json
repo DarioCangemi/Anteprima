@@ -1,6 +1,39 @@
 {
  "articles": [
   {
+   "id": "88a5d6f4fc19",
+   "section": "attualita",
+   "title": "Lana Del Rey annuncia Stove e You've Got a Friend, entrambi il 16 aprile",
+   "summary": "Il disco country Stove avrà 16 brani, l'altro album 11. Il preordine di entrambi parte il 14 gennaio, secondo quanto riportato da Variety.",
+   "body": "Lana Del Rey ha annunciato nella notte di Capodanno due nuovi album, Stove e You've Got a Friend, entrambi in uscita il 16 aprile. Il preordine sarà disponibile dal 14 gennaio.\n\nStove conterrà 16 brani, tra cui White Feather Hawk Tail Deer Hunter, già pubblicato con Jack Antonoff, e collaborazioni con le Secret Sisters e Laci Kaye Booth. You've Got a Friend ne avrà 11. Il disco era stato annunciato nel 2024 con il titolo Lasso, poi cambiato in Stove.\n\nL'ultimo album della cantautrice è Did You Know That There's a Tunnel Under Ocean Blvd, uscito nel 2023. Negli ultimi anni ha pubblicato soprattutto singoli, tra cui la colonna sonora del videogioco First Light, il duetto con Zach Bryan Lies e la ballata natalizia Calico Christmas.",
+   "slug": "lana-del-rey-annuncia-stove-e-you-ve-got-a-friend-entrambi-i-88a5d6",
+   "tags": [
+    "Lana Del Rey",
+    "Stove",
+    "You've Got a Friend"
+   ],
+   "scene": "vinile",
+   "work": "Stove",
+   "source": "ANSA Cultura e Spettacoli",
+   "url": "https://www.ansa.it/sito/notizie/cultura/musica/2027/01/01/lana-del-rey-annuncia-due-nuovi-album-stove-e-youve-got_4a9a3e80-fbaa-4d32-b886-3edabb379b5c.html",
+   "source_published": "2027-01-01T18:05:12+00:00",
+   "published": "2027-01-02T11:20:48.703227+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Lana Del Rey annuncia due nuovi album, Stove e You've Got a Friend",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lana_Del_Rey_at_the_Echo_Awards_2013.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Avda",
+    "subject": "Lana Del Rey",
+    "file": "File:Lana Del Rey at the Echo Awards 2013.jpg",
+    "width": 1541,
+    "height": 2048,
+    "path": "/foto/notizie/6e1ebe83e7e599830e36.webp"
+   }
+  },
+  {
    "id": "f8cb407da23d",
    "section": "tv",
    "title": "Venerdì 1 gennaio, Il Club dell'1% batte La bella addormentata su Canale 5 e Rai 1",
@@ -14761,8 +14794,6 @@
   }
  ],
  "seen": [
-  "7920fb5d47c3",
-  "849bc966f303",
   "b81194658405",
   "694d687b8440",
   "c3494dde859f",
@@ -18760,7 +18791,9 @@
   "d499993da362",
   "bae1046f8e42",
   "60fe8552ab26",
-  "f8cb407da23d"
+  "f8cb407da23d",
+  "a12259fc1577",
+  "88a5d6f4fc19"
  ],
  "version": 4,
  "digests": [
@@ -24735,19 +24768,19 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-02",
-  "attempts": 37,
-  "rejected": 25,
-  "last_checked": "2027-01-02T11:44:36.080679+01:00",
+  "attempts": 39,
+  "rejected": 26,
+  "last_checked": "2027-01-02T12:20:48.703227+01:00",
   "sources_pending": 0,
-  "feeds_live": 83,
+  "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 199,
+  "candidates_available": 198,
   "candidates_selected": 36,
-  "triage": 10,
+  "triage": 11,
   "outcomes": {
-   "selezione economica candidati": 10,
+   "selezione economica candidati": 11,
    "correzione formale supplementare": 1,
-   "accettata": 11,
+   "accettata": 12,
    "revisione: rifiuto del caporedattore": 4,
    "selezione: fuori perimetro": 2,
    "selezione: evidenza insufficiente": 5,
@@ -24755,10 +24788,10 @@
    "selezione: non notizia": 3,
    "doppione dopo la bozza": 1,
    "parola del filtro nel testo scritto": 1,
-   "selezione: duplicato": 1,
+   "selezione: duplicato": 2,
    "sezione non valida": 1
   },
-  "triage_selected": 15,
+  "triage_selected": 16,
   "repairs": 1
  },
  "editorial_audit": {
@@ -24984,13 +25017,13 @@
  "source_cooldown": {},
  "publication_queue": [],
  "image_health": {
-  "specific": 330,
+  "specific": 331,
   "context": 39,
   "manual": 6,
   "legacy": 1,
   "missing": 210,
-  "total": 586,
+  "total": 587,
   "queue": 0,
-  "checked": "2027-01-02T11:44:36.080679+01:00"
+  "checked": "2027-01-02T12:20:48.703227+01:00"
  }
 }
