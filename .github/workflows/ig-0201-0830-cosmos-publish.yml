@@ -1,0 +1,114 @@
+name: Anteprima | 2 gennaio 0830 pubblicazione
+"on":
+  push:
+    branches: [ig-20270102-0830-cosmos]
+    paths: ['social/02gen/0830-cosmos/vai.sha256']
+permissions: {}
+concurrency:
+  group: anteprima-20270102-0830
+  cancel-in-progress: false
+jobs:
+  pubblica:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica Frame Cult Cosmos 2 gennaio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Controlli integrita e pubblicazione singola
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import datetime as dt, hashlib, json, os, re, time, urllib.parse, urllib.request, urllib.error
+          from zoneinfo import ZoneInfo
+          def require(x, msg):
+              if not x: raise SystemExit(msg)
+          tz=ZoneInfo("Europe/Rome")
+          def timely():
+              now=dt.datetime.now(tz)
+              require(now.date().isoformat()=="2027-01-02" and 510<=now.hour*60+now.minute<565,"Fuori fascia")
+          timely()
+          require(os.environ["GITHUB_REF"]=="refs/heads/ig-20270102-0830-cosmos","Branch errato")
+          token=os.environ["TOKEN"].strip()
+          user=os.environ["ACCOUNT"].strip()
+          require(token and token.isascii() and not any(c.isspace() for c in token) and re.fullmatch(r"[0-9]{10,25}",user),"Segreti non validi")
+          base="https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/social/02gen/0830-cosmos/"
+          def get_asset(name, limit):
+              for delay in (0,3,7,15):
+                  time.sleep(delay)
+                  try:
+                      with urllib.request.urlopen(base+name,timeout=20) as r:
+                          data=r.read(limit+1)
+                          require(len(data)<=limit,"Asset troppo grande")
+                          return data
+                  except OSError: pass
+              raise SystemExit("Asset non accessibile: "+name)
+          marker=get_asset("vai.sha256",128).decode("ascii").strip()
+          card=get_asset("card.jpg",2000000)
+          require(re.fullmatch(r"[0-9a-f]{64}",marker) and marker=="0e0ee1679ba1e3a064feb06e665d22020b2c2cb0c54b79bb91d2206ee0b17604" and hashlib.sha256(card).hexdigest()==marker,"Hash non conforme")
+          require(card.startswith(b"\xff\xd8") and card.endswith(b"\xff\xd9"),"JPEG non valido")
+          caption=get_asset("copy.txt",5000).decode("utf-8").strip()
+          require(caption.startswith("Victor promette a Franck") and "Blender Foundation" in caption and "CC BY 4.0" in caption,"Copy non conforme")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**kw): return None
+          client=urllib.request.build_opener(Direct)
+          def graph(path,label,post=False,**params):
+              timely()
+              require(re.fullmatch(r"[0-9]{10,25}(?:/media|/media_publish)?",path),"Path errato")
+              url="https://graph.facebook.com/v25.0/"+path
+              encoded=urllib.parse.urlencode(params)
+              req=urllib.request.Request(url if post else url+"?"+encoded,data=encoded.encode() if post else None,headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as res: return json.load(res)
+              except urllib.error.HTTPError as ex:
+                  code=""
+                  try:
+                      val=json.load(ex).get("error",{}).get("code")
+                      if isinstance(val,int): code=str(val)
+                  except Exception: pass
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+code+" / non ripetere invii incerti")
+              except Exception:
+                  raise SystemExit(label+" / risposta non confermata, non ripetere invii incerti")
+          def ident(r):
+              v=str(r.get("id",""))
+              require(re.fullmatch(r"[0-9]{10,25}",v),"ID non valido")
+              return v
+          account=graph(user,"Profilo",fields="id,username")
+          require(ident(account)==user and account.get("username")=="anteprimanews","Identita discordante")
+          print("Profilo verificato @anteprimanews",flush=True)
+          def unique():
+              after=None
+              for _ in range(5):
+                  args={"fields":"caption,timestamp","limit":100}
+                  if after: args["after"]=after
+                  r=graph(user+"/media","Controllo duplicati",**args)
+                  require(isinstance(r.get("data"),list),"Lista media non disponibile")
+                  for m in r["data"]:
+                      c=(m.get("caption") or "").casefold()
+                      require("cosmos laundromat" not in c and "victor promette a franck" not in c,"Film o copy gia presente")
+                      try: t=dt.datetime.fromisoformat(m["timestamp"].replace("Z","+00:00")).astimezone(tz)
+                      except Exception: raise SystemExit("Timestamp media non verificabile")
+                      require(not(t.date().isoformat()=="2027-01-02" and 510<=t.hour*60+t.minute<565),"Fascia gia occupata")
+                  paging=r.get("paging",{})
+                  if not paging.get("next"): return
+                  after=paging.get("cursors",{}).get("after")
+                  require(after,"Paginazione non verificabile")
+              raise SystemExit("Controllo duplicati incompleto")
+          unique()
+          print("Integrita e assenza duplicati verificate",flush=True)
+          cid=ident(graph(user+"/media","Creazione card",True,image_url=base+"card.jpg",caption=caption))
+          for delay in (2,3,5,10,15,20,30,45):
+              time.sleep(delay)
+              state=graph(cid,"Preparazione card",fields="status_code").get("status_code")
+              if state=="FINISHED": break
+              require(state=="IN_PROGRESS","Preparazione card fallita")
+          else: raise SystemExit("Preparazione non conclusa")
+          unique()
+          mid=ident(graph(user+"/media_publish","Pubblicazione",True,creation_id=cid))
+          print("Pubblicazione accettata da Meta",flush=True)
+          time.sleep(3)
+          result=graph(mid,"Conferma pubblicazione",fields="id,permalink,media_type,username,caption")
+          link=result.get("permalink","")
+          require(ident(result)==mid and result.get("username")=="anteprimanews" and result.get("media_type")=="IMAGE" and result.get("caption")==caption and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Conferma incompleta: non ripetere")
+          print("META CONFERMATO "+link,flush=True)
+          print("MEDIA ID "+mid,flush=True)
