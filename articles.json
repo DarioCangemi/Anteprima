@@ -32,6 +32,17 @@
     "height": 2848,
     "path": "/foto/notizie/210fd10014610165da18.webp",
     "context": true
+   },
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Rosario_Dawson_(27676615550).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Surprise, AZ, United States of America",
+    "subject": "Rosario Dawson, interprete di Ahsoka, al Politicon di Pasadena il 25 giugno 2016 (foto d’archivio, non fotogramma della serie)",
+    "file": "File:Rosario Dawson (27676615550).jpg",
+    "width": 5616,
+    "height": 3744,
+    "path": "/foto/notizie/da53c0b3e723367aaafd.webp"
    }
   },
   {
@@ -24175,8 +24186,18 @@
    "catalog_file": null
   },
   "ahsoka 2 il trailer completo la serie arriva su disney il 20 gennaio": {
-   "retry_after": "2027-01-07T00:42:06.440865+00:00",
-   "catalog_file": "Rosario Dawson at Los Angeles Comic Con 2026-2.jpg"
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Rosario_Dawson_(27676615550).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Gage Skidmore from Surprise, AZ, United States of America",
+    "subject": "Rosario Dawson, interprete di Ahsoka, al Politicon di Pasadena il 25 giugno 2016 (foto d’archivio, non fotogramma della serie)",
+    "file": "File:Rosario Dawson (27676615550).jpg",
+    "width": 5616,
+    "height": 3744,
+    "path": "/foto/notizie/da53c0b3e723367aaafd.webp"
+   },
+   "catalog_file": "Rosario Dawson (27676615550).jpg"
   }
  },
  "image_archive_cursor": 402,
@@ -24468,13 +24489,13 @@
   }
  ],
  "image_health": {
-  "specific": 319,
-  "context": 43,
+  "specific": 320,
+  "context": 42,
   "manual": 3,
   "legacy": 1,
   "missing": 210,
   "total": 576,
   "queue": 2,
-  "checked": "2027-01-02T01:42:06.879877+01:00"
+  "checked": "2027-01-02T01:53:51.468578+01:00"
  }
 }
