@@ -1,6 +1,39 @@
 {
  "articles": [
   {
+   "id": "15bf50ff53a5",
+   "section": "cinema",
+   "title": "Sorrento Film & Food Festival si apre con Prima dammi un bacio per Lucio Dalla",
+   "summary": "Al Teatro Tasso la proiezione del film del 2003 con musiche di Dalla anticipa Lucio, il biopic di Ambrogio Lo Giudice in sala dal 18 al 20 gennaio.",
+   "body": "Il Film & Food Festival, promosso da The Artists' Club Italia con il sostegno della Direzione generale Cinema e Audiovisivo del MiC, si apre al Teatro Tasso di Sorrento con la proiezione di Prima dammi un bacio (2003), diretto da Ambrogio Lo Giudice con Stefania Rocca, Luca Zingaretti e Marco Cocci. Le musiche sono di Lucio Dalla, che le compose insieme a Fabio Anastasi.\n\nLa proiezione anticipa l'uscita di Lucio, il biopic che Lo Giudice ha diretto su Dalla, nelle sale italiane dal 18 al 20 gennaio. Il regista, premiato a Capri da Stefania Rocca, ha detto di aver cercato «il Lucio che nessuno conosceva», con una fragilità che il cantautore non mostrava a nessuno. Rocca ha ricordato il primo incontro con Dalla durante le riprese di Prima dammi un bacio, quando il cantautore suonava e cantava i brani pensati per il film.\n\nIl festival ha assegnato i premi «Nel nome di Lucio Dalla» ad Ambrogio Lo Giudice e Giordana Angi. Nell'omaggio musicale si esibiranno anche Gloria Conti e Marco Zurzolo con gli allievi del Conservatorio Giuseppe Martucci di Salerno. Il festival ha il patrocinio di Regione Campania, Città Metropolitana di Napoli e Città di Sorrento. L'ingresso è gratuito fino a esaurimento posti.",
+   "slug": "sorrento-film-food-festival-si-apre-con-prima-dammi-un-bacio-15bf50",
+   "tags": [
+    "Lucio Dalla",
+    "Ambrogio Lo Giudice",
+    "Stefania Rocca"
+   ],
+   "scene": "palco",
+   "work": "Lucio",
+   "source": "ANSA Cinema",
+   "url": "https://www.ansa.it/sito/notizie/cultura/cinema/2027/01/02/sorrento-fff-lo-giudice-e-stefania-rocca-nel-mito-di-lucio-dalla_f7a90bd7-2ef4-4066-90f9-1b3daa5da7c6.html",
+   "source_published": "2027-01-02T14:32:06+00:00",
+   "published": "2027-01-02T15:20:56.295038+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Sorrento FFF, Lo Giudice e Stefania Rocca nel mito di Lucio Dalla",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Lucio_Dalla_03.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Gorup de Besanez",
+    "subject": "Lucio Dalla",
+    "file": "File:Lucio Dalla 03.jpg",
+    "width": 2724,
+    "height": 1813,
+    "path": "/foto/notizie/bc58add1805f97abb3d6.webp"
+   }
+  },
+  {
    "id": "7af5b4d345dc",
    "section": "cinema",
    "title": "Rocky sono io, Farrelly chiese a Stallone di non fare il produttore",
@@ -14861,7 +14894,6 @@
   }
  ],
  "seen": [
-  "2bb7f6a95af5",
   "99992f82c657",
   "d50098160bd7",
   "fbf5a886d942",
@@ -18860,7 +18892,8 @@
   "4e2dcb89b026",
   "797fda362939",
   "c898ca56c7ba",
-  "7af5b4d345dc"
+  "7af5b4d345dc",
+  "15bf50ff53a5"
  ],
  "version": 4,
  "digests": [
@@ -24869,19 +24902,19 @@
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-02",
-  "attempts": 53,
+  "attempts": 54,
   "rejected": 36,
-  "last_checked": "2027-01-02T15:20:57.616173+01:00",
+  "last_checked": "2027-01-02T16:20:56.295038+01:00",
   "sources_pending": 0,
-  "feeds_live": 84,
+  "feeds_live": 83,
   "feeds_total": 89,
-  "candidates_available": 201,
+  "candidates_available": 212,
   "candidates_selected": 36,
-  "triage": 14,
+  "triage": 15,
   "outcomes": {
-   "selezione economica candidati": 14,
+   "selezione economica candidati": 15,
    "correzione formale supplementare": 1,
-   "accettata": 15,
+   "accettata": 16,
    "revisione: rifiuto del caporedattore": 9,
    "selezione: fuori perimetro": 2,
    "selezione: evidenza insufficiente": 5,
@@ -24892,7 +24925,7 @@
    "selezione: duplicato": 5,
    "sezione non valida": 2
   },
-  "triage_selected": 16,
+  "triage_selected": 14,
   "repairs": 1
  },
  "editorial_audit": {
@@ -25140,13 +25173,13 @@
   }
  ],
  "image_health": {
-  "specific": 332,
+  "specific": 333,
   "context": 40,
   "manual": 6,
   "legacy": 1,
   "missing": 210,
-  "total": 589,
+  "total": 590,
   "queue": 1,
-  "checked": "2027-01-02T15:20:57.616173+01:00"
+  "checked": "2027-01-02T16:20:56.295038+01:00"
  }
 }
