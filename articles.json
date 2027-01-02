@@ -1,6 +1,39 @@
 {
  "articles": [
   {
+   "id": "a579947b7551",
+   "section": "industria",
+   "title": "Marvel chiude il 2026 con 4,4 miliardi di dollari nel box office globale",
+   "summary": "Il Nord America pesa per 10,6 miliardi sul mercato mondiale stimato a 35,4 miliardi. Il dato è una stima di fine anno, non ancora definitiva.",
+   "body": "Il Marvel Cinematic Universe ha totalizzato nel 2026 incassi globali vicini a 4,4 miliardi di dollari, circa il 12% del mercato mondiale che Gower Street stima a fine anno in 35,4 miliardi.\n\nSecondo Rentrak, aggiornata al 1° gennaio, il Nord America ha generato 10,6 miliardi di dollari dell'intero box office dell'anno. Deadline sostiene inoltre che l'incasso Marvel superi quello di alcuni studios di Hollywood nello stesso periodo.\n\nSi tratta di cifre di fine anno, che potrebbero cambiare con gli ultimi aggiornamenti.",
+   "slug": "marvel-chiude-il-2026-con-4-4-miliardi-di-dollari-nel-box-of-a57994",
+   "tags": [
+    "Marvel Cinematic Universe",
+    "Gower Street"
+   ],
+   "scene": "flash",
+   "work": "",
+   "source": "Deadline",
+   "url": "https://deadline.com/2027/01/box-office-2026-mcu-doomsday-spider-man-1237261227/",
+   "source_published": "2027-01-01T18:46:00+00:00",
+   "published": "2027-01-02T02:20:54.463203+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Marvel Cinematic Universe Racks Up $4.4B In 2026, More Than Some Studios; Reps 12% Of $35B+ Global B.O.",
+   "context_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Paris_arthouse_cinema_seats.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Kotivalo",
+    "subject": "Poltrone di una sala cinematografica a Parigi",
+    "file": "File:Paris arthouse cinema seats.jpg",
+    "width": 3264,
+    "height": 2448,
+    "path": "/foto/notizie/daa29dad5b42aaf0ff4c.webp",
+    "context": true
+   }
+  },
+  {
    "id": "03a13e5e3a65",
    "section": "tv",
    "title": "Ahsoka 2, il trailer completo: la serie arriva su Disney+ il 20 gennaio",
@@ -14380,13 +14413,6 @@
   }
  ],
  "seen": [
-  "9455068a9803",
-  "8505404b2fe8",
-  "3517c2227447",
-  "ac8209f3bf93",
-  "bf7101327f30",
-  "3815558aafa2",
-  "fde2b0aff83b",
   "cace5b22c82b",
   "23cd44b66c5d",
   "28ddace5cca5",
@@ -18379,7 +18405,14 @@
   "ae822017e18a",
   "2e99e8afe8db",
   "b76ce1ff2e4f",
-  "91d5321b2270"
+  "91d5321b2270",
+  "f68518526444",
+  "1f0315a585f9",
+  "ccb3281de9db",
+  "a579947b7551",
+  "cc57052ac22e",
+  "8ca2346a4703",
+  "975c0b5ef065"
  ],
  "version": 4,
  "digests": [
@@ -24235,28 +24268,38 @@
     "path": "/foto/notizie/e0de766737939557d8ab.webp"
    },
    "catalog_file": "Astérix chez les Pictes, 35e album (10056417386).jpg"
+  },
+  "marvel cinematic universe": {
+   "retry_after": "2027-01-07T02:22:24.964841+00:00",
+   "catalog_file": null
+  },
+  "gower street": {
+   "retry_after": "2027-01-07T02:22:24.964841+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-02",
-  "attempts": 12,
-  "rejected": 9,
-  "last_checked": "2027-01-02T02:55:20.509354+01:00",
+  "attempts": 19,
+  "rejected": 14,
+  "last_checked": "2027-01-02T03:20:54.463203+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 244,
+  "candidates_available": 238,
   "candidates_selected": 36,
-  "triage": 3,
+  "triage": 4,
   "outcomes": {
-   "selezione economica candidati": 3,
+   "selezione economica candidati": 4,
    "correzione formale supplementare": 1,
-   "accettata": 3,
-   "revisione: rifiuto del caporedattore": 1,
+   "accettata": 4,
+   "revisione: rifiuto del caporedattore": 2,
    "selezione: fuori perimetro": 2,
-   "selezione: evidenza insufficiente": 3,
-   "selezione: altro rifiuto": 3
+   "selezione: evidenza insufficiente": 4,
+   "selezione: altro rifiuto": 5,
+   "selezione: non notizia": 1,
+   "doppione dopo la bozza": 1
   },
   "triage_selected": 16,
   "repairs": 1
@@ -24528,12 +24571,12 @@
  ],
  "image_health": {
   "specific": 321,
-  "context": 38,
+  "context": 39,
   "manual": 6,
   "legacy": 1,
   "missing": 210,
-  "total": 576,
+  "total": 577,
   "queue": 2,
-  "checked": "2027-01-02T02:55:20.509354+01:00"
+  "checked": "2027-01-02T03:20:54.463203+01:00"
  }
 }
