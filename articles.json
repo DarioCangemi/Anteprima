@@ -1,6 +1,38 @@
 {
  "articles": [
   {
+   "id": "c9a3fcf22cd3",
+   "section": "industria",
+   "title": "Box office UK-Irlanda, Werwulf di Eggers debutta con Paper Tiger di James Gray",
+   "summary": "Universal distribuisce Werwulf in larga scala. Neon porta nelle sale il thriller di Gray, passato in concorso a Cannes 2026, mentre Zero A.D. arriva con Kova International.",
+   "body": "Werwulf, quinto lungometraggio di Robert Eggers, esce in larga distribuzione nelle sale di Regno Unito e Irlanda con Universal, che punta su un pubblico simile a quello di Nosferatu. Il film è ambientato nell'Inghilterra del XIV secolo e racconta un villaggio infestato da una bestia che minaccia un uomo e la sua famiglia. Nel cast ci sono Aaron Taylor-Johnson, Lily-Rose Depp, Willem Dafoe, Ralph Ineson e Bodhi Rae Breathnach.\n\nSecondo Screen Daily, i precedenti film di Eggers hanno incassato sempre di più nell'area. The Witch ha chiuso con 1,3 milioni di sterline nel 2016 e The Lighthouse con 1,5 milioni nel 2020. The Northman è partito da 898.000 sterline e ha chiuso a 4,7 milioni. Nosferatu ha esordito con 3,1 milioni di sterline nello stesso weekend del 2025 e si è fermato a 13,1 milioni.\n\nPaper Tiger, diretto da James Gray, è distribuito da Neon, che nel Regno Unito e in Irlanda porta in sala il suo quarto titolo. Il thriller criminale segue due fratelli che nel 1986 inseguono il sogno americano e finiscono coinvolti con la mafia russa. Ne sono protagonisti Adam Driver, Scarlett Johansson e Miles Teller. Il film era in concorso a Cannes nel maggio 2026. Il miglior risultato di Gray nell'area resta Ad Astra, con Brad Pitt, che aprì a 1,7 milioni di sterline nel 2019 e chiuse a 6,2 milioni. Armageddon Time, da cui Paper Tiger era nato prima di diventare un film autonomo, esordì a novembre 2022 con 64.500 sterline e chiuse a 169.000.\n\nZero A.D.: The Birth of Christ, film religioso statunitense, arriva nelle sale con Kova International.",
+   "slug": "box-office-uk-irlanda-werwulf-di-eggers-debutta-con-paper-ti-c9a3fc",
+   "tags": [
+    "Werwulf",
+    "Paper Tiger",
+    "Robert Eggers"
+   ],
+   "scene": "sala",
+   "work": "Werwulf",
+   "source": "Screen Daily",
+   "url": "https://www.screendaily.com/news/uk-ireland-box-office-preview-werwulf-howls-in-the-new-year/5223678.article",
+   "source_published": "2027-01-01T09:00:00+00:00",
+   "published": "2027-01-02T06:20:54.802376+00:00",
+   "priority": 3,
+   "deep": true,
+   "cited": true,
+   "original_title": "UK-Ireland box office preview: ‘Werwulf’ howls in the New Year",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Eggers_-_The_Witch,Fantastic_Fest_2015-1667_(28894993650)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Anna Hanks from Austin, Texas, USA",
+    "subject": "Robert Eggers",
+    "file": "File:Robert Eggers - The Witch,Fantastic Fest 2015-1667 (28894993650) (cropped).jpg",
+    "path": "/foto/notizie/7f5e75888e2c8d6cc3b8.webp"
+   }
+  },
+  {
    "id": "4f5e3733d0ab",
    "section": "tv",
    "title": "Line of Duty, il trailer della settima e ultima stagione",
@@ -639,9 +671,9 @@
   {
    "id": "33b214a4544f",
    "section": "attualita",
-   "title": "Concerto di Capodanno di Vienna 2027, su Rai 2 dirige Tugan Sokhiev",
-   "summary": "Il programma include brani di Josef Strauss, nel bicentenario della nascita, e un valzer da La bella addormentata di Čajkovskij. Sul podio, per la prima volta, il direttore russo.",
-   "body": "Venerdì 1° gennaio alle 13:30 Rai 2 trasmette il Concerto di Capodanno di Vienna 2027, con i Wiener Philharmoniker diretti per la prima volta da Tugan Sokhiev. Il direttore, nato nel 1977 a Vladikavkaz, nell'Ossezia Settentrionale, si è formato al Conservatorio di San Pietroburgo. Secondo la fonte, l'appuntamento raggiunge ogni anno circa 50 milioni di spettatori in oltre 150 Paesi.\n\nDal 2008 al 2022 Sokhiev è stato direttore musicale dell'Orchestra nazionale del Capitole di Tolosa e, dal 2014, del Teatro Bol'šoj di Mosca. Nel marzo 2022 ha lasciato entrambi gli incarichi. Il rapporto con i Wiener Philharmoniker risale al 2009, durante una tournée asiatica a Seul. Nel 2025 ha diretto con l'orchestra il Concerto di una notte d'estate e il concerto per il bicentenario della nascita di Johann Strauss figlio.\n\nIl programma ricorda il bicentenario della nascita di Josef Strauss, fratello minore di Johann. Accanto al repertorio viennese compaiono il valzer da La bella addormentata di Čajkovskij e un brano della compositrice francese Cécile Chaminade. Partecipa il coro femminile Wiener Chormädchen. Il finale prevede, come da tradizione, Sul bel Danubio blu e la Marcia di Radetzky, con il pubblico che batte le mani seguendo il direttore.",
+   "title": "Concerto di Capodanno 2027 su Rai 2, sul podio Tugan Sokhiev",
+   "summary": "Nel programma due brani della famiglia Strauss per il bicentenario della nascita di Josef, oltre al valzer da La bella addormentata di Čajkovskij. Biglietti assegnati con sorteggio online.",
+   "body": "Venerdì 1° gennaio alle 13:30 Rai 2 trasmette il Concerto di Capodanno di Vienna 2027, con i Wiener Philharmoniker diretti per la prima volta da Tugan Sokhiev. Nato a Vladikavkaz, nell'Ossezia Settentrionale, nel 1977, il direttore si è formato al Conservatorio di San Pietroburgo.\n\nDal 2008 al 2022 Sokhiev è stato direttore musicale dell'Orchestra nazionale del Capitole di Tolosa e, dal 2014, del Teatro Bol'šoj di Mosca. Nel marzo 2022 ha lasciato entrambi gli incarichi. Il rapporto con i Wiener Philharmoniker risale al 2009, durante una tournée asiatica a Seul. Nel 2025 ha diretto l'orchestra nel Concerto di una notte d'estate e nel concerto per il bicentenario della nascita di Johann Strauss figlio.\n\nIl programma ricorda i duecento anni dalla nascita di Josef Strauss, fratello minore di Johann. Accanto al repertorio viennese compaiono il valzer da La bella addormentata di Čajkovskij e un brano della compositrice francese Cécile Chaminade. Partecipa il coro femminile Wiener Chormädchen. Il finale prevede Sul bel Danubio blu e la Marcia di Radetzky, con il pubblico che batte le mani seguendo il direttore.",
    "slug": "concerto-di-capodanno-di-vienna-2027-su-rai-2-dirige-tugan-s-33b214",
    "tags": [
     "Tugan Sokhiev",
@@ -679,7 +711,10 @@
     "width": 1717,
     "height": 2575,
     "path": "/foto/notizie/c788d70d2b609322b938.webp"
-   }
+   },
+   "audit_retry_after": "2027-01-09T07:20:54.802376+01:00",
+   "modified": "2027-01-02T07:20:54.802376+01:00",
+   "archive_reviewed": "2027-01-02T07:20:54.802376+01:00"
   },
   {
    "id": "274e1d6a34e7",
@@ -14571,10 +14606,6 @@
   }
  ],
  "seen": [
-  "9174d0ad1f37",
-  "5edaf9f52178",
-  "1008631997f0",
-  "c904319b96e3",
   "9ebaeeb9b3d1",
   "d2da2938fd49",
   "49389996bf38",
@@ -18570,7 +18601,11 @@
   "68b5ce5e148e",
   "f6927105a6ca",
   "4f5e3733d0ab",
-  "5ba5fa4155f8"
+  "5ba5fa4155f8",
+  "9a7f08c7b959",
+  "129c0b839e3c",
+  "83d3755a7b25",
+  "c9a3fcf22cd3"
  ],
  "version": 4,
  "digests": [
@@ -24492,39 +24527,44 @@
     "path": "/foto/notizie/1c5619c4b64c6a9cfd8e.webp"
    },
    "catalog_file": null
+  },
+  "paper tiger": {
+   "retry_after": "2027-01-07T06:21:55.893630+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-02",
-  "attempts": 24,
-  "rejected": 17,
-  "last_checked": "2027-01-02T06:20:53.237191+01:00",
+  "attempts": 28,
+  "rejected": 20,
+  "last_checked": "2027-01-02T07:20:54.802376+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 215,
+  "candidates_available": 209,
   "candidates_selected": 36,
-  "triage": 5,
+  "triage": 6,
   "outcomes": {
-   "selezione economica candidati": 5,
+   "selezione economica candidati": 6,
    "correzione formale supplementare": 1,
-   "accettata": 6,
+   "accettata": 7,
    "revisione: rifiuto del caporedattore": 2,
    "selezione: fuori perimetro": 2,
-   "selezione: evidenza insufficiente": 4,
-   "selezione: altro rifiuto": 6,
+   "selezione: evidenza insufficiente": 5,
+   "selezione: altro rifiuto": 7,
    "selezione: non notizia": 2,
    "doppione dopo la bozza": 1,
-   "parola del filtro nel testo scritto": 1
+   "parola del filtro nel testo scritto": 1,
+   "selezione: duplicato": 1
   },
-  "triage_selected": 8,
+  "triage_selected": 15,
   "repairs": 1
  },
  "editorial_audit": {
-  "day": "2027-01-01",
-  "attempts": 3,
-  "corrected": 2
+  "day": "2027-01-02",
+  "attempts": 1,
+  "corrected": 1
  },
  "context_registry": {
   "industria": {
@@ -24744,13 +24784,13 @@
  "source_cooldown": {},
  "publication_queue": [],
  "image_health": {
-  "specific": 325,
+  "specific": 326,
   "context": 39,
   "manual": 6,
   "legacy": 1,
   "missing": 210,
-  "total": 581,
+  "total": 582,
   "queue": 0,
-  "checked": "2027-01-02T06:20:53.237191+01:00"
+  "checked": "2027-01-02T07:20:54.802376+01:00"
  }
 }
