@@ -1,0 +1,109 @@
+name: Anteprima | preparazione registe 02 gennaio
+on:
+  push:
+    branches: [ig-20270102-1430-registe]
+    paths: ['.github/workflows/ig-0201-1430-render.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.ref_name == 'ig-20270102-1430-registe' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Prepara e conserva le tavole, senza pubblicare
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import io, hashlib, urllib.request, pathlib
+          from PIL import Image, ImageOps, ImageDraw, ImageFont
+          p=pathlib.Path("social/02gen/1430-registe"); p.mkdir(parents=True,exist_ok=True)
+          url="https://upload.wikimedia.org/wikipedia/commons/0/06/Nia_DaCosta_at_the_2025_Toronto_International_Film_Festival.jpg"
+          req=urllib.request.Request(url,headers={"User-Agent":"AnteprimaNews editorial image verification (anteprimanews.com)"})
+          with urllib.request.urlopen(req,timeout=40) as r: raw=r.read(14000000)
+          assert hashlib.sha1(raw).hexdigest()=="385f9945c6b2233479a49e7b1dc1edeaefc762be","Foto non conforme"
+          photo=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+          assert min(photo.size)>1080
+          W,H=1080,1350
+          ink="#151413"; cream="#F4EBDD"; red="#8D3741"; soft="#C7B8A7"
+          fonts="/usr/share/fonts/truetype/dejavu/"
+          def f(size,serif=True,bold=False): return ImageFont.truetype(fonts+("DejaVuSerif" if serif else "DejaVuSans")+("-Bold" if bold else "")+".ttf",size)
+          def t(d,x,y,s,size,col,serif=True,bold=False):
+              ff=f(size,serif,bold); b=d.textbbox((x,y),s,font=ff,anchor="lt")
+              assert b[0]>=0 and b[2]<=W-48 and b[3]<=H-28,(s,b)
+              d.text((x,y),s,font=ff,fill=col,anchor="lt")
+          def lines(d,x,y,ss,size,col,step,serif=True):
+              for i,s in enumerate(ss): t(d,x,y+i*step,s,size,col,serif)
+          def header(d,light,num):
+              fg=ink if light else cream
+              t(d,64,43,"Anteprima",44,fg)
+              d.ellipse((300,70,315,85),fill=red if light else "#B35C65")
+              t(d,795,56,"INDUSTRIA",27,red if light else "#D18C91",False,True)
+              d.line((64,115,1016,115),fill=soft,width=2)
+          def foot(d,num,light):
+              fg=ink if light else soft
+              d.line((64,1230,1016,1230),fill=soft,width=2)
+              t(d,64,1260,"Fonte: USC Annenberg Inclusion Initiative",27,fg,False)
+              t(d,947,1260,f"{num}/4",27,fg,False)
+          def save(im,n): im.save(p/f"{n:02}.jpg",quality=93,subsampling=0,optimize=True)
+          im=Image.new("RGB",(W,H),ink); d=ImageDraw.Draw(im)
+          header(d,False,1)
+          im.paste(ImageOps.fit(photo,(1080,790),centering=(.5,.08)),(0,125))
+          d=ImageDraw.Draw(im)
+          t(d,64,939,"Nia DaCosta al TIFF 2025 · foto d’archivio",24,soft,False)
+          lines(d,64,992,["Hollywood, solo 13","registe su 118"],80,cream,93)
+          t(d,64,1212,"Il nuovo rapporto sui 100 maggiori incassi USA",33,cream,False)
+          t(d,955,1280,"1/4",26,soft,False)
+          save(im,1)
+          im=Image.new("RGB",(W,H),cream); d=ImageDraw.Draw(im); header(d,True,2)
+          lines(d,64,174,["La regia al femminile","cresce, ma di poco"],57,ink,70)
+          t(d,64,345,"Quota di donne tra i registi dei 100 film",35,ink,False)
+          t(d,64,393,"con i maggiori incassi negli Stati Uniti.",35,ink,False)
+          for y,year,v in [(520,"2024",13.4),(720,"2025",8.1),(920,"2026",11.0)]:
+              t(d,64,y,year,38,ink,False,True)
+              t(d,795,y,("11" if v==11 else str(v).replace(".",","))+"%",55,red if year=="2026" else ink)
+              d.rectangle((64,y+73,1016,y+105),fill="#DFD2C2")
+              d.rectangle((64,y+73,64+int(952*v/15),y+105),fill=red if year=="2026" else "#605B56")
+          foot(d,2,True); save(im,2)
+          im=Image.new("RGB",(W,H),ink); d=ImageDraw.Draw(im); header(d,False,3)
+          t(d,64,186,"Un altro arretramento",63,cream)
+          t(d,64,340,"24,3%",175,soft)
+          t(d,71,530,"2025",42,soft,False)
+          d.line((71,640,1008,640),fill=soft,width=2)
+          t(d,64,700,"17%",220,"#D18C91")
+          t(d,71,925,"2026",42,cream,False)
+          lines(d,71,1027,["La quota di registi appartenenti a gruppi","razziali o etnici sottorappresentati."],36,cream,53,False)
+          foot(d,3,False); save(im,3)
+          im=Image.new("RGB",(W,H),cream); d=ImageDraw.Draw(im); header(d,True,4)
+          lines(d,64,180,["Vent’anni di cinema,","ancora poche registe"],66,ink,78)
+          t(d,55,405,"7%",310,red)
+          lines(d,71,760,["La quota complessiva di registe","nei 2.000 film più redditizi al","botteghino USA tra 2007 e 2026."],46,ink,60)
+          t(d,71,1015,"Il rapporto considera 2.120 incarichi di regia.",34,ink,False)
+          foot(d,4,True); save(im,4)
+          for q in sorted(p.glob("*.jpg")):
+              with Image.open(q) as im: assert im.size==(1080,1350)
+              print(q.name,hashlib.sha256(q.read_bytes()).hexdigest())
+          
+          PY
+          cat > 'social/02gen/1430-registe/copy.txt' <<'COPY'
+          Nel 2026, solo 13 dei 118 registi dei cento film con i maggiori incassi negli Stati Uniti sono donne. Il rapporto dell’Annenberg Inclusion Initiative rileva un lieve aumento rispetto al 2025, ma un calo rispetto al 2024.
+          
+          Foto d’archivio di Nia DaCosta: Sara Komatsu / WikiPortraits, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); ritagliata. Copertina CC BY-SA 4.0.
+          COPY
+          cat > 'social/02gen/1430-registe/fonti.md' <<'FONTI'
+          Articolo: https://www.anteprimanews.com/notizie/hollywood-2026-solo-l-11-dei-film-con-piu-incassi-e-diretto-057e8d.html (02/01/2027 14:20 Roma).
+          Studio: https://aii.annenberg.usc.edu/reports/directors (campione 100 film USA, dati al 29/12/2026).
+          Riscontro del 31/12/2026: https://www.screendaily.com/news/women-directors-make-only-slight-gain-among-top-2026-films-says-study/5223689.article
+          Riscontro numeri e 13/118: https://tollbit.forbes.com/sites/dominiquefluker/2026/12/31/annenberg-inclusion-initiative-study-finds-women-directors-faced-limited-representation-in-2026/
+          Foto autentica: https://commons.wikimedia.org/wiki/File:Nia_DaCosta_at_the_2025_Toronto_International_Film_Festival.jpg — Sara Komatsu / WikiPortraits, CC BY-SA 4.0, ritaglio; copertina stessa licenza. SHA1 originale verificato.
+          Il dato 11% riguarda gli incarichi di regia (13/118), non il numero dei 100 film. Nessun dato su identità individuali non necessario.
+          
+          FONTI
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'social/02gen/1430-registe'
+          git commit -m 'Prepara quattro tavole registe 2 gennaio 1430'
+          git push origin HEAD:refs/heads/ig-20270102-1430-registe
