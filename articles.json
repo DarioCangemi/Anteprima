@@ -14794,12 +14794,6 @@
   }
  ],
  "seen": [
-  "b81194658405",
-  "694d687b8440",
-  "c3494dde859f",
-  "43b22f6fb605",
-  "a6014448b4a1",
-  "bc55c288bc6c",
   "8575814b0324",
   "4c4ca3d5f330",
   "50dddd25c848",
@@ -18793,7 +18787,13 @@
   "60fe8552ab26",
   "f8cb407da23d",
   "a12259fc1577",
-  "88a5d6f4fc19"
+  "88a5d6f4fc19",
+  "570605bd8d9c",
+  "040f1e8daa83",
+  "0f22b293d79e",
+  "95ddcba82231",
+  "41970003610b",
+  "5bcbda45baaf"
  ],
  "version": 4,
  "digests": [
@@ -24777,32 +24777,40 @@
     "path": "/foto/notizie/ef95bcb204924eb164be.webp"
    },
    "catalog_file": "Lana Del Rey (2024).jpg"
+  },
+  "palazzo pallavicini": {
+   "retry_after": "2027-01-07T12:22:09.288670+00:00",
+   "catalog_file": null
+  },
+  "giulia di terlizzi": {
+   "retry_after": "2027-01-07T12:22:09.288670+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-02",
-  "attempts": 39,
-  "rejected": 26,
-  "last_checked": "2027-01-02T13:03:37.439394+01:00",
+  "attempts": 45,
+  "rejected": 30,
+  "last_checked": "2027-01-02T13:20:55.094197+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 198,
+  "candidates_available": 199,
   "candidates_selected": 36,
-  "triage": 11,
+  "triage": 12,
   "outcomes": {
-   "selezione economica candidati": 11,
+   "selezione economica candidati": 12,
    "correzione formale supplementare": 1,
-   "accettata": 12,
-   "revisione: rifiuto del caporedattore": 4,
+   "accettata": 13,
+   "revisione: rifiuto del caporedattore": 6,
    "selezione: fuori perimetro": 2,
    "selezione: evidenza insufficiente": 5,
    "selezione: altro rifiuto": 8,
    "selezione: non notizia": 3,
-   "doppione dopo la bozza": 1,
+   "doppione dopo la bozza": 2,
    "parola del filtro nel testo scritto": 1,
-   "selezione: duplicato": 2,
+   "selezione: duplicato": 4,
    "sezione non valida": 1
   },
   "triage_selected": 16,
@@ -25029,7 +25037,29 @@
   }
  },
  "source_cooldown": {},
- "publication_queue": [],
+ "publication_queue": [
+  {
+   "id": "5bcbda45baaf",
+   "section": "attualita",
+   "title": "Bologna, a Palazzo Pallavicini una mostra sui gatti dall'antico Egitto ai social",
+   "summary": "«Gatti. Da Divinità a Pop Icon» sarà aperta dal 4 marzo al 18 luglio. Il percorso, in otto sezioni, include fotografie, affiches, illustrazioni e il gatto protagonista di cinema, fumetto e animazione.",
+   "body": "Dal 4 marzo al 18 luglio Palazzo Pallavicini, a Bologna, ospita «Gatti. Da Divinità a Pop Icon», mostra sul rapporto tra esseri umani e felini attraverso le epoche. L'esposizione è organizzata e prodotta da Pallavicini srl, con la curatela di Giulia Di Terlizzi, e si articola in otto sezioni tematiche.\n\nIl percorso parte dalle origini del mito. Nell'antico Egitto il gatto era venerato come creatura divina e associato a Bastet, dea della protezione, della fertilità e della maternità. Una sezione è dedicata alla cultura giapponese, dove l'animale era considerato divinatorio e portatore di fortuna, ma anche enigmatico.\n\nIl legame con il mondo della cultura emerge dalle fotografie di artisti, scrittori e intellettuali ritratti con i loro gatti, tra cui Charles Bukowski. Tra fine Ottocento e Novecento il felino entra nell'immaginario visivo attraverso le affiches francesi e i manifesti pubblicitari. Spazio poi a illustrazione e arte, con riproduzioni di opere celebri e le illustrazioni di Louis Wain.\n\nL'ultima parte guarda a cinema, fumetto e animazione, dove il gatto diventa mascotte e personaggio autonomo.",
+   "slug": "bologna-a-palazzo-pallavicini-una-mostra-sui-gatti-dall-anti-5bcbda",
+   "tags": [
+    "Palazzo Pallavicini",
+    "Giulia Di Terlizzi"
+   ],
+   "scene": "luci",
+   "work": "Gatti. Da Divinità a Pop Icon",
+   "source": "ANSA Cultura e Spettacoli",
+   "url": "https://www.ansa.it/sito/notizie/cultura/arte/2027/01/02/gatti-da-divinita-a-pop-icon-una-mostra-tra-arte-mito-e-cultura_0acc8895-6282-4f64-b106-382c120bcc78.html",
+   "source_published": "2027-01-02T12:05:42+00:00",
+   "published": "2027-01-02T12:22:06.751522+00:00",
+   "priority": 2,
+   "cited": true,
+   "original_title": "'Gatti da divinità a pop icon', una mostra tra arte, mito e cultura contemporanea"
+  }
+ ],
  "image_health": {
   "specific": 331,
   "context": 39,
@@ -25037,7 +25067,7 @@
   "legacy": 1,
   "missing": 210,
   "total": 587,
-  "queue": 0,
-  "checked": "2027-01-02T13:03:37.439394+01:00"
+  "queue": 1,
+  "checked": "2027-01-02T13:20:55.094197+01:00"
  }
 }
