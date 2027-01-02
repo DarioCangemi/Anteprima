@@ -1,0 +1,100 @@
+name: Anteprima | Star Wars 2 gennaio 10:30
+"on":
+  push:
+    branches: [ig-20270102-1030-star-wars]
+    paths: ['.github/workflows/ig-0201-1030-publish.yml']
+permissions: {}
+concurrency:
+  group: anteprima-ig-20270102-1030
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.ref_name == 'ig-20270102-1030-star-wars' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica Star Wars 2 gennaio 10:30'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify and publish once to Instagram
+        shell: python
+        env:
+          REQUEST: ${{ github.event.head_commit.message }}
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import os, re, json, time, hashlib, datetime, urllib.request, urllib.parse, urllib.error
+          from zoneinfo import ZoneInfo
+          def require(ok,msg):
+              if not ok: raise SystemExit(msg)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              require(now.date().isoformat()=="2027-01-02" and 630<=now.hour*60+now.minute<685,"Fuori fascia 10:30")
+          timely()
+          require(os.environ["REQUEST"]=="Pubblica Star Wars 2 gennaio 10:30","Comando non valido")
+          root="https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+os.environ["GITHUB_SHA"]+"/social/02gen/1030-star-wars/"
+          expected={"01.jpg":"4655d83b86a5ad27c836ab081458f3a0a054508f462d9962eb4b397cf2eceee5","02.jpg":"ea76745e44ba9eedd45cd6783323dfd8c5e43330617750850eb1295ade65f560","03.jpg":"bc1c20009be330bc31b81f1f7d39160e3dd9b7d68509c72ebb2e65b6fcc825df","04.jpg":"2ef91df984bae43993190a09f24f030d5b34b3c9e49294da79d3708b76b183a6"}
+          def raw(name):
+              for delay in (0,3,7,12):
+                  time.sleep(delay)
+                  try:
+                      with urllib.request.urlopen(root+name,timeout=20) as r:
+                          return r.read(10000000)
+                  except OSError: continue
+              raise SystemExit("Materiale non disponibile: "+name)
+          for name,digest in expected.items():
+              require(hashlib.sha256(raw(name)).hexdigest()==digest,"Integrita non verificata "+name)
+          caption="Star Wars apre l’anno del suo cinquantenario con la voce di Ewan McGregor. Il video pubblicato da Lucasfilm il 1° gennaio attraversa le immagini del 1977 e quelle delle prossime produzioni. Da segnare: il ritorno in sala della versione originale, il documentario di R.J. Cutler e Starfighter.\n\nQual è il vostro primo ricordo della saga?\n\nFoto d’archivio: Kevin Paul / Wikimedia Commons, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), ritagliata."
+          require(raw("copy.txt").decode("utf-8")==caption,"Caption non conforme")
+          print("Verificati 4 JPEG e caption approvata",flush=True)
+          user=os.environ["ACCOUNT"].strip(); token=os.environ["TOKEN"].strip()
+          require(re.fullmatch(r"[0-9]{10,25}",user) and token and token.isascii() and not any(c.isspace() for c in token),"Segreti IG non validi")
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          def graph(path,label,post=False,**params):
+              timely()
+              require(re.fullmatch(r"[0-9]+(?:/media|/media_publish)?",path),"Path Meta non valido")
+              url="https://graph.facebook.com/v25.0/"+path
+              encoded=urllib.parse.urlencode(params)
+              req=urllib.request.Request(url if post else url+"?"+encoded,data=encoded.encode() if post else None,headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as res: return json.load(res)
+              except urllib.error.HTTPError as ex:
+                  data={}
+                  try: data=json.load(ex).get("error",{})
+                  except Exception: pass
+                  codes=[str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  msg=str(data.get("error_user_msg") or data.get("message","")).replace(token,"***").replace(user,"***")
+                  msg=re.sub(r"\S{23,}|https?://\S+|\d{9,}","…",msg)
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes)+" / "+" ".join(msg.split())[:180])
+              except Exception: raise SystemExit(label+" / Esito non confermato; non ritentare prima di verifica.")
+          def identifier(row):
+              s=str(row.get("id",""));require(re.fullmatch(r"\d+",s),"ID non valido");return s
+          acct=graph(user,"Profilo",fields="id,username")
+          require(identifier(acct)==user and acct.get("username")=="anteprimanews","Identita discordante")
+          print("Profilo verificato @anteprimanews",flush=True)
+          def unique():
+              data=graph(user+"/media","Controllo duplicati",fields="caption",limit=100).get("data")
+              require(isinstance(data,list),"Lista media non disponibile")
+              for item in data:
+                  c=(item.get("caption") or "").casefold()
+                  require(not (c.startswith(caption[:55].casefold()) or (("star wars" in c or "guerre stellari" in c) and ("cinquantenario" in c or "50 anni" in c or "50°" in c))),"Notizia gia presente; nessun invio")
+          unique()
+          def stage(label,**kw):
+              ref=identifier(graph(user+"/media",label,True,**kw))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  status=graph(ref,label,fields="status_code").get("status_code")
+                  if status=="FINISHED": print(label+" pronto",flush=True);return ref
+                  require(status=="IN_PROGRESS",label+" / Preparazione non riuscita")
+              raise SystemExit(label+" / Timeout preparazione")
+          children=[stage("Tavola "+str(i),image_url=root+f"{i:02}.jpg",is_carousel_item="true") for i in range(1,5)]
+          ref=stage("Carosello",media_type="CAROUSEL",children=",".join(children),caption=caption)
+          unique()
+          mid=identifier(graph(user+"/media_publish","Invio unico",True,creation_id=ref))
+          print("Pubblicazione accettata da Meta",flush=True)
+          time.sleep(3)
+          r=graph(mid,"Verifica finale",fields="id,permalink,media_type,username,caption,children{id}")
+          link=r.get("permalink","")
+          require(identifier(r)==mid and r.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Permalink o account non verificato")
+          require(r.get("media_type")=="CAROUSEL_ALBUM" and len(r.get("children",{}).get("data",[]))==4 and r.get("caption")==caption,"Formato o caption discordanti")
+          print("VERIFICATO "+link,flush=True)
+          
