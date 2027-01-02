@@ -291,8 +291,9 @@
     "replace_existing": true
   },
   "Ahsoka 2, il trailer completo: la serie arriva su Disney+ il 20 gennaio": {
-    "file": "Rosario Dawson at Los Angeles Comic Con 2026-2.jpg",
-    "subject": "Rosario Dawson al Los Angeles Comic Con, 31 ottobre 2026 (foto d’archivio, non un fotogramma di Ahsoka)",
-    "prefer_landscape": true
+    "file": "Rosario Dawson (27676615550).jpg",
+    "subject": "Rosario Dawson, interprete di Ahsoka, al Politicon di Pasadena il 25 giugno 2016 (foto d’archivio, non fotogramma della serie)",
+    "prefer_landscape": true,
+    "replace_existing": true
   }
 }
