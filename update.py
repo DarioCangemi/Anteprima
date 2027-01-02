@@ -2664,7 +2664,8 @@ def render_sitemap(arts, tag_pages, digests, now=None):
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n')
     # Google News accepts only news published during the preceding two days.
     rows=dated_articles(arts,now)
-    recent=[(dt,a) for dt,a in rows if now-timedelta(days=2)<=dt and a["section"]!="visioni" and not a.get("sponsor")][:1000]
+    active_rows=[(dt,a) for dt,a in rows if current_editorial_day(a,now)]
+    recent=[(dt,a) for dt,a in active_rows if now-timedelta(days=2)<=dt and a["section"]!="visioni" and not a.get("sponsor")][:1000]
     newsxml="".join(f'<url><loc>{esc(SITE+local_url(a))}</loc><news:news>'
                    '<news:publication><news:name>Anteprima News</news:name><news:language>it</news:language></news:publication>'
                    f'<news:publication_date>{dt.isoformat()}</news:publication_date>'
@@ -2677,7 +2678,7 @@ def render_sitemap(arts, tag_pages, digests, now=None):
     items="".join(f'<item><title>{esc(a["title"])}</title><link>{esc(SITE+local_url(a))}</link>'
                   f'<guid isPermaLink="true">{esc(SITE+local_url(a))}</guid><description>{esc(a["summary"])}</description>'
                   f'<pubDate>{format_datetime(dt.astimezone(timezone.utc),usegmt=True)}</pubDate>'
-                  f'<category>{esc(dict(SECTIONS)[a["section"]])}</category></item>\n' for dt,a in rows[:30])
+                  f'<category>{esc(dict(SECTIONS)[a["section"]])}</category></item>\n' for dt,a in active_rows[:30])
     write(RSS_FILE,'<?xml version="1.0" encoding="UTF-8"?>\n'
           '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Anteprima News</title>'
           f'<link>{SITE}/</link><description>Le ultime notizie di cinema, serie TV, industria e cultura.</description>'

@@ -528,6 +528,27 @@ class EditorialTests(unittest.TestCase):
         legacy_elem=next(u for u in main if u.find("s:loc",ns).text.endswith("/legacy.html"))
         self.assertIsNone(legacy_elem.find("s:lastmod",ns))
         self.assertIn("Sitemap: "+update.SITE+"/news-sitemap.xml",files["robots.txt"])
+    def test_expired_tv_preview_remains_archived_not_in_news_feeds(self):
+        from datetime import datetime
+        from unittest.mock import patch
+        now=datetime(2027,1,2,9,tzinfo=update.ROME)
+        expired={"id":"expired","title":"Capodanno in Musica, Canale 5 va in diretta da Alghero con Panicucci",
+                 "summary":"Il concerto di Capodanno in diretta da Alghero.","slug":"expired","section":"tv",
+                 "body":"Giovedì 31 dicembre 2026 Canale 5 trasmette in diretta da Alghero.",
+                 "published":"2027-01-02T00:20:00+01:00","source_published":"2026-12-31T13:00:00+01:00"}
+        report={**expired,"id":"report","slug":"report","title":"Capodanno in Musica, gli ascolti della serata",
+                "body":"Il concerto si è concluso il 31 dicembre 2026."}
+        live={**expired,"id":"live","slug":"live","title":"Canale 5, il concerto va in diretta il 2 gennaio",
+              "body":"Il 2 gennaio 2027 Canale 5 trasmette in diretta.",
+              "source_published":"2027-01-02T00:00:00+01:00"}
+        with patch.object(update,"write") as out:
+            update.render_sitemap([expired,report,live],{},[],now)
+            files={a.args[0]:a.args[1] for a in out.call_args_list}
+        self.assertIn("/expired.html", files["sitemap.xml"])
+        for name in ("news-sitemap.xml","rss.xml"):
+            self.assertNotIn("/expired.html",files[name])
+            self.assertIn("/report.html",files[name])
+            self.assertIn("/live.html",files[name])
     def test_article_metadata_uses_real_dates_and_not_logo_as_photo(self):
         from unittest.mock import patch
         a={"title":"Una notizia reale","summary":"Nuovo dato sul cinema italiano.","slug":"test","section":"cinema",
