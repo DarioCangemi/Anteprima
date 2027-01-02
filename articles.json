@@ -1,6 +1,72 @@
 {
  "articles": [
   {
+   "id": "4f5e3733d0ab",
+   "section": "tv",
+   "title": "Line of Duty, il trailer della settima e ultima stagione",
+   "summary": "Nel nuovo ciclo l'unità AC-12 è stata sciolta e ribattezzata Ispettorato degli standard di polizia. Nel cast entrano Robert Carlyle, Laura Aikman e Tom Weston-Jones, che interpreta l'ispettore Dominic Gough.",
+   "body": "La BBC ha pubblicato il trailer ufficiale della settima e ultima stagione di Line of Duty, il poliziesco britannico ideato da Jed Mercurio, che torna come showrunner. La serie debuttò nel 2012 e la distanza tra la sesta stagione e questa sarà di sei anni, la più lunga finora.\n\nTornano Martin Compston nel ruolo di Steve Arnott, Vicky McClure in quello di Kate Fleming e Adrian Dunbar in quello di Ted Hastings. Al cast si aggiungono Robert Carlyle, Laura Aikman e Tom Weston-Jones.\n\nNella nuova stagione la squadra anticorruzione affronta il caso più delicato della sua storia. Riguarda l'ispettore Dominic Gough, interpretato da Weston-Jones, un agente carismatico che si è fatto apprezzare per una serie di operazioni contro la criminalità organizzata. Ora è accusato di aver abusato della sua posizione di fiducia.\n\nNel materiale diffuso non compaiono la data di messa in onda né l'eventuale distribuzione in Italia.",
+   "slug": "line-of-duty-il-trailer-della-settima-e-ultima-stagione-4f5e37",
+   "tags": [
+    "Line of Duty",
+    "Jed Mercurio",
+    "Vicky McClure"
+   ],
+   "scene": "tv",
+   "work": "Line of Duty",
+   "source": "Dark Horizons",
+   "url": "https://www.darkhorizons.com/official-trailer-line-of-duty-final-season/",
+   "source_published": "2027-01-01T16:15:00+00:00",
+   "published": "2027-01-02T05:20:53.237191+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "Official Trailer: “Line of Duty” Final Season",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:NMD_2019_Bodyguard_3_(40850170273)_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Thor Brødreskift / Nordiske Mediedager",
+    "subject": "Jed Mercurio",
+    "file": "File:NMD 2019 Bodyguard 3 (40850170273) (cropped).jpg",
+    "width": 2307,
+    "height": 2308,
+    "path": "/foto/notizie/1c5619c4b64c6a9cfd8e.webp"
+   }
+  },
+  {
+   "id": "5ba5fa4155f8",
+   "section": "tv",
+   "title": "Ray Gunn di Brad Bird sale a 11 milioni di visualizzazioni su Netflix",
+   "summary": "Nella seconda settimana il film più che raddoppia il debutto e chiude quarto la classifica Netflix del 21-27 dicembre 2026, entrando nella Top 10 di 67 Paesi.",
+   "body": "Ray Gunn, il film d'animazione di Brad Bird, ha totalizzato 11 milioni di visualizzazioni nella seconda settimana su Netflix, più del doppio rispetto alla settimana d'esordio. Il dato riguarda la settimana dal 21 al 27 dicembre 2026 e colloca il film al quarto posto, con ingresso nella Top 10 di 67 Paesi.\n\nDavanti a lui, in classifica, ci sono The Further Mis-Adventures of Cliff Booth, primo con 20,9 milioni di visualizzazioni nella settimana d'esordio, seguito da Il Grinch di Illumination con 20,7 milioni e da Give Me Some Sugah di Taraji P. Henson con 19,9 milioni.\n\nIl film è ambientato a Metropia, una grande città in un futuro alternativo visto dal 1939. Il detective privato Raymond Gunn, doppiato da Sam Rockwell, indaga su un caso che coinvolge alieni, un omicidio e la star dei media Venus Nova, interpretata da Scarlett Johansson. È il primo film da regista di Bird dopo Gli Incredibili 2, uscito nel 2018.\n\nSu Metacritic il film ha un punteggio di 72/100 dalla critica e 8/10 dal pubblico. Su Rotten Tomatoes ottiene l'89% di recensioni positive dalla critica e il 96% dagli spettatori.",
+   "slug": "ray-gunn-di-brad-bird-sale-a-11-milioni-di-visualizzazioni-s-5ba5fa",
+   "tags": [
+    "Ray Gunn",
+    "Brad Bird",
+    "Netflix"
+   ],
+   "scene": "streaming",
+   "work": "Ray Gunn",
+   "source": "Dark Horizons",
+   "url": "https://www.darkhorizons.com/ray-gunn-doubles-viewership-in-second-week/",
+   "source_published": "2027-01-02T03:46:55+00:00",
+   "published": "2027-01-02T05:20:53.237191+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "“Ray Gunn” Doubles Viewership In Second Week",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:LA_Animation_Festival_-_Iron_Giant_Q%26A_with_director_Brad_Bird_(6852467862).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "The Conmunity - Pop Culture Geek from Los Angeles, CA, USA",
+    "subject": "Brad Bird al LA Animation Festival, 2012",
+    "file": "File:LA Animation Festival - Iron Giant Q&A with director Brad Bird (6852467862).jpg",
+    "width": 1600,
+    "height": 1200,
+    "path": "/foto/notizie/d3f37d9720d8a9447778.webp"
+   }
+  },
+  {
    "id": "e487459a7a1578bc4dc53be6ee020f9e66f1217d",
    "section": "cinema",
    "title": "Star Wars compie 50 anni, Ewan McGregor racconta la saga in un nuovo video",
@@ -14505,11 +14571,6 @@
   }
  ],
  "seen": [
-  "cace5b22c82b",
-  "23cd44b66c5d",
-  "28ddace5cca5",
-  "146163e0943d",
-  "cbce15827efb",
   "9174d0ad1f37",
   "5edaf9f52178",
   "1008631997f0",
@@ -18504,7 +18565,12 @@
   "a579947b7551",
   "cc57052ac22e",
   "8ca2346a4703",
-  "975c0b5ef065"
+  "975c0b5ef065",
+  "d154cd89a772",
+  "68b5ce5e148e",
+  "f6927105a6ca",
+  "4f5e3733d0ab",
+  "5ba5fa4155f8"
  ],
  "version": 4,
  "digests": [
@@ -24408,32 +24474,51 @@
   "louis hunter": {
    "retry_after": "2027-01-07T03:42:47.734731+00:00",
    "catalog_file": null
+  },
+  "line of duty": {
+   "retry_after": "2027-01-07T05:22:02.150227+00:00",
+   "catalog_file": null
+  },
+  "jed mercurio": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:NMD_2019_Bodyguard_3_(40850170273)_(cropped).jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Thor Brødreskift / Nordiske Mediedager",
+    "subject": "Jed Mercurio",
+    "file": "File:NMD 2019 Bodyguard 3 (40850170273) (cropped).jpg",
+    "width": 2307,
+    "height": 2308,
+    "path": "/foto/notizie/1c5619c4b64c6a9cfd8e.webp"
+   },
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-02",
-  "attempts": 19,
-  "rejected": 14,
-  "last_checked": "2027-01-02T05:20:52.622625+01:00",
+  "attempts": 24,
+  "rejected": 17,
+  "last_checked": "2027-01-02T06:20:53.237191+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 238,
+  "candidates_available": 215,
   "candidates_selected": 36,
-  "triage": 4,
+  "triage": 5,
   "outcomes": {
-   "selezione economica candidati": 4,
+   "selezione economica candidati": 5,
    "correzione formale supplementare": 1,
-   "accettata": 4,
+   "accettata": 6,
    "revisione: rifiuto del caporedattore": 2,
    "selezione: fuori perimetro": 2,
    "selezione: evidenza insufficiente": 4,
-   "selezione: altro rifiuto": 5,
-   "selezione: non notizia": 1,
-   "doppione dopo la bozza": 1
+   "selezione: altro rifiuto": 6,
+   "selezione: non notizia": 2,
+   "doppione dopo la bozza": 1,
+   "parola del filtro nel testo scritto": 1
   },
-  "triage_selected": 16,
+  "triage_selected": 8,
   "repairs": 1
  },
  "editorial_audit": {
@@ -24659,13 +24744,13 @@
  "source_cooldown": {},
  "publication_queue": [],
  "image_health": {
-  "specific": 323,
+  "specific": 325,
   "context": 39,
   "manual": 6,
   "legacy": 1,
   "missing": 210,
-  "total": 579,
+  "total": 581,
   "queue": 0,
-  "checked": "2027-01-02T05:20:52.622625+01:00"
+  "checked": "2027-01-02T06:20:53.237191+01:00"
  }
 }

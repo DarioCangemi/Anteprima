@@ -6,13 +6,25 @@
 <title>Ray Gunn – Notizie | Anteprima</title>
 <meta name="description" content="Tutte le notizie di Anteprima su Ray Gunn.">
 <link rel="canonical" href="https://www.anteprimanews.com/argomenti/ray-gunn.html">
-<meta property="og:site_name" content="Anteprima">
+<meta property="og:site_name" content="Anteprima News">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ray Gunn – Notizie | Anteprima">
 <meta property="og:description" content="Tutte le notizie di Anteprima su Ray Gunn.">
 <meta property="og:url" content="https://www.anteprimanews.com/argomenti/ray-gunn.html">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22&gt;&lt;text y=%22.9em%22 font-size=%2290%22&gt;🎬&lt;/text&gt;&lt;/svg&gt;">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:image" content="https://www.anteprimanews.com/foto/anteprima-social.jpg">
+<meta property="og:image:secure_url" content="https://www.anteprimanews.com/foto/anteprima-social.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Anteprima News">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.anteprimanews.com/foto/anteprima-social.jpg">
+<meta name="twitter:title" content="Ray Gunn – Notizie | Anteprima">
+<meta name="twitter:description" content="Tutte le notizie di Anteprima su Ray Gunn.">
+<link rel="alternate" type="application/rss+xml" title="Anteprima News — ultime notizie" href="/rss.xml">
+<link rel="icon" type="image/png" href="/foto/anteprima-icon.png">
+<link rel="apple-touch-icon" href="/foto/anteprima-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -52,7 +64,35 @@ nav a:hover{color:var(--text);border-color:var(--red-soft)}
 .latest strong,.mini strong{display:block;font-family:var(--serif);font-weight:700;font-size:1.08rem;line-height:1.28;margin-bottom:4px}
 .latest a:hover strong,.mini a:hover strong{color:var(--red)}
 .cover{display:block;border-radius:4px;overflow:hidden;aspect-ratio:16/9;background:var(--panel)}
-.cover svg{display:block;width:100%;height:100%}
+.tc{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;box-sizing:border-box;padding:7% 7%;background:radial-gradient(120% 140% at 0% 0%,var(--tint) 0%,#171212 60%,#0f0c0c 100%);border-bottom:3px solid var(--red);color:#f3e9e6}
+.tc:before{content:"";position:absolute;inset:0;background:conic-gradient(from 195deg at 92% -8%,rgba(232,66,79,.30),rgba(232,66,79,0) 30%),radial-gradient(60% 80% at 100% 100%,rgba(255,255,255,.05),transparent 70%)}
+.tc:after{content:"";position:absolute;top:0;bottom:0;right:5%;width:15px;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.14) 0 12px,transparent 12px 26px);border-radius:2px;opacity:.9}
+.tc-tv:after{right:0;left:0;width:auto;top:0;bottom:0;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.045) 0 2px,transparent 2px 5px);border-radius:0}
+.tc>span{position:relative;z-index:1}
+.tc-main{max-width:82%}
+.tc-top{font:600 .62rem/1 var(--sans,Inter,sans-serif);letter-spacing:.32em;color:var(--red)}
+.tc-main{font-family:var(--serif,"Playfair Display",serif);font-weight:700;line-height:1.08;letter-spacing:-.01em;overflow-wrap:anywhere}
+.lead .tc-main.lg{font-size:clamp(2.2rem,5.2vw,3.8rem)}.lead .tc-main.md{font-size:clamp(1.8rem,4vw,2.8rem)}.tc-main.lg{font-size:clamp(1.5rem,4.2vw,2.6rem)}.tc-main.md{font-size:clamp(1.2rem,3.2vw,1.9rem)}.tc-main.sm{font-size:clamp(1rem,2.4vw,1.4rem)}
+.tc-bot{font:500 .66rem/1 var(--sans,Inter,sans-serif);letter-spacing:.2em;text-transform:uppercase;color:#a89893}
+.cover{position:relative}
+.play{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(15,12,12,.72);border:2px solid #f3e9e6}
+.play:after{content:"";position:absolute;left:21px;top:15px;border-left:15px solid #f3e9e6;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.trailer{position:relative;aspect-ratio:16/9;margin:26px 0 8px;border-radius:4px;overflow:hidden;background:#000}
+.trailer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.trailer-cap{display:block;margin:0 0 18px;font-size:.78rem;color:var(--muted)}
+.pc{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#120e0e}
+.cover .pc-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(22px) brightness(.45);transform:scale(1.25)}
+.cover .pc-fg{position:absolute;left:50%;top:50%;height:90%;width:auto;aspect-ratio:auto;transform:translate(-50%,-50%);border-radius:3px;box-shadow:0 6px 28px rgba(0,0,0,.6);object-fit:contain}
+.credit{display:block;margin:-14px 0 18px;font-size:.72rem;color:var(--muted)}.credit a{color:inherit}
+.cover img{object-position:50% 18%}
+.cover svg,.cover img{display:block;width:100%;height:100%;object-fit:cover}.deal{margin:24px 0;padding:18px;border:1px solid var(--line,#3a2a2a);border-radius:6px;background:var(--panel)}
+.deal small{display:block;margin-top:10px;opacity:.7;font-size:.78rem;line-height:1.4}
+.btn{display:inline-block;padding:10px 18px;background:#e8424f;color:#130f0f;font-weight:600;border-radius:4px;text-decoration:none}
+.disc{opacity:.75;font-size:.9rem}
+.deals{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:12px 0 28px}
+.dealcard{padding:18px;border:1px solid var(--line,#3a2a2a);border-radius:6px;background:var(--panel)}
+.dealcard h3{margin:0 0 8px}
+.dealcard p{margin:0 0 14px;opacity:.85}
 .week{margin:30px 0 0;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px}
 .week h2{font-family:var(--serif);font-size:1.35rem;margin:6px 0 8px;border:0;padding:0;display:block}
 .week p{margin:0 0 10px;color:#cdbfbb}
@@ -86,6 +126,9 @@ a.chip:hover{border-color:var(--red);color:var(--text)}
 .share a:hover,.share button:hover{border-color:var(--red);color:var(--red)}
 .srcbox{margin:26px 0 0;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;font-size:.92rem;color:var(--muted)}
 .srcbox a{color:var(--red);font-weight:600}
+.srcinline{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px}
+.srcline{margin:22px 0 0;font-size:.8rem;color:var(--muted)}
+.srcline a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
 .related{max-width:1120px;padding:10px 0 24px}
 .back{display:inline-block;margin-top:22px;color:var(--muted);font-size:.9rem}
 .back:hover{color:var(--red)}
@@ -104,12 +147,290 @@ footer .logo{font-size:1.4rem}
 .flinks{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
 .flinks a:hover{color:var(--red)}
 @media(max-width:860px){.hero,.sec{grid-template-columns:1fr;gap:26px}.featured .grid{grid-template-columns:1fr}.search input{width:130px}}
-</style>
 
+/* Anteprima News 2.0 — editoriale, carta avorio, rosso inchiostro */
+:root{--bg:#f7f5ef;--panel:#efebe2;--line:#d5d0c5;--text:#20201e;--muted:#6b675f;--red:#a4212d;--red-soft:#aa3940;color-scheme:light}
+body{background:var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:1260px;padding-inline:34px}
+header{background:var(--bg);border-bottom:1px solid var(--text)}
+.top{padding:27px 0 24px;min-height:110px}
+.logo{color:var(--text);font-size:clamp(2.7rem,6.8vw,5.25rem);letter-spacing:-.07em;font-weight:900}
+.logo span{color:var(--red)}
+.date,.toplinks .ig{font-size:.77rem;letter-spacing:.015em}
+.search input{border-radius:0;background:transparent}
+header nav{border-top:1px solid var(--text);padding:11px 0;gap:22px}
+header nav a{padding:2px 0;border-radius:0;border:0;font-size:.88rem;color:var(--text);font-weight:600}
+header nav a:hover{color:var(--red)}
+.ticker{border-top:1px solid var(--line);padding:8px 0 12px}
+.ticker a{color:var(--muted)}
+.hero{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:38px;padding:34px 0}
+.lead h1{font-size:clamp(2.6rem,4.7vw,4.2rem);line-height:1.02;letter-spacing:-.04em;margin:10px 0 16px}
+.lead p{font-size:1.05rem;color:#514e47;max-width:60ch}
+.lead .cover{margin:20px 0 13px;aspect-ratio:16/8}
+.cover{border-radius:0}
+.cover img{object-position:center 34%}
+.latest{border-left:1px solid var(--line);padding-left:28px}
+.latest h2{color:var(--red);font-size:.7rem;letter-spacing:.14em}
+.latest strong,.mini strong{font-size:1.16rem;line-height:1.28}
+.latest a{padding:14px 0}
+.meta{color:var(--muted);font-size:.73rem}
+.vision-head{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:center;background:#24201e;color:#f7f5ef;padding:25px}.vision-head h3{font:700 clamp(1.7rem,3.8vw,2.7rem)/1.1 var(--serif);margin:8px 0 12px}.vision-head p{margin:0;color:#d9d3c9}.vision-head .tag,.vision-head .more{color:#f18a8d}.vision-cover{aspect-ratio:16/9}.week{border-radius:0;background:var(--panel);margin:29px 0 0;padding:20px 24px;border:0;border-left:3px solid var(--red)}
+.week p,.static p,.static li,.card p{color:#514e47}
+section{padding:28px 0 14px;border-bottom:1px solid var(--line)}
+section h2{font-size:1.9rem;border-bottom:0;border-left:4px solid var(--red);padding:0 0 0 13px;line-height:1.1;margin-bottom:20px}
+.featured{padding:28px 0}
+.grid{gap:26px}
+.card{gap:9px}
+.card h3{font-size:1.23rem;letter-spacing:-.02em}
+.sec .big h3{font-size:1.65rem}
+.tc{background:#e8e2d7;color:#232420;border:0;border-top:4px solid var(--red);padding:8%}
+.tc:before,.tc:after{display:none}
+.tc-top{color:var(--red);letter-spacing:.18em}
+.tc-bot{color:#6b675f}
+.post{padding:38px 0 8px;max-width:780px;margin:0 auto}
+.post h1{font-size:clamp(2.25rem,5vw,3.8rem);line-height:1.07;letter-spacing:-.035em}
+.post .when{font-size:.82rem}
+.post .chapo{font-size:1.22rem;color:#49463e;line-height:1.48}
+.post .body p{font-family:Georgia,"Times New Roman",serif;font-size:1.22rem;line-height:1.76;color:#282725;margin:0 0 22px}
+.post .cover{aspect-ratio:16/9}
+.credit{color:#726d64;margin-top:-13px}
+.post .share a,.post .share button,.chip{border-radius:0}
+.srcbox{border-radius:0}
+footer{padding-top:28px;border-top:2px solid var(--text)}
+footer .logo{font-size:2rem;color:var(--text);letter-spacing:-.05em}
+@media(min-width:861px){.hero .lead .cover{max-height:350px}.grid .cover{aspect-ratio:16/10}}
+@media(max-width:860px){.wrap{padding-inline:19px}.top{min-height:0;padding:18px 0 14px;gap:14px}.logo{font-size:3.3rem}.toplinks{gap:10px}.toplinks .date{display:none}header nav{gap:20px}.hero{grid-template-columns:1fr;padding-top:24px;gap:28px}.lead h1{font-size:clamp(2rem,7.6vw,3.5rem)}.latest{padding-left:0;border-left:0;border-top:1px solid var(--line);padding-top:20px}.featured .grid{grid-template-columns:1fr 1fr}.post{max-width:100%;padding-top:25px}.post .body p{font-size:1.12rem}.post h1{font-size:clamp(2rem,7.6vw,3rem)}}
+@media(max-width:510px){.vision-head{grid-template-columns:1fr;padding:20px}.wrap{padding-inline:16px}.logo{font-size:2.9rem}.toplinks .ig{display:none}.search input{width:110px}.featured .grid,.grid{grid-template-columns:1fr}.toplinks{margin-left:auto}.hero{gap:20px}.week{padding:17px}.post .chapo{font-size:1.11rem}.post .body p{font-size:1.08rem}.fnote{font-size:.78rem}}
+/* Editorial photography: compact, linked credit indicator and full credits in article. */
+.article-photo{margin:0 0 22px;position:relative}
+.article-photo .cover{margin:0;aspect-ratio:auto;background:var(--panel)}
+.article-photo .cover img{width:100%;height:auto;max-height:660px;object-fit:contain}
+.photo-frame,.card-wrap,.latest-wrap{position:relative;min-width:0}
+.photo-credit-link{position:absolute;z-index:2;top:7px;right:7px;background:rgba(32,32,30,.82);color:white!important;font:600 .65rem/1.2 var(--sans);padding:5px 7px!important;text-decoration:none!important;border:0!important;border-radius:2px}
+.photo-credit-link:hover,.photo-credit-link:focus-visible{background:var(--red)}
+.latest-wrap .photo-credit-link{top:17px;left:4px;right:auto;font-size:.57rem;padding:3px 4px!important}
+.photo-credits{border-top:1px solid var(--line);margin:24px 0 9px;padding-top:12px;color:var(--muted);font:400 .8rem/1.6 var(--sans);scroll-margin-top:15px}
+.photo-credits strong{display:block;color:var(--text);font-weight:600;margin-bottom:3px}
+.photo-credits a{text-decoration:underline}
+.photo-credits:target{outline:2px solid var(--red);outline-offset:6px}
+.archive-row .latest-wrap{width:100%}
+.archive-row .latest-item{display:flex;align-items:flex-start;gap:14px;padding:8px 0}
+.archive-row .latest-copy strong{display:block;color:var(--text);font:700 1rem/1.3 var(--serif)}
+.archive-row .latest-wrap .photo-credit-link{top:11px}
+.photo-frame .cover{margin:0}
+.lead .photo-frame{margin:20px 0 13px}
+.social-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.social-link{font:600 .77rem/1.3 var(--sans)}
+.social-link:hover{color:var(--red)}
+@media(max-width:510px){.toplinks{width:100%;justify-content:space-between;margin:0}.social-links{gap:12px}.top .search input{width:115px}}
+.card-text{border-top:1px solid var(--line);padding-top:12px}
+.latest a.latest-item,.mini a.latest-item{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line)}
+.latest-wrap:last-child .latest-item{border-bottom:0}
+.latest-thumb{flex:0 0 110px;min-width:0}
+.latest-thumb .cover{aspect-ratio:4/3}
+
+.cover img.editorial-photo,.cover img.editorial-art{object-fit:contain;object-position:center;background:#e8e2d7}
+.latest-thumb .cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
+.lead .cover img.editorial-photo{object-fit:contain;object-position:center;background:#e8e2d7}
+/* Full-bleed editorial photography: no letterboxing or pillarboxing. */
+.cover,.article-photo .cover,.lead .cover,.cover:has(.photo-portrait),.cover:has(.photo-square){aspect-ratio:16/9;height:auto;max-height:none;background:#24201e;display:block}
+.cover img.editorial-photo,.cover img.editorial-art,.article-photo .cover img,.cover img.editorial-photo.photo-portrait,.cover img.editorial-photo.photo-square,.lead .cover img.editorial-photo,.latest-thumb .cover img.editorial-photo{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center;background:transparent}
+.latest-thumb .cover{aspect-ratio:16/9}
+.grid .cover{aspect-ratio:16/9}
+.photo-credit-link{position:static;display:inline-block;background:transparent;color:var(--muted)!important;padding:4px 0!important;font-size:.66rem;line-height:1.2}
+.photo-credit-link:hover,.photo-credit-link:focus-visible{color:var(--red)!important;background:transparent}
+.latest-wrap .photo-credit-link{display:block;position:static;padding:0 0 6px!important}
+.latest-copy{flex:1;min-width:0}
+
+@media(max-width:510px){.latest-thumb{flex-basis:93px}}
+
+
+/* Front page: a newspaper's hierarchy, not a row of identical cards. */
+.home-page .wrap{max-width:1340px;padding-inline:36px}
+.home-page header .top{min-height:84px;padding:18px 0 16px}
+.home-page header .logo{font-size:clamp(2.9rem,5vw,4.4rem)}
+.home-page header nav{gap:26px;padding:10px 0 13px}
+.home-page .edition-date{font:500 .78rem/1.3 var(--sans);color:var(--muted);white-space:nowrap}
+.front-opening{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,.96fr) minmax(0,.8fr);gap:24px;padding:26px 0 30px;border-bottom:2px solid var(--text);align-items:start}
+.front-opening.front-no-latest{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.front-opening.front-no-secondary{grid-template-columns:minmax(0,1.8fr) minmax(0,.8fr)}
+.front-opening.front-only-lead{grid-template-columns:minmax(0,760px)}
+.front-lead{min-width:0}
+.front-lead .photo-frame{margin:0 0 15px}
+.front-lead .cover{aspect-ratio:16/9}
+.front-lead .tag,.front-card .tag{font-size:.68rem;letter-spacing:.11em}
+.front-lead h1{font:900 clamp(2.05rem,3.55vw,3.55rem)/1.07 var(--serif);letter-spacing:-.043em;margin:8px 0 12px;overflow-wrap:anywhere}
+.front-lead h1 a:hover,.front-card h3 a:hover,.front-timeline a:hover{color:var(--red)}
+.front-lead p{font-size:1.04rem;line-height:1.5;color:#514e47;margin:0 0 13px}
+.front-secondary,.front-timeline{border-left:1px solid var(--line);padding-left:24px;min-width:0}
+.front-secondary .front-card+.front-card{padding-top:17px;margin-top:17px;border-top:1px solid var(--line)}
+.front-card{min-width:0}
+.front-card .photo-frame{margin:0 0 9px}
+.front-card .cover{aspect-ratio:16/9}
+.front-card h3{font:700 1.28rem/1.22 var(--serif);letter-spacing:-.02em;margin:5px 0 7px;overflow-wrap:anywhere}
+.front-card p{color:#514e47;line-height:1.46;font-size:.88rem;margin:0 0 9px}
+.front-card .meta,.front-lead .meta{display:block;font-size:.72rem}
+.front-lead .photo-credit-link,.front-card .photo-credit-link{font-size:.62rem;padding-block:3px!important}
+.front-timeline h2{font:700 1.24rem/1.3 var(--serif);letter-spacing:-.02em;color:var(--red);margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--red)}
+.front-timeline ol{list-style:none;padding:0 10px 0 0;margin:0;max-height:min(72vh,720px);overflow-y:auto;scrollbar-width:thin;scrollbar-gutter:stable}
+.front-timeline ol:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.front-timeline-count{font:600 .72rem/1.35 var(--sans);color:var(--muted);margin:0 0 12px}
+.front-timeline li{padding:10px 0 12px;border-bottom:1px solid var(--line)}
+.front-timeline li:first-child{padding-top:0}
+.front-timeline a{display:block;font:700 1.03rem/1.32 var(--serif);overflow-wrap:anywhere}
+.front-time{display:block;font:600 .71rem/1.4 var(--sans);color:var(--muted);margin-bottom:5px;font-variant-numeric:tabular-nums}.front-opening .meta{font-variant-numeric:tabular-nums}.front-lead .meta{border-top:1px solid var(--line);padding-top:10px}
+.front-timeline .more{font-size:.78rem}
+.front-section{padding:24px 0 24px;border-bottom:1px solid var(--line)}
+.front-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:17px}
+.front-section-head h2{font:900 1.8rem/1.1 var(--serif);letter-spacing:-.035em;margin:0;border-left:3px solid var(--red);padding-left:10px}
+.front-section-head .more{margin:0;font-size:.78rem;white-space:nowrap}
+.front-section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.front-section-grid .front-card:not(:first-child){padding-left:22px;border-left:1px solid var(--line)}
+.front-section-grid .front-card h3{font-size:1.28rem}
+.front-section-grid.count-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.front-section-grid.count-1{grid-template-columns:1fr}
+.front-section-grid.count-1 .front-card:has(.photo-frame){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:auto auto 1fr auto;column-gap:24px;align-items:start}
+.front-section-grid.count-1 .front-card .photo-frame{grid-column:1;grid-row:1/5;margin:0}
+.front-section-grid.count-1 .front-card:has(.photo-frame)>:not(.photo-frame){grid-column:2}
+.front-section-grid.count-1 .front-card h3{font-size:clamp(1.3rem,2.4vw,2.05rem)}
+.front-section-grid.count-1 .front-card p{font-size:1rem}
+.front-section-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;border-bottom:1px solid var(--line)}
+.front-section-pair .front-section{border-bottom:0}
+.front-section-pair .front-section+.front-section{border-left:1px solid var(--line);padding-left:26px}
+.front-section-pair .front-section-grid.count-1 .front-card:has(.photo-frame){display:block}
+.front-section-pair .front-section-grid.count-1 .front-card .photo-frame{margin:0 0 9px}
+.front-section-pair .front-section-grid.count-1 .front-card h3{font-size:1.3rem}
+@media(max-width:680px){.front-section-pair{grid-template-columns:1fr;gap:0}.front-section-pair .front-section+.front-section{border-left:0;padding-left:0;border-top:1px solid var(--line)}.front-section-grid.count-1 .front-card:has(.photo-frame){display:block}.front-section-grid.count-1 .front-card .photo-frame{margin:0 0 9px}}
+
+.front-section-grid .front-card .cover{aspect-ratio:16/9}
+.front-period{font:500 .7rem/1.4 var(--sans);color:var(--muted);margin:0 0 12px}
+.front-rediscovery{padding:25px 0;border-bottom:1px solid var(--line);margin-top:8px}
+.front-rediscovery .front-section-head{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.front-rediscovery .front-section-head h2{border:0;padding:0}
+.front-rediscovery .front-card h3{font-size:clamp(1.2rem,2vw,1.52rem)}
+@media(max-width:680px){.front-rediscovery{padding:20px 0}.front-rediscovery .front-card h3{font-size:1.12rem}.front-rediscovery .front-section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.support-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:32px 0 16px;padding:22px 24px;border:1px solid var(--line);border-left:3px solid var(--red);background:#eeeae0}.support-panel h2{font:700 1.55rem/1.2 var(--serif);margin:0 0 8px}.support-panel p{margin:0;max-width:620px}.support-cta{display:inline-block;background:var(--red);color:#fff!important;padding:11px 16px;text-decoration:none;font:600 .85rem/1.4 var(--sans);border-radius:2px}.support-cta:hover{text-decoration:underline}.support-cta:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.front-guide{margin:24px 0 0;padding:24px;background:#eeeae0;border-top:3px solid var(--red);border-bottom:1px solid var(--line)}
+.front-guide .front-section-head h2{border-left:0;padding-left:0;font-size:2rem}
+.front-guide .front-section-head{margin-bottom:18px}
+.front-guide .front-card .photo-frame{margin-bottom:10px}
+.front-guide .front-card h3{font-size:clamp(1.15rem,1.8vw,1.55rem)}
+.guide-intro{font:400 1rem/1.5 var(--sans);color:var(--muted);max-width:680px;margin:6px 0 22px}
+.guide-archive{margin:24px 0;padding:18px 0;border-top:1px solid var(--line)}
+.guide-archive li{padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:680px){.front-guide{padding:16px;margin-top:18px}.front-guide .front-section-head h2{font-size:1.55rem}.front-guide .front-section-grid.count-2{grid-template-columns:1fr}.front-guide .front-card+.front-card{padding-top:16px;border-top:1px solid var(--line)}.front-guide .front-section-grid .front-card:nth-child(n+3) .photo-frame{float:none;max-width:none}.front-guide .front-card p{display:block}}
+
+.front-no-news{padding:24px 0;border-bottom:2px solid var(--text)}
+.front-no-news h1{font:900 2.4rem/1.1 var(--serif);margin:0 0 8px}
+.front-no-news p{color:var(--muted);margin:0}
+@media(min-width:861px) and (max-width:1100px){.home-page .wrap{padding-inline:26px}.front-opening{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.8fr);gap:17px}.front-secondary,.front-timeline{padding-left:17px}.front-card h3{font-size:1.12rem}.front-timeline a{font-size:.96rem}}
+@media(max-width:860px){.home-page .wrap{padding-inline:20px}.home-page header .top{min-height:0;padding:16px 0}.home-page header nav{gap:18px}.front-opening,.front-opening.front-no-latest,.front-opening.front-no-secondary,.front-opening.front-only-lead{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:20px}.front-lead h1{font-size:clamp(2rem,6.8vw,3.3rem)}.front-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:0;padding:18px 0 0;border-top:1px solid var(--line)}.front-secondary .front-card+.front-card{margin:0;padding:0 0 0 16px;border-top:0;border-left:1px solid var(--line)}.front-timeline{border:0;padding:0}.front-timeline li{padding:10px 0}.front-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.front-section-grid .front-card:not(:first-child){padding-left:0;border-left:0}.front-section-grid .front-card:nth-child(n+3){grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:220px;float:left;margin:0 14px 8px 0}.front-section-grid .front-card:nth-child(n+3):after{content:"";display:block;clear:both}}
+@media(max-width:510px){.home-page .wrap{padding-inline:16px}.home-page header .toplinks{justify-content:space-between;width:100%}.home-page header .edition-date{font-size:.7rem}.home-page header .social-links{display:flex;flex-basis:100%;gap:16px;justify-content:center;padding-block:2px}.front-secondary .front-card p,.front-section-grid .front-card p{display:none}.front-card h3,.front-section-grid .front-card h3{font-size:1.1rem;line-height:1.25}.front-lead p{font-size:.95rem}.front-section-head h2{font-size:1.52rem}.front-section-head .more{font-size:.7rem}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:110px}.front-section{padding-block:20px}}
+/* Newsletter: uncluttered newspaper-style callout and landing. */
+.newsletter-panel{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;background:#ebe6db;border-top:3px solid var(--red);padding:22px 24px;margin:26px auto;max-width:1120px}
+.home-page .newsletter-panel{max-width:none}.newsletter-kicker{display:block;color:var(--red);font:700 .72rem/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px}
+.newsletter-panel h2{border:0;padding:0;margin:0 0 6px;font:700 clamp(1.35rem,3vw,2rem)/1.15 var(--serif)}.newsletter-panel p{margin:0;color:#504b43;font-size:.95rem;line-height:1.55;max-width:60ch}
+.newsletter-button{display:inline-block;background:var(--red);color:white;padding:13px 18px;font:650 .9rem/1.4 var(--sans);text-decoration:none;border:1px solid var(--red)}
+.newsletter-button:hover,.newsletter-button:focus-visible{background:#76212a;color:white}
+.newsletter-page{max-width:1120px}.newsletter-hero{display:grid;grid-template-columns:1.3fr .8fr;gap:45px;padding:48px 0 32px;align-items:center;border-bottom:1px solid var(--line)}
+.newsletter-hero h1{font:900 clamp(3rem,7.5vw,5.6rem)/.97 var(--serif);letter-spacing:-.06em;margin:12px 0 20px}.newsletter-hero h1 span{color:var(--red)}
+.newsletter-intro{font:400 1.14rem/1.6 var(--sans);color:#4b4740;max-width:55ch;margin:0 0 24px}.newsletter-points p{margin:0 0 9px;font-size:.95rem}
+.newsletter-signup{padding:26px;background:#eeeae0;border-top:3px solid var(--red)}.newsletter-signup h2{font:700 clamp(1.5rem,3vw,2.1rem)/1.15 var(--serif);margin:8px 0 18px;padding:0;border:0}
+.newsletter-note{font-size:.84rem;line-height:1.55;color:var(--muted);margin:15px 0 0}.newsletter-note a{color:var(--red);text-decoration:underline}
+.newsletter-preview{max-width:800px;margin:28px auto 0}.newsletter-preview-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}.newsletter-preview-head h2{font:700 1.8rem/1.25 var(--serif);padding:0;border:0;margin:0}.newsletter-preview-head span{font-size:.8rem;color:var(--muted)}
+.newsletter-preview ol{padding:0;margin:12px 0 0;list-style:none}.newsletter-preview li{border-bottom:1px solid var(--line);padding:19px 0}.newsletter-category{font:700 .7rem/1.5 var(--sans);color:var(--red);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:5px}
+.newsletter-preview li a{font:700 clamp(1.15rem,2.4vw,1.52rem)/1.25 var(--serif)}.newsletter-preview li a:hover{color:var(--red)}.newsletter-preview li p{line-height:1.6;color:#514e47;margin:7px 0 0}
+@media(max-width:700px){.newsletter-hero{grid-template-columns:1fr;padding:28px 0;gap:24px}.newsletter-panel{padding:16px;gap:14px}.newsletter-panel .newsletter-button{width:100%;text-align:center}.newsletter-signup{padding:20px}.newsletter-intro{font-size:1rem}}
+/* Reader journey: compact editorial navigation and unobtrusive social links. */
+.article-breadcrumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap;overflow:visible;padding:0;margin:0 0 14px;font:600 .75rem/1.5 var(--sans);color:var(--muted)}
+.article-breadcrumb a{padding:0;border:0;border-radius:0;font:inherit;white-space:normal;color:var(--red)}
+.article-breadcrumb a:hover{text-decoration:underline}
+.post .chapo{font:500 clamp(1.05rem,2.4vw,1.3rem)/1.53 var(--sans);margin:0 0 20px;max-width:65ch}
+.post .article-photo{margin:0 0 24px}.post .article-photo .cover{margin:0}
+.related{margin:24px auto 0;border-top:2px solid var(--text);padding-top:18px}.related h2{font:700 clamp(1.5rem,3vw,2rem)/1.2 var(--serif);margin-bottom:18px}
+.follow-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:24px auto;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-width:1120px}
+.home-page .follow-panel{max-width:none}.follow-panel h2{font:700 1.23rem/1.25 var(--serif);margin:0 0 3px;padding:0;border:0}.follow-panel p{font:.83rem/1.5 var(--sans);margin:0;color:var(--muted)}
+.follow-links{display:flex;gap:9px;flex-wrap:wrap}.follow-links .social-link{display:block;border:1px solid var(--line);padding:9px 13px;color:var(--text);font-size:.84rem;text-decoration:none}.follow-links .social-link:hover,.follow-links .social-link:focus-visible{border-color:var(--red);color:var(--red)}
+@media(max-width:510px){.post{padding-top:22px}.post h1{font-size:clamp(1.9rem,8vw,2.65rem)}.post .body p{font-size:1.13rem;line-height:1.65}.follow-panel{gap:10px;margin:18px auto}.follow-links{width:100%}.follow-links .social-link{text-align:center;flex:1}.related .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.related .grid .card-wrap:last-child:nth-child(odd){grid-column:1/-1}.related .grid h3{font-size:1.05rem}}
+</style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "91901a647320460fa591ae3be1a7f0c4"}'></script>
 </head>
 <body>
-<header><div class="wrap"><div class="top"><a class="logo" href="/">Anteprima</a><div class="toplinks"><form class="search" action="/cerca.html" role="search"><input type="search" name="q" placeholder="Cerca" aria-label="Cerca nel sito"></form><a class="ig" href="https://www.instagram.com/anteprimanews/" rel="noopener" target="_blank">Instagram</a></div></div><nav aria-label="Sezioni"><a href="/sezione/cinema.html">Cinema</a><a href="/sezione/tv.html">TV e streaming</a><a href="/sezione/musica.html">Musica</a><a href="/sezione/gossip.html">Gossip</a><a href="/argomenti/">Argomenti</a><a href="/settimana/">La settimana</a><a href="/archivio.html">Archivio</a></nav><div class="ticker"><b>Ultime ore</b><div><a href="/notizie/amanda-seyfried-condurra-il-saturday-night-live-il-5-dicembr-da4f4e.html">Amanda Seyfried condurrà il Saturday Night Live il 5 dicembre</a><a href="/notizie/bowen-yang-torna-a-sorpresa-al-saturday-night-live-nei-panni-9ef3a2.html">Bowen Yang torna a sorpresa al Saturday Night Live nei panni di Jensen Huang</a><a href="/notizie/alexander-skarsgard-il-ruolo-da-cattivo-in-cane-di-paglia-b55cb6.html">Alexander Skarsgård, il ruolo da cattivo in Cane di paglia</a><a href="/notizie/snl-john-mulaney-torna-a-ospitare-e-ironizza-su-rfk-jr-53eebe.html">SNL, John Mulaney torna a ospitare e ironizza su RFK Jr.</a><a href="/notizie/report-le-inchieste-di-domenica-15-novembre-su-rai-3-cab8bd.html">Report, le inchieste di domenica 15 novembre su Rai 3</a><a href="/notizie/che-tempo-che-fa-domenica-15-novembre-ospiti-ficarra-e-picon-2b7553.html">Che Tempo che Fa, domenica 15 novembre ospiti Ficarra e Picone ed Elisa</a></div></div></div></header>
-<main class="wrap"><section><h2>Ray Gunn</h2><div class="grid"><a class="card" href="/notizie/ray-gunn-di-brad-bird-nuovo-trailer-in-vista-dell-uscita-in-10465d.html"><span class="cover"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrazione: premiere"><defs><linearGradient id="g10465da73de0" gradientTransform="rotate(36 .5 .5)"><stop offset="0" stop-color="#2a1d1d"/><stop offset="1" stop-color="#130f0f"/></linearGradient></defs><rect width="640" height="360" fill="url(#g10465da73de0)"/><circle cx="636" cy="319" r="106" fill="#e8424f" opacity=".07"/><circle cx="479" cy="339" r="149" fill="#e8424f" opacity=".07"/><circle cx="418" cy="292" r="169" fill="#e8424f" opacity=".07"/><polygon points="60,360 90,360 360,0 300,0" fill="#f4ece8" opacity=".1"/><polygon points="580,360 550,360 280,0 340,0" fill="#f4ece8" opacity=".1"/><polygon points="230,360 410,360 390,270 250,270" fill="#e8424f"/><rect x="0" y="330" width="640" height="30" fill="#1d1616"/><path transform="translate(320 150) scale(5)" d="M0-14L3-3L14 0L3 3L0 14L-3 3L-14 0L-3-3Z" fill="#e8424f"/><path transform="translate(320 150) scale(5)" d="M0-14L3-3L14 0L3 3L0 14L-3 3L-14 0L-3-3Z" fill="none" stroke="#f4ece8" stroke-width=".8" opacity=".8"/><circle cx="60" cy="338" r="14" fill="#f4ece8"/><circle cx="580" cy="338" r="14" fill="#f4ece8"/><rect x="0" y="352" width="640" height="8" fill="#e8424f"/></svg></span><h3>Ray Gunn di Brad Bird: nuovo trailer in vista dell&#x27;uscita in 70mm</h3><p>Netflix ha diffuso un secondo trailer di Ray Gunn, il noir di fantascienza animato firmato da Brad Bird. Il film arriverà in alcune sale selezionate il 4 dicembre, con lo streaming previsto dal 18 dicembre.</p><span class="meta">cartoonbrew.com – 13 novembre 2026</span></a><a class="card" href="/notizie/ray-gunn-nuovo-trailer-del-film-d-animazione-di-brad-bird-co-caaea7.html"><span class="cover"><svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrazione: streaming"><defs><linearGradient id="gcaaea735f673" gradientTransform="rotate(100 .5 .5)"><stop offset="0" stop-color="#2a1d1d"/><stop offset="1" stop-color="#130f0f"/></linearGradient></defs><rect width="640" height="360" fill="url(#gcaaea735f673)"/><circle cx="500" cy="102" r="170" fill="#e8424f" opacity=".07"/><circle cx="313" cy="279" r="125" fill="#e8424f" opacity=".07"/><circle cx="287" cy="35" r="109" fill="#e8424f" opacity=".07"/><rect x="165" y="72" width="310" height="200" rx="10" fill="#1d1616" stroke="#f4ece8" stroke-width="5"/><rect x="183" y="90" width="274" height="156" rx="4" fill="#e8424f" opacity=".88"/><polygon points="302,126 302,206 372,166" fill="#f4ece8" opacity=".95"/><rect x="200" y="226" width="240" height="6" rx="3" fill="#130f0f" opacity=".35"/><rect x="200" y="226" width="130" height="6" rx="3" fill="#f4ece8"/><path d="M110 278 H530 L506 296 H134 Z" fill="#f4ece8" opacity=".88"/><rect x="290" y="278" width="60" height="6" rx="3" fill="#130f0f" opacity=".4"/><rect x="0" y="352" width="640" height="8" fill="#e8424f"/></svg></span><h3>Ray Gunn, nuovo trailer del film d&#x27;animazione di Brad Bird con Scarlett Johansson</h3><p>Netflix ha diffuso il secondo trailer di Ray Gunn, film d&#x27;animazione fantascientifico scritto e diretto da Brad Bird. Nel cast Sam Rockwell nei panni del detective privato Ray Gunn e Scarlett Johansson.</p><span class="meta">Cinefilos – 12 novembre 2026</span></a></div></section></main>
-<footer class="wrap"><div><span class="logo">Anteprima</span><p class="fnote">Cinema, TV, musica e spettacolo. Testi redatti con l’ausilio di strumenti di intelligenza artificiale.</p></div><nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a><a href="/privacy.html">Privacy</a><a href="https://www.instagram.com/anteprimanews/" rel="noopener" target="_blank">Instagram</a></nav></footer>
+<header><div class="wrap"><div class="top"><a class="logo" href="/" aria-label="Anteprima News">Anteprima<span>.</span></a><div class="toplinks"><form class="search" action="/cerca.html" role="search"><input type="search" name="q" placeholder="Cerca" aria-label="Cerca nel sito"></form><div class="social-links"><a class="social-link" href="https://www.instagram.com/anteprimanews/" rel="noopener noreferrer" target="_blank">Instagram</a><a class="social-link" href="https://www.facebook.com/profile.php?id=61598446013999" rel="noopener noreferrer" target="_blank">Facebook</a><a class="social-link" href="https://www.youtube.com/channel/UCvOk0hVsEvgKJOgZ8Y46aoA" rel="noopener noreferrer" target="_blank">YouTube</a><a class="social-link" href="https://x.com/Anteprimanews_" rel="noopener noreferrer" target="_blank">X</a></div></div></div><nav aria-label="Sezioni"><a href="/sezione/cinema.html">Cinema</a><a href="/sezione/tv.html">Serie TV e streaming</a><a href="/sezione/industria.html">Industria</a><a href="/sezione/attualita.html">Attualità e spettacolo</a><a href="/da-vedere.html">Cosa vedere</a><a href="/cinema-da-riscoprire.html">Da riscoprire</a><a href="/argomenti/">Argomenti</a><a href="/newsletter.html">Newsletter</a><a href="/archivio.html">Archivio</a></nav><div class="ticker"><b>Ultime ore</b><div><a href="/notizie/line-of-duty-il-trailer-della-settima-e-ultima-stagione-4f5e37.html">Line of Duty, il trailer della settima e ultima stagione</a><a href="/notizie/ray-gunn-di-brad-bird-sale-a-11-milioni-di-visualizzazioni-s-5ba5fa.html">Ray Gunn di Brad Bird sale a 11 milioni di visualizzazioni su Netflix</a><a href="/notizie/star-wars-compie-50-anni-ewan-mcgregor-racconta-la-saga-in-u-e48745.html">Star Wars compie 50 anni, Ewan McGregor racconta la saga in un nuovo video</a><a href="/notizie/the-second-screen-vince-il-premio-principale-agli-short-of-t-c5c9bd.html">The Second Screen vince il premio principale agli Short of the Year Awards</a><a href="/notizie/marvel-chiude-il-2026-con-4-4-miliardi-di-dollari-nel-box-of-a57994.html">Marvel chiude il 2026 con 4,4 miliardi di dollari nel box office globale</a><a href="/notizie/ahsoka-2-il-trailer-completo-la-serie-arriva-su-disney-il-20-03a13e.html">Ahsoka 2, il trailer completo: la serie arriva su Disney+ il 20 gennaio</a></div></div></div></header>
+<main class="wrap"><section><h2>Ray Gunn</h2><div class="grid"><div class="card-wrap"><a class="card" href="/notizie/ray-gunn-di-brad-bird-sale-a-11-milioni-di-visualizzazioni-s-5ba5fa.html"><span class="cover"><img class="editorial-photo photo-landscape" src="/foto/notizie/d3f37d9720d8a9447778.webp" alt="Brad Bird al LA Animation Festival, 2012 (foto d’archivio)" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><h3>Ray Gunn di Brad Bird sale a 11 milioni di visualizzazioni su Netflix</h3><p>Nella seconda settimana il film più che raddoppia il debutto e chiude quarto la classifica Netflix del 21-27 dicembre 2026, entrando nella Top 10 di 67 Paesi.</p><span class="meta">Serie TV e streaming – 2 gennaio 2027</span></a><a class="photo-credit-link" href="/notizie/ray-gunn-di-brad-bird-sale-a-11-milioni-di-visualizzazioni-s-5ba5fa.html#crediti-foto" aria-label="Foto d’archivio: autore, fonte e licenza">Foto d’archivio</a></div><div class="card-wrap"><a class="card card-text" href="/notizie/ray-gunn-il-production-designer-racconta-metropia-la-citta-n-0f1348.html"><h3>Ray Gunn, il production designer racconta Metropia, la città noir di Brad Bird</h3><p>Paul Felix, production designer di Ray Gunn, spiega come ha costruito il mondo del film di Brad Bird, un noir retrofuturista. Tra i riferimenti ci sono la Los Angeles Art Déco e gli edifici dei Disney Studios di Burbank.</p><span class="meta">Cinema – 24 dicembre 2026</span></a></div></div></section></main>
+<footer class="wrap"><div><span class="logo">Anteprima</span><p class="fnote">Cinema, serie TV, industria e cultura.</p></div><nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a><a href="/contatti.html">Contatti</a><a href="/newsletter.html">Newsletter</a><a href="/sostieni.html">Sostienici</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/privacy.html" id="an-cookie-settings" hidden>Preferenze cookie</a><a href="/rss.xml">RSS</a><a class="social-link" href="https://www.instagram.com/anteprimanews/" rel="noopener noreferrer" target="_blank">Instagram</a><a class="social-link" href="https://www.facebook.com/profile.php?id=61598446013999" rel="noopener noreferrer" target="_blank">Facebook</a><a class="social-link" href="https://www.youtube.com/channel/UCvOk0hVsEvgKJOgZ8Y46aoA" rel="noopener noreferrer" target="_blank">YouTube</a><a class="social-link" href="https://x.com/Anteprimanews_" rel="noopener noreferrer" target="_blank">X</a></nav></footer>
+
+<style>
+#an-cookie-panel{position:fixed;bottom:16px;left:16px;right:16px;max-width:640px;margin:auto;z-index:10000;background:#fff;color:#161616;border:1px solid #bbb;padding:18px;border-radius:8px;box-shadow:0 6px 24px #0003;font:14px/1.5 system-ui,sans-serif}
+#an-cookie-panel[hidden]{display:none}
+#an-cookie-panel p{margin:0 0 12px}
+#an-cookie-panel a{text-decoration:underline;color:inherit}
+#an-cookie-panel .an-choice{display:flex;flex-wrap:wrap;gap:8px}
+#an-cookie-panel button{flex:1;min-width:120px;padding:10px 12px;background:#fff;color:#222;border:1px solid #222;border-radius:4px;font:inherit;font-weight:600;cursor:pointer}
+#an-cookie-panel button:focus-visible,#an-cookie-settings:focus-visible{outline:2px solid #175bc4;outline-offset:3px}
+</style>
+<aside id="an-cookie-panel" aria-label="Preferenze cookie" hidden>
+<p><strong>Le tue preferenze</strong><br>Possiamo usare Google Analytics per misurare le visite e migliorare Anteprima News. È facoltativo: puoi leggere tutte le notizie anche rifiutando. <a href="/privacy.html">Informativa privacy e cookie</a>.</p>
+<div class="an-choice"><button type="button" id="an-cookie-no">Rifiuta statistiche</button><button type="button" id="an-cookie-yes">Accetta statistiche</button></div>
+</aside>
+<script>
+(function(){
+  'use strict';
+  if(location.protocol!=='https:' || location.hostname!=='www.anteprimanews.com')return;
+  var id='G-HWQVXD12Q8',key='anteprima_analytics_consent_v1',ttl=180*864e5;
+  var panel=document.getElementById('an-cookie-panel'), no=document.getElementById('an-cookie-no'), yes=document.getElementById('an-cookie-yes'), settings=document.getElementById('an-cookie-settings');
+  var loaded=false, choice=null, now=Date.now();
+  function clearGA(){
+    document.cookie.split(';').forEach(function(c){
+      var name=c.split('=')[0].trim();
+      if(!/^_ga(?:_|$)/.test(name))return;
+      ['', '; domain=www.anteprimanews.com','; domain=anteprimanews.com'].forEach(function(domain){
+        document.cookie=name+'=; Max-Age=0; path=/; Secure; SameSite=Lax'+domain;
+      });
+    });
+  }
+  function loadAnalytics(){
+    if(loaded || location.pathname==='/cerca.html')return;
+    loaded=true;
+    window['ga-disable-'+id]=false;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){window.dataLayer.push(arguments);};
+    window.gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    window.gtag('consent','update',{analytics_storage:'granted'});
+    window.gtag('js',new Date());
+    var ref='';
+    try{var u=new URL(document.referrer);ref=u.origin===location.origin?u.origin+u.pathname:u.origin+'/';}catch(e){}
+    window.gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:15552000,cookie_update:false,page_location:location.origin+location.pathname,page_referrer:ref});
+    var script=document.createElement('script');
+    script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+    document.head.appendChild(script);
+  }
+  function remember(value){
+    choice=value;
+    try{localStorage.setItem(key,JSON.stringify({value:value,at:Date.now()}));}catch(e){}
+  }
+  function reject(){
+    remember('no');
+    window['ga-disable-'+id]=true;
+    clearGA();
+    panel.hidden=true;
+    if(loaded)location.reload();
+  }
+  function accept(){remember('yes');panel.hidden=true;loadAnalytics();}
+  try{var stored=JSON.parse(localStorage.getItem(key)||'null');
+    if(stored && ['yes','no'].indexOf(stored.value)!==-1 && typeof stored.at==='number' && now>=stored.at && now-stored.at<ttl)choice=stored.value;
+  }catch(e){}
+  if(choice==='yes')loadAnalytics();
+  else{
+    window['ga-disable-'+id]=true;clearGA();
+    if(choice===null)panel.hidden=false;
+  }
+  yes.addEventListener('click',accept);no.addEventListener('click',reject);
+  settings.hidden=false;
+  settings.addEventListener('click',function(e){e.preventDefault();panel.hidden=false;no.focus();});
+})();
+</script>
+
 </body>
 </html>
