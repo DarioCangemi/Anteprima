@@ -110,6 +110,38 @@ class EditorialTests(unittest.TestCase):
             self.assertIn(current["title"],page)
             self.assertIn(update.esc(durable["title"]),page)
 
+    def test_expired_programmes_never_released_or_promoted(self):
+        from datetime import datetime
+        from unittest.mock import patch
+        now=datetime(2027,1,2,1,49,tzinfo=update.ROME)
+        def row(i,title,source,body,section="tv",summary="Sintesi"):
+            return dict(id=i,title=title,section=section,summary=summary,body=body,slug=i,
+                        published="2027-01-02T00:20:00+01:00",source_published=source,
+                        url="https://example.org/"+i,priority=3)
+        cap=row("cap","Capodanno in Musica, Canale 5 va in diretta da Alghero",
+                "2026-12-31T13:00:00+01:00","Giovedì 31 dicembre 2026 Canale 5 trasmette in diretta.")
+        rai=row("rai","Capodanno 2027 su Rai 1: alle 21.30 La bella addormentata",
+                "2027-01-01T20:00:00+01:00","La prima serata del primo gennaio 2027 su Rai 1 è dedicata al cinema.")
+        future=row("future","Rai 1, il 5 gennaio va in onda il concerto",
+                   "2027-01-01T20:00:00+01:00","Il 5 gennaio 2027 va in onda il concerto.")
+        trailer=row("trailer","Ahsoka 2, il trailer completo: la serie arriva il 20 gennaio",
+                    "2027-01-01T18:00:00+01:00","Nuovo trailer della serie.")
+        report=row("report","Ascolti TV, Capodanno: Rai 1 al 37,4%",
+                   "2027-01-01T10:00:00+01:00","Il 31 dicembre 2026 era in diretta il concerto.")
+        for a in (cap,rai):
+            self.assertFalse(update.current_editorial_day(a,now))
+            self.assertFalse(update.queue_fresh(a,now))
+            self.assertFalse(update.is_home_fresh(a,now,168))
+        for a in (future,trailer,report):
+            self.assertTrue(update.current_editorial_day(a,now))
+            self.assertTrue(update.is_home_fresh(a,now))
+        with patch.object(update,"editorial_image",return_value=None):
+            page=update.render_frontpage([cap,rai,future,trailer,report],now)
+            self.assertNotIn(cap["title"],page)
+            self.assertNotIn(rai["title"],page)
+            self.assertIn(trailer["title"],page)
+        self.assertEqual(update.clean_publication_queue({"articles":[],"publication_queue":[cap,rai]},now),[])
+    
     def test_frontpage_no_current_news_does_not_promote_old_article(self):
         from datetime import datetime, timedelta
         now=datetime(2026,12,30,20,tzinfo=update.ROME)
