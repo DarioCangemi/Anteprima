@@ -329,5 +329,11 @@
     "subject": "Multiplex AMC Veterans 24 a Tampa, Florida, 14 marzo 2025 (foto di contesto, non relativa agli incassi 2026)",
     "prefer_landscape": true,
     "replace_existing": true
+  },
+  "Lana Del Rey annuncia Stove e You've Got a Friend, entrambi il 16 aprile": {
+    "file": "Lana Del Rey (2024).jpg",
+    "subject": "Lana Del Rey al Primavera Sound di Barcellona, 31 maggio 2024 (foto d’archivio, non relativa all’annuncio dei nuovi album)",
+    "prefer_landscape": true,
+    "replace_existing": true
   }
 }
