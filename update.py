@@ -1386,7 +1386,7 @@ def rewrite(client, item, fulltext="", recent=None, deep=None, reserve_repair=No
     """Restituisce (articolo, motivo). Se l'articolo e' None, il motivo spiega perche'."""
     deep = bool(fulltext) if deep is None else bool(deep and fulltext)
     prompt = (f"Fonte: {pretty_source(item['source'])}\nTitolo originale: {item['title']}\n"
-              f"Data della fonte: {item['published']}\nAnteprima: {item['snippet'] or '(nessuna)'}")
+              f"Data della fonte: {item['published']}\nData e ora della redazione (Italia): {datetime.now(ROME).isoformat()}\nNon pubblicare anteprime di eventi, dirette o palinsesti già conclusi: la data della fonte non è la data del fatto. Accetta solo aggiornamenti documentati realmente nuovi.\nAnteprima: {item['snippet'] or '(nessuna)'}")
     if item.get("primary"):
         prompt += "\nFonte primaria: comunicato o annuncio dell’organizzazione. Attribuisci le affermazioni e le stime alla rispettiva organizzazione, non presentarle come verifica indipendente; elimina formule promozionali." 
     if recent:
@@ -2673,18 +2673,59 @@ def render_sitemap(arts, tag_pages, digests, now=None):
           + items + '</channel></rss>\n')
 
 
+# Event previews expire independently of queue time and website publication time.
+# Apply only to day-specific programming, not retrospective reports or release news.
+_EVENT_MONTHS={m:i for i,m in enumerate(("gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"),1)}
+_EVENT_DATE=re.compile(r"\b(?P<day>primo|[0-3]?\d)(?:[°º])?\s+(?P<month>"+"|".join(_EVENT_MONTHS)+r")\b(?:\s+(?P<year>20\d{2}))?",re.I)
+_EVENT_PROGRAMME=re.compile(r"\b(?:(?:va|vanno) in (?:onda|diretta)|in diretta|trasmett(?:e|ono|i)|prima serata|palinsesto|alle\s+\d{1,2}[.:]\d{2}|concerto di capodanno)\b",re.I)
+_EVENT_REPORT=re.compile(r"\b(?:ascolti|share|bilancio|incassi|record di|ha trasmesso|ha vinto|si è conclus[oa])\b",re.I)
+
+def scheduled_event_day(a, stamp):
+    """Conservative local-date inference for time-bound TV/event previews."""
+    title=a.get("title","")
+    if a.get("section") not in {"tv","attualita"} or _EVENT_REPORT.search(title):
+        return None
+    lead=(a.get("body") or "").split("\n\n",1)[0]
+    summary=a.get("summary","")
+    if not (_EVENT_PROGRAMME.search(title+" "+summary) or
+            ("capodanno" in title.casefold() and _EVENT_PROGRAMME.search(lead))):
+        return None
+    # Prefer the date in the headline or opening, not historical context later in the article.
+    for field in (title,lead,summary):
+        match=_EVENT_DATE.search(field)
+        if not match:
+            continue
+        day=1 if match["day"].lower()=="primo" else int(match["day"])
+        month=_EVENT_MONTHS[match["month"].lower()]
+        years=[int(match["year"])] if match["year"] else [stamp.year-1,stamp.year,stamp.year+1]
+        dates=[]
+        for year in years:
+            try: dates.append(datetime(year,month,day).date())
+            except ValueError: pass
+        if dates:
+            return min(dates,key=lambda d:abs((d-stamp).days))
+    if "capodanno" in title.casefold() and (stamp.month,stamp.day) in {(12,31),(1,1)}:
+        return stamp
+    return None
+
 def current_editorial_day(a, now):
-    """Stop promoting day-bound announcements after their original local day."""
+    """Stop publishing/promoting elapsed events, regardless of fresh queue timestamps."""
+    today=now.astimezone(ROME).date()
     expiry=a.get("guide_until")
     if expiry:
         try:
-            return now.astimezone(ROME).date()<=datetime.fromisoformat(expiry).date()
+            return today<=datetime.fromisoformat(expiry).date()
         except (ValueError,TypeError):
             return False
-    if not re.search(r"\b(?:ultim[oa] giorn[oa]|ultima serata|scade oggi|stasera|questa sera|questa notte)\b",a.get("title",""),re.I):
+    stamp=iso_timestamp(a.get("source_published") or a.get("published"))
+    local=stamp.astimezone(ROME).date() if stamp else None
+    if local:
+        event=scheduled_event_day(a,local)
+        if event is not None and today>event:
+            return False
+    if not re.search(r"\b(?:ultim[oa] giorn[oa]|ultima serata|scade oggi|stasera|questa sera|questa notte|in onda oggi|in tv oggi|oggi in tv)\b",a.get("title",""),re.I):
         return True
-    stamp=iso_timestamp((a.get("source_published") if not a.get("own") else None) or a.get("published"))
-    return bool(stamp and stamp.astimezone(ROME).date()==now.astimezone(ROME).date())
+    return bool(local and local==today)
 
 
 def is_home_fresh(a, now, hours=HOME_AGE_HOURS):
@@ -2814,7 +2855,7 @@ def front_page_plan(arts, now):
         if not pool: break
         chosen=max(pool,key=lambda a:(is_home_fresh(a,now,12),is_home_fresh(a,now,24),bool(editorial_image(a)),a["section"] not in {x["section"] for x in secondary},editorial_rank(a)))
         secondary.append(chosen); used.add(chosen["id"]); pool=[a for a in pool if a["id"]!=chosen["id"]]
-    latest=[a for a in fresh if a["id"] not in used][:6]
+    latest=[a for a in fresh if a["id"] not in used and is_home_fresh(a,now,24)][:6]
     used.update(a["id"] for a in latest)
     sections=[]
     for key,label in SECTIONS:
@@ -3255,7 +3296,7 @@ def queue_fresh(a, now):
     try:
         stamp=datetime.fromisoformat(a.get("source_published") or a["published"])
         if stamp.tzinfo is None: stamp=stamp.replace(tzinfo=timezone.utc)
-        return now-timedelta(hours=MAX_AGE_HOURS)<=stamp<=now+timedelta(minutes=10)
+        return current_editorial_day(a,now) and now-timedelta(hours=MAX_AGE_HOURS)<=stamp<=now+timedelta(minutes=10)
     except (ValueError,TypeError,KeyError):
         return False
 
@@ -3477,6 +3518,9 @@ def main():
         if article and any(similar(article["title"], a["title"]) for a in data["articles"]+queue):
             count_editorial(writing, "doppione dopo la bozza")
             log(f"[doppione] {article['title'][:60]}")
+        elif article and not current_editorial_day(article,rome_now):
+            count_editorial(writing, "evento o guida scaduti")
+            log(f"[scarto temporale] {article['title']}")
         elif article:
             article["original_title"] = item["title"]
             count_editorial(writing, "accettata")
