@@ -1,0 +1,96 @@
+name: Anteprima | render Star Wars 2 gennaio
+"on":
+  push:
+    branches: [ig-20270102-1030-star-wars]
+    paths: ['.github/workflows/ig-0201-1030-render.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.ref_name == 'ig-20270102-1030-star-wars' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render without Instagram access
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont, ImageOps
+          import io, urllib.request, pathlib, hashlib, json
+          p=pathlib.Path("social/02gen/1030-star-wars"); p.mkdir(parents=True,exist_ok=True)
+          url="https://upload.wikimedia.org/wikipedia/commons/9/9c/Ewan_McGregor_-_Los_Angeles_Comic_Con_2024.jpg"
+          try:
+              raw=urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"AnteprimaNews editorial graphics/1.0 (https://www.anteprimanews.com/)"}),timeout=30).read()
+              photo=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+              assert photo.width>=1000 and photo.height>=1000
+          except Exception:
+              raw=urllib.request.urlopen("https://www.anteprimanews.com/foto/notizie/crop-91ee875c7fb04b4447da.webp",timeout=30).read()
+              photo=ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+              assert photo.width>=960 and photo.height>=540
+          black="#121211"; ivory="#f3eddf"; red="#a53640"; grey="#b9b1a3"
+          def font(size, serif=True, bold=False):
+              return ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVu"+("Serif" if serif else "Sans")+("-Bold" if bold else "")+".ttf",size)
+          def put(d,xy,s,size,col=ivory,serif=True,bold=False):
+              f=font(size,serif,bold); box=d.textbbox(xy,s,font=f); assert box[0]>=0 and box[2]<=1080 and box[3]<=1350,(s,box); d.text(xy,s,font=f,fill=col)
+          def lines(d,x,y,ss,size,col=ivory,step=None,serif=True,bold=False):
+              for i,s in enumerate(ss): put(d,(x,y+i*(step or int(size*1.25))),s,size,col,serif,bold)
+          def base(bg=black):
+              return Image.new("RGB",(1080,1350),bg)
+          def mast(d,n,bg=black):
+              col=ivory if bg==black else black
+              put(d,(76,48),"Anteprima",54,col,True,True)
+              d.ellipse((392,86,406,100),fill=red)
+              put(d,(817,68),"CINEMA",26,red,False,True)
+              d.line((76,132,1004,132),fill=red,width=3)
+              put(d,(76,1270),"02 GENNAIO 2027",21,col,False)
+              put(d,(924,1270),f"{n:02}/04",21,col,False)
+          def save(im,n):
+              f=p/f"{n:02}.jpg"; im.save(f,quality=94,subsampling=0,optimize=True)
+              assert Image.open(f).size==(1080,1350)
+          im=base(); d=ImageDraw.Draw(im); mast(d,1)
+          if photo.height>photo.width:
+              ph=ImageOps.fit(photo,(1080,786),centering=(.5,.28),method=Image.Resampling.LANCZOS)
+          else:
+              ph=ImageOps.fit(photo,(1080,650),centering=(.5,.5),method=Image.Resampling.LANCZOS)
+          im.paste(ph,(0,149)); d=ImageDraw.Draw(im)
+          put(d,(76,948),"1977 — 2027",27,red,False,True)
+          lines(d,76,1000,["Star Wars","compie 50 anni"],77,step=94,bold=False)
+          put(d,(76,1210),"Ewan McGregor, foto d’archivio",22,grey,False)
+          save(im,1)
+          im=base(ivory); d=ImageDraw.Draw(im); mast(d,2,ivory)
+          put(d,(76,214),"IL VIDEO",30,red,False,True)
+          lines(d,76,304,["La voce di","Obi-Wan"],100,black,step=122)
+          d.line((76,610,1004,610),fill=red,width=3)
+          lines(d,76,676,["Il 1° gennaio Lucasfilm ha","diffuso un omaggio di un minuto","alla saga, narrato da Ewan","McGregor."],42,black,step=66,serif=False)
+          lines(d,76,1004,["Dai materiali del 1977 alle","immagini delle nuove produzioni."],35,black,step=54)
+          save(im,2)
+          im=base(); d=ImageDraw.Draw(im); mast(d,3)
+          put(d,(76,204),"IL RITORNO IN SALA",29,red,False,True)
+          put(d,(68,314),"19",245,ivory,True)
+          put(d,(76,620),"FEBBRAIO",67,red,False,True)
+          d.line((76,746,1004,746),fill=grey,width=2)
+          lines(d,76,820,["Torna sul grande schermo","la versione cinematografica","originale di Star Wars (1977),","restaurata per il cinquantenario."],44,ivory,step=67,serif=False)
+          save(im,3)
+          im=base(ivory); d=ImageDraw.Draw(im); mast(d,4,ivory)
+          put(d,(76,210),"LE DATE DA SEGNARE",28,red,False,True)
+          put(d,(76,315),"4 maggio",86,black)
+          lines(d,76,434,["The Hero Awakens, documentario","di R.J. Cutler, arriva su Disney+."],37,black,step=57,serif=False)
+          d.line((76,615,1004,615),fill=red,width=3)
+          put(d,(76,688),"28 maggio",86,black)
+          lines(d,76,806,["Star Wars: Starfighter, il film","di Shawn Levy con Ryan Gosling,","è annunciato al cinema."],37,black,step=57,serif=False)
+          put(d,(76,1140),"Date del programma internazionale.",25,black,False)
+          save(im,4)
+          caption="Star Wars apre l’anno del suo cinquantenario con la voce di Ewan McGregor. Il video pubblicato da Lucasfilm il 1° gennaio attraversa le immagini del 1977 e quelle delle prossime produzioni. Da segnare: il ritorno in sala della versione originale, il documentario di R.J. Cutler e Starfighter.\n\nQual è il vostro primo ricordo della saga?\n\nFoto d’archivio: Kevin Paul / Wikimedia Commons, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), ritagliata."
+          (p/"copy.txt").write_text(caption,encoding="utf-8")
+          (p/"fonti.md").write_text("Articolo: https://www.anteprimanews.com/notizie/star-wars-compie-50-anni-ewan-mcgregor-racconta-la-saga-in-u-e48745.html (2 gennaio 2027 04:42). Fonte primaria: https://www.starwars.com/news/star-wars-50-campaign (1 gennaio 2027). Foto: https://commons.wikimedia.org/wiki/File:Ewan_McGregor_-_Los_Angeles_Comic_Con_2024.jpg Kevin Paul, 5 ottobre 2024, CC BY 4.0; ritaglio e ridimensionamento. Eventuale copia alternativa: https://www.anteprimanews.com/foto/notizie/crop-91ee875c7fb04b4447da.webp, stessa fotografia. Nessuna immagine sintetica. Date internazionali, non conferma specifica italiana.\n",encoding="utf-8")
+          (p/"manifest.json").write_text(json.dumps({f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(p.glob("*.jpg"))},sort_keys=True),encoding="utf-8")
+          print("Render completato", (p/"manifest.json").read_text())
+          
+          PY
+          test "$(git branch --show-current)" = 'ig-20270102-1030-star-wars'
+          git config user.name "Anteprima editorial"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'social/02gen/1030-star-wars'
+          git commit -m "Render tavole Star Wars 2 gennaio"
+          git push origin HEAD:refs/heads/ig-20270102-1030-star-wars
