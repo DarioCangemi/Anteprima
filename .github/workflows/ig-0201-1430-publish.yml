@@ -1,0 +1,120 @@
+name: Anteprima | 2 gennaio 14:30 registe
+on:
+  push:
+    branches: [ig-20270102-1430-registe]
+    paths: ['social/02gen/1430-registe/vai.sha256']
+permissions:
+  contents: read
+concurrency: anteprimanews-20270102-1430
+jobs:
+  publish:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.ref_name == 'ig-20270102-1430-registe' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica registe 2 gennaio 1430'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Verifica integrità e pubblicazione unica
+        shell: python
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        run: |
+          import datetime, hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          from zoneinfo import ZoneInfo
+          from pathlib import Path
+          from PIL import Image
+          def require(test, message):
+              if not test: raise SystemExit(message)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              require(now.date().isoformat()=="2027-01-02" and 870<=now.hour*60+now.minute<925,"Fuori fascia 14:30–15:24 Roma")
+          timely()
+          folder=Path("social/02gen/1430-registe")
+          manifest="""2ba20a8ee80bc3143ced98812b46f13b775d9f8a221b0aa040c37f4642483dc6  01.jpg
+          8e47717193f9a877db0d8b38e371681f41bdd01ea8ae0042f7e5abbdbdadcfd0  02.jpg
+          ca06903ae6107ad64760f9512e097aa513b787098d812cff76d9166528ad6542  03.jpg
+          3b7183b9449f92849a2230fa22049131b8033fbd8262ee57131e04176876df67  04.jpg
+          """
+          require((folder/"vai.sha256").read_text()==manifest,"Manifest non conforme")
+          sha=os.environ["GITHUB_SHA"]
+          require(re.fullmatch(r"[a-f0-9]{40}",sha),"SHA commit non valido")
+          base="https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+sha+"/"+str(folder)+"/"
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          for line in manifest.splitlines():
+              digest,name=line.split()
+              raw=(folder/name).read_bytes()
+              require(hashlib.sha256(raw).hexdigest()==digest,"Digest locale non conforme "+name)
+              with Image.open(folder/name) as im:
+                  require(im.size==(1080,1350) and im.format=="JPEG","Formato non valido")
+                  im.verify()
+              for delay in (0,3,7,14):
+                  time.sleep(delay)
+                  try:
+                      with client.open(base+name,timeout=20) as r:
+                          require(hashlib.sha256(r.read(8000000)).hexdigest()==digest,"Digest remoto non conforme "+name)
+                      break
+                  except OSError: continue
+              else: raise SystemExit("Asset remoto non disponibile")
+              print("Integrità verificata",name,flush=True)
+          caption="Nel 2026, solo 13 dei 118 registi dei cento film con i maggiori incassi negli Stati Uniti sono donne. Il rapporto dell’Annenberg Inclusion Initiative rileva un lieve aumento rispetto al 2025, ma un calo rispetto al 2024.\n\nFoto d’archivio di Nia DaCosta: Sara Komatsu / WikiPortraits, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); ritagliata. Copertina CC BY-SA 4.0."
+          require((folder/"copy.txt").read_text().rstrip("\n")==caption,"Caption non conforme")
+          user=os.environ["ACCOUNT"].strip()
+          token=os.environ["TOKEN"].strip()
+          require(re.fullmatch(r"[0-9]{10,25}",user) and token and token.isascii() and not any(c.isspace() for c in token),"Credenziali IG mancanti o non valide")
+          def graph(path,label,post=False,**params):
+              timely()
+              require(re.fullmatch(r"\d+(?:/media|/media_publish)?",path),"Path Graph inatteso")
+              url="https://graph.facebook.com/v25.0/"+path
+              encoded=urllib.parse.urlencode(params)
+              req=urllib.request.Request(url if post else url+"?"+encoded,data=encoded.encode() if post else None,headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response: return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data={}
+                  try: data=json.load(ex).get("error",{})
+                  except Exception: pass
+                  codes=[str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes))
+              except Exception: raise SystemExit(label+" / esito non confermato; non ritentare senza verifica.")
+          def identifier(row):
+              value=str(row.get("id",""))
+              require(re.fullmatch(r"\d+",value),"ID non confermato")
+              return value
+          account=graph(user,"Identità",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità profilo discordante")
+          print("Confermato @anteprimanews",flush=True)
+          def unique():
+              recent=graph(user+"/media","Controllo doppioni",fields="caption,timestamp",limit=50)
+              require(isinstance(recent.get("data"),list),"Storico media non verificabile")
+              for item in recent["data"]:
+                  text=(item.get("caption") or "").lower()
+                  require(not (text.startswith(caption[:55].lower()) or ("2026" in text and "regist" in text and ("annenberg" in text or "13 dei 118" in text or "11%" in text))),"Notizia già presente; nessun invio")
+                  ts=item.get("timestamp")
+                  require(ts,"Timestamp assente; controllo incompleto")
+                  stamp=datetime.datetime.fromisoformat(ts.replace("Z","+00:00")).astimezone(ZoneInfo("Europe/Rome"))
+                  require(not(stamp.date().isoformat()=="2027-01-02" and stamp.hour*60+stamp.minute>=870),"Uscita odierna già presente nella fascia; nessun invio")
+          unique()
+          def stage(label,**options):
+              ref=identifier(graph(user+"/media",label,True,**options))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  status=graph(ref,label,fields="status_code").get("status_code")
+                  if status=="FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(status=="IN_PROGRESS",label+" / stato non valido")
+              raise SystemExit(label+" / timeout")
+          children=[stage("Tavola "+str(i),image_url=base+f"{i:02}.jpg",is_carousel_item="true") for i in range(1,5)]
+          parent=stage("Carosello",media_type="CAROUSEL",children=",".join(children),caption=caption)
+          unique()
+          mid=identifier(graph(user+"/media_publish","Pubblicazione unica",True,creation_id=parent))
+          print("Pubblicazione accettata da Meta; verifica del permalink",flush=True)
+          time.sleep(3)
+          result=graph(mid,"Verifica finale",fields="id,permalink,media_type,username,caption,children{id},timestamp")
+          link=result.get("permalink","")
+          require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Identità o permalink non confermati")
+          require(result.get("media_type")=="CAROUSEL_ALBUM" and len(result.get("children",{}).get("data",[]))==4 and result.get("caption")==caption,"Formato o caption discordanti")
+          print("META_VERIFICATO",link,result.get("timestamp",""),flush=True)
