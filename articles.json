@@ -1,6 +1,37 @@
 {
  "articles": [
   {
+   "id": "be9fcf4c92d4",
+   "section": "cinema",
+   "title": "Werwulf, Willem Dafoe racconta le otto ore a cavallo sotto il maltempo",
+   "summary": "Le riprese all'aperto del film di Robert Eggers, arrivato nelle sale italiane il 1° gennaio, hanno spinto il cast fra freddo intenso e nebbia; Dafoe è il Vecchio Cacciatore.",
+   "body": "Otto ore consecutive a cavallo, tra prove e riprese. È l'episodio che Willem Dafoe indica come il più faticoso della lavorazione di Werwulf, il nuovo film di Robert Eggers uscito in Italia il 1° gennaio 2027.\n\nSecondo l'attore, gran parte delle scene è stata girata all'aperto, con freddo intenso e condizioni meteorologiche difficili. Dafoe ricorda giornate intere trascorse fuori con un tempo pessimo. Il disagio, sostiene, ha reso più credibile il mondo del film e ha aiutato il cast a entrare in sintonia con l'ambiente.\n\nLa storia è ambientata nell'Inghilterra del XVI secolo. In un villaggio isolato aumentano le sparizioni, mentre una creatura che gli abitanti considerano solo una leggenda comincia a seminare il terrore. Eggers ha descritto il progetto come «cupo», «desolante» e «spietato».\n\nDafoe interpreta il Vecchio Cacciatore. Accanto a lui ci sono Lily-Rose Depp, nel ruolo di Donna, e Aaron Taylor-Johnson, in quello dell'Uomo. Per l'attore è la quarta collaborazione con Eggers, dopo The Lighthouse, The Northman e Nosferatu.",
+   "slug": "werwulf-willem-dafoe-racconta-le-otto-ore-a-cavallo-sotto-il-be9fcf",
+   "tags": [
+    "Willem Dafoe",
+    "Robert Eggers",
+    "Werwulf"
+   ],
+   "scene": "luci",
+   "work": "Werwulf",
+   "source": "BadTaste",
+   "url": "https://www.badtaste.it/articoli/8-ore-in-condizioni-estreme-william-dafoe-svela-un-retroscena-brutale-dal-set-di-werwulf",
+   "source_published": "2027-01-02T07:00:10+00:00",
+   "published": "2027-01-02T07:20:54.925504+00:00",
+   "priority": 3,
+   "cited": true,
+   "original_title": "8 ore in condizioni estreme: Willem Dafoe svela un retroscena brutale dal set di Werwulf",
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Robert_Eggers_-_The_Witch,Fantastic_Fest_2015-1667_(28894993650)_(cropped).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Anna Hanks from Austin, Texas, USA",
+    "subject": "Robert Eggers",
+    "file": "File:Robert Eggers - The Witch,Fantastic Fest 2015-1667 (28894993650) (cropped).jpg",
+    "path": "/foto/notizie/7f5e75888e2c8d6cc3b8.webp"
+   }
+  },
+  {
    "id": "c9a3fcf22cd3",
    "section": "industria",
    "title": "Box office UK-Irlanda, Werwulf di Eggers debutta con Paper Tiger di James Gray",
@@ -3958,7 +3989,8 @@
     "width": 2000,
     "height": 1062,
     "path": "/foto/notizie/524c35a7574e6c9162f6.webp"
-   }
+   },
+   "audit_retry_after": "2027-01-09T08:20:54.925504+01:00"
   },
   {
    "id": "27b1e5c4b320",
@@ -14606,9 +14638,6 @@
   }
  ],
  "seen": [
-  "9ebaeeb9b3d1",
-  "d2da2938fd49",
-  "49389996bf38",
   "9de973a827e0",
   "089b84a1b2b1",
   "59031ed38a00",
@@ -18605,7 +18634,10 @@
   "9a7f08c7b959",
   "129c0b839e3c",
   "83d3755a7b25",
-  "c9a3fcf22cd3"
+  "c9a3fcf22cd3",
+  "ef29641cfca3",
+  "68aeb8538565",
+  "be9fcf4c92d4"
  ],
  "version": 4,
  "digests": [
@@ -24531,39 +24563,43 @@
   "paper tiger": {
    "retry_after": "2027-01-07T06:21:55.893630+00:00",
    "catalog_file": null
+  },
+  "willem dafoe": {
+   "retry_after": "2027-01-07T07:21:54.737707+00:00",
+   "catalog_file": null
   }
  },
  "image_archive_cursor": 402,
  "daily_writing": {
   "day": "2027-01-02",
-  "attempts": 28,
-  "rejected": 20,
-  "last_checked": "2027-01-02T07:20:54.802376+01:00",
+  "attempts": 31,
+  "rejected": 22,
+  "last_checked": "2027-01-02T08:20:54.925504+01:00",
   "sources_pending": 0,
   "feeds_live": 85,
   "feeds_total": 89,
-  "candidates_available": 209,
+  "candidates_available": 199,
   "candidates_selected": 36,
-  "triage": 6,
+  "triage": 7,
   "outcomes": {
-   "selezione economica candidati": 6,
+   "selezione economica candidati": 7,
    "correzione formale supplementare": 1,
-   "accettata": 7,
-   "revisione: rifiuto del caporedattore": 2,
+   "accettata": 8,
+   "revisione: rifiuto del caporedattore": 3,
    "selezione: fuori perimetro": 2,
    "selezione: evidenza insufficiente": 5,
-   "selezione: altro rifiuto": 7,
+   "selezione: altro rifiuto": 8,
    "selezione: non notizia": 2,
    "doppione dopo la bozza": 1,
    "parola del filtro nel testo scritto": 1,
    "selezione: duplicato": 1
   },
-  "triage_selected": 15,
+  "triage_selected": 16,
   "repairs": 1
  },
  "editorial_audit": {
   "day": "2027-01-02",
-  "attempts": 1,
+  "attempts": 2,
   "corrected": 1
  },
  "context_registry": {
@@ -24784,13 +24820,13 @@
  "source_cooldown": {},
  "publication_queue": [],
  "image_health": {
-  "specific": 326,
+  "specific": 327,
   "context": 39,
   "manual": 6,
   "legacy": 1,
   "missing": 210,
-  "total": 582,
+  "total": 583,
   "queue": 0,
-  "checked": "2027-01-02T07:20:54.802376+01:00"
+  "checked": "2027-01-02T08:20:54.925504+01:00"
  }
 }
