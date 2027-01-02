@@ -28,6 +28,17 @@
     "height": 2448,
     "path": "/foto/notizie/daa29dad5b42aaf0ff4c.webp",
     "context": true
+   },
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:AMC_Veterans_24_exterior_in_Tampa,_Florida,_US,_at_night_on_14_March_2025.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "MatthewHoobin",
+    "subject": "Multiplex AMC Veterans 24 a Tampa, Florida, 14 marzo 2025 (foto di contesto, non relativa agli incassi 2026)",
+    "file": "File:AMC Veterans 24 exterior in Tampa, Florida, US, at night on 14 March 2025.jpg",
+    "width": 4608,
+    "height": 2592,
+    "path": "/foto/notizie/c2d7f179d475b4e516b5.webp"
    }
   },
   {
@@ -63,6 +74,17 @@
     "height": 2448,
     "path": "/foto/notizie/daa29dad5b42aaf0ff4c.webp",
     "context": true
+   },
+   "news_image": {
+    "source": "https://commons.wikimedia.org/wiki/File:Benvenuti_al_Nord_(2012)_-_Alessandro_Siani.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gsq84",
+    "subject": "Alessandro Siani sul set di Benvenuti al Nord a Castellabate, settembre 2011 (foto d’archivio, non di Bentornati al Sud)",
+    "file": "File:Benvenuti al Nord (2012) - Alessandro Siani.jpg",
+    "width": 1024,
+    "height": 768,
+    "path": "/foto/notizie/6fe81cced663d68fd9cf.webp"
    }
   },
   {
@@ -24627,6 +24649,38 @@
   "werwulf willem dafoe racconta le otto ore a cavallo sotto il maltempo": {
    "retry_after": "2027-01-07T07:42:02.875632+00:00",
    "catalog_file": "Willem Dafoe at TIFF 2025.jpg"
+  },
+  "box office nord america 2026 a 10 6 miliardi il dato piu alto dal 2019": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:AMC_Veterans_24_exterior_in_Tampa,_Florida,_US,_at_night_on_14_March_2025.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "MatthewHoobin",
+    "subject": "Multiplex AMC Veterans 24 a Tampa, Florida, 14 marzo 2025 (foto di contesto, non relativa agli incassi 2026)",
+    "file": "File:AMC Veterans 24 exterior in Tampa, Florida, US, at night on 14 March 2025.jpg",
+    "width": 4608,
+    "height": 2592,
+    "path": "/foto/notizie/c2d7f179d475b4e516b5.webp"
+   },
+   "catalog_file": "AMC Veterans 24 exterior in Tampa, Florida, US, at night on 14 March 2025.jpg"
+  },
+  "box office capodanno bentornati al sud a 1 9 milioni werwulf quinto all esordio": {
+   "asset": {
+    "source": "https://commons.wikimedia.org/wiki/File:Benvenuti_al_Nord_(2012)_-_Alessandro_Siani.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Gsq84",
+    "subject": "Alessandro Siani sul set di Benvenuti al Nord a Castellabate, settembre 2011 (foto d’archivio, non di Bentornati al Sud)",
+    "file": "File:Benvenuti al Nord (2012) - Alessandro Siani.jpg",
+    "width": 1024,
+    "height": 768,
+    "path": "/foto/notizie/6fe81cced663d68fd9cf.webp"
+   },
+   "catalog_file": "Benvenuti al Nord (2012) - Alessandro Siani.jpg"
+  },
+  "werwulf le otto ore a cavallo di willem dafoe sul set": {
+   "retry_after": "2027-01-07T09:42:39.155707+00:00",
+   "catalog_file": "Willem Dafoe at TIFF 2025.jpg"
   }
  },
  "image_archive_cursor": 402,
@@ -24881,13 +24935,13 @@
  "source_cooldown": {},
  "publication_queue": [],
  "image_health": {
-  "specific": 327,
-  "context": 44,
+  "specific": 329,
+  "context": 42,
   "manual": 3,
   "legacy": 1,
   "missing": 210,
   "total": 585,
   "queue": 0,
-  "checked": "2027-01-02T10:25:42.858868+01:00"
+  "checked": "2027-01-02T10:42:40.567422+01:00"
  }
 }
