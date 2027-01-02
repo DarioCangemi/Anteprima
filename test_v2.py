@@ -155,6 +155,10 @@ class EditorialTests(unittest.TestCase):
         all_rows=[row(i,i) for i in range(1,21)]
         all_rows[2].update(tags=["Da vedere"],guide_until="2027-01-03")
         all_rows[3].update(tags=["Cinema da riscoprire"])
+        # A legitimate piece from a source 25h old now but fresh at publication
+        # must retain its position in the full 24-hour publication chronicle.
+        all_rows[19]["source_published"]=(now-timedelta(hours=25)).isoformat()
+        self.assertFalse(update.is_home_fresh(all_rows[19],now,24))
         expired=row(21,2,title="Palinsesto: stasera in tv",section="tv",source_published="2027-01-01T10:00:00+01:00")
         old=row(22,25)
         future=row(23,-1)
