@@ -1776,6 +1776,7 @@ CSS += """
 .home-page .edition-date{font:500 .78rem/1.3 var(--sans);color:var(--muted);white-space:nowrap}
 .front-opening{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,.96fr) minmax(0,.8fr);gap:24px;padding:26px 0 30px;border-bottom:2px solid var(--text);align-items:start}
 .front-opening.front-no-latest{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.front-opening.front-no-secondary{grid-template-columns:minmax(0,1.8fr) minmax(0,.8fr)}
 .front-opening.front-only-lead{grid-template-columns:minmax(0,760px)}
 .front-lead{min-width:0}
 .front-lead .photo-frame{margin:0 0 15px}
@@ -1794,7 +1795,9 @@ CSS += """
 .front-card .meta,.front-lead .meta{display:block;font-size:.72rem}
 .front-lead .photo-credit-link,.front-card .photo-credit-link{font-size:.62rem;padding-block:3px!important}
 .front-timeline h2{font:700 1.24rem/1.3 var(--serif);letter-spacing:-.02em;color:var(--red);margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--red)}
-.front-timeline ol{list-style:none;padding:0;margin:0}
+.front-timeline ol{list-style:none;padding:0 10px 0 0;margin:0;max-height:min(72vh,720px);overflow-y:auto;scrollbar-width:thin;scrollbar-gutter:stable}
+.front-timeline ol:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.front-timeline-count{font:600 .72rem/1.35 var(--sans);color:var(--muted);margin:0 0 12px}
 .front-timeline li{padding:10px 0 12px;border-bottom:1px solid var(--line)}
 .front-timeline li:first-child{padding-top:0}
 .front-timeline a{display:block;font:700 1.03rem/1.32 var(--serif);overflow-wrap:anywhere}
@@ -1845,7 +1848,7 @@ CSS += """
 .front-no-news h1{font:900 2.4rem/1.1 var(--serif);margin:0 0 8px}
 .front-no-news p{color:var(--muted);margin:0}
 @media(min-width:861px) and (max-width:1100px){.home-page .wrap{padding-inline:26px}.front-opening{grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,.8fr);gap:17px}.front-secondary,.front-timeline{padding-left:17px}.front-card h3{font-size:1.12rem}.front-timeline a{font-size:.96rem}}
-@media(max-width:860px){.home-page .wrap{padding-inline:20px}.home-page header .top{min-height:0;padding:16px 0}.home-page header nav{gap:18px}.front-opening,.front-opening.front-no-latest,.front-opening.front-only-lead{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:20px}.front-lead h1{font-size:clamp(2rem,6.8vw,3.3rem)}.front-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:0;padding:18px 0 0;border-top:1px solid var(--line)}.front-secondary .front-card+.front-card{margin:0;padding:0 0 0 16px;border-top:0;border-left:1px solid var(--line)}.front-timeline{border:0;padding:0}.front-timeline li{padding:10px 0}.front-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.front-section-grid .front-card:not(:first-child){padding-left:0;border-left:0}.front-section-grid .front-card:nth-child(n+3){grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:220px;float:left;margin:0 14px 8px 0}.front-section-grid .front-card:nth-child(n+3):after{content:"";display:block;clear:both}}
+@media(max-width:860px){.home-page .wrap{padding-inline:20px}.home-page header .top{min-height:0;padding:16px 0}.home-page header nav{gap:18px}.front-opening,.front-opening.front-no-latest,.front-opening.front-no-secondary,.front-opening.front-only-lead{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:20px}.front-lead h1{font-size:clamp(2rem,6.8vw,3.3rem)}.front-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:0;padding:18px 0 0;border-top:1px solid var(--line)}.front-secondary .front-card+.front-card{margin:0;padding:0 0 0 16px;border-top:0;border-left:1px solid var(--line)}.front-timeline{border:0;padding:0}.front-timeline li{padding:10px 0}.front-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.front-section-grid .front-card:not(:first-child){padding-left:0;border-left:0}.front-section-grid .front-card:nth-child(n+3){grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:220px;float:left;margin:0 14px 8px 0}.front-section-grid .front-card:nth-child(n+3):after{content:"";display:block;clear:both}}
 @media(max-width:510px){.home-page .wrap{padding-inline:16px}.home-page header .toplinks{justify-content:space-between;width:100%}.home-page header .edition-date{font-size:.7rem}.home-page header .social-links{display:flex;flex-basis:100%;gap:16px;justify-content:center;padding-block:2px}.front-secondary .front-card p,.front-section-grid .front-card p{display:none}.front-card h3,.front-section-grid .front-card h3{font-size:1.1rem;line-height:1.25}.front-lead p{font-size:.95rem}.front-section-head h2{font-size:1.52rem}.front-section-head .more{font-size:.7rem}.front-section-grid .front-card:nth-child(n+3) .photo-frame{max-width:110px}.front-section{padding-block:20px}}
 /* Newsletter: uncluttered newspaper-style callout and landing. */
 .newsletter-panel{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;background:#ebe6db;border-top:3px solid var(--red);padding:22px 24px;margin:26px auto;max-width:1120px}
@@ -2837,8 +2840,23 @@ def editorial_rank(a):
     return (priority, bool(editorial_image(a)), bool(a.get("own")), bool(a.get("deep")), a["published"])
 
 
+def latest_news(arts, now):
+    """Complete independent chronological feed of eligible news in the last 24h."""
+    seen=set()
+    rows=[]
+    for _,a in dated_articles(arts,now):
+        if a["id"] in seen or a.get("sponsor") or a["section"]=="visioni":
+            continue
+        if not is_home_fresh(a,now,24) or (is_guide(a) and not guide_active(a,now)):
+            continue
+        rows.append(a)
+        seen.add(a["id"])
+    return rows
+
+
 def front_page_plan(arts, now):
-    """Only original dates; no repeated story across front-page modules."""
+    """Editorial modules avoid duplicate cards; the chronological feed is independent."""
+    latest=latest_news(arts,now)
     eligible=[a for _,a in dated_articles(arts,now) if not a.get("sponsor")]
     # Current guides have their own shelf; never duplicate them in the opening.
     guide_ids={a["id"] for a in guide_articles(arts,now)[:3]}
@@ -2855,8 +2873,6 @@ def front_page_plan(arts, now):
         if not pool: break
         chosen=max(pool,key=lambda a:(is_home_fresh(a,now,12),is_home_fresh(a,now,24),bool(editorial_image(a)),a["section"] not in {x["section"] for x in secondary},editorial_rank(a)))
         secondary.append(chosen); used.add(chosen["id"]); pool=[a for a in pool if a["id"]!=chosen["id"]]
-    latest=[a for a in fresh if a["id"] not in used and is_home_fresh(a,now,24)][:6]
-    used.update(a["id"] for a in latest)
     sections=[]
     for key,label in SECTIONS:
         if key=="visioni": continue
@@ -2886,6 +2902,14 @@ def front_card(a, summary=True, guard=None, latest_time=False):
             +f'<span class="meta">{stamp}</span></article>')
 
 
+def render_latest_timeline(latest):
+    rows=''.join(f'<li><time class="front-time" datetime="{esc(a["published"])}">{confirmed_publication(a).astimezone(ROME):%H:%M} · {esc(fmt_date(a["published"]))} · {esc(dict(SECTIONS)[a["section"]])}</time><a href="{esc(local_url(a))}"{link_attrs(a)}>{esc(a["title"])}</a></li>' for a in latest)
+    count=f'{len(latest)} notizie nelle ultime 24 ore' if len(latest)!=1 else '1 notizia nelle ultime 24 ore'
+    return ('<aside class="front-timeline" aria-label="Ultime notizie in ordine cronologico"><h2>Ultime notizie</h2>'
+            +f'<p class="front-timeline-count">{count}</p><ol tabindex="0" aria-label="Notizie dalla più recente alla meno recente">{rows}</ol>'
+            +'<a class="more" href="/archivio.html">Tutte le notizie →</a></aside>')
+
+
 def render_frontpage(arts,now):
     lead,secondary,latest,sections,rediscovery=front_page_plan(arts,now)
     guard=PageImageGuard()
@@ -2895,7 +2919,7 @@ def render_frontpage(arts,now):
               "Notizie, approfondimenti, mercato audiovisivo e cultura del cinema.",SITE+"/").replace("<body>","<body class=\"home-page\">",1),
          header_html(edition,show_ticker=False),'<main class="wrap">']
     if lead:
-        classes="front-opening"+(" front-only-lead" if not secondary and not latest else (" front-no-latest" if not latest else ""))
+        classes="front-opening"+(" front-only-lead" if not secondary and not latest else (" front-no-latest" if not latest else (" front-no-secondary" if not secondary else "")))
         out.append(f'<div class="{classes}"><article class="front-lead">'+front_photo(lead,eager=True,guard=guard)
                    +f'<span class="tag">{esc(dict(SECTIONS)[lead["section"]])}</span>'
                    +f'<h1><a href="{esc(local_url(lead))}"{link_attrs(lead)}>{esc(lead["title"])}</a></h1>'
@@ -2903,9 +2927,10 @@ def render_frontpage(arts,now):
         if secondary:
             out.append('<div class="front-secondary">'+''.join(front_card(a,guard=guard,latest_time=True) for a in secondary)+'</div>')
         if latest:
-            rows=''.join(f'<li><span class="front-time">{esc(fmt_latest(a["published"],bool(a.get("source_published") or a.get("own"))))} · {esc(dict(SECTIONS)[a["section"]])}</span><a href="{esc(local_url(a))}"{link_attrs(a)}>{esc(a["title"])}</a></li>' for a in latest)
-            out.append('<aside class="front-timeline" aria-label="Altre ultime notizie"><h2>Ultime notizie</h2><ol>'+rows+'</ol><a class="more" href="/archivio.html">Tutte le notizie →</a></aside>')
+            out.append(render_latest_timeline(latest))
         out.append('</div>')
+    elif latest:
+        out.append('<div class="front-opening front-only-lead">'+render_latest_timeline(latest)+'</div>')
     else:
         out.append('<div class="front-no-news"><h1>Le ultime notizie</h1><p>Non ci sono nuove notizie nelle ultime 48 ore. <a class="more" href="/archivio.html">Consulta l’archivio →</a></p></div>')
     out.append(follow_panel())
