@@ -1912,15 +1912,24 @@ def legacy_photo(a):
     return None
 
 
+def photo_subject_label(asset):
+    """Preserve descriptive provenance without repeating an existing label."""
+    subject=asset["subject"].strip()
+    kind="immagine di contesto" if asset.get("context") else "foto d’archivio"
+    if re.search(r"\b"+re.escape(kind).replace("’", "[’']")+r"\b", subject, re.I):
+        return subject
+    return f"{subject} ({kind})"
+
+
 def image_credit(a, linked=False):
     asset=selected_image_asset(a)
     if image_registry.valid(asset):
         subject=esc(asset["subject"])
-        kind="immagine di contesto" if asset.get("context") else "foto d’archivio"
+        labeled_subject=esc(photo_subject_label(asset))
         author=esc(asset["author"])
         license_name=esc(asset["license"])
         if linked:
-            return (f"{subject} ({kind}) · {author} / "
+            return (f"{labeled_subject} · {author} / "
                     f'<a href="{esc(asset["source"])}" target="_blank" rel="noopener">Wikimedia Commons</a> · '
                     f'<a href="{esc(asset["license_url"])}" target="_blank" rel="noopener">{license_name}</a>'
                     " · ridimensionata e/o ritagliata per la visualizzazione orizzontale")
@@ -1958,7 +1967,7 @@ def cover(a, eager=False):
     asset=selected_image_asset(a)
     url=editorial_image(a)
     if not url: return ""
-    alt=(asset["subject"] if re.search(r"\((?:foto d[’']archivio|immagine di contesto)\)$",asset["subject"],re.I) else asset["subject"]+(" (immagine di contesto)" if asset.get("context") else " (foto d’archivio)")) if asset else a.get("img_alt") or a["title"]
+    alt=photo_subject_label(asset) if asset else a.get("img_alt") or a["title"]
     if a.get("photo")=="visioni-una-porta.webp": alt="Illustrazione originale: una porta verde"
     # Local files are served from root; SEO uses the absolute equivalent.
     if url.startswith(SITE+"/"): url=url[len(SITE):]
