@@ -2047,7 +2047,7 @@ def header_html(extra="", show_ticker=True):
 
 
 FOOTER = ('<footer class="wrap"><div><span class="logo">Anteprima</span>'
-          '<p class="fnote">Cinema, serie TV, industria e cultura. I testi possono essere realizzati con il supporto di strumenti di intelligenza artificiale.</p></div>'
+          '<p class="fnote">Cinema, serie TV, industria e cultura.</p></div>'
           '<nav class="flinks" aria-label="Informazioni"><a href="/chi-siamo.html">Chi siamo</a>'
           '<a href="/contatti.html">Contatti</a><a href="/newsletter.html">Newsletter</a><a href="/sostieni.html">Sostienici</a><a href="/pubblicita.html">Per le aziende</a><a href="/privacy.html">Privacy</a><a href="/privacy.html" id="an-cookie-settings" hidden>Preferenze cookie</a><a href="/rss.xml">RSS</a>'
           f'{social_links()}</nav></footer>\n' + GA4_CONSENT + '\n</body>\n</html>\n' )
