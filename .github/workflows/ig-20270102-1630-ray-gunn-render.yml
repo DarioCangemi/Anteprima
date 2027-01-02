@@ -1,0 +1,25 @@
+name: Anteprima | preparazione Ray Gunn 02-01
+"on":
+  push:
+    branches: [ig-20270102-1630-ray-gunn]
+    paths: ['.github/workflows/ig-20270102-1630-ray-gunn-render.yml']
+permissions:
+  contents: write
+concurrency: anteprima-render-20270102-1630
+jobs:
+  render:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Render only (no Meta access)
+        run: |
+          set -eu
+          python3 -c 'import PIL' || python3 -m pip install --user Pillow
+          python3 social/02gen/1630-ray-gunn/render.py
+          git config user.name "Anteprima editorial"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social/02gen/1630-ray-gunn/0[1-4].jpg social/02gen/1630-ray-gunn/sha256.json social/02gen/1630-ray-gunn/preview.jpg
+          git commit -m "Render quattro tavole Ray Gunn 2 gennaio"
+          git push origin HEAD:refs/heads/ig-20270102-1630-ray-gunn
