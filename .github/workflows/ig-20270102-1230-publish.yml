@@ -1,0 +1,126 @@
+name: Anteprima | Instagram 2 gennaio 1230
+on:
+  push:
+    branches: [ig-20270102-1230-box-office-nord-america]
+    paths: ['social/02gen/1230-box-office-nord-america/vai.sha256']
+permissions:
+  contents: read
+concurrency:
+  group: anteprima-ig-20270102-1230
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'DarioCangemi/Anteprima' && github.ref == 'refs/heads/ig-20270102-1230-box-office-nord-america' && github.run_attempt == '1' && github.event.head_commit.message == 'Pubblica box office 2 gennaio 1230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: python -m pip install Pillow
+      - name: Verifica integrità e pubblicazione unica
+        env:
+          TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          ACCOUNT: ${{ secrets.IG_USER_ID }}
+        shell: python
+        run: |
+          import datetime, hashlib, json, os, re, time, urllib.request, urllib.error, urllib.parse
+          from zoneinfo import ZoneInfo
+          from pathlib import Path
+          from PIL import Image
+          def require(test, message):
+              if not test: raise SystemExit(message)
+          def timely():
+              now=datetime.datetime.now(ZoneInfo("Europe/Rome"))
+              require(now.date().isoformat()=="2027-01-02" and 750<=now.hour*60+now.minute<805,"Fuori fascia 12:30–13:24 Roma")
+          timely()
+          folder=Path("social/02gen/1230-box-office-nord-america")
+          manifest="""739e64f2d3dcd19c424160bb4c517fc1f3af2cd08d51b300ca02af846b48374f  01.jpg
+          b73bf879449339e9976c74d559894a2568b79c6c602f2fa1488275d107bd3e80  02.jpg
+          8fdc275728727235e9cc7859829207053464ae9ea1f3c9adcae382a0b7da1ba9  03.jpg
+          7f04943e45a0a3d156975cc6352ba49e8a5e8755ac2e5fff59ccb3b7c35f8f77  04.jpg
+          """
+          require((folder/"vai.sha256").read_text()==manifest and (folder/"sha256.txt").read_text()==manifest,"Manifest non conforme")
+          sha=os.environ["GITHUB_SHA"]
+          require(re.fullmatch(r"[a-f0-9]{40}",sha),"SHA commit non valido")
+          base="https://raw.githubusercontent.com/DarioCangemi/Anteprima/"+sha+"/"+str(folder)+"/"
+          class Direct(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*args,**kwargs): return None
+          client=urllib.request.build_opener(Direct)
+          for line in manifest.splitlines():
+              digest,name=line.split()
+              raw=(folder/name).read_bytes()
+              require(hashlib.sha256(raw).hexdigest()==digest,"Digest locale non conforme "+name)
+              with Image.open(folder/name) as im:
+                  require(im.size==(1080,1350) and im.format=="JPEG","Formato non valido")
+                  im.verify()
+              for delay in (0,3,7,14):
+                  time.sleep(delay)
+                  try:
+                      with client.open(base+name,timeout=20) as r:
+                          require(hashlib.sha256(r.read(8000000)).hexdigest()==digest,"Digest remoto non conforme "+name)
+                      break
+                  except OSError: continue
+              else: raise SystemExit("Asset remoto non disponibile")
+              print("Integrità verificata",name,flush=True)
+          caption="Il box office di Stati Uniti e Canada chiude il 2026 a circa 10,6 miliardi di dollari: +17% sul 2025, secondo le prime rilevazioni Rentrak. Disney guida gli studios, mentre Spider-Man: Brand New Day è il film con i maggiori incassi nordamericani.\n\nFoto d’archivio: MatthewHoobin / Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), ritaglio e ridimensionamento. Tavola 1 CC BY-SA 4.0."
+          require((folder/"caption.txt").read_text()==caption,"Caption non conforme")
+          user=os.environ["ACCOUNT"].strip()
+          token=os.environ["TOKEN"].strip()
+          require(re.fullmatch(r"[0-9]{10,25}",user) and token and token.isascii() and not any(c.isspace() for c in token),"Credenziali IG mancanti o non valide")
+          def graph(path,label,post=False,**params):
+              timely()
+              require(re.fullmatch(r"\d+(?:/media|/media_publish)?",path),"Path Graph inatteso")
+              url="https://graph.facebook.com/v25.0/"+path
+              encoded=urllib.parse.urlencode(params)
+              req=urllib.request.Request(url if post else url+"?"+encoded,data=encoded.encode() if post else None,headers={"Authorization":"Bearer "+token})
+              try:
+                  with client.open(req,timeout=35) as response: return json.load(response)
+              except urllib.error.HTTPError as ex:
+                  data={}
+                  try: data=json.load(ex).get("error",{})
+                  except Exception: pass
+                  codes=[str(n) for n in (data.get("code"),data.get("error_subcode")) if type(n)==int]
+                  raise SystemExit(label+" / HTTP "+str(ex.code)+" / Meta "+" ".join(codes))
+              except Exception: raise SystemExit(label+" / esito non confermato; non ritentare senza verifica.")
+          def identifier(row):
+              value=str(row.get("id",""))
+              require(re.fullmatch(r"\d+",value),"ID non confermato")
+              return value
+          account=graph(user,"Identità",fields="id,username")
+          require(identifier(account)==user and account.get("username")=="anteprimanews","Identità profilo discordante")
+          print("Confermato @anteprimanews",flush=True)
+          def unique():
+              recent=graph(user+"/media","Controllo doppioni",fields="caption,timestamp",limit=50)
+              require(isinstance(recent.get("data"),list),"Storico media non verificabile")
+              for item in recent["data"]:
+                  text=(item.get("caption") or "").lower()
+                  require(not (text.startswith(caption[:55].lower()) or ("2026" in text and ("10,6 miliardi" in text or "10.6 miliardi" in text) and ("box office" in text or "nord america" in text or "incassi" in text))),"Notizia già presente; nessun invio")
+                  ts=item.get("timestamp")
+                  require(ts,"Timestamp assente; controllo incompleto")
+                  stamp=datetime.datetime.fromisoformat(ts.replace("Z","+00:00")).astimezone(ZoneInfo("Europe/Rome"))
+                  require(not(stamp.date().isoformat()=="2027-01-02" and stamp.hour*60+stamp.minute>=750),"Uscita odierna già presente nella fascia; nessun invio")
+          unique()
+          def stage(label,**options):
+              ref=identifier(graph(user+"/media",label,True,**options))
+              for delay in (2,3,5,10,15,20,30,45):
+                  time.sleep(delay)
+                  status=graph(ref,label,fields="status_code").get("status_code")
+                  if status=="FINISHED":
+                      print(label+" pronto",flush=True)
+                      return ref
+                  require(status=="IN_PROGRESS",label+" / stato non valido")
+              raise SystemExit(label+" / timeout")
+          children=[stage("Tavola "+str(i),image_url=base+f"{i:02}.jpg",is_carousel_item="true") for i in range(1,5)]
+          parent=stage("Carosello",media_type="CAROUSEL",children=",".join(children),caption=caption)
+          unique()
+          mid=identifier(graph(user+"/media_publish","Pubblicazione unica",True,creation_id=parent))
+          print("Pubblicazione accettata da Meta; verifica del permalink",flush=True)
+          time.sleep(3)
+          result=graph(mid,"Verifica finale",fields="id,permalink,media_type,username,caption,children{id},timestamp")
+          link=result.get("permalink","")
+          require(identifier(result)==mid and result.get("username")=="anteprimanews" and re.fullmatch(r"https://(?:www\.)?instagram\.com/(?:anteprimanews/)?p/[\w-]+/?",link),"Identità o permalink non confermati")
+          require(result.get("media_type")=="CAROUSEL_ALBUM" and len(result.get("children",{}).get("data",[]))==4 and result.get("caption")==caption,"Formato o caption discordanti")
+          print("META_VERIFICATO",link,result.get("timestamp",""),flush=True)
+          
