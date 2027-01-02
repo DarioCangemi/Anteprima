@@ -481,6 +481,7 @@ METODO
 - Non ricopiare frasi, ordine o struttura della fonte. Non riprodurre citazioni estese. Se una breve citazione è realmente presente nel materiale e necessaria, attribuiscila esattamente senza inventare traduzioni virgolettate; altrimenti usa il discorso indiretto.
 
 SCRITTURA E IDENTITÀ
+- Scrivi il titolo e il sommario soltanto dopo aver individuato il dato davvero nuovo. Nelle notizie su film e serie, distingui sempre un trailer da un teaser, un annuncio da una conferma, il cast dai personaggi. Non ripetere l’intera trama se la novità è una data o un casting. Quando la fonte lo permette, aggiungi un elemento di contesto concreto (autore, precedente, uscita italiana, distribuzione) che renda il pezzo utile anche dopo il primo titolo, senza aggiungere fatti non verificati.
 - Scrivi come una redazione quotidiana italiana: prima decidi l’angolo, poi costruisci titolo, occhiello e attacco con tre funzioni diverse. L’angolo è il fatto più utile, nuovo o sorprendente, non la notorietà del protagonista. Titolo con verbo o formulazione naturale, senza incollare parole chiave; sommario con informazioni complementari; attacco con un dettaglio concreto che faccia avanzare la lettura. Non usare un modello di apertura fisso. Se il materiale lo consente, fai emergere il perché della notizia per il lettore italiano con un confronto verificabile, mai con un giudizio inventato.
 - Distingui la cronaca dall’analisi: una breve non necessita un commento conclusivo; un approfondimento deve contenere almeno due aspetti documentati del tema e una struttura conseguente, non una breve allungata. Usa il lessico del cinema e dell’industria soltanto quando pertinente. Niente formule da comunicato, superlativi gratuiti, interrogativi retorici, anticipazioni enfatiche o aggettivi generici. Non fingere una firma, una visione, una conversazione, una presenza sul posto o una voce personale.
 - Titolo: 35-100 caratteri, concreto, leggibile, con soggetto e novità. Curiosità legittima, non esca: il titolo deve promettere soltanto ciò che l'articolo contiene. Evita domande generiche, "ecco tutto quello che sappiamo", "non crederete", "il web impazzisce" e enfasi immotivata.
@@ -1318,7 +1319,8 @@ REVIEW_SYSTEM = """Sei il caporedattore di Anteprima News. Il tuo compito è con
 5. Applica una vera seconda lettura giornalistica: se titolo, sommario e apertura raccontano lo stesso fatto con parole diverse, mantieni il fatto nel titolo e nell’apertura necessaria, destina il sommario a un dato complementare. Sostituisci formule promozionali con dettagli verificabili; se una cifra è nel titolo, rendi esplicito il periodo di confronto nel pezzo, quando documentato. Non uniformare le notizie a un unico schema ritmico e non trasformare un'informazione incerta in una conferma. Mantieni la sostanza, non la quantità: se un testo più breve è più efficace, accorcialo entro i limiti richiesti. Non gonfiare una breve. Non cambiare i fatti né attribuire al giornale un'esclusiva. Titolo massimo 100 caratteri, sommario massimo 280. Usa paragrafi separati da righe vuote e il solo strumento rivedi.
 6. Sostituisci attribuzioni vaghe come «secondo la fonte» con il nome documentato del soggetto; non inventare attribuzioni né cancellare le cautele. Valuta prima di tutto la completezza del materiale: le notizie basate su un'unica anticipazione vaga non devono essere pubblicate. Se esiste una citazione, non inventare traduzioni virgolettate; preferisci il discorso indiretto con attribuzione. Il titolo non può anticipare letteralmente il sommario; il sommario non può replicare l'attacco. Elimina parole che descrivono il procedimento di scrittura.
 7. Rileggi come se stessi correggendo una pagina di un quotidiano prima della stampa. Individua il nucleo informativo di ciascun paragrafo: se non introduce un fatto o un nesso documentato, taglialo. Correggi titoli tradotti meccanicamente, elenchi di sostantivi, termini promozionali e chiuse generiche. Il primo periodo deve suonare naturale anche isolato dal titolo; il sommario deve aggiungere almeno un dato che non sia già in titolo. Non sostituire i cliché con sinonimi di altri cliché. Conserva citazioni e attribuzioni necessarie, senza mai inventarle. Se le informazioni sono scarse, preferisci una breve precisa.
-8. Se rimane un errore, una promessa ingannevole o una prosa meccanica non correggibile con i fatti disponibili, approve=false. Se approvi, restituisci sempre titolo, sommario e corpo integralmente rivisti e note vuoto. Se respingi, usa approve=false, titolo, sommario e corpo vuoti, e spiega il motivo in note."""
+8. Elimina gli attacchi intercambiabili con un articolo su qualsiasi film (es. «Il mondo del cinema torna a parlare di…»), i paragrafi riassuntivi che non aggiungono fatti e le sequenze di periodi con la stessa struttura. Nei titoli evita l’abuso di «tra… e…» e dei due punti; conserva la punteggiatura quando chiarisce davvero il fatto. Non riscrivere con sinonimi artificiosi: privilegia precisione e voce naturale.
+9. Se rimane un errore, una promessa ingannevole o una prosa meccanica non correggibile con i fatti disponibili, approve=false. Se approvi, restituisci sempre titolo, sommario e corpo integralmente rivisti e note vuoto. Se respingi, usa approve=false, titolo, sommario e corpo vuoti, e spiega il motivo in note."""
 
 REVIEW_TOOL = {
     "name": "rivedi",
@@ -2050,7 +2052,7 @@ def header_html(extra="", show_ticker=True):
             f'<div class="social-links">{social_links()}</div></div></div>' 
             '<nav aria-label="Sezioni">' +
             "".join(f'<a href="/sezione/{k}.html">{esc(v)}</a>' for k, v in SECTIONS if k != "visioni") +
-            '<a href="/da-vedere.html">Cosa vedere</a><a href="/cinema-da-riscoprire.html">Da riscoprire</a><a href="/argomenti/">Argomenti</a><a href="/newsletter.html">Newsletter</a><a href="/archivio.html">Archivio</a>'
+            '<a href="/da-vedere.html">Cosa vedere</a><a href="/cinema-da-riscoprire.html">Da riscoprire</a><a href="/argomenti/">Argomenti</a><a href="/newsletter.html">Newsletter</a><a href="/sostieni.html">Sostienici</a>'
             + ('<a href="/consigli.html">Consigli</a>' if _CONSIGLI else '') +
             '</nav>' + ticker + '</div></header>\n')
 
@@ -2147,6 +2149,15 @@ def editorial_image(a):
     if isinstance(photo,str) and re.fullmatch(r"[A-Za-z0-9._-]+",photo) and os.path.isfile("foto/"+photo):
         return SITE+"/"+horizontal_local_photo("foto/"+photo)
     return legacy_photo(a)
+
+
+def visual_editorial_score(a):
+    """Prefer a verified subject photo to generic archive/context imagery."""
+    asset=selected_image_asset(a)
+    if asset and not asset.get("context"): return 3
+    if a.get("photo_credit") and editorial_image(a): return 3
+    if asset and asset.get("context"): return 1
+    return 2 if editorial_image(a) else 0
 
 
 def editorial_image_kind(a):
@@ -2887,7 +2898,7 @@ def front_page_plan(arts, now):
     # Keep the second column recent and varied. A valid photo is preferred, not invented.
     for _ in range(2):
         if not pool: break
-        chosen=max(pool,key=lambda a:(is_home_fresh(a,now,12),is_home_fresh(a,now,24),bool(editorial_image(a)),a["section"] not in {x["section"] for x in secondary},editorial_rank(a)))
+        chosen=max(pool,key=lambda a:(is_home_fresh(a,now,12),is_home_fresh(a,now,24),visual_editorial_score(a),a["section"] not in {x["section"] for x in secondary},editorial_rank(a)))
         secondary.append(chosen); used.add(chosen["id"]); pool=[a for a in pool if a["id"]!=chosen["id"]]
     sections=[]
     for key,label in SECTIONS:
